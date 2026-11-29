@@ -1,0 +1,43 @@
+Chào Kỳ Anh, mình đã xem toàn bộ phần bạn gửi ngày 27/11 (nhánh dev/ml-sv3, đầu nhánh 7749657 sau khi merge main). Trả lời theo thứ tự mục của bạn.
+
+1. File cho phép chạy: đúng, mình chấp nhận
+- Mình tự tính lại SHA-256 ở commit e55e82b, tất cả đều khớp: file cho phép chạy 6481e9a2…, r5 9235b795…, file khóa b3a89cbb…, plan 96e24da7…, receipt code 33fbe4aa…, attack_m1_v3.py edb73a06…, noise_m1_v3.py 243aacb9…, test 21320571…, khóa checkpoint 6848b08d…. Tin 27/11 của mình trong ml/provenance/m1-sv1-evidence-20261127/ trùng byte với bản gốc (696f3309…). Từ affec75 tới đầu nhánh không có thay đổi nào trong ml/scripts, ml/configs hay ml/manifests. Từ e55e82b tới 7dba869 chỉ có thư mục receipt a, b, d.
+- Lần này mình lấy checkpoint A, gói A và checkpoint NoPeek v2 từ Release. SHA của 3 file zip khớp file .sha256, ρ0 khớp fcf3f846…. Sau đó mình chạy lại trên máy mình:
+  - verify_run_authorization.py thoát mã 0 ở cả chế độ thường và -O, log trùng từng dòng với log bạn push (20/20 trường hợp sai cố ý bị từ chối).
+  - 34 test v3 và 27 test v2 đều OK ở cả hai chế độ. Như vậy phần "chưa chạy lại được 61 test" trong tin 27/11 của mình đã xong.
+- Về gate_note: mình đồng ý giữ nguyên runner. Script kiểm ghim đường dẫn và SHA của tin, file cho phép chạy lại nằm trong git, nên rủi ro còn lại nhỏ. File cho phép chạy lượt DS2 sau này làm giống vậy: script kiểm ghim đường dẫn và SHA của tin cho phép tương ứng.
+
+2. Kết quả DS1: đã kiểm hồ sơ, chấp nhận là số phát triển
+- Hai receipt (a, b, d e3996a01…; c 2e571b70…) và toàn bộ SHA256SUMS đều khớp. Mã thoát 0, stderr trống, cây tracked sạch ở cả hai lượt. SHA các file phần a mà run manifest phần c ghi trùng với outputs của receipt a, b, d. Manifest ghi "fresh" và "written before the first privacy fit".
+- Số S0c và S1 bạn trích đều khớp results/week11/device/analysis/compression-20261120/codec_results.json trên main: s0_rice_46 thân 36,44 B, p95 41; s1_46 0,5619; s1_20 0,3517.
+- Hai điểm cần sửa cách trình bày, không cần sửa code:
+  (a) Π_k ở k = 1. Hàng s5 ghi 0,063, nhưng Π_v3(s5) của phần b là 0,068. Mình đọc part-d-result.json thì thấy 0,063 đến từ chế độ "scattered" với khoảng phân vị 0–0,143 trên 200 lần rút. Ở k = 1 thì hai chế độ chỉ khác nhau do lấy mẫu. Lấy max trên một ước lượng nhiễu như vậy làm Π_k thấp hơn thực tế một chút. Hướng lệch này nghiêng về an toàn, nên kết luận không đổi, nhưng reviewer sẽ hỏi. Trong bảng của lượt DS2: ở k = 1 lấy giá trị trên toàn bộ nhịp (= Π_v3), và báo hai đường liên tiếp và rải rác riêng, mỗi đường kèm khoảng của nó. Số theo từng chế độ đã có trong rows, nên không cần code mới. Bạn ghi thêm số khối hoặc số nhịp mỗi lần rút của chế độ rải rác để người đọc hiểu vì sao khoảng rộng.
+  (b) Số epoch. Kẻ tấn công dừng sớm nhất (B-composite-adaptive → s8, 16–39 epoch) lại chính là kẻ tấn công mạnh nhất ở cả 8 điểm. Mục hạn chế nên viết thẳng hệ quả: kẻ tấn công thấy ít lần rút nhiễu hơn thì chỉ có thể yếu hơn, nên Π báo ra là cận trên. Ở Π ≈ 0,07 so với Π_min 0,5, kết luận "neither" không phụ thuộc vào điểm này.
+- Nhỏ: lượt a, b, d có 6 file untracked trong cây (stderr tuần 8). Không ảnh hưởng kết quả. Trước lượt DS2, bạn commit hoặc dọn mấy file đó để receipt có untracked_at_start rỗng.
+
+3. Nhánh R: mình quyết đóng ngay, không chờ 13/12
+Lý do: cách đọc "neither" đã khai trước. Cả 8 điểm, kể cả mức 95 % macro-F1, đều cho Π chỉ 0,067–0,078 và Π_k10 ≤ 0,006. Nhiễu ở các mức này gần như không nâng Π so với lúc không nhiễu (0,068 ở s2, 0,075 ở S0c). Không có cách đọc nào của số DS2 làm điểm nào trong 8 điểm này lên được 0,5, nên chờ thêm chỉ tốn công. Đối chứng C0c (đường f) cũng không đạt, nên không có hành động có nhiễu nào vào tập hành động.
+Hệ quả:
+- Không có chế độ che danh tính. Y giữ đúng là tỉ lệ tại chỗ ≥ p (ngân sách nội dung ECG). Danh tính chỉ được che khi cả phiên ở lại thiết bị.
+- Lượt DS2 riêng tư (tuần 14) chỉ còn phần a, b, d như r5 đã khóa. Không còn cấu hình R nào để xác nhận trên DS2. Phần c trên DS1 được báo trong bài là kết quả âm, cho cơ chế và phạm vi đã thử, kèm đường Π–macro-F1 của cả hai cấu hình. Để Π của bài đứng trên bệnh nhân chưa thấy, không cần chạy lại phần c trên DS2. Mình sẽ ghi rõ trong mục hạn chế là phần c chỉ có trên DS1.
+- Bảng quyết định H9: bạn làm luôn với số đã có (không cần chờ 11/12), kèm số ngày công đã dùng tính từ 26/11, push trước 02/12. Bảng ghi: tiêu chí khai trước, 8 điểm, cách đọc "neither", quyết định đóng R ngày 28/11 của SV1.
+- Phần công còn lại của đường R chuyển sang bản đồ hòa vốn (bảng chi phí từng lớp) và related work.
+
+4. Threat model bản 3: đồng ý, thêm hai chỗ
+- Đủ ba mục (a), (b), (c) của tin 27/11. Câu đề xuất cho Section IV mình nhận.
+- Vì R đã đóng, câu mở đầu "Leakage budget" chuyển về dạng không điều kiện, ví dụ: "No offloading action hides identity [DS2]; a noise-based defense at the first splits was evaluated and did not qualify (Section V)." Bỏ ý "identity-protected mode" ở câu mở đầu và ở mục Identity. Giữ câu "A beat sent with noise protection still counts as sent". Nếu bạn thấy không còn hợp khi không có cấu hình nhiễu nào thì bỏ luôn cũng được.
+- Logits s10 (Π_logits 0,287 trên DS1, Π_k10 0,063): đây là số quan trọng cho định nghĩa "xử lý tại chỗ". Câu ở dòng 81 ("At s=10 nothing leaves the device, so Π(10)=1 by construction") đúng theo contract I1 v2 §5 (s10 là device-only, bình thường không gửi gì; gửi s10 chỉ để chẩn đoán). Thêm ngay sau đó một câu, đại ý: "In particular, the per-beat class scores of a locally processed beat are not sent to the edge, since the scores alone re-identify the patient (Π_logits = [DS2]). Delivery of diagnoses to the clinician is outside the edge's view and outside this work." Như vậy reviewer không đọc được Π(10) = 1 thành "kết quả gửi lên vẫn an toàn".
+
+5. DCentNet bản 3: đồng ý, ba chỗ nhỏ
+- Cảm ơn bạn đã tự tìm và đọc toàn văn hai bài. Phần tóm tắt Sensors J 2024 và NEWCAS 2023 rõ, và ý "60 % là tỉ lệ dừng ở exit" đúng là thứ cần cho câu thừa nhận. Mình bỏ việc gửi PDF.
+- Mình đã kiểm các số về phía nhóm trong bảng: lệch lõi ≤ 1,03 % ở mọi s ≥ 2 và R² 0,996 khớp báo cáo tuần 10.
+- (a) Đoạn tiếng Anh ghi "36.4 B on average", nhưng Section III ghi 36,4 B thân cộng 2 B scale. Viết cho khớp: "36.4 B on average plus a 2 B scale (Section III)".
+- (b) Câu "the controller maintains": giữ trong bản tạp chí. Bài hội nghị (EMBC) chỉ có đo đạc và luật hòa vốn, không có controller, nên bản đó phải bỏ câu này và ý "chooses the split point and the radio state at run time". Bạn ghi chú điều này ở cuối file để lúc tách bài không sót.
+- (c) Khi sửa Table I theo mục 5.2: thêm cột hành động radio BLE (PHY, interval, peripheral latency, độ dài gói, tắt radio, gom nhịp). Đây là khác biệt chính của bài so với cả ba bài của nhóm Li; ở đoạn tiếng Anh hiện mới chỉ nói gián tiếp.
+
+6. Kế hoạch tiếp theo: đồng ý, với một thay đổi
+- Đồng ý: file tiêu chí chọn mô hình push trước khi khảo sát; bảng chi phí từng lớp bản 1 ngày 06/12; script lượt DS2 chất lượng gửi mình trước 07/12 để mình chạy thử trên validation trước 09/12.
+- Thêm: bảng H9 và số ngày công trước 02/12 (mục 3). Hạn 11/12 của nhánh R bỏ.
+- Merge main vào dev/ml-sv3 ở 7749657 không xung đột: được, cảm ơn bạn đã kiểm lại cổng và khóa r5 sau merge.
+
+Châu
