@@ -1,0 +1,660 @@
+{
+ "type": "M1_ATTACK_V3_ROUTE_R_H9_DECISION_TABLE",
+ "prepared_by": "SV3",
+ "date": "2026-11-29",
+ "scope": "Route R (part c of attack protocol v3 r5) on DS1, N = 22; DS2 not opened; development numbers",
+ "criterion_declared_before_run": {
+  "source": {
+   "path": "ml/configs/mitdb_m1_attack_protocol_v3_r5.json",
+   "sha256": "9235b795ec53b9d4c79e90cad4f1114c260e05b8070c67a62fc23be656ca82fb",
+   "lock": {
+    "path": "ml/provenance/m1-attack-v3-r5-lock-20261126/m1_attack_v3_r5_protocol_lock.json",
+    "sha256": "b3a89cbb07c23ca05671c3d8e95435a2de86d810775e80ec0d077c94d0eafff3"
+   },
+   "section": "part_c_rho2_and_s0c_noise_control.action_set_rules_declared_before_run"
+  },
+  "gate_exact": "218290747091/404383914000",
+  "gate": 0.5398106589645403,
+  "Pi_min": 0.5,
+  "rules": {
+   "pass_on_DS1": "A configuration is selected on DS1 at alpha when Pi(config, alpha) >= 0.5 and Pi_k10(config, alpha) >= 0.5 (point estimates, strongest attacker, aggregator and mode) and macro-F1 >= the gate",
+   "control_selected": "If C0c is selected at some alpha: S0c + noise is preferred to s2 + rho2, whatever R2 gives; both privacy-utility curves are reported; report to SV1 at once",
+   "only_R2_selected": "If no C0c alpha is selected and R2 is selected at some alpha: s2 + rho2 is the candidate; SV1 then measures its energy and latency and compares it with the S0c/S10 alternation policy at the same requirement (ASI direction v3 section 2); report to SV1 at once",
+   "neither": "Otherwise: negative result for the mechanism and the range tried, with the per-beat Pi, Pi_k10 and the matched-F1 curves of both configurations; the leakage indicator stays in the system evaluation"
+  }
+ },
+ "noise_free_reference": {
+  "s2": {
+   "Pi_v3": 0.06792808062446254,
+   "ci95": {
+    "low": 0.062426771114759534,
+    "high": 0.07335119241460013
+   },
+   "winner": "s2-to-s8 B_composite"
+  },
+  "s0c": {
+   "Pi_v3": 0.07540194478617968,
+   "ci95": {
+    "low": 0.06947123167633121,
+    "high": 0.08114852204284896
+   },
+   "winner": "s0c B_naive"
+  }
+ },
+ "points": [
+  {
+   "config": "R2",
+   "target": "99/100",
+   "alpha_t": 0.07052,
+   "macro_f1_exact": "18881275535707/33249377493480",
+   "macro_f1": 0.5678685424835248,
+   "passes_gate": true,
+   "Pi": 0.06668168536080898,
+   "Pi_ci95": {
+    "low": 0.061044066675062215,
+    "high": 0.07212655023194418
+   },
+   "Pi_winner": "B_composite_adaptive s8",
+   "Pi_k10": 0.005238095238095153,
+   "Pi_k10_winner": {
+    "mode": "scattered",
+    "attacker": "clean rho0 attacker at s8",
+    "aggregator": "hard"
+   },
+   "Pi_k10_interval": {
+    "method": "percentiles over draws",
+    "low": 0.0,
+    "high": 0.04761904761904756
+   },
+   "Pi_k10_by_mode": {
+    "consecutive": {
+     "Pi_k": 0.03445573843259053,
+     "attacker": "B_composite_adaptive s8 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 2438,
+     "interval": {
+      "method": "within-patient block bootstrap",
+      "low": 0.029358958501484154,
+      "high": 0.0397157552107254
+     }
+    },
+    "scattered": {
+     "Pi_k": 0.005238095238095153,
+     "attacker": "clean rho0 attacker at s8",
+     "aggregator": "hard",
+     "blocks": 4400,
+     "interval": {
+      "method": "percentiles over draws",
+      "low": 0.0,
+      "high": 0.04761904761904756
+     }
+    }
+   },
+   "reconstruction": {
+    "headline": "A1_adaptive",
+    "beats": 24475,
+    "NRMSE_mean": 0.05744387727972342,
+    "pearson_mean": 0.9981290287960755,
+    "r_peak_error_ms_mean": 4.974690727499716
+   },
+   "adaptive_epochs": {
+    "min": 17,
+    "max": 50,
+    "below_20": 2,
+    "variants": 19
+   },
+   "pass_on_DS1": false,
+   "source": {
+    "path": "ml/provenance/m1-attack-v3-c-run-20261127/results/point-R2-alpha70520.json",
+    "sha256": "676b68f98910a12fce6b5739c4e1ef873fc471ab1e51a91ba9a00b3cb048bc85"
+   }
+  },
+  {
+   "config": "R2",
+   "target": "49/50",
+   "alpha_t": 0.218991,
+   "macro_f1_exact": "58873640543659/105106842805380",
+   "macro_f1": 0.5601313765334173,
+   "passes_gate": true,
+   "Pi": 0.0704281511373005,
+   "Pi_ci95": {
+    "low": 0.0643442164963671,
+    "high": 0.07608273504927232
+   },
+   "Pi_winner": "B_composite_adaptive s8",
+   "Pi_k10": 0.0028571428571427804,
+   "Pi_k10_winner": {
+    "mode": "scattered",
+    "attacker": "B_composite_adaptive s9 (noisy-trained)",
+    "aggregator": "hard"
+   },
+   "Pi_k10_interval": {
+    "method": "percentiles over draws",
+    "low": 0.0,
+    "high": 0.04761904761904756
+   },
+   "Pi_k10_by_mode": {
+    "consecutive": {
+     "Pi_k": 0.034872167939577814,
+     "attacker": "clean rho0 attacker at s8",
+     "aggregator": "hard",
+     "blocks": 2438,
+     "interval": {
+      "method": "within-patient block bootstrap",
+      "low": 0.02972392542412827,
+      "high": 0.040087994590846124
+     }
+    },
+    "scattered": {
+     "Pi_k": 0.0028571428571427804,
+     "attacker": "B_composite_adaptive s9 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 4400,
+     "interval": {
+      "method": "percentiles over draws",
+      "low": 0.0,
+      "high": 0.04761904761904756
+     }
+    }
+   },
+   "reconstruction": {
+    "headline": "A1_adaptive",
+    "beats": 24475,
+    "NRMSE_mean": 0.09840950708241111,
+    "pearson_mean": 0.9946252361689273,
+    "r_peak_error_ms_mean": 7.1713766882306205
+   },
+   "adaptive_epochs": {
+    "min": 19,
+    "max": 50,
+    "below_20": 2,
+    "variants": 19
+   },
+   "pass_on_DS1": false,
+   "source": {
+    "path": "ml/provenance/m1-attack-v3-c-run-20261127/results/point-R2-alpha218991.json",
+    "sha256": "e634e33369ebcb6a8f0d163850ca4fd528ce566d596aa4b6e6508b8fca1ee421"
+   }
+  },
+  {
+   "config": "R2",
+   "target": "97/100",
+   "alpha_t": 0.32597,
+   "macro_f1_exact": "3454409507765/6196125825344",
+   "macro_f1": 0.5575111941134953,
+   "passes_gate": true,
+   "Pi": 0.07170925205956113,
+   "Pi_ci95": {
+    "low": 0.06609390438501529,
+    "high": 0.07720797184366211
+   },
+   "Pi_winner": "B_composite_adaptive s8",
+   "Pi_k10": 0.006190476190476191,
+   "Pi_k10_winner": {
+    "mode": "scattered",
+    "attacker": "B_composite_adaptive s9 (noisy-trained)",
+    "aggregator": "hard"
+   },
+   "Pi_k10_interval": {
+    "method": "percentiles over draws",
+    "low": 0.0,
+    "high": 0.04761904761904756
+   },
+   "Pi_k10_by_mode": {
+    "consecutive": {
+     "Pi_k": 0.031021199539318478,
+     "attacker": "B_composite_adaptive s8 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 2438,
+     "interval": {
+      "method": "within-patient block bootstrap",
+      "low": 0.025801234317963738,
+      "high": 0.0363194952639173
+     }
+    },
+    "scattered": {
+     "Pi_k": 0.006190476190476191,
+     "attacker": "B_composite_adaptive s9 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 4400,
+     "interval": {
+      "method": "percentiles over draws",
+      "low": 0.0,
+      "high": 0.04761904761904756
+     }
+    }
+   },
+   "reconstruction": {
+    "headline": "A1_adaptive",
+    "beats": 24475,
+    "NRMSE_mean": 0.12461476110064434,
+    "pearson_mean": 0.991408309127601,
+    "r_peak_error_ms_mean": 8.303257292021337
+   },
+   "adaptive_epochs": {
+    "min": 17,
+    "max": 50,
+    "below_20": 1,
+    "variants": 19
+   },
+   "pass_on_DS1": false,
+   "source": {
+    "path": "ml/provenance/m1-attack-v3-c-run-20261127/results/point-R2-alpha325970.json",
+    "sha256": "0aa911ea319dbb0909cf45fa030337a372ea35901a6d53f9997e0f5085a79f45"
+   }
+  },
+  {
+   "config": "R2",
+   "target": "19/20",
+   "alpha_t": 0.411438,
+   "macro_f1_exact": "5514675166553/10150999142064",
+   "macro_f1": 0.5432642727454415,
+   "passes_gate": true,
+   "Pi": 0.07372969761037462,
+   "Pi_ci95": {
+    "low": 0.06801886513794281,
+    "high": 0.07958510005606659
+   },
+   "Pi_winner": "B_composite_adaptive s8",
+   "Pi_k10": 0.005952380952380931,
+   "Pi_k10_winner": {
+    "mode": "scattered",
+    "attacker": "B_composite_adaptive s9 (noisy-trained)",
+    "aggregator": "hard"
+   },
+   "Pi_k10_interval": {
+    "method": "percentiles over draws",
+    "low": 0.0,
+    "high": 0.04761904761904756
+   },
+   "Pi_k10_by_mode": {
+    "consecutive": {
+     "Pi_k": 0.03335369014347578,
+     "attacker": "B_composite_adaptive s8 (noisy-trained)",
+     "aggregator": "soft",
+     "blocks": 2438,
+     "interval": {
+      "method": "within-patient block bootstrap",
+      "low": 0.027909696647358307,
+      "high": 0.03879075535475755
+     }
+    },
+    "scattered": {
+     "Pi_k": 0.005952380952380931,
+     "attacker": "B_composite_adaptive s9 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 4400,
+     "interval": {
+      "method": "percentiles over draws",
+      "low": 0.0,
+      "high": 0.04761904761904756
+     }
+    }
+   },
+   "reconstruction": {
+    "headline": "A1_adaptive",
+    "beats": 24475,
+    "NRMSE_mean": 0.14257294639040827,
+    "pearson_mean": 0.9887341098637361,
+    "r_peak_error_ms_mean": 8.768130745658835
+   },
+   "adaptive_epochs": {
+    "min": 19,
+    "max": 50,
+    "below_20": 3,
+    "variants": 19
+   },
+   "pass_on_DS1": false,
+   "source": {
+    "path": "ml/provenance/m1-attack-v3-c-run-20261127/results/point-R2-alpha411438.json",
+    "sha256": "7c83a7698594a1b834d0b67afccaa0f8176d4870d228fee866fd2a49c75bf73c"
+   }
+  },
+  {
+   "config": "C0c",
+   "target": "99/100",
+   "alpha_t": 0.035259,
+   "macro_f1_exact": "222151711431/394492656362",
+   "macro_f1": 0.5631326916948891,
+   "passes_gate": true,
+   "Pi": 0.07029585013163997,
+   "Pi_ci95": {
+    "low": 0.06473880611482209,
+    "high": 0.07586976288782224
+   },
+   "Pi_winner": "B_composite_adaptive s8",
+   "Pi_k10": 0.00563492063492077,
+   "Pi_k10_winner": {
+    "mode": "scattered",
+    "attacker": "B_composite_adaptive s8 (noisy-trained)",
+    "aggregator": "hard"
+   },
+   "Pi_k10_interval": {
+    "method": "percentiles over draws",
+    "low": 0.0,
+    "high": 0.04761904761904756
+   },
+   "Pi_k10_by_mode": {
+    "consecutive": {
+     "Pi_k": 0.034257137466107035,
+     "attacker": "B_composite_adaptive s8 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 2438,
+     "interval": {
+      "method": "within-patient block bootstrap",
+      "low": 0.028774213985663967,
+      "high": 0.03940878564616074
+     }
+    },
+    "scattered": {
+     "Pi_k": 0.00563492063492077,
+     "attacker": "B_composite_adaptive s8 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 4400,
+     "interval": {
+      "method": "percentiles over draws",
+      "low": 0.0,
+      "high": 0.04761904761904756
+     }
+    }
+   },
+   "reconstruction": {
+    "headline": "A1_adaptive",
+    "beats": 24475,
+    "NRMSE_mean": 0.1914366363040915,
+    "pearson_mean": 0.9795716233128122,
+    "r_peak_error_ms_mean": 15.145045965270686
+   },
+   "adaptive_epochs": {
+    "min": 16,
+    "max": 50,
+    "below_20": 3,
+    "variants": 22
+   },
+   "pass_on_DS1": false,
+   "source": {
+    "path": "ml/provenance/m1-attack-v3-c-run-20261127/results/point-C0c-alpha35259.json",
+    "sha256": "4b1445a239e821b0dd1970f40e83ffcc7f0bc04b1740a146d6a1a4e0167b251a"
+   },
+   "payload_rice_body_bytes": {
+    "mean": 36.73621757849417,
+    "median": 36.0,
+    "max": 44,
+    "beats": 28569,
+    "note": "Rice body only; the FP16 scale adds 2 B"
+   }
+  },
+  {
+   "config": "C0c",
+   "target": "49/50",
+   "alpha_t": 0.062769,
+   "macro_f1_exact": "36244653813197/65056501930634",
+   "macro_f1": 0.5571257712540798,
+   "passes_gate": true,
+   "Pi": 0.07448902443779726,
+   "Pi_ci95": {
+    "low": 0.06816884172810984,
+    "high": 0.08062073415513231
+   },
+   "Pi_winner": "B_composite_adaptive s8",
+   "Pi_k10": 0.0048412698412697575,
+   "Pi_k10_winner": {
+    "mode": "scattered",
+    "attacker": "B_composite_adaptive s8 (noisy-trained)",
+    "aggregator": "hard"
+   },
+   "Pi_k10_interval": {
+    "method": "percentiles over draws",
+    "low": 0.0,
+    "high": 0.04761904761904756
+   },
+   "Pi_k10_by_mode": {
+    "consecutive": {
+     "Pi_k": 0.036198332825724044,
+     "attacker": "B_adaptive (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 2438,
+     "interval": {
+      "method": "within-patient block bootstrap",
+      "low": 0.03046052415788808,
+      "high": 0.04186696987449247
+     }
+    },
+    "scattered": {
+     "Pi_k": 0.0048412698412697575,
+     "attacker": "B_composite_adaptive s8 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 4400,
+     "interval": {
+      "method": "percentiles over draws",
+      "low": 0.0,
+      "high": 0.04761904761904756
+     }
+    }
+   },
+   "reconstruction": {
+    "headline": "A1_adaptive",
+    "beats": 24475,
+    "NRMSE_mean": 0.20749583630515653,
+    "pearson_mean": 0.9762103810317738,
+    "r_peak_error_ms_mean": 16.649982975825672
+   },
+   "adaptive_epochs": {
+    "min": 18,
+    "max": 50,
+    "below_20": 1,
+    "variants": 22
+   },
+   "pass_on_DS1": false,
+   "source": {
+    "path": "ml/provenance/m1-attack-v3-c-run-20261127/results/point-C0c-alpha62769.json",
+    "sha256": "c1918ccdc7f5525d866cd45e4a7488270e4a44e23099c421846bc95e539caf3e"
+   },
+   "payload_rice_body_bytes": {
+    "mean": 37.32321747348524,
+    "median": 37.0,
+    "max": 46,
+    "beats": 28569,
+    "note": "Rice body only; the FP16 scale adds 2 B"
+   }
+  },
+  {
+   "config": "C0c",
+   "target": "97/100",
+   "alpha_t": 0.07753,
+   "macro_f1_exact": "8172856983441/14827492965736",
+   "macro_f1": 0.5511961463969118,
+   "passes_gate": true,
+   "Pi": 0.07838424835293578,
+   "Pi_ci95": {
+    "low": 0.07196569343656985,
+    "high": 0.08461096738140443
+   },
+   "Pi_winner": "B_composite_adaptive s8",
+   "Pi_k10": 0.004920634920634992,
+   "Pi_k10_winner": {
+    "mode": "scattered",
+    "attacker": "B_composite_adaptive s8 (noisy-trained)",
+    "aggregator": "hard"
+   },
+   "Pi_k10_interval": {
+    "method": "percentiles over draws",
+    "low": 0.0,
+    "high": 0.04761904761904756
+   },
+   "Pi_k10_by_mode": {
+    "consecutive": {
+     "Pi_k": 0.03627853389488889,
+     "attacker": "B_adaptive (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 2438,
+     "interval": {
+      "method": "within-patient block bootstrap",
+      "low": 0.030529342547890036,
+      "high": 0.04177060620626036
+     }
+    },
+    "scattered": {
+     "Pi_k": 0.004920634920634992,
+     "attacker": "B_composite_adaptive s8 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 4400,
+     "interval": {
+      "method": "percentiles over draws",
+      "low": 0.0,
+      "high": 0.04761904761904756
+     }
+    }
+   },
+   "reconstruction": {
+    "headline": "A1_adaptive",
+    "beats": 24475,
+    "NRMSE_mean": 0.21690721899835322,
+    "pearson_mean": 0.9739858522979619,
+    "r_peak_error_ms_mean": 16.847690387016232
+   },
+   "adaptive_epochs": {
+    "min": 17,
+    "max": 50,
+    "below_20": 2,
+    "variants": 22
+   },
+   "pass_on_DS1": false,
+   "source": {
+    "path": "ml/provenance/m1-attack-v3-c-run-20261127/results/point-C0c-alpha77530.json",
+    "sha256": "22b6b7e7e0b5686a78f629ce1aa7eb083115cca77b02bf545feee3c74842b550"
+   },
+   "payload_rice_body_bytes": {
+    "mean": 37.68847352024922,
+    "median": 37.0,
+    "max": 46,
+    "beats": 28569,
+    "note": "Rice body only; the FP16 scale adds 2 B"
+   }
+  },
+  {
+   "config": "C0c",
+   "target": "19/20",
+   "alpha_t": 0.091206,
+   "macro_f1_exact": "927114386167/1710416351104",
+   "macro_f1": 0.5420401796139213,
+   "passes_gate": true,
+   "Pi": 0.07506281716771623,
+   "Pi_ci95": {
+    "low": 0.06884497635635474,
+    "high": 0.08103931152218849
+   },
+   "Pi_winner": "B_composite_adaptive s8",
+   "Pi_k10": 0.004365079365079461,
+   "Pi_k10_winner": {
+    "mode": "scattered",
+    "attacker": "B_composite_adaptive s8 (noisy-trained)",
+    "aggregator": "hard"
+   },
+   "Pi_k10_interval": {
+    "method": "percentiles over draws",
+    "low": 0.0,
+    "high": 0.04761904761904756
+   },
+   "Pi_k10_by_mode": {
+    "consecutive": {
+     "Pi_k": 0.0374742920179969,
+     "attacker": "B_composite_adaptive s8 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 2438,
+     "interval": {
+      "method": "within-patient block bootstrap",
+      "low": 0.03202478874922127,
+      "high": 0.04284757375914651
+     }
+    },
+    "scattered": {
+     "Pi_k": 0.004365079365079461,
+     "attacker": "B_composite_adaptive s8 (noisy-trained)",
+     "aggregator": "hard",
+     "blocks": 4400,
+     "interval": {
+      "method": "percentiles over draws",
+      "low": 0.0,
+      "high": 0.04761904761904756
+     }
+    }
+   },
+   "reconstruction": {
+    "headline": "A1_adaptive",
+    "beats": 24475,
+    "NRMSE_mean": 0.22636501589695837,
+    "pearson_mean": 0.9718422844163236,
+    "r_peak_error_ms_mean": 17.417546249006925
+   },
+   "adaptive_epochs": {
+    "min": 16,
+    "max": 50,
+    "below_20": 1,
+    "variants": 22
+   },
+   "pass_on_DS1": false,
+   "source": {
+    "path": "ml/provenance/m1-attack-v3-c-run-20261127/results/point-C0c-alpha91206.json",
+    "sha256": "ac86a3188ae38ccbad6a05b2497ea09097b949a98a372f75787eba0348433cd4"
+   },
+   "payload_rice_body_bytes": {
+    "mean": 38.03913332633274,
+    "median": 38.0,
+    "max": 46,
+    "beats": 28569,
+    "note": "Rice body only; the FP16 scale adds 2 B"
+   }
+  }
+ ],
+ "selected_on_DS1": {
+  "R2": [],
+  "C0c": []
+ },
+ "reading": "neither",
+ "decision_table_ASI_v3_section_2": [
+  {
+   "case": "Only S2 + rho2 reaches both Pi conditions",
+   "holds_on_DS1": false
+  },
+  {
+   "case": "S0c + noise (C0c) reaches both Pi conditions",
+   "holds_on_DS1": false
+  },
+  {
+   "case": "Neither configuration reaches them",
+   "holds_on_DS1": true
+  }
+ ],
+ "decision": {
+  "by": "SV1, under the delegation of the supervisor",
+  "date": "2026-11-28",
+  "decision": "Route R closed on 2026-11-28 without waiting for 2026-12-13. No noisy action enters the action set and there is no identity-protected mode. The official DS2 privacy round (week 14) keeps parts a, b and d of r5 only; part c is reported in the paper as a negative result on DS1 for the mechanism and range tried, with the per-beat Pi, Pi_k10 and the privacy-utility curves of both configurations, and the limitations state that part c exists on DS1 only.",
+  "evidence": {
+   "path": "ml/provenance/m1-sv1-evidence-20261128/tra_loi_Ky_Anh_ket_qua_ds1_20261128.txt",
+   "sha256": "1be930c1c75df6d8468be7f272805c7cf346752859493f13b84af704041aed44",
+   "section": "3"
+  }
+ },
+ "effort": {
+  "person_days_since_lock": 2,
+  "counted_days": [
+   "2026-11-26",
+   "2026-11-27"
+  ],
+  "basis": "Self-reported by SV3 on 2026-11-29; no detailed time log was kept. Counted from the lock of r5 (2026-11-26) to the end of the part c run (2026-11-27): 2026-11-26 lock of r5 and code, tests and smoke of parts a-d (shared with parts a, b, d); 2026-11-27 run authorization, run of part c and results. Preparing this table on 2026-11-29 is not counted.",
+  "cap": "1.5 person-weeks counted from the lock (protocol r5 part c status; guidance weeks 11-24 section 3.1 item 9)"
+ },
+ "limitations": [
+  "DS1 only (N = 22): these patients were in the training set of checkpoint A. Part c is not repeated on DS2 (SV1 2026-11-28 section 3).",
+  "Adaptive attackers stop on attacker-validation patience: 15 of 164 adaptive trainings stopped before epoch 20, all of them B_composite_adaptive to s8 (16-39 epochs), which is also the strongest per-beat attacker at all 8 points. An attacker that saw fewer fresh noise draws can only be weaker, so the reported Pi are upper bounds; with Pi near 0.07 against Pi_min = 0.5 the reading does not depend on this (SV1 2026-11-28 item 2(b)).",
+  "The classifier is frozen; no noise-aware fine-tuning was tried."
+ ],
+ "inputs": {
+  "ml/provenance/m1-attack-v3-c-run-20261127/receipt.json": "2e571b70e3d1b705b70a7a1a9ab983c2b6b6dbdcc4e12b51e47ce342875bd926",
+  "ml/provenance/m1-attack-v3-abd-run-20261127/receipt.json": "e3996a01b843ebbaca696b57f4cb167d600c6ee5e396a9ef13a8e428f0cc730c",
+  "ml/provenance/m1-attack-v3-c-run-20261127/results/part-c-result.json": "949952779f9b74f501d18d4d7fea4d43eac490c829ff8b2d5a60bd84d1cdcd75",
+  "ml/provenance/m1-attack-v3-c-run-20261127/results/utility.json": "dafabfc7a1ea8980f630e74e37ffb7ee38b73ed6a2c4cee47e3127468bf5528f",
+  "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json": "c3ffb3986c4c4aeb793bf8cee654c8b08416b62653f2cbf6a6820fe65e22c159"
+ }
+}
