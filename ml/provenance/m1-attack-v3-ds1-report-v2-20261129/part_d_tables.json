@@ -1,0 +1,1527 @@
+{
+ "type": "M1_ATTACK_V3_PART_D_TABLES_DS1_V2",
+ "prepared_by": "SV3",
+ "date": "2026-11-29",
+ "status": "DISCUSSION_ONLY_RHO0_NOT_PI_NOT_A_DECISION_RULE",
+ "presentation": "SV1 2026-11-28 item 2(a): k = 1 is the per-beat Pi over all test beats; for k >= 2 the consecutive and scattered curves are reported separately, each with its own interval; the number of blocks of each mode is given. The scattered value at k = 1 is a 4,400-beat sample of the same per-beat Pi and is not reported.",
+ "modes": {
+  "consecutive": "per patient, non-overlapping blocks of k consecutive test beats; CI95 by within-patient block bootstrap (2000 resamples)",
+  "scattered": "per patient, 200 draws of k test beats without replacement (22 patients x 200 = 4,400 blocks); interval = 2.5 and 97.5 percentiles over the 200 draws, each draw holding one block per patient (22 blocks)"
+ },
+ "sv1_message": {
+  "path": "ml/provenance/m1-sv1-evidence-20261128/tra_loi_Ky_Anh_ket_qua_ds1_20261128.txt",
+  "sha256": "1be930c1c75df6d8468be7f272805c7cf346752859493f13b84af704041aed44"
+ },
+ "inputs": {
+  "ml/provenance/m1-attack-v3-abd-run-20261127/receipt.json": "e3996a01b843ebbaca696b57f4cb167d600c6ee5e396a9ef13a8e428f0cc730c",
+  "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-d-result.json": "eb9465568d73bedf0ac67fa6bfd161e831afc23ee0f038006c9ccd024ec3c375",
+  "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json": "c3ffb3986c4c4aeb793bf8cee654c8b08416b62653f2cbf6a6820fe65e22c159",
+  "ml/provenance/m1-attack-v3-abd-run-20261127/results/s10-rho0.json": "c94de04f150db3ceead8ed86b4388e8f1e476660055040327d89b7b12225de03"
+ },
+ "rows": {
+  "s0c": {
+   "k1_per_beat": {
+    "Pi": 0.07540194478617968,
+    "ci95": {
+     "low": 0.06947123167633121,
+     "high": 0.08114852204284896
+    },
+    "winner": "s0c B_naive",
+    "source": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json"
+   },
+   "by_k": {
+    "1": {
+     "consecutive": {
+      "Pi_k": 0.07540194478617968,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 24475,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.07259594326965517,
+       "high": 0.07827739283081374
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.07579365079365086,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.19047619047619035
+      }
+     },
+     "worst_case_locked_definition": 0.07540194478617968
+    },
+    "2": {
+     "consecutive": {
+      "Pi_k": 0.05286571262255324,
+      "attacker": "s0c B_naive",
+      "aggregator": "soft",
+      "blocks": 12230,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.04969177958780992,
+       "high": 0.055973190231206026
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.04222222222222216,
+      "attacker": "s0c B_naive",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.11111111111111116
+      }
+     },
+     "worst_case_locked_definition": 0.04222222222222216
+    },
+    "5": {
+     "consecutive": {
+      "Pi_k": 0.04427581751861831,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 4886,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.03971308190876906,
+       "high": 0.04853676044304944
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.020396825396825413,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.06349206349206338
+      }
+     },
+     "worst_case_locked_definition": 0.020396825396825413
+    },
+    "10": {
+     "consecutive": {
+      "Pi_k": 0.03641362367747292,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 2438,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.030709215687743548,
+       "high": 0.041968747011242445
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.011190476190476084,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.04761904761904756
+      }
+     },
+     "worst_case_locked_definition": 0.011190476190476084
+    },
+    "20": {
+     "consecutive": {
+      "Pi_k": 0.028811080658664223,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 1214,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.022008250126108894,
+       "high": 0.035839780445234254
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.009444444444444478,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.03174603174603163
+      }
+     },
+     "worst_case_locked_definition": 0.009444444444444478
+    },
+    "50": {
+     "consecutive": {
+      "Pi_k": 0.023405265713935974,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 477,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.013393655905733381,
+       "high": 0.03321726888342698
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.002777777777777768,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.03174603174603163
+      }
+     },
+     "worst_case_locked_definition": 0.002777777777777768
+    },
+    "100": {
+     "consecutive": {
+      "Pi_k": 0.017316017316017285,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 231,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.0043290043290044045,
+       "high": 0.030303030303030276
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0009523809523809268,
+      "attacker": "s0c B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.015873015873015817
+      }
+     },
+     "worst_case_locked_definition": 0.0009523809523809268
+    }
+   }
+  },
+  "s0": {
+   "k1_per_beat": {
+    "Pi": 0.06798971942672505,
+    "ci95": {
+     "low": 0.062499048286910816,
+     "high": 0.07341027163129091
+    },
+    "winner": "s0-to-s8 B_composite",
+    "source": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json"
+   },
+   "by_k": {
+    "1": {
+     "consecutive": {
+      "Pi_k": 0.06798971942672505,
+      "attacker": "s0-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 24475,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.06541925178502418,
+       "high": 0.07057451339310891
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.06984126984126993,
+      "attacker": "s0-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.1591269841269842
+      }
+     },
+     "worst_case_locked_definition": 0.06798971942672505
+    },
+    "2": {
+     "consecutive": {
+      "Pi_k": 0.047518149443859126,
+      "attacker": "s0-to-s8 B_composite",
+      "aggregator": "soft",
+      "blocks": 12230,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.0446446899591496,
+       "high": 0.05029694291728452
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.036111111111111094,
+      "attacker": "s0-to-s5 B_composite",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.09563492063492071
+      }
+     },
+     "worst_case_locked_definition": 0.036111111111111094
+    },
+    "5": {
+     "consecutive": {
+      "Pi_k": 0.03870699933596322,
+      "attacker": "s0-to-s8 B_composite",
+      "aggregator": "soft",
+      "blocks": 4886,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.034326140767974495,
+       "high": 0.042929799988854975
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.013730158730158593,
+      "attacker": "s0-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.048015873015873047
+      }
+     },
+     "worst_case_locked_definition": 0.013730158730158593
+    },
+    "10": {
+     "consecutive": {
+      "Pi_k": 0.035196360859296116,
+      "attacker": "s0-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 2438,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.03002412788317575,
+       "high": 0.04040284992996197
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.005952380952381042,
+      "attacker": "s0-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.04761904761904756
+      }
+     },
+     "worst_case_locked_definition": 0.005952380952381042
+    },
+    "20": {
+     "consecutive": {
+      "Pi_k": 0.029067559116999875,
+      "attacker": "s0-to-s5 B_composite",
+      "aggregator": "hard",
+      "blocks": 1214,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.02202400558580991,
+       "high": 0.03676909707217865
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0011111111111111738,
+      "attacker": "s0-to-s9 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.015873015873015817
+      }
+     },
+     "worst_case_locked_definition": 0.0011111111111111738
+    },
+    "50": {
+     "consecutive": {
+      "Pi_k": 0.02211007591442371,
+      "attacker": "s0-to-s4 B_composite",
+      "aggregator": "hard",
+      "blocks": 477,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.01203140096618361,
+       "high": 0.03265359730848867
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s0-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    },
+    "100": {
+     "consecutive": {
+      "Pi_k": 0.017316017316017285,
+      "attacker": "s0-to-s4 B_composite",
+      "aggregator": "hard",
+      "blocks": 231,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.0043290043290044045,
+       "high": 0.030303030303030276
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s0-to-s5 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    }
+   }
+  },
+  "s2": {
+   "k1_per_beat": {
+    "Pi": 0.06792808062446254,
+    "ci95": {
+     "low": 0.062426771114759534,
+     "high": 0.07335119241460013
+    },
+    "winner": "s2-to-s8 B_composite",
+    "source": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json"
+   },
+   "by_k": {
+    "1": {
+     "consecutive": {
+      "Pi_k": 0.06792808062446254,
+      "attacker": "s2-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 24475,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.06536732513059045,
+       "high": 0.07050423465217726
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0692857142857144,
+      "attacker": "s2-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.17460317460317454
+      }
+     },
+     "worst_case_locked_definition": 0.06792808062446254
+    },
+    "2": {
+     "consecutive": {
+      "Pi_k": 0.04760944415505175,
+      "attacker": "s2-to-s8 B_composite",
+      "aggregator": "soft",
+      "blocks": 12230,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.04470909299782487,
+       "high": 0.05035518312418499
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0419841269841269,
+      "attacker": "s2-to-s5 B_composite",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.1428571428571428
+      }
+     },
+     "worst_case_locked_definition": 0.0419841269841269
+    },
+    "5": {
+     "consecutive": {
+      "Pi_k": 0.03853991050561889,
+      "attacker": "s2-to-s8 B_composite",
+      "aggregator": "soft",
+      "blocks": 4886,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.034156356972842104,
+       "high": 0.042666577476131166
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.013571428571428457,
+      "attacker": "s2-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.04761904761904756
+      }
+     },
+     "worst_case_locked_definition": 0.013571428571428457
+    },
+    "10": {
+     "consecutive": {
+      "Pi_k": 0.035196360859296116,
+      "attacker": "s2-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 2438,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.03002412788317575,
+       "high": 0.04040284992996197
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0033333333333332993,
+      "attacker": "s2-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.03214285714285712
+      }
+     },
+     "worst_case_locked_definition": 0.0033333333333332993
+    },
+    "20": {
+     "consecutive": {
+      "Pi_k": 0.02929760282530436,
+      "attacker": "s2-to-s5 B_composite",
+      "aggregator": "hard",
+      "blocks": 1214,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.022263922101919274,
+       "high": 0.03716878032990242
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0007142857142857784,
+      "attacker": "s2-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.015873015873015817
+      }
+     },
+     "worst_case_locked_definition": 0.0007142857142857784
+    },
+    "50": {
+     "consecutive": {
+      "Pi_k": 0.021640786749482444,
+      "attacker": "s2-to-s5 B_composite",
+      "aggregator": "hard",
+      "blocks": 477,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.011978951000690241,
+       "high": 0.03190726363008969
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s2-to-s5 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    },
+    "100": {
+     "consecutive": {
+      "Pi_k": 0.017316017316017285,
+      "attacker": "s2-to-s4 B_composite",
+      "aggregator": "hard",
+      "blocks": 231,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.0043290043290044045,
+       "high": 0.030303030303030276
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s2-to-s5 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    }
+   }
+  },
+  "s4": {
+   "k1_per_beat": {
+    "Pi": 0.06786023708039224,
+    "ci95": {
+     "low": 0.06238725758210839,
+     "high": 0.07323780709147878
+    },
+    "winner": "s4-to-s8 B_composite",
+    "source": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json"
+   },
+   "by_k": {
+    "1": {
+     "consecutive": {
+      "Pi_k": 0.06786023708039224,
+      "attacker": "s4-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 24475,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.06528607527916877,
+       "high": 0.07047341876870118
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.07190476190476192,
+      "attacker": "s4-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.14325396825396838
+      }
+     },
+     "worst_case_locked_definition": 0.06786023708039224
+    },
+    "2": {
+     "consecutive": {
+      "Pi_k": 0.04758399071909947,
+      "attacker": "s4-to-s8 B_composite",
+      "aggregator": "soft",
+      "blocks": 12230,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.04471579388678462,
+       "high": 0.050356140448201234
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.038492063492063466,
+      "attacker": "s4-to-s9 B_composite",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.12698412698412698
+      }
+     },
+     "worst_case_locked_definition": 0.038492063492063466
+    },
+    "5": {
+     "consecutive": {
+      "Pi_k": 0.03848301797560805,
+      "attacker": "s4-to-s8 B_composite",
+      "aggregator": "soft",
+      "blocks": 4886,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.034114361342700496,
+       "high": 0.042628146582518414
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.01571428571428568,
+      "attacker": "s4-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.04761904761904756
+      }
+     },
+     "worst_case_locked_definition": 0.01571428571428568
+    },
+    "10": {
+     "consecutive": {
+      "Pi_k": 0.03496139581695612,
+      "attacker": "s4-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 2438,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.02990489675393197,
+       "high": 0.040164502918139
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0048412698412697575,
+      "attacker": "s4-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.04761904761904756
+      }
+     },
+     "worst_case_locked_definition": 0.0048412698412697575
+    },
+    "20": {
+     "consecutive": {
+      "Pi_k": 0.029030747855698813,
+      "attacker": "s4-to-s5 B_composite",
+      "aggregator": "hard",
+      "blocks": 1214,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.0219853837206748,
+       "high": 0.036578639856253814
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0017460317460317176,
+      "attacker": "s4-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.016269841269841302
+      }
+     },
+     "worst_case_locked_definition": 0.0017460317460317176
+    },
+    "50": {
+     "consecutive": {
+      "Pi_k": 0.02211007591442371,
+      "attacker": "s4 B_naive",
+      "aggregator": "hard",
+      "blocks": 477,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.01203140096618361,
+       "high": 0.03265359730848867
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s4-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    },
+    "100": {
+     "consecutive": {
+      "Pi_k": 0.017316017316017285,
+      "attacker": "s4 B_naive",
+      "aggregator": "hard",
+      "blocks": 231,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.0043290043290044045,
+       "high": 0.030303030303030276
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s4-to-s5 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    }
+   }
+  },
+  "s5": {
+   "k1_per_beat": {
+    "Pi": 0.06783026285672789,
+    "ci95": {
+     "low": 0.06237407047270326,
+     "high": 0.07324557702433658
+    },
+    "winner": "s5-to-s8 B_composite",
+    "source": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json"
+   },
+   "by_k": {
+    "1": {
+     "consecutive": {
+      "Pi_k": 0.06783026285672789,
+      "attacker": "s5-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 24475,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.0652760686196834,
+       "high": 0.07041645195263548
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.06325396825396812,
+      "attacker": "s5-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.14325396825396827
+      }
+     },
+     "worst_case_locked_definition": 0.06325396825396812
+    },
+    "2": {
+     "consecutive": {
+      "Pi_k": 0.04759385912413583,
+      "attacker": "s5-to-s8 B_composite",
+      "aggregator": "soft",
+      "blocks": 12230,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.044702004051923136,
+       "high": 0.05034687577038157
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.042857142857142816,
+      "attacker": "s5-to-s8 B_composite",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.09523809523809523
+      }
+     },
+     "worst_case_locked_definition": 0.042857142857142816
+    },
+    "5": {
+     "consecutive": {
+      "Pi_k": 0.03848301797560805,
+      "attacker": "s5-to-s8 B_composite",
+      "aggregator": "soft",
+      "blocks": 4886,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.034114361342700496,
+       "high": 0.042628146582518414
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.013571428571428457,
+      "attacker": "s5-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.04761904761904756
+      }
+     },
+     "worst_case_locked_definition": 0.013571428571428457
+    },
+    "10": {
+     "consecutive": {
+      "Pi_k": 0.035087372133408734,
+      "attacker": "s5-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 2438,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.029980109230836917,
+       "high": 0.04037752741441108
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.005079365079365128,
+      "attacker": "s5-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.04761904761904756
+      }
+     },
+     "worst_case_locked_definition": 0.005079365079365128
+    },
+    "20": {
+     "consecutive": {
+      "Pi_k": 0.02933659328433913,
+      "attacker": "s5 B_naive",
+      "aggregator": "hard",
+      "blocks": 1214,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.022138648585506234,
+       "high": 0.03708204818208857
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0010317460317459393,
+      "attacker": "s5-to-s8 B_composite",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.016269841269841302
+      }
+     },
+     "worst_case_locked_definition": 0.0010317460317459393
+    },
+    "50": {
+     "consecutive": {
+      "Pi_k": 0.021640786749482444,
+      "attacker": "s5 B_naive",
+      "aggregator": "hard",
+      "blocks": 477,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.011978951000690241,
+       "high": 0.03190726363008969
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s5 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    },
+    "100": {
+     "consecutive": {
+      "Pi_k": 0.017316017316017285,
+      "attacker": "s5 B_naive",
+      "aggregator": "hard",
+      "blocks": 231,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.0043290043290044045,
+       "high": 0.030303030303030276
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s5 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    }
+   }
+  },
+  "s8": {
+   "k1_per_beat": {
+    "Pi": 0.06789466734497485,
+    "ci95": {
+     "low": 0.062394894203974344,
+     "high": 0.07331235300758146
+    },
+    "winner": "s8 B_naive",
+    "source": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json"
+   },
+   "by_k": {
+    "1": {
+     "consecutive": {
+      "Pi_k": 0.06789466734497485,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 24475,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.06535158797493232,
+       "high": 0.07052494467008318
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.06880952380952376,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.1428571428571428
+      }
+     },
+     "worst_case_locked_definition": 0.06789466734497485
+    },
+    "2": {
+     "consecutive": {
+      "Pi_k": 0.06213578266668984,
+      "attacker": "s8 B_naive",
+      "aggregator": "mean",
+      "blocks": 12230,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.05876963800313881,
+       "high": 0.06521277887512797
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.044285714285714484,
+      "attacker": "s8-to-s9 B_composite",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.12698412698412698
+      }
+     },
+     "worst_case_locked_definition": 0.044285714285714484
+    },
+    "5": {
+     "consecutive": {
+      "Pi_k": 0.040809396499481676,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 4886,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.036500528853646776,
+       "high": 0.04508752884024744
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.014047619047619087,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.04761904761904756
+      }
+     },
+     "worst_case_locked_definition": 0.014047619047619087
+    },
+    "10": {
+     "consecutive": {
+      "Pi_k": 0.0350703845428435,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 2438,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.029876777905421464,
+       "high": 0.04023138903434866
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.00436507936507935,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.04761904761904756
+      }
+     },
+     "worst_case_locked_definition": 0.00436507936507935
+    },
+    "20": {
+     "consecutive": {
+      "Pi_k": 0.03016362985776333,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 1214,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.023433243225086775,
+       "high": 0.0369754453936372
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0013492063492063222,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.03174603174603163
+      }
+     },
+     "worst_case_locked_definition": 0.0013492063492063222
+    },
+    "50": {
+     "consecutive": {
+      "Pi_k": 0.024672187715665927,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 477,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.014969375431331979,
+       "high": 0.03493788819875776
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    },
+    "100": {
+     "consecutive": {
+      "Pi_k": 0.022727272727272596,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 231,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.009595959595959653,
+       "high": 0.03715728715728728
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s8 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    }
+   }
+  },
+  "s9": {
+   "k1_per_beat": {
+    "Pi": 0.10221817175070402,
+    "ci95": {
+     "low": 0.09468596719367955,
+     "high": 0.11034205761715078
+    },
+    "winner": "s9 B_naive",
+    "source": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json"
+   },
+   "by_k": {
+    "1": {
+     "consecutive": {
+      "Pi_k": 0.10221817175070402,
+      "attacker": "s9 B_naive",
+      "aggregator": "hard",
+      "blocks": 24475,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.09887374287910972,
+       "high": 0.10555085905524422
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.10412698412698418,
+      "attacker": "s9 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.23809523809523814
+      }
+     },
+     "worst_case_locked_definition": 0.10221817175070402
+    },
+    "2": {
+     "consecutive": {
+      "Pi_k": 0.07086664586403912,
+      "attacker": "s9 B_naive",
+      "aggregator": "soft",
+      "blocks": 12230,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.0668651019938738,
+       "high": 0.07459803188399561
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.04031746031746053,
+      "attacker": "s9 B_naive",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.11111111111111116
+      }
+     },
+     "worst_case_locked_definition": 0.04031746031746053
+    },
+    "5": {
+     "consecutive": {
+      "Pi_k": 0.058027011957412444,
+      "attacker": "s9 B_naive",
+      "aggregator": "soft",
+      "blocks": 4886,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.052100248454700814,
+       "high": 0.06374268763086163
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0174603174603174,
+      "attacker": "s9 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.06349206349206338
+      }
+     },
+     "worst_case_locked_definition": 0.0174603174603174
+    },
+    "10": {
+     "consecutive": {
+      "Pi_k": 0.05179968179005334,
+      "attacker": "s9 B_naive",
+      "aggregator": "soft",
+      "blocks": 2438,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.04445475063331181,
+       "high": 0.05930324999993728
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.006269841269841314,
+      "attacker": "s9 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.04761904761904756
+      }
+     },
+     "worst_case_locked_definition": 0.006269841269841314
+    },
+    "20": {
+     "consecutive": {
+      "Pi_k": 0.04558766045290008,
+      "attacker": "s9 B_naive",
+      "aggregator": "hard",
+      "blocks": 1214,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.03596257168087084,
+       "high": 0.05511854501917997
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0028571428571427804,
+      "attacker": "s9 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.03174603174603163
+      }
+     },
+     "worst_case_locked_definition": 0.0028571428571427804
+    },
+    "50": {
+     "consecutive": {
+      "Pi_k": 0.03955314009661837,
+      "attacker": "s9 B_naive",
+      "aggregator": "soft",
+      "blocks": 477,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.0252167443064184,
+       "high": 0.05460662525879911
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.00031746031746038295,
+      "attacker": "s9 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.00031746031746038295
+    },
+    "100": {
+     "consecutive": {
+      "Pi_k": 0.03409090909090906,
+      "attacker": "s9 B_naive",
+      "aggregator": "soft",
+      "blocks": 231,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.015873015873015817,
+       "high": 0.052669552669552644
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0,
+      "attacker": "s9 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "worst_case_locked_definition": 0.0
+    }
+   }
+  },
+  "s10": {
+   "k1_per_beat": {
+    "Pi": 0.2874598024612963,
+    "ci95": {
+     "low": 0.2786685293565261,
+     "high": 0.29749611385068464
+    },
+    "winner": "s10 B_naive",
+    "source": "ml/provenance/m1-attack-v3-abd-run-20261127/results/s10-rho0.json"
+   },
+   "by_k": {
+    "1": {
+     "consecutive": {
+      "Pi_k": 0.2874598024612963,
+      "attacker": "s10 B_naive",
+      "aggregator": "hard",
+      "blocks": 24475,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.28244838830575597,
+       "high": 0.2922820630967083
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.29515873015873006,
+      "attacker": "s10 B_naive",
+      "aggregator": "hard",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.12698412698412698,
+       "high": 0.47619047619047616
+      }
+     },
+     "worst_case_locked_definition": 0.2874598024612963
+    },
+    "2": {
+     "consecutive": {
+      "Pi_k": 0.2178881249388488,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 12230,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.21162848587205205,
+       "high": 0.22455513372173855
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.17785714285714282,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.04761904761904756,
+       "high": 0.31785714285714306
+      }
+     },
+     "worst_case_locked_definition": 0.17785714285714282
+    },
+    "5": {
+     "consecutive": {
+      "Pi_k": 0.1599514191411484,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 4886,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.15107317072570225,
+       "high": 0.16912045115127905
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.09365079365079365,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.19047619047619035
+      }
+     },
+     "worst_case_locked_definition": 0.09365079365079365
+    },
+    "10": {
+     "consecutive": {
+      "Pi_k": 0.14042798733170248,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 2438,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.1288923639144766,
+       "high": 0.15331668393694078
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0631746031746031,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.1428571428571428
+      }
+     },
+     "worst_case_locked_definition": 0.0631746031746031
+    },
+    "20": {
+     "consecutive": {
+      "Pi_k": 0.12003832612527188,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 1214,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.10423314561717338,
+       "high": 0.13684822437640984
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.0399206349206348,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.09523809523809523
+      }
+     },
+     "worst_case_locked_definition": 0.0399206349206348
+    },
+    "50": {
+     "consecutive": {
+      "Pi_k": 0.1019659459913066,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 477,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.07954761466991929,
+       "high": 0.12490905198883895
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.027619047619047543,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.0797619047619049
+      }
+     },
+     "worst_case_locked_definition": 0.027619047619047543
+    },
+    "100": {
+     "consecutive": {
+      "Pi_k": 0.07996170496170485,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 231,
+      "interval": {
+       "method": "within-patient block bootstrap",
+       "low": 0.05350517538017533,
+       "high": 0.1083438552188551
+      }
+     },
+     "scattered": {
+      "Pi_k": 0.018968253968253967,
+      "attacker": "s10 B_naive",
+      "aggregator": "soft",
+      "blocks": 4400,
+      "interval": {
+       "method": "percentiles over draws",
+       "low": 0.0,
+       "high": 0.06349206349206338
+      }
+     },
+     "worst_case_locked_definition": 0.018968253968253967
+    }
+   }
+  }
+ }
+}

@@ -7,7 +7,7 @@ Người lập: SV3. Nhánh `dev/ml-sv3`. Viết ngày 21/11/2026, bổ sung ng�
 **Tóm tắt.**
 - Attack protocol v3 qua năm bản sửa; r5 được SV1 xác nhận và khóa ngày 26/11. Code, test và smoke trên dữ liệu giả xong cùng ngày.
 - Ngày 27/11, sau khi SV1 cho phép, chạy phần a, b, d và c trên DS1, mỗi lượt có receipt. Đây là số phát triển, chỉ để cảnh báo sớm. Kết quả: mọi điểm gửi có Π dưới 0,5; không cấu hình nhiễu nào của nhánh R hay C0c đạt. DS2 chưa mở.
-- Threat model và đoạn related work về DCentNet qua ba bản nháp. Bản 3 sửa theo tin 27/11 của SV1; SV1 đồng ý ngày 28/11, kèm vài chỗ cần sửa.
+- Threat model và đoạn related work về DCentNet qua bốn bản nháp. SV1 đồng ý bản 3 ngày 28/11, kèm vài chỗ cần sửa; bản 4 (29/11) sửa theo các chỗ đó.
 - Ngày 28/11, SV1 chấp nhận file cho phép chạy và kết quả DS1 (số phát triển), rồi đóng nhánh R. Ngày 29/11 lập bảng quyết định H9.
 
 Mục 1–3 là phần chuẩn bị 16–22/11; mục 4–6 là tuần 11 theo lịch mới.
@@ -136,6 +136,20 @@ Script và kết quả: `ml/provenance/s0c-v1/sv3_check_20261126/`.
 
 **Dọn cây:** 5 file untracked còn sót từ tuần 8 được chuyển ra `local_only/` (không đưa vào repo). SHA của chúng khớp `package-inventory.json` đã commit, nên vẫn kiểm được. Mục đích là để receipt lượt DS2 có `untracked_at_start` rỗng.
 
+**Ba tài liệu bản mới (29/11, chờ SV1 đọc lại):**
+- [Kết quả DS1 bản 2](sv3_archive/sv3_m1_attack_v3_ds1_results_v2_20261129.md):
+  - Phần d trình bày theo cách SV1 dặn: k = 1 là Π theo nhịp trên toàn bộ nhịp; hai chế độ liên tiếp và rải rác báo riêng, kèm khoảng và số khối.
+  - Bảng sinh bằng `ml/provenance/m1-attack-v3-ds1-report-v2-20261129/make_part_d_tables.py`: `--check` thoát mã 0 ở chế độ thường và `-O`; 7 trường hợp sai cố ý bị từ chối.
+  - Quan sát mới: ở mọi k ≥ 2, chế độ rải rác cho Π thấp hơn chế độ liên tiếp. Chế độ liên tiếp giảm chậm (khoảng 0,035 ở k = 10, 0,017 ở k = 100 cho s0–s5).
+- [Threat model bản 4](sv3_archive/sv3_threat_model_draft_v4_20261129.md):
+  - Câu mở đầu "Leakage budget" không còn điều kiện; bỏ chế độ che danh tính và câu "noise protection still counts as sent".
+  - Thêm câu logits s10 không gửi lên edge. Viết phần bảo vệ bằng nhiễu thành kết quả âm chỉ trên DS1, kèm hạn chế tương ứng.
+  - Hỏi SV1 số Section (V hay VI).
+- [DCentNet bản 4](sv3_archive/sv3_related_dcentnet_diff_v4_20261129.md):
+  - Ghi "36.4 B on average plus a 2 B scale".
+  - Hành động radio BLE thành khác biệt thứ nhất. Table I thêm ba cột (radio BLE, controller trên MCU, ràng buộc dữ liệu) và dòng "This work".
+  - Cuối file có ghi chú cách tách bài EMBC (không có controller).
+
 ## 7. Mốc tiếp theo (lịch dịch)
 
 | Ngày | Việc |
@@ -149,9 +163,8 @@ Script và kết quả: `ml/provenance/s0c-v1/sv3_check_20261126/`.
 | 13/12 | SV1 quyết K và mô hình phụ; khóa protocol G5 v2 (nhánh R đã đóng 28/11) |
 
 Song song:
-- Related work và Table I: còn OPEN, ISCC, ENACHI và các bài mới đọc tóm tắt; thêm cột hành động radio BLE.
-- Threat model bản 4 và DCentNet bản 4 theo tin 28/11.
-- Kết quả DS1 bản 2 (cách trình bày Π_k và mục hạn chế).
+- Related work và Table I: còn OPEN, ISCC, ENACHI và các bài mới đọc tóm tắt. Khi gộp vào Table I, điền cả ba cột mới của bản 4.
+- Hình Π–macro-F1 của R2 và C0c: đã đủ số (phần c chỉ trên DS1).
 
 ## 8. Tài liệu chi tiết
 
@@ -162,6 +175,6 @@ Song song:
 | 21/11 | [Attack v3 r3](sv3_archive/sv3_m1_attack_v3_r3_review_20261121.md) |
 | 26/11 | [Attack v3 r4](sv3_archive/sv3_m1_attack_v3_r4_review_20261126.md); [r5](sv3_archive/sv3_m1_attack_v3_r5_review_20261126.md); [r5: khóa và code](sv3_archive/sv3_m1_attack_v3_r5_code_20261126.md) |
 | 27/11 | [Threat model bản 2](sv3_archive/sv3_threat_model_draft_v2_20261127.md), [bản 3](sv3_archive/sv3_threat_model_draft_v3_20261127.md); [DCentNet bản 2](sv3_archive/sv3_related_dcentnet_diff_v2_20261127.md), [bản 3](sv3_archive/sv3_related_dcentnet_diff_v3_20261127.md); [kết quả DS1](sv3_archive/sv3_m1_attack_v3_ds1_results_20261127.md) |
-| 29/11 | [Nhánh R: bảng quyết định H9](sv3_archive/sv3_m1_route_r_h9_decision_20261129.md) |
+| 29/11 | [Nhánh R: bảng quyết định H9](sv3_archive/sv3_m1_route_r_h9_decision_20261129.md); [kết quả DS1 bản 2](sv3_archive/sv3_m1_attack_v3_ds1_results_v2_20261129.md); [threat model bản 4](sv3_archive/sv3_threat_model_draft_v4_20261129.md); [DCentNet bản 4](sv3_archive/sv3_related_dcentnet_diff_v4_20261129.md) |
 
-Hồ sơ: `ml/provenance/m1-sv1-evidence-20261119/`, `m1-sv1-evidence-20261120/`, `m1-attack-v3-draft-20261119/`, `m1-attack-v3-r2-draft-20261120/`, `m1-attack-v3-r3-draft-20261121/`, `m1-sv1-evidence-20261125/`, `s0c-v1/`, `m1-attack-v3-r4-draft-20261126/`, `m1-sv1-evidence-20261126/`, `m1-attack-v3-r5-draft-20261126/`, `m1-attack-v3-r5-lock-20261126/`, `m1-attack-v3-code-20261126/`, `m1-sv1-evidence-20261127/`, `m1-attack-v3-run-auth-20261127/`, `m1-attack-v3-abd-run-20261127/`, `m1-attack-v3-c-run-20261127/`, `m1-sv1-evidence-20261128/`, `m1-attack-v3-h9-decision-20261129/`. Các tin nhắn gửi SV1 trong tuần nằm ở [`sv3_archive/messages/`](sv3_archive/messages/) (bảng ở [`sv3_archive/README.md`](sv3_archive/README.md), mục 3).
+Hồ sơ: `ml/provenance/m1-sv1-evidence-20261119/`, `m1-sv1-evidence-20261120/`, `m1-attack-v3-draft-20261119/`, `m1-attack-v3-r2-draft-20261120/`, `m1-attack-v3-r3-draft-20261121/`, `m1-sv1-evidence-20261125/`, `s0c-v1/`, `m1-attack-v3-r4-draft-20261126/`, `m1-sv1-evidence-20261126/`, `m1-attack-v3-r5-draft-20261126/`, `m1-attack-v3-r5-lock-20261126/`, `m1-attack-v3-code-20261126/`, `m1-sv1-evidence-20261127/`, `m1-attack-v3-run-auth-20261127/`, `m1-attack-v3-abd-run-20261127/`, `m1-attack-v3-c-run-20261127/`, `m1-sv1-evidence-20261128/`, `m1-attack-v3-h9-decision-20261129/`, `m1-attack-v3-ds1-report-v2-20261129/`. Các tin nhắn gửi SV1 trong tuần nằm ở [`sv3_archive/messages/`](sv3_archive/messages/) (bảng ở [`sv3_archive/README.md`](sv3_archive/README.md), mục 3).
