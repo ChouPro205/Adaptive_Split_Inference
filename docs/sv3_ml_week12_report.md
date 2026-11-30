@@ -5,7 +5,42 @@ Người lập: SV3. Nhánh `dev/ml-sv3`. Viết ngày 30/11/2026; tuần chưa 
 **Tóm tắt.**
 - Ngày 29/11, SV1 chấp nhận toàn bộ phần gửi ngày 29/11: bảng H9, kết quả DS1 bản 2, threat model bản 4, DCentNet bản 4. PR #52 (tuần 10–11) đã vào main ở commit `de6c382`.
 - Bài hội nghị đổi từ EMBC sang ICISN 2027 (nộp 23/12). SV3 nhận các việc K0–K5, trần 2 ngày công. Các mốc H của hướng dẫn 25/11 đứng trước việc ICISN.
-- Ngày 30/11: threat model bản 5 và DCentNet bản 5 (việc K0, hạn 02/12).
+- Ngày 30/11:
+  - threat model bản 5 và DCentNet bản 5 (việc K0, hạn 02/12), commit `130af13`;
+  - file tiêu chí chọn mô hình và script lượt DS2 chất lượng, commit `2824885`;
+  - dry-run của script DS2 trên DS1 validation đạt;
+  - bảng chi phí từng lớp bản 1 (hạn 06/12): 6 mô hình, dự đoán cho C5 khớp 11 điểm đo trong 4,2 %; chưa có CNN ECG nào ngoài C5.
+
+## Ngày 30/11 (chiều): tiêu chí chọn mô hình, script DS2 chất lượng, bảng chi phí bản 1
+
+**File tiêu chí** (`ml/configs/layer_cost_model_criteria_v1.json`, SHA `026543dc…`, push ở `2824885` trước khi khảo sát):
+- nguồn: C5, 4 mô hình MLPerf Tiny, MobileNetV2 0,35 với đầu vào 96 × 96, và 5 CNN ECG xếp thứ tự;
+- tiêu chí vào và loại;
+- đại lượng lấy ở mỗi ranh giới lớp;
+- cách chiếu năng lượng, trong đó E_tx dùng mô hình connection event TC5.
+
+**Script lượt DS2 chất lượng** (`ml/scripts/evaluate_ds2_quality.py`):
+- **Các đường chạy:** FP32 cho 3 checkpoint đã khóa; INT8/FP16 ở s0–s9 và S0c cho checkpoint A. Tất cả chạy trên CPU trong một lượt.
+- **Chỉ số:** macro-F1 4 lớp (số chính) và 5 lớp; Se và +P của S, V; CI95 bootstrap theo bệnh nhân; cổng 19/20 so bằng phân số đúng.
+- **Chế độ `score`:** chấm dự đoán của đường DPU (SV2) theo cùng chỉ số và cùng cổng.
+- **Test:** 12 test trên dữ liệu giả đạt ở chế độ thường và `-O`.
+- **Dry-run trên DS1 validation:** thoát mã 0.
+  - Confusion FP32 của 3 checkpoint trùng file khóa.
+  - Confusion FP32 và S0c của checkpoint A trùng khảo sát tuần 11 trên main (`codec_results.json`).
+  - S0c trùng từng bit với tham chiếu trên 9.523 nhịp.
+  - Lần chạy đầu dừng ở bước tính cổng do lỗi tên hàng, sau khi mọi phép kiểm đã đạt; đã sửa.
+  - Hồ sơ ở `ml/provenance/ds2-quality-dryrun-20261130/`.
+- **macro-F1 trên DS1 validation:** FP32 0,568; INT8/FP16 từ 0,566 đến 0,570 tùy điểm cắt; S0c 0,568. Mọi đường qua cổng 19/20 trên validation. Đây chỉ là chạy thử, không phải số DS2.
+
+**Bảng chi phí từng lớp bản 1** ([chi tiết](sv3_archive/sv3_layer_cost_table_v1_20261130.md); script `ml/scripts/layer_cost_table_v1.py`; kết quả `ml/results/layer-cost-v1/`):
+- 6 mô hình: C5, 4 mô hình MLPerf Tiny, MobileNetV2; tổng cộng 93 ranh giới lớp.
+- Chưa có CNN ECG nào:
+  - Kiranyaz, Acharya, Yildirim chưa truy cập được toàn văn;
+  - Kachuee trượt tiêu chí I1;
+  - Hannun: Europe PMC báo lỗi 503.
+- Dự đoán cho C5 khớp 11 điểm đo tuần 10 trong 4,2 %.
+- C5 không có điểm cắt nào có miền thắng ở 2M, 15 ms, latency 0.
+- Hai mô hình ảnh (VWW, MobileNetV2) có miền thắng ở nhiều điểm cắt, vì đầu vào 27,6 kB tốn nhiều connection event (phần trên 5,8 kB là ngoại suy).
 
 ## 1. Tin SV1 ngày 29/11
 
@@ -43,9 +78,9 @@ Kèm theo là file phân công ICISN bản 3 (`Phan_cong_ICISN2027_ASI_20261129_
 |---|---|---|
 | 02/12 | K0: DCentNet bản 5 | Xong 30/11, chờ SV1 đọc lại |
 | 02/12 | Threat model bản 5 | Xong 30/11, chờ SV1 đọc lại |
-| Trước khi khảo sát | File tiêu chí chọn mô hình (dùng cho bảng chi phí và đề xuất mô hình phụ ngày 13/12) | Chưa làm |
-| 06/12 | Bảng chi phí từng lớp bản 1. E_tx dùng mô hình theo connection event (TC5, `results/week11/device/tc5_etx-20261127/`), không dùng 0,24 µJ/B cho tensor nhỏ (biên bản TC3) | Chưa làm |
-| Trước 07/12 | Script lượt DS2 chất lượng gửi SV1; SV1 chạy thử trên validation trước 09/12 | Chưa làm |
+| Trước khi khảo sát | File tiêu chí chọn mô hình (dùng cho bảng chi phí và đề xuất mô hình phụ ngày 13/12) | Xong 30/11, push `2824885` |
+| 06/12 | Bảng chi phí từng lớp bản 1. E_tx dùng mô hình theo connection event (TC5, `results/week11/device/tc5_etx-20261127/`), không dùng 0,24 µJ/B cho tensor nhỏ (biên bản TC3) | Bản 1 xong 30/11; chưa có CNN ECG (thiếu toàn văn) |
+| Trước 07/12 | Script lượt DS2 chất lượng gửi SV1; SV1 chạy thử trên validation trước 09/12 | Script xong, dry-run trên validation đạt 30/11; chờ gửi SV1 |
 | 09/12 | Bảng chi phí từng lớp bản 2 (số lab H5, SV1 gửi trong 24 giờ sau buổi đo 03–04/12) | Chưa làm |
 | 10/12 | Lượt DS2 chất lượng | Chưa đến |
 | 12/12 | K1 (Related Work ICISN), K2 (Model and data, bảng tensor), K3 (refs.bib); đọc lại toàn văn DCentNet về tham số BLE | Chưa làm |
@@ -58,6 +93,6 @@ Kèm theo là file phân công ICISN bản 3 (`Phan_cong_ICISN2027_ASI_20261129_
 
 | Ngày | Tài liệu |
 |---|---|
-| 30/11 | [Threat model bản 5](sv3_archive/sv3_threat_model_draft_v5_20261130.md); [DCentNet bản 5](sv3_archive/sv3_related_dcentnet_diff_v5_20261130.md) |
+| 30/11 | [Threat model bản 5](sv3_archive/sv3_threat_model_draft_v5_20261130.md); [DCentNet bản 5](sv3_archive/sv3_related_dcentnet_diff_v5_20261130.md); [Bảng chi phí từng lớp bản 1](sv3_archive/sv3_layer_cost_table_v1_20261130.md) |
 
-Hồ sơ: `ml/provenance/m1-sv1-evidence-20261129/`.
+Hồ sơ: `ml/provenance/m1-sv1-evidence-20261129/`, `ml/provenance/ds2-quality-dryrun-20261130/`; kết quả bảng chi phí ở `ml/results/layer-cost-v1/`.

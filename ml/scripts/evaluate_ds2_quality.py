@@ -184,7 +184,7 @@ def evaluate(split, excluded, names, output, check=None, package=PACKAGE):
                'environment': {'device': 'cpu', 'torch': torch.__version__, 'python': sys.version.split()[0], 'threads': 1,
                                'deterministic': True, 'batch_size': base.BATCH},
                's0c_checks': {'golden': s0c_check, 'every_beat': s0c_all},
-               'paths': paths, 'gate': gate({p: v for p, v in paths.items() if not p.startswith('fp32_seed')}),
+               'paths': paths, 'gate': gate({p: v for p, v in paths.items() if not p.startswith('fp32_seed')}, row=names[0]),
                'fp32_three_checkpoints': {n: paths[n]['rows'] for n in paths if n.startswith('fp32')},
                'notes': ['The DPU path is run by SV2 in the same round and scored with `score` against this summary',
                          'Sample SD over the three FP32 checkpoints is descriptive; the interval is the patient bootstrap'],

@@ -1,0 +1,7 @@
+command: python -B ml/scripts/evaluate_ds2_quality.py dry-run --output ml/data/ds2q-dryrun-20261130 (run from ml/scripts with ../data/... path)
+script_sha256: 9c06f1fb50e9b4ced35ff0984975ee264e99d5c1de9a312511ab46e018397e8d
+date: 2026-11-30
+exit_code: 0
+result: VALIDATION_REPRODUCED_FP32_3_CHECKPOINTS_AND_S0C, DS2_opened false
+predictions.csv kept under ignored ml/data (sha256 61d7e5ba827e1388174fa598469ea3393d33c0d77c9eba794b8910507f50f865), not committed
+note: the first attempt (same day) stopped with KeyError test_main in gate() after every check had passed; fixed by passing the first row name
