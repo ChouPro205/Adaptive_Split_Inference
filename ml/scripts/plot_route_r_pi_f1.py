@@ -80,10 +80,11 @@ def draw(t, out):
                '(a) Per-beat Pi with 95 % within-patient block bootstrap intervals; crosses mark the points without noise. '
                '(b) Pi over 10 beats, worse of consecutive and scattered beats. Dotted: Pi_min = 0.5; dash-dot: macro-F1 gate 0.5398. '
                'No configuration reaches Pi_min.')
-    (out/'caption.txt').write_text(caption + '\n', encoding='utf-8')
+    (out/'caption.txt').write_text(caption + '\n', encoding='utf-8', newline='\n')  # LF on every OS, as stored by Git
     sums = ''.join(f"{hashlib.sha256((out/n).read_bytes()).hexdigest()} *{n}\n"
                    for n in ('route_r_pi_f1.pdf', 'route_r_pi_f1.png', 'caption.txt'))
-    (out/'SHA256SUMS.txt').write_text(sums + f'{H9[1]} *input:{H9[0]}\n', encoding='utf-8')
+    (out/'SHA256SUMS.txt').write_text(sums + f'{H9[1]} *input:{H9[0]}\n', encoding='utf-8',
+                                      newline='\n')
 
 
 def main():
