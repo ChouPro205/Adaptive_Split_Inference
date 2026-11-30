@@ -42,6 +42,15 @@ Người lập: SV3. Nhánh `dev/ml-sv3`. Viết ngày 30/11/2026; tuần chưa 
 - C5 không có điểm cắt nào có miền thắng ở 2M, 15 ms, latency 0.
 - Hai mô hình ảnh (VWW, MobileNetV2) có miền thắng ở nhiều điểm cắt, vì đầu vào 27,6 kB tốn nhiều connection event (phần trên 5,8 kB là ngoại suy).
 
+## Ngày 30/11 (tối): hình Π–macro-F1, bản nháp file cho phép chạy DS2
+
+- **Hình Π–macro-F1 của R2 và C0c, cho bài tạp chí:** `ml/scripts/plot_route_r_pi_f1.py` đọc bảng H9 (SHA ghim) và vẽ hai panel: Π theo nhịp kèm CI95, và Π_10. Có điểm không nhiễu, mốc Π_min và cổng macro-F1. Theo chuẩn hình ở mục 3.1 của hướng dẫn: rộng 3,5 in, Times 8 pt, PDF vector cùng PNG 600 dpi, đọc được khi in đen trắng. Chú thích ghi rõ "DS1 only". Vẽ hai lần cho ra file trùng byte.
+- **Bản nháp file cho phép chạy lượt DS2 chất lượng:** để ở `local_only/` vì người dùng là người lập file cuối cùng.
+  - Đã gắn SHA của script `9c06f1fb…`, khóa checkpoint và tham chiếu S0c.
+  - Còn trống khóa xmodel của SV2 và tin cho phép của SV1.
+  - Script kiểm đi kèm ghim đường dẫn và SHA của từng file, rồi gọi chính cổng của runner.
+  - Tự kiểm: bản đã điền thử được chấp nhận; 9/9 bản sửa cố ý bị từ chối, ở cả chế độ thường và `-O`.
+
 ## 1. Tin SV1 ngày 29/11
 
 Hai tin lưu đúng byte ở `ml/provenance/m1-sv1-evidence-20261129/`:
@@ -86,7 +95,7 @@ Kèm theo là file phân công ICISN bản 3 (`Phan_cong_ICISN2027_ASI_20261129_
 | 12/12 | K1 (Related Work ICISN), K2 (Model and data, bảng tensor), K3 (refs.bib); đọc lại toàn văn DCentNet về tham số BLE | Chưa làm |
 | 15/12 | K4: macro-F1 trên DS2 (FP32 và DPU, CI95), nếu lượt 10/12 xong đúng protocol | Chưa đến |
 | 18/12 | K5: đọc chéo bản v1 | Chưa đến |
-| Không hạn | Hình Π–macro-F1 của R2 và C0c (chuẩn IEEE, "DS1 only", cho bài tạp chí) | Chưa làm |
+| Không hạn | Hình Π–macro-F1 của R2 và C0c (chuẩn IEEE, "DS1 only", cho bài tạp chí) | Xong 30/11: `ml/scripts/plot_route_r_pi_f1.py`, `ml/results/figures/route-r-pi-f1/` (PDF, PNG 600 dpi, chú thích) |
 | Tuần 14 | Plan lượt DS2 riêng tư: khai bảng ΔΠ(ρ0) DS2−DS1 trước khi mở DS2; chụp `git status` trước khi tạo thư mục | Chưa đến |
 
 ## 4. Tài liệu chi tiết
