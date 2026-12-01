@@ -1,6 +1,6 @@
 # SV3 Model/Privacy — báo cáo tuần 12 (30/11–06/12/2026)
 
-Người lập: SV3. Nhánh `dev/ml-sv3`. Viết ngày 30/11/2026; tuần chưa kết thúc. Tài liệu ngày lẻ nằm ở [`sv3_archive/`](sv3_archive/README.md).
+Người lập: SV3. Nhánh `dev/ml-sv3`. Viết ngày 30/11/2026, cập nhật 01/12; tuần chưa kết thúc. Tài liệu ngày lẻ nằm ở [`sv3_archive/`](sv3_archive/README.md).
 
 **Tóm tắt.**
 - Ngày 29/11, SV1 chấp nhận toàn bộ phần gửi ngày 29/11: bảng H9, kết quả DS1 bản 2, threat model bản 4, DCentNet bản 4. PR #52 (tuần 10–11) đã vào main ở commit `de6c382`.
@@ -10,6 +10,30 @@ Người lập: SV3. Nhánh `dev/ml-sv3`. Viết ngày 30/11/2026; tuần chưa 
   - file tiêu chí chọn mô hình và script lượt DS2 chất lượng, commit `2824885`;
   - dry-run của script DS2 trên DS1 validation đạt;
   - bảng chi phí từng lớp bản 1 (hạn 06/12): 6 mô hình, dự đoán cho C5 khớp 11 điểm đo trong 4,2 %; chưa có CNN ECG nào ngoài C5.
+- Ngày 01/12:
+  - SV1 nhận K0, threat model bản 5, file tiêu chí, script DS2 chất lượng và bảng chi phí bản 1, kèm 7 chỗ cần sửa ở bản 2;
+  - bảng chi phí bản 2 (phần không cần số lab H5), file tiêu chí v2 push trước khi tính (`e64898b`): so với ảnh đã nén JPEG thì hai mô hình ảnh không còn điểm cắt nào thắng; thêm Hannun 2019, mô hình này không có điểm cắt nào thắng.
+
+## Ngày 01/12: tin SV1 về tuần 12, bảng chi phí bản 2
+
+**Tin SV1 ngày 01/12** (lưu đúng byte ở `ml/provenance/m1-sv1-evidence-20261201/`):
+- `tra_loi_Ky_Anh_tong_hop_tuan12_20261201.txt`, SHA `5657092f…`: trả lời tin tổng hợp tuần 12;
+- `tin_Ky_Anh_review_protocol_G5_v2_20261201.txt`, SHA `f52e565b…`: nhờ góp ý protocol G5 v2 và contract I3 v1 (nhánh `dev/device-sv1`, commit `06c1ffd`) trước 11/12.
+
+SV1 nhận K0 (DCentNet bản 5), threat model bản 5, file tiêu chí và script DS2 chất lượng. SV1 sẽ chạy thử script trên CPU và RTX 3050 chậm nhất 08/12 rồi gửi tin duyệt cho lượt 10/12. Ở bài ICISN, bảng tensor ghi s10 là "0 B (không gửi)" và bỏ chú thích logits. Câu so sánh P_conn cần hai phiên bản, có và không có Hình 4, SV1 chốt ngày 09/12. Bảng chi phí bản 1 được nhận, kèm các chỗ sửa cho bản 2 (mục 7 của tin), xử lý như dưới.
+
+**Bảng chi phí từng lớp bản 2** ([chi tiết](sv3_archive/sv3_layer_cost_table_v2_20261201.md); script `ml/scripts/layer_cost_table_v2.py`, `ml/scripts/layer_cost_image_codecs_v2.py`; kết quả `ml/results/layer-cost-v2/`):
+- **File tiêu chí v2** (`ml/configs/layer_cost_model_criteria_v2.json`, SHA `b55c07f1…`), push ở `e64898b` trước khi tính. Nội dung: luật scale mới, bộ ảnh và cách nén, kiểm bỏ-một-điểm, cách đếm ngoại suy, mô hình Hannun với một giả định độ dài đầu vào. BN không gộp được của Hannun tính 1 MAC mỗi phần tử; đây là chỗ làm rõ I2, ghi rõ trong file.
+- **Đối chứng ảnh nén:** 100 ảnh COCO val2017 theo danh sách bộ đo hiệu năng VWW của MLPerf Tiny, đổi cỡ 96 × 96. Trung bình: PNG 18.602 B, JPEG 90 3.985 B, JPEG 75 2.547 B, so với ảnh thô 27.654 B.
+  - So với JPEG (cả hai mức chất lượng, trung bình và p95), VWW và MobileNetV2 không còn điểm cắt nào thắng, dù mã JPEG trên thiết bị được tính bằng 0. Gần nhất vẫn tốn hơn 31 % so với gửi JPEG 75.
+  - Mọi miền thắng của bản 1 (so với ảnh thô) và so với PNG đều dựa vào ngoại suy trên 5,8 kB.
+- **Kiểm C5 bỏ-một-điểm:** sai số dưới 4,2 % ở 10/11 điểm; riêng s0 +17,4 %. Lý do là đoạn nội suy 96–1.536 B đi qua vùng một connection event.
+- **Mô hình khác:**
+  - autoencoder FC: với luật scale mới, fc1 thắng sát nút (0,6 %), nhỏ hơn sai số mô hình;
+  - Hannun 2019 không có điểm cắt nào thắng: tensor giữa nhỏ nhất 6.400 B đã lớn hơn đầu vào 5.890 B; trọng số 10,5 MB không vừa flash.
+  - Danh sách ứng viên mô hình phụ cho 13/12 vẫn trống.
+- **Test:** 10 test đạt ở chế độ thường và `-O`; hai script `--check` đạt ở cả hai chế độ.
+- **Chưa có:** số lab H5 (sang bản 3), ba CNN ECG chờ PDF, đo chi phí mã JPEG và độ chính xác trên ảnh JPEG.
 
 ## Ngày 30/11 (chiều): tiêu chí chọn mô hình, script DS2 chất lượng, bảng chi phí bản 1
 
@@ -85,12 +109,14 @@ Kèm theo là file phân công ICISN bản 3 (`Phan_cong_ICISN2027_ASI_20261129_
 
 | Hạn | Việc | Trạng thái |
 |---|---|---|
-| 02/12 | K0: DCentNet bản 5 | Xong 30/11, chờ SV1 đọc lại |
-| 02/12 | Threat model bản 5 | Xong 30/11, chờ SV1 đọc lại |
+| 02/12 | K0: DCentNet bản 5 | Xong 30/11; SV1 nhận 01/12 |
+| 02/12 | Threat model bản 5 | Xong 30/11; SV1 nhận 01/12 |
 | Trước khi khảo sát | File tiêu chí chọn mô hình (dùng cho bảng chi phí và đề xuất mô hình phụ ngày 13/12) | Xong 30/11, push `2824885` |
 | 06/12 | Bảng chi phí từng lớp bản 1. E_tx dùng mô hình theo connection event (TC5, `results/week11/device/tc5_etx-20261127/`), không dùng 0,24 µJ/B cho tensor nhỏ (biên bản TC3) | Bản 1 xong 30/11; chưa có CNN ECG (thiếu toàn văn) |
-| Trước 07/12 | Script lượt DS2 chất lượng gửi SV1; SV1 chạy thử trên validation trước 09/12 | Script xong, dry-run trên validation đạt 30/11; chờ gửi SV1 |
-| 09/12 | Bảng chi phí từng lớp bản 2 (số lab H5, SV1 gửi trong 24 giờ sau buổi đo 03–04/12) | Chưa làm |
+| Trước 07/12 | Script lượt DS2 chất lượng gửi SV1; SV1 chạy thử trên validation trước 09/12 | SV1 nhận 01/12, chạy thử chậm nhất 08/12 rồi gửi tin duyệt |
+| 09/12 | Bảng chi phí từng lớp bản 2: các sửa ở mục 7 tin SV1 ngày 01/12 | Xong 01/12 (tiêu chí v2 `e64898b`). Số lab H5 sang bản 3 vì lab dời; ba CNN ECG chờ PDF của SV1 (trước 04/12) |
+| Trước 09/12 | Hai phiên bản câu so sánh P_conn (có và không có Hình 4), SV1 chốt 09/12 | Chưa làm |
+| 11/12 | Góp ý protocol G5 v2 và contract I3 v1 | Bản góp ý đã soạn 01/12, chờ gửi |
 | 10/12 | Lượt DS2 chất lượng | Chưa đến |
 | 12/12 | K1 (Related Work ICISN), K2 (Model and data, bảng tensor), K3 (refs.bib); đọc lại toàn văn DCentNet về tham số BLE | Chưa làm |
 | 15/12 | K4: macro-F1 trên DS2 (FP32 và DPU, CI95), nếu lượt 10/12 xong đúng protocol | Chưa đến |
@@ -103,5 +129,6 @@ Kèm theo là file phân công ICISN bản 3 (`Phan_cong_ICISN2027_ASI_20261129_
 | Ngày | Tài liệu |
 |---|---|
 | 30/11 | [Threat model bản 5](sv3_archive/sv3_threat_model_draft_v5_20261130.md); [DCentNet bản 5](sv3_archive/sv3_related_dcentnet_diff_v5_20261130.md); [Bảng chi phí từng lớp bản 1](sv3_archive/sv3_layer_cost_table_v1_20261130.md) |
+| 01/12 | [Bảng chi phí từng lớp bản 2](sv3_archive/sv3_layer_cost_table_v2_20261201.md) |
 
-Hồ sơ: `ml/provenance/m1-sv1-evidence-20261129/`, `ml/provenance/ds2-quality-dryrun-20261130/`; kết quả bảng chi phí ở `ml/results/layer-cost-v1/`.
+Hồ sơ: `ml/provenance/m1-sv1-evidence-20261129/`, `ml/provenance/m1-sv1-evidence-20261201/`, `ml/provenance/ds2-quality-dryrun-20261130/`; kết quả bảng chi phí ở `ml/results/layer-cost-v1/` và `ml/results/layer-cost-v2/`.
