@@ -13,6 +13,7 @@ Nơi quản lý hợp đồng giao diện I1-I4, packet format, schema, versioni
 | [Approved registry](sv3_week5_approved_registry_v2.json) và [allocation](sv3_week5_allocation_v2.md) | Model profile, split ID 256..266, key/sender, trần buffer. |
 | [Revision registry r2 (tuần 8)](sv1_sv2_week8_registry_revision_r2.json) | Delta trên registry v2 (không sửa file gốc): `runtime.nonce_persistence_reboot = ACCEPTED` cho bộ đếm nonce dongle; SV1 và SV2 cùng xác nhận mã `mitdb-week5-i2-registry-v1-r2`, có hiệu lực từ 27/10/2026. |
 | [S0c v1](s0c_v1_ref/s0c_v1_ref.py) | S0 nén chuẩn (gom 360 → 46 + INT8 + Rice), SV1 lập 25/11/2026. Mã numpy là chuẩn (SHA `323ffaba…`), 20 nhịp golden của gói A. Bộ mã C trên dongle (`device/week11/s0c.c`) khớp từng byte (`device/scripts/test_week11_s0c_host.py`). Kiểu payload trong I1: đề xuất split_id 272, chốt ở addendum I1 v2 r1 (tuần 13). |
+| [I3 v1](i3_lut_v1.md) | **NHÁP 01/12/2026**: schema `lut.json` dùng chung (số đo dạng dài, từ vựng chỉ số có đơn vị, 16 luật), [bộ kiểm](i3_ref/i3_lut_v1.py), [file ví dụ tuần 10](i3_ref/lut_example_week10.json) (không dùng cho G5). Test: `python -B contracts/i3_ref/test_i3_lut_v1.py`. Ba người xác nhận tuần 13 cùng registry r3. |
 | [S1F v1](s1f_v1_ref/s1f_v1_ref.py) | Bộ nén S1 cố định 46 B (gom 23 bin + chiếu 16 → 2 kênh bằng hằng số từ conv1 của checkpoint A + INT8), SV1 lập 27/11/2026, cho cổng K (H6). Mã numpy (SHA `292d0914…`) và [hằng số](s1f_v1_ref/s1f_v1_constants.json) (SHA `36b2a6da…`) là chuẩn; 20 nhịp golden trùng S0c v1. Device phải trùng từng byte; edge: đầu vào tail lệch ≤ 1e-6 và trùng nhãn. Đề xuất split_id 273 (46 B) / 274 (20 B, chẩn đoán). Không thuộc tập hành động trừ khi cổng K đạt. |
 
 Reference/test host của I1 v2, BLE binding và mô hình nonce:
@@ -26,7 +27,7 @@ Kế hoạch và tiêu chí nghiệm thu: [tuần 6](../docs/week6_device_edge_p
 | [I1 v1](i1_device_edge_packet_v1.md) | `REVIEW_CANDIDATE`, `protocol_version=1`; thay bằng I1 v2 cho triển khai mới. Giữ nguyên vì nằm trong receipt lịch sử. |
 | [I1 v1 addendum r1](i1_device_edge_packet_v1_addendum_r1.md) | Deployment profile cho v1; các mục OPEN đã đóng trong I1 v2 §13. |
 | [I1 v2 proposal](i1_device_edge_packet_v2_proposal.md) | Đề xuất ban đầu; được thay bằng [I1 v2](i1_device_edge_packet_v2.md). |
-| [I3 input](I3_SV3_input.md) | SV3 góp ý LUT; schema/số đo vẫn mở. |
+| [I3 input](I3_SV3_input.md) | SV3 góp ý LUT tuần 2; phần mở được thay bằng [I3 v1](i3_lut_v1.md). |
 | [Bàn giao SV3 → SV1 Tuần 3](sv3_sv1_week3_model_handoff.md) | Gói FP32 `mitdb-week3-fp32-20260925-v2` verify PASS, boundary P2 đã được SV3/SV1 xác nhận; SV1 package review PASS, P2 trên MCU 20/20 PASS (28/09/2026), bảng 20 × 5 hoàn tất (30/09/2026). |
 
 Mã tham chiếu Python/C và vector I2 nằm trong [`i2_ref/`](i2_ref/test_i2.py).
