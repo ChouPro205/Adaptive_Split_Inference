@@ -22,6 +22,23 @@ Người lập: SV3. Nhánh `dev/ml-sv3`. Viết ngày 30/11/2026, cập nhật 
   - dòng LUT DS1 theo I3 v1 nháp 2: 32 dòng, bộ kiểm I3 của SV1 đạt; Π chưa có cho s1, s3, s6, s7 vì attack r5 không đo các điểm này;
   - threat model bản 6 (N_srv, kênh thời gian); soát protocol G5 v2 nháp 3 và I3 v1 nháp 2.
 - Tối 03/12: SV1 giao số lab H5 (`af96844`, đã vào main) và chốt cách dùng E_tx,full của H5 (điểm D2). Tiêu chí v3 r1 cho bảng chi phí bản 3 viết sau khi thấy số H5, trước khi tính bản 3.
+- Khuya 03/12: file byte S0c từng nhịp trên DS1 validation (nguồn `per_beat`, 9.523 nhịp) kèm SHA của `s0c_stream.csv` đầy đủ, theo điểm (e) tin SV1 tối 03/12. Cả 9.523 nhịp được giải lại bằng bộ giải tham chiếu và SHA của x_c đều khớp.
+
+## Ngày 03/12 (khuya): file byte S0c từng nhịp (per_beat)
+
+Theo điểm (e) tin SV1 tối 03/12: commit file nhỏ (record_id, r_peak_sample, body_B) làm nguồn `per_beat` (I3 v1 §4.3; protocol G5 v2 §17, dòng "Byte S0c theo nhịp", DS1 val), ghi SHA của `s0c_stream.csv` đầy đủ trong cùng commit, và gửi Trung file đầy đủ kèm SHA trước 08/12.
+- Script `ml/scripts/make_s0c_per_beat.py` (SHA `01dd964a…`) đọc `s0c_stream.csv` của dry-run DS2 bản 2. File này nằm trong `ml/data` và không commit; SHA `0b7a3013…` của nó đã ghi trong `summary.json` của dry-run. Script không đọc MITDB, không mở DS2, không chạy mô hình.
+- Kết quả ở `ml/results/s0c-per-beat-ds1val/`:
+  - `s0c_per_beat_ds1val.csv` (SHA `1c103431…`): 9.523 dòng, theo thứ tự `row_index` của dòng bit, cùng thứ tự với từng path của `predictions.csv`;
+  - `manifest.json`: SHA, cỡ và cột của file đầy đủ (`committed: false`), nguồn, thống kê;
+  - `s0c_stream.csv.sha256`: SHA của file đầy đủ ở dạng `sha256sum -c`.
+- Kiểm trước khi ghi:
+  - định dạng từng cột; `row_index` liên tục; khóa ghép (record_id, r_peak_sample) duy nhất; body_B bằng độ dài body_hex;
+  - giải lại cả 9.523 nhịp bằng bộ giải tham chiếu S0c v1: SHA của x_c giải ra khớp cột `xc_sha256` ở 9.523/9.523 nhịp. Đây cũng là phép kiểm bộ giải H6 của Trung sẽ chạy;
+  - thống kê body_B (trung bình 36,44 B, p95 41, max 44) trùng dry-run và file kiểm S0c v1 ngày 25/11;
+  - cột `s0c_body_B` của `predictions.csv` (path s0c) trùng body_B ở cả 9.523 nhịp.
+- `--check` và 10 test đạt ở chế độ thường và -O (Python 3.11.9). Hồ sơ ở `ml/provenance/s0c-per-beat-ds1val-20261203/`.
+- Chưa làm: gửi Trung file đầy đủ kèm SHA (SV3 gửi); dòng LUT DS1 r1 chưa trỏ tới file này như một nguồn `per_beat`. File `per_beat` của DS2 cho G5-final sẽ đến từ lượt DS2 ngày 10/12.
 
 ## Ngày 03/12 (tối): tin SV1 kèm số H5, tiêu chí v3 r1
 
@@ -244,7 +261,7 @@ Kèm theo là file phân công ICISN bản 3 (`Phan_cong_ICISN2027_ASI_20261129_
 | 06/12 | Bảng chi phí từng lớp bản 1. E_tx dùng mô hình theo connection event (TC5, `results/week11/device/tc5_etx-20261127/`), không dùng 0,24 µJ/B cho tensor nhỏ (biên bản TC3) | Bản 1 xong 30/11; chưa có CNN ECG (thiếu toàn văn) |
 | Trước 07/12 | Script lượt DS2 chất lượng gửi SV1; SV1 chạy thử trên validation trước 09/12 | SV1 nhận 01/12. Bản 2 (byte và dòng bit S0c, theo tin 03/12) xong 03/12, dry-run đạt; SV1 chạy thử bản 2 chậm nhất 08/12 rồi gửi tin duyệt |
 | 09/12 | Dòng LUT DS1 theo I3 v1 (macro-F1 DS1 validation, Π DS1 phần a, b, d) kèm script có SHA | Bản r0 xong 03/12: 32 dòng, đạt bộ kiểm nháp 2. SV1 chốt tối 03/12: s1, s3, s6, s7 để trống trên DS1 (`gaps.json`), đo ở lượt DS2 riêng tư tuần 14. Bộ kiểm nháp 3 trượt L13 ở 8 dòng Π_k10, cần r1 (n = 22 khối, `n_draws` = 200) |
-| Trước 08/12 | Commit file nhỏ per_beat (record_id, r_peak_sample, body_B) kèm SHA của `s0c_stream.csv` đầy đủ; gửi Trung file đầy đủ kèm SHA | Chưa làm |
+| Trước 08/12 | Commit file nhỏ per_beat (record_id, r_peak_sample, body_B) kèm SHA của `s0c_stream.csv` đầy đủ; gửi Trung file đầy đủ kèm SHA | File xong 03/12 (`ml/results/s0c-per-beat-ds1val/`), giải lại 9.523/9.523 nhịp khớp SHA x_c. Còn: gửi Trung file đầy đủ (SHA `0b7a3013…`) |
 | Tối 08/12 | Cổng K: tính theo ngưỡng của SV3 (Coded k30, H6 của Trung, mẫu số kể cả giữ kết nối 0,8 s) | Chưa làm |
 | 09/12 | Bảng chi phí từng lớp bản 3: β hòa vốn, các trạng thái H5, biên X cho mã JPEG | Tiêu chí v3 (`8e51d08`) trước khi có số H5. Nhận số H5 tối 03/12. Tiêu chí v3 r1 xong 03/12; chờ SV1 xem cách đếm byte; cần merge main trước khi tính; chưa tính số |
 | Không hạn | Threat model: T → N_srv, câu kênh thời gian (tin 03/12 mục A1, C6) | Bản 6 xong 03/12, chờ SV1 |
@@ -266,4 +283,4 @@ Kèm theo là file phân công ICISN bản 3 (`Phan_cong_ICISN2027_ASI_20261129_
 | 01/12 | [Bảng chi phí từng lớp bản 2](sv3_archive/sv3_layer_cost_table_v2_20261201.md) |
 | 03/12 | [Threat model bản 6](sv3_archive/sv3_threat_model_draft_v6_20261203.md) |
 
-Hồ sơ: `ml/provenance/m1-sv1-evidence-20261129/`, `ml/provenance/m1-sv1-evidence-20261201/`, `ml/provenance/m1-sv1-evidence-20261203/`, `ml/provenance/ds2-quality-dryrun-20261130/`, `ml/provenance/ds2-quality-v2-dryrun-20261203/`, `ml/provenance/layer-cost-v2-r1-20261203/`, `ml/provenance/i3-ds1-rows-20261203/`, `ml/provenance/layer-cost-criteria-v3-r1-20261203/`; kết quả bảng chi phí ở `ml/results/layer-cost-v1/`, `ml/results/layer-cost-v2/` và `ml/results/layer-cost-v2-r1/`; dòng LUT DS1 ở `ml/results/i3-ds1-rows/`; tiêu chí bảng chi phí v3 ở `ml/configs/layer_cost_model_criteria_v3.json` và bản sửa r1 ở `ml/configs/layer_cost_model_criteria_v3_r1.json`.
+Hồ sơ: `ml/provenance/m1-sv1-evidence-20261129/`, `ml/provenance/m1-sv1-evidence-20261201/`, `ml/provenance/m1-sv1-evidence-20261203/`, `ml/provenance/ds2-quality-dryrun-20261130/`, `ml/provenance/ds2-quality-v2-dryrun-20261203/`, `ml/provenance/layer-cost-v2-r1-20261203/`, `ml/provenance/i3-ds1-rows-20261203/`, `ml/provenance/layer-cost-criteria-v3-r1-20261203/`, `ml/provenance/s0c-per-beat-ds1val-20261203/`; byte S0c từng nhịp ở `ml/results/s0c-per-beat-ds1val/`; kết quả bảng chi phí ở `ml/results/layer-cost-v1/`, `ml/results/layer-cost-v2/` và `ml/results/layer-cost-v2-r1/`; dòng LUT DS1 ở `ml/results/i3-ds1-rows/`; tiêu chí bảng chi phí v3 ở `ml/configs/layer_cost_model_criteria_v3.json` và bản sửa r1 ở `ml/configs/layer_cost_model_criteria_v3_r1.json`.
