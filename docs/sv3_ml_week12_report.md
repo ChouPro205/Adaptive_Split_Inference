@@ -16,9 +16,10 @@ Người lập: SV3. Nhánh `dev/ml-sv3`. Viết ngày 30/11/2026, cập nhật 
 - Ngày 02/12: bản mẫu K1–K3 cho ICISN cập nhật theo tin SV1 ngày 01/12, kèm hai phiên bản câu so sánh (có và không có Hình 4 P_conn) để SV1 chốt ngày 09/12. Bản mẫu không đưa vào repo.
 - Ngày 03/12:
   - SV1 trả lời góp ý protocol G5 v2 / contract I3 v1 và bảng chi phí bản 2: nhận gần hết góp ý; bảng chi phí cần sửa để `--check` tái lập được trên Python mới;
-  - script lượt DS2 chất lượng bản 2: thêm số byte S0c từng nhịp và dòng bit S0c cho bộ giải phía edge; dry-run trên DS1 validation đạt.
+  - script lượt DS2 chất lượng bản 2: thêm số byte S0c từng nhịp và dòng bit S0c cho bộ giải phía edge; dry-run trên DS1 validation đạt;
+  - bảng chi phí bản 2 sửa lần 1 (r1): cộng số thực bằng `math.fsum`, `--check` đạt trên Python 3.11 và 3.12; số trong bảng không đổi.
 
-## Ngày 03/12: tin SV1, script DS2 chất lượng bản 2
+## Ngày 03/12: tin SV1, script DS2 chất lượng bản 2, bảng chi phí bản 2 r1
 
 **Tin SV1 ngày 03/12** (lưu đúng byte ở `ml/provenance/m1-sv1-evidence-20261203/`, SHA `064deca9…`): trả lời góp ý protocol G5 v2 (nháp 2), contract I3 v1 (nháp 1) và bảng chi phí bản 2.
 - SV1 nhận gần hết góp ý. Ở các chỗ có lựa chọn: hàm mục tiêu chuẩn hóa năng lượng theo ngân sách E_b; (s1, p3) chỉ vào G5-final qua phụ lục của lượt DS2 riêng tư tuần 14, khóa trước khi mở DS2.
@@ -28,7 +29,7 @@ Người lập: SV3. Nhánh `dev/ml-sv3`. Viết ngày 30/11/2026, cập nhật 
   - dòng LUT DS1 theo I3 trước 10/12;
   - threat model: đổi T thành N_srv, thêm câu về kênh thời gian;
   - bảng chi phí bản 3 sau số lab H5;
-  - sửa `--check` của bảng chi phí. Nguyên nhân đã rõ: từ Python 3.12, `sum()` cộng số thực theo thuật toán khác, nên chữ số cuối của 4 số trong `summary.json` lệch. Bản 1 cũng bị. Chưa sửa.
+  - sửa `--check` của bảng chi phí. Nguyên nhân: từ Python 3.12, `sum()` cộng số thực theo thuật toán khác, nên chữ số cuối của 4 số trong `summary.json` lệch. Đã sửa ngày 03/12 ở bản 2 r1 (mục dưới).
 
 **Script lượt DS2 chất lượng bản 2** (`ml/scripts/evaluate_ds2_quality_v2.py`):
 - Bản 1 (`evaluate_ds2_quality.py`, SHA `9c06f1fb…`) giữ nguyên, vì SHA của nó nằm trong hồ sơ dry-run 30/11. Bản 1 không chạy trên DS2. File cho phép chạy lượt 10/12 sẽ gắn SHA của bản 2.
@@ -43,6 +44,24 @@ Người lập: SV3. Nhánh `dev/ml-sv3`. Viết ngày 30/11/2026, cập nhật 
   - Thân Rice trên 9.523 nhịp: trung bình 36,44 B, p95 41 B, tối đa 44 B; cộng scale là 38,44 / 43 / 46 B. Số này trùng file kiểm S0c v1 ngày 25/11.
   - Khóa ghép duy nhất ở 9.523/9.523 nhịp.
   - Hồ sơ ở `ml/provenance/ds2-quality-v2-dryrun-20261203/`, gồm diff của script và test so với bản 1. `predictions.csv` và `s0c_stream.csv` để trong `ml/data`, không commit; SHA ghi trong `run.txt`.
+
+**Bảng chi phí bản 2 r1** (`ml/scripts/layer_cost_table_v2_r1.py`; kết quả `ml/results/layer-cost-v2-r1/`):
+- Bản 2 (`layer_cost_table_v2.py`, SHA `159610e5…`) và kết quả `ml/results/layer-cost-v2/` giữ nguyên. Kết quả đó sinh bằng Python 3.11.9 và vẫn `--check` đạt trên 3.11.9.
+- Bản r1 chỉ đổi phép cộng: 6 phép `sum()` số thực trong phần hiệu chuẩn thành `math.fsum` (làm tròn đúng, như nhau trên mọi phiên bản Python). `summary.json` thêm mục `revision`. Mô hình, hằng số, luật và file đầu vào không đổi.
+- So với bản 2: `layers.csv`, `regions.csv`, `table.md` trùng từng byte. `summary.json` chỉ khác mục `revision` và chữ số cuối của 4 số: `E_wait_rest_intercept_uJ`, `last_event_mean_uJ`, và `projected_E_cycle_uJ`, `error_pct` của s9. Bốn số mới trùng số bản 2 cho ra trên Python 3.12, tức trùng số SV1 gặp trên 3.13. Không số làm tròn nào trong báo cáo đổi.
+- **Kiểm:** `--check` thoát mã 0 ở chế độ thường và `-O` trên Python 3.11.9 (venv và bản python.org), 3.12.3 và 3.12.11 (MSYS2), Windows. Máy SV3 không có Python 3.13 nên chưa chạy 3.13. 14 test (10 test của bản 2 chạy trên r1, 4 test mới) đạt ở cả hai chế độ trên 3.11.9 và 3.12.3. Test mới kiểm rằng r1 chỉ đổi đúng 4 số trên.
+- Bản 1 (`layer_cost_table_v1.py`) có cùng phép cộng: `--check` đạt trên 3.11.9, trượt trên 3.12.3. Giữ nguyên vì bản 2 đã thay bản 1.
+- Lệnh kiểm. Lệnh test không dùng `-I`, vì `-I` bỏ thư mục chứa script khỏi `sys.path` nên test không import được các bản script (SV1 nêu ngày 03/12):
+
+```bash
+python -I -B ml/scripts/layer_cost_table_v2_r1.py --output ml/results/layer-cost-v2-r1 --check
+```
+
+```bash
+python -B ml/scripts/test_layer_cost_table_v2_r1.py
+```
+
+- Hồ sơ ở `ml/provenance/layer-cost-v2-r1-20261203/`: `run.txt` (lệnh, phiên bản Python, SHA kết quả, 4 số cũ và mới), diff của script và test so với bản 2, `SHA256SUMS.txt`.
 - **Chờ:** SV1 chạy thử bản 2 (chậm nhất 08/12); Trung xác nhận định dạng dòng bit; SV1 quyết có gửi dòng bit DS1 validation cho Trung kiểm bộ giải trước 10/12 không, và khai trước cách tính macro-F1 cho nhịp lệch SHA.
 
 ## Ngày 02/12: bản mẫu K1–K3 và hai phiên bản câu so sánh
@@ -161,7 +180,7 @@ Kèm theo là file phân công ICISN bản 3 (`Phan_cong_ICISN2027_ASI_20261129_
 | 06/12 | Bảng chi phí từng lớp bản 1. E_tx dùng mô hình theo connection event (TC5, `results/week11/device/tc5_etx-20261127/`), không dùng 0,24 µJ/B cho tensor nhỏ (biên bản TC3) | Bản 1 xong 30/11; chưa có CNN ECG (thiếu toàn văn) |
 | Trước 07/12 | Script lượt DS2 chất lượng gửi SV1; SV1 chạy thử trên validation trước 09/12 | SV1 nhận 01/12. Bản 2 (byte và dòng bit S0c, theo tin 03/12) xong 03/12, dry-run đạt; SV1 chạy thử bản 2 chậm nhất 08/12 rồi gửi tin duyệt |
 | Trước 10/12 | Dòng LUT DS1 theo I3 v1 (macro-F1 DS1 validation, Π DS1 phần a, b, d) kèm script có SHA | Chưa làm |
-| 09/12 | Bảng chi phí từng lớp bản 2: các sửa ở mục 7 tin SV1 ngày 01/12 | Xong 01/12 (tiêu chí v2 `e64898b`). Số lab H5 sang bản 3 vì lab dời; ba CNN ECG chờ PDF của SV1 (trước 04/12) |
+| 09/12 | Bảng chi phí từng lớp bản 2: các sửa ở mục 7 tin SV1 ngày 01/12 | Xong 01/12 (tiêu chí v2 `e64898b`). `--check` trượt trên Python 3.13 (tin SV1 03/12), sửa ở bản 2 r1 ngày 03/12, SV1 chạy lại. Số lab H5 sang bản 3 vì lab dời; ba CNN ECG chờ PDF của SV1 (trước 04/12) |
 | Trước 09/12 | Hai phiên bản câu so sánh P_conn (có và không có Hình 4), SV1 chốt 09/12 | Xong 02/12 (bản mẫu ở máy SV3), chờ SV1 chọn ngày 09/12 |
 | 11/12 | Góp ý protocol G5 v2 và contract I3 v1 | Gửi 01/12; SV1 trả lời 03/12 và đã đẩy nháp 3 / nháp 2. Còn soát phần đã sửa |
 | 10/12 | Lượt DS2 chất lượng | Chưa đến |
@@ -178,4 +197,4 @@ Kèm theo là file phân công ICISN bản 3 (`Phan_cong_ICISN2027_ASI_20261129_
 | 30/11 | [Threat model bản 5](sv3_archive/sv3_threat_model_draft_v5_20261130.md); [DCentNet bản 5](sv3_archive/sv3_related_dcentnet_diff_v5_20261130.md); [Bảng chi phí từng lớp bản 1](sv3_archive/sv3_layer_cost_table_v1_20261130.md) |
 | 01/12 | [Bảng chi phí từng lớp bản 2](sv3_archive/sv3_layer_cost_table_v2_20261201.md) |
 
-Hồ sơ: `ml/provenance/m1-sv1-evidence-20261129/`, `ml/provenance/m1-sv1-evidence-20261201/`, `ml/provenance/m1-sv1-evidence-20261203/`, `ml/provenance/ds2-quality-dryrun-20261130/`, `ml/provenance/ds2-quality-v2-dryrun-20261203/`; kết quả bảng chi phí ở `ml/results/layer-cost-v1/` và `ml/results/layer-cost-v2/`.
+Hồ sơ: `ml/provenance/m1-sv1-evidence-20261129/`, `ml/provenance/m1-sv1-evidence-20261201/`, `ml/provenance/m1-sv1-evidence-20261203/`, `ml/provenance/ds2-quality-dryrun-20261130/`, `ml/provenance/ds2-quality-v2-dryrun-20261203/`, `ml/provenance/layer-cost-v2-r1-20261203/`; kết quả bảng chi phí ở `ml/results/layer-cost-v1/`, `ml/results/layer-cost-v2/` và `ml/results/layer-cost-v2-r1/`.
