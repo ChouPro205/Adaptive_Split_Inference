@@ -85,7 +85,7 @@ TOP_KEYS = {"schema", "lut_id", "status", "created_utc", "energy_reference", "pr
 ROW_KEYS = {"row_id", "action_id", "radio_id", "dataset", "path", "metric", "unit", "stat", "value",
             "ci95_low", "ci95_high", "ci_method", "n", "n_unit", "session_means", "session_range_pct",
             "value_core", "model_id", "regressor", "attack", "checkpoint_sha256", "protocol_sha256",
-            "firmware_build", "source_id", "note", "n_patients", "n_beats"}
+            "firmware_build", "source_id", "note", "n_patients", "n_beats", "n_draws"}
 ROW_REQUIRED = {"row_id", "action_id", "radio_id", "dataset", "path", "metric", "unit", "stat", "value",
                 "ci95_low", "ci95_high", "ci_method", "n", "n_unit", "attack", "checkpoint_sha256",
                 "protocol_sha256", "source_id"}
@@ -247,10 +247,12 @@ def check(doc: dict) -> list[str]:
         n = row.get("n")
         _need(isinstance(n, int) and not isinstance(n, bool) and n >= 1, "L13", f"{tag}: n ≥ 1", e)
         _need(row.get("n_unit") in N_UNITS, "L13", f"{tag}: n_unit", e)
-        for key in ("n_patients", "n_beats"):
+        for key in ("n_patients", "n_beats", "n_draws"):
             x = row.get(key)
             _need(x is None or (isinstance(x, int) and not isinstance(x, bool) and x >= 1), "L13",
                   f"{tag}: {key} phải là số nguyên ≥ 1", e)
+        _need((cim == "percentile_draws") == (row.get("n_draws") is not None), "L13",
+              f"{tag}: n_draws có khi và chỉ khi ci_method = percentile_draws", e)
         if group in ("ml", "privacy") and _finite(v):
             _need(0.0 <= v <= 1.0, "L13", f"{tag}: {metric} phải trong [0, 1]", e)
         if group == "data" and _finite(v):

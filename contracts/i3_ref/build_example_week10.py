@@ -179,10 +179,11 @@ def build() -> dict:
     n_test = jload(ATTACK_SPLIT_CONFIG)["data"]["trial_week11"]["counts"]["test"]
     partb = jload(SOURCES["sv3-ds1-partb"][1])["Pi_v3"]
     attack_protocol = jload("ml/provenance/m1-attack-v3-abd-run-20261127/receipt.json")["bindings"]["protocol_sha256"]
-    for s_key, aid in (("s0", "s0-raw"), ("s0c", "s0-s0c")):
+    # path = tensor the attacker observes (r5): s0 raw is the INT8 payload (360 B + scale), S0c the decoded FP32 x_c
+    for s_key, aid, path in (("s0", "s0-raw", "INT8_ref"), ("s0c", "s0-s0c", "FP32")):
         rec = partb[s_key]
         rows.append(row(
-            row_id=f"ds1-{aid}-fp32-pi", action_id=aid, dataset="DS1", path="FP32", metric="Pi", unit="1",
+            row_id=f"ds1-{aid}-{path.lower()}-pi", action_id=aid, dataset="DS1", path=path, metric="Pi", unit="1",
             stat="estimate", value=rec["Pi_v3"], ci95_low=rec["ci95"]["low"], ci95_high=rec["ci95"]["high"],
             ci_method="bootstrap_block", n=n_test, n_unit="beat", n_patients=22, attack=f"attack-v3-r5 strongest: {rec['winner']}",
             checkpoint_sha256=CHECKPOINT_A, protocol_sha256=attack_protocol, source_id="sv3-ds1-partb",
@@ -190,7 +191,7 @@ def build() -> dict:
                   "n = số nhịp test (đơn vị lấy mẫu lại của CI, bootstrap khối 10 nhịp, 2000 lần).")))
     s10 = jload(SOURCES["sv3-ds1-s10"][1])["B_naive"]
     rows.append(row(
-        row_id="ds1-s10-fp32-pi_logits", action_id="s10", dataset="DS1", path="FP32", metric="Pi", unit="1",
+        row_id="ds1-s10-int8_ref-pi_logits", action_id="s10", dataset="DS1", path="INT8_ref", metric="Pi", unit="1",
         stat="estimate", value=s10["Pi"], ci95_low=s10["ci95"]["low"], ci95_high=s10["ci95"]["high"],
         ci_method="bootstrap_block", n=n_test, n_unit="beat", n_patients=22, attack="attack-v3-r5 B_naive on s10 logits",
         checkpoint_sha256=CHECKPOINT_A, protocol_sha256=attack_protocol, source_id="sv3-ds1-s10",

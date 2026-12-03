@@ -1,7 +1,7 @@
 # I3 v1 — bảng tra cứu chung `lut.json` (NHÁP)
 
-Mã: `ASI-I3-LUT v1-draft2`. Người lập: SV1 (Lê Hải Châu); nháp 1 ngày 01/12/2026, nháp 2 ngày 03/12/2026 (sửa theo
-review của SV3 và review bước đầu của SV2, mục 11).
+Mã: `ASI-I3-LUT v1-draft3`. Người lập: SV1 (Lê Hải Châu); nháp 1 ngày 01/12/2026, nháp 2 ngày 03/12/2026 (sửa theo
+review của SV3 và review bước đầu của SV2), nháp 3 tối 03/12/2026 (câu hỏi của SV3 trong tin 03/12; mục 11).
 Trạng thái: **NHÁP**. SV2, SV3 góp ý trước 11/12/2026. Ba người xác nhận ở tuần 13, cùng registry r3.
 Bản này thay phần "OPEN" của [I3 input của SV3](I3_SV3_input.md) (giữ nguyên làm lịch sử).
 
@@ -108,14 +108,15 @@ Số đo thô nằm ngoài Git thì nguồn là file tổng hợp đã commit, c
 | `action_id` | có | chuỗi / null | null khi số không phụ thuộc hành động (P_conn, hệ số mô hình) |
 | `radio_id` | có | chuỗi / null | bắt buộc với số đo bàn; null với số ML |
 | `dataset` | có | `bench` / `DS1` / `DS1_val` / `DS2` | `bench` = đo trên bàn; `DS1` = phần test DS1 của protocol tấn công; `DS2` = 21 bản ghi, bỏ 202 (`test_main`) |
-| `path` | có | `bench` / `FP32` / `INT8_ref` / `DPU` / `codec_ref` | số đo bàn dùng `bench`; `INT8_ref` = head FP32, biên INT8 + scale FP16, tail FP32 trên CPU; `codec_ref` = bộ mã tham chiếu (byte khớp dongle) |
+| `path` | có | `bench` / `FP32` / `INT8_ref` / `DPU` / `codec_ref` | số đo bàn dùng `bench`; `INT8_ref` = head FP32, biên INT8 + scale FP16, tail FP32 trên CPU; `codec_ref` = bộ mã tham chiếu (byte khớp dongle). Dòng Π: path = tensor kẻ tấn công quan sát (r5): `INT8_ref` cho s0 `raw` (payload INT8 + scale), s1…s9 và logits s10; `FP32` cho S0c (x_c sau giải mã) |
 | `metric`, `unit` | có | chuỗi | theo từ vựng mục 5 |
 | `stat` | có | `mean` / `median` / `p95` / `max` / `point` / `estimate` / `fit_intercept` / `fit_slope` | |
 | `value` | có | số hữu hạn | số chính: thô gộp các phiên (R4) |
 | `ci95_low`, `ci95_high` | có | số / null | null chỉ khi `ci_method = none` |
 | `ci_method` | có | `t` / `bootstrap_block` / `bootstrap` / `percentile_draws` / `fit_ols` / `wilson` / `none` | `none` thì `note` phải ghi lý do |
-| `n`, `n_unit` | có | số nguyên ≥ 1; `cycle` / `beat` / `patient` / `session` / `fit_point` / `window` / `block` | **n là số đơn vị lấy mẫu lại của CI** (vd Π k = 1: số nhịp test; macro-F1 DS2: số bệnh nhân); không CI thì là số đơn vị đã đo |
+| `n`, `n_unit` | có | số nguyên ≥ 1; `cycle` / `beat` / `patient` / `session` / `fit_point` / `window` / `block` | **n là số đơn vị lấy mẫu lại của CI** (vd Π k = 1: số nhịp test; macro-F1 DS2: số bệnh nhân; Π_k10 `percentile_draws`: số khối trong một lần rút, vd 22 `block`); không CI thì là số đơn vị đã đo |
 | `n_patients`, `n_beats` | không | số nguyên ≥ 1 | số bệnh nhân, số nhịp sau `n` (dùng cho Π và macro-F1) |
+| `n_draws` | khi và chỉ khi `ci_method = percentile_draws` | số nguyên ≥ 1 | số lần rút (vd Π_k10: 200) |
 | `attack` | có | chuỗi / null | bắt buộc với Π, null với chỉ số khác; ghi kẻ thắng kèm chế độ chọn nhịp và cách gộp |
 | `checkpoint_sha256` | có | hex 64 / null | bắt buộc với số ML |
 | `protocol_sha256` | có | hex 64 | văn bản khai trước của phép đo: plan phiên (SV1), protocol tấn công (SV3), cấu hình đo (SV2) |
@@ -154,8 +155,13 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
   bảng của bài, không vào LUT.
 - `Pi` = Π_v3 ở k = 1 với kẻ tấn công mạnh nhất; `Pi_k10` = giá trị xấu nhất trên hai chế độ chọn nhịp, ba cách gộp
   và mọi biến thể (định nghĩa r5). Bảng theo từng chế độ để ở bảng của bài, trỏ qua `sources`.
-- Π có cho mọi hành động trong tập A (gồm s1–s9 qua lọc), không chỉ s0, S0c, s10. Controller không dùng Π (Y chỉ
-  dùng `sends_data`).
+- Π có cho mọi hành động trong tập A (gồm s1–s9 qua lọc), không chỉ s0, S0c, s10, trong LUT của G5-final (DS2).
+  Dòng DS1 (G5-early) được thiếu Π của hành động mà r5 không đo (s1, s3, s6, s7), ghi ở `gaps.json` kèm file dòng;
+  bốn hành động này vào plan lượt DS2 riêng tư tuần 14 (phụ lục khóa trước khi mở DS2). Controller không dùng Π
+  (Y chỉ dùng `sends_data`).
+- `payload_B` = số byte payload ứng dụng của hành động: thân + 2 B scale FP16 (s0 `raw`: 360 + 2 = 362 B; S0c: thân
+  Rice + 2 B), **chưa gồm** đầu khung I1 và phần BLE (ATT, L2CAP, LL). Cỡ trên không khí = `payload_B` + đầu khung I1
+  của phiên bản I1 đang dùng + phân mảnh, do mô hình E_tx,full tính (protocol G5 v2 §5.2).
 
 ## 6. Luật (bộ kiểm `i3_lut_v1.py`)
 
@@ -173,7 +179,7 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 | L10 | Số ML có `checkpoint_sha256`; mọi dòng có `protocol_sha256` |
 | L11 | Π có `attack`; chỉ số khác không có |
 | L12 | `value` hữu hạn (không NaN/Inf); có CI thì `ci95_low ≤ value ≤ ci95_high`; không CI thì `note` ghi lý do; `point` không có CI |
-| L13 | `n ≥ 1`, `n_unit` hợp lệ; `n_patients`, `n_beats` (nếu có) là số nguyên ≥ 1; chỉ số ML trong [0, 1]; `payload_B` ≥ 0 |
+| L13 | `n ≥ 1`, `n_unit` hợp lệ; `n_patients`, `n_beats`, `n_draws` (nếu có) là số nguyên ≥ 1; `n_draws` có khi và chỉ khi `ci_method = percentile_draws`; chỉ số ML trong [0, 1]; `payload_B` ≥ 0 |
 | L14 | `session_means`, `session_range_pct`, `value_core` là số hữu hạn nếu có |
 | L15 | Hệ số fit có `model_id` + `regressor`, mỗi `model_id` đúng một intercept và một slope |
 | L16 | File ở dạng chuẩn: LF, `sort_keys`, `indent` 1, một LF cuối. SHA-256 của LUT là SHA của bản chuẩn này |
@@ -198,7 +204,8 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 
 ## 8. File ví dụ `lut_example_week10.json`
 
-33 dòng sinh bằng `build_example_week10.py` từ các file đã commit:
+33 dòng sinh bằng `build_example_week10.py` từ các file đã commit (draft3: SHA-256 bản chuẩn
+`10d444e14ed2d1b16cb9c824d5b9366e913e177388d520bea865c4e3f0e72354`):
 
 - Chu kỳ s0, s2, s10 ở `base` (2M, 15 ms, L 0, 251 B, 0 dBm), phiên B1 + B2 tuần 10, n = 100 chu kỳ mỗi s.
 - P_conn ở `base` (2 phiên), hồi quy E_wait theo t_wait và t_wait theo q (A1 + A2), E_tx,full theo payload (TC5 tuần 11).
@@ -206,7 +213,8 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
   test, CI bootstrap khối 10 nhịp).
 
 **Không dùng file này cho G5.** Lý do: firmware tuần 10 chạy head của checkpoint cũ (D1 tuần 13 thay bằng gói A);
-chưa có H5 (P_conn theo trạng thái, Coded, RECONNECT); số ML là DS1, không phải DS2.
+số H5 (P_conn theo trạng thái, Coded, RECONNECT; `results/week12/device`) chưa đưa vào file ví dụ; số ML là DS1, không
+phải DS2.
 
 Chạy lại: `python -B contracts/i3_ref/build_example_week10.py` rồi `python -B contracts/i3_ref/test_i3_lut_v1.py`.
 
@@ -233,3 +241,4 @@ Chạy lại: `python -B contracts/i3_ref/build_example_week10.py` rồi `python
 |---|---|---|
 | v1-draft1 | 01/12/2026 | Nháp đầu: schema, từ vựng, 16 luật, bộ kiểm, file ví dụ tuần 10 |
 | v1-draft2 | 03/12/2026 | Theo review SV3 (mục E) và SV2 (mục 2–4): `sources.kind`; path `INT8_ref`, `codec_ref`; stat `max`; `ci_method` `percentile_draws`; luật n = đơn vị lấy mẫu lại, trường `n_patients`, `n_beats`; chỉ số `payload_B`, `t_q_ms`, `t_decode_ms`, `t_tail_ms`, `t_air_rt_ms` (bỏ `t_rx_ms`); định nghĩa macro_F1, DS2, Pi, Pi_k10; L17; ai sinh dòng DPU; câu SHA mục 4.3; file ví dụ: ba dòng Π n = 24 475 nhịp |
+| v1-draft3 | 03/12/2026 (tối) | Theo tin SV3 03/12 mục 4: path của dòng Π = tensor kẻ tấn công quan sát (file ví dụ: s0 `raw` và logits s10 đổi sang `INT8_ref`); trường `n_draws` (bắt buộc khi và chỉ khi `percentile_draws`, luật L13; Π_k10: n = 22 `block`, `n_draws` = 200); định nghĩa `payload_B` (thân + scale, chưa gồm đầu khung I1); Π DS1 được thiếu s1, s3, s6, s7 (`gaps.json`), đủ ở DS2. Test: 31 trường hợp sai bị từ chối |

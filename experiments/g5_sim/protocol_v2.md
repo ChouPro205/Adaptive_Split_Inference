@@ -1,7 +1,8 @@
 # Protocol mô phỏng G5 — v2 (NHÁP, chưa khóa)
 
-Mã tài liệu: `ASI-G5-SIM-PROTOCOL v2-draft3`. Người lập: SV1 (Lê Hải Châu); nháp 1–2 ngày 01/12/2026, nháp 3 ngày
-03/12/2026 (sửa theo review của SV3 và review bước đầu của SV2, §20).
+Mã tài liệu: `ASI-G5-SIM-PROTOCOL v2-draft4`. Người lập: SV1 (Lê Hải Châu); nháp 1–2 ngày 01/12/2026, nháp 3 ngày
+03/12/2026 (sửa theo review của SV3 và review bước đầu của SV2, §20), nháp 4 tối 03/12/2026 (sau khi có số H5; R18 và
+ba điểm soát của SV3, §21).
 Thẩm quyền: SV1 quyết theo ủy quyền của GVHD (05/11 và 25/11/2026).
 Trạng thái: **NHÁP**. SV2, SV3 góp ý bằng văn bản trước 11/12/2026. Khóa ngày 13/12/2026 (tạo bản
 `v2`, ghi SHA-256 vào báo cáo tuần 13), trước khi có LUT (I3 v1) và trước mọi lượt mô phỏng G5.
@@ -31,9 +32,11 @@ irradiance công khai nhân với diện tích và hiệu suất giả định. 
 | Thống kê thô trace EnHANTs (§7.3): irradiance trung bình theo setup | tính ngày 01/12 | chỉ thống kê mô tả, chưa chạy mô phỏng |
 | H6 của SV2 (tin 03/12): giải mã / tail / tổng ở q = 0, 200 lượt: S0c 32,75 / 49,85 / 82,74 ms; S1F 160,80 / 55,60 / 216,54 ms | tin SV2, chưa commit | chỉ đọc khi viết §5.1; chưa vào LUT |
 | Bảng chi phí từng lớp bản 2 của SV3 (6 mô hình, phép chiếu có dải) | `dev/ml-sv3` `747bae8` | không đổi định nghĩa nào trong protocol |
+| **Draft4:** H5 03/12 (PPK2, 14 trạng thái W11-D3 × 2 phiên, ECHO, S0C, RECONNECT; log KV260 của SV2) | `results/week12/device` | P_conn, E_tx,full, t_air,rt theo trạng thái; 2/11 lần đổi 1M → 2M không được cấp (R18, §3.2); chỉ dùng để sửa §3.2, §5.2 |
+| **Draft4:** báo cáo SV2 tuần 12 (H6, H7) | `dev/edge-sv2` `99f9f05` | như dòng H6 ở trên, đã commit |
 
-**Chưa thấy:** P_conn(k, L, PHY), E_tx,full theo trạng thái, chi phí RECONNECT và chi phí đổi tham số
-(H5, đo chiều 03/12, viết bản này trước khi có số); mọi số trên DS2; trace tải và trace kênh của SV2
+**Chưa thấy:** (draft1–3) P_conn(k, L, PHY), E_tx,full theo trạng thái, chi phí RECONNECT và chi phí đổi tham số
+(H5, có từ draft4); mọi số trên DS2; trace tải và trace kênh của SV2
 (tuần 14–15); chi phí mã hóa lớp liên kết (tuần 14–15); chi phí controller trên dongle; mọi kết quả mô phỏng
 theo protocol này.
 
@@ -116,6 +119,16 @@ không sửa plan. Thêm:
 Đổi trạng thái radio chỉ được làm ở **biên epoch radio** (§8.3), chi phí đổi (connection parameter update,
 PHY update) lấy số đo H5. Thiếu số đo thì dùng giá trị tạm khai ở §5 và có quét.
 
+**Đổi PHY có thể thất bại (R18, draft4).** Ở H5, thiết bị xin đổi PHY (`bt_conn_le_phy_update` trả 0) nhưng trong
+8 s không có LE PHY Update Complete ở 2/11 lần xin 1M → 2M trên 4 phiên PPK2 (0/24 lần đổi PHY khác: 2M → Coded,
+Coded → 2M, 2M → 1M, 1M → Coded); central không gửi lệnh PHY nào (btsnoop KV260), nguyên nhân gốc chưa rõ. Mô phỏng:
+- Mỗi lần đổi ở biên epoch có đổi PHY 1M → 2M thất bại với xác suất p_fail = 2/11 (Wilson CI95 0,05–0,48), rút từ
+  luồng ngẫu nhiên riêng của seed; các kiểu đổi PHY khác p_fail = 0. Quét p_fail ∈ {0; 2/11; 0,5}.
+- Thất bại: tham số kết nối mới vẫn được cấp, PHY giữ như cũ suốt epoch; thiết bị trả năng lượng và thời gian của
+  cửa sổ chờ 8 s (P_conn của trạng thái mới × 8 s, khối STATE bị từ chối ở H5) và thử lại ở biên epoch kế tiếp.
+- Controller không biết trước lần nào thất bại; Oracle biết (cùng luồng ngẫu nhiên). Báo số lần đổi PHY và số lần
+  thất bại của mỗi phương pháp.
+
 ## 4. Ràng buộc riêng tư Y
 
 Y giới hạn nội dung lâm sàng rời thiết bị (tối thiểu hóa dữ liệu y tế):
@@ -179,6 +192,11 @@ E_n(a) = E_ctrl + E_dev,on(s) + E_enc(m) + E_tx,full(B(a), c) + E_wait(t_wait, c
 - Năng lượng nền giữa hai suy luận: P_conn(c)·thời gian nghỉ nếu đang kết nối; P_off nếu `off` (số đo tuần 9,
   25,4 µA × 5 V, đo lại ở H5 nếu có); cộng năng lượng nhận notify trạng thái hàng đợi (T17, khi có).
 - Đổi trạng thái radio: E_sw(c → c'); vào lại kết nối từ `off`: E_link (H5 RECONNECT).
+- **Draft4, nguồn số H5** (`results/week12/device/summary`): E_sw(c → c'), t_sw = năng lượng và thời gian của op STATE
+  vào c' ở H5 (theo trạng thái đích; hai phiên); E_link, t_link = cửa sổ op RECONNECT (6,1 s, gồm cả thời gian chờ
+  của firmware sau khi kết nối lại; quét ×{0,5; 1}). E_tx,full(B, c) cho đường suy luận = E_tx,full,TC5(B) +
+  [E_burst,H5(B, c) − E_burst,H5(B, `base`)]: ECHO của H5 đóng khung trong CTRL nên E_burst,H5 không gồm phần CPU
+  đóng khung I1 mà TC5 (chu kỳ suy luận thật, tuần 10) có; hiệu theo trạng thái lấy từ H5, mức tuyệt đối từ TC5.
 - s10 giữ kết nối thì vẫn trả P_conn(c) suốt thời gian chạy head.
 
 Giá trị tạm (chỉ khi chưa có số đo, ghi rõ, có quét ×{0,5; 1; 2}): E_sw = năng lượng một khối STATE ở H5 nếu
@@ -344,6 +362,9 @@ Mọi phương pháp chạy trên **cùng trace nhịp, tải, kênh, thu năng 
 Mọi baseline cần "mẫu tại chỗ" dùng chung một bộ sinh tất định: nhịp được phục vụ thứ n (đếm từ 0 trong lượt) là
 nhịp tại chỗ (s10) khi ⌊(n+1)·r⌋ > ⌊n·r⌋, với r là `Fraction`. Tỉ lệ tại chỗ sau N nhịp là ⌊N·r⌋/N ≥ r − 1/N,
 đúng với mọi r ∈ [0, 1] (kể cả p = 0 và 1/p không nguyên). Lưới R_p = {p, p + 0,05, …} ∩ [p, 1] ∪ {1}.
+G(r) có chu kỳ, nên với nhịp lặp đều (vd nhịp đôi) và r = 0,5, nhịp tại chỗ của một baseline có thể toàn là một loại
+nhịp trong một bản ghi; hoán vị bản ghi theo seed đổi pha giữa các seed, và tỉ lệ gửi theo lớp thật (§14.2) cho thấy
+hiện tượng này (draft4, SV3).
 
 ### 10.2 Bảng phương pháp
 
@@ -424,7 +445,7 @@ Kịch bản không tắc nghẽn (φ = 0, C-static) vẫn chạy và báo (ki�
 |---|---|---|
 | s0 `raw` | DPU (SV2) | DPU nếu có, không thì FP32 |
 | s0 `rice` | như s0 `raw` (không mất) | như s0 `raw` |
-| s0 `s0c` | DPU trên tensor do bộ giải H6 trên KV260 dựng lại từ dòng bit S0c của bộ mã tham chiếu (`contracts/s0c_v1_ref`); kiểm từng nhịp khớp byte với x_c, nhịp lệch báo là lỗi bộ giải, không thay bằng x_c | `s0c` CPU (FP32) của SV3 |
+| s0 `s0c` | DPU trên tensor do bộ giải H6 trên KV260 dựng lại từ dòng bit S0c của bộ mã tham chiếu (`contracts/s0c_v1_ref`); kiểm từng nhịp khớp byte với x_c, nhịp lệch báo là lỗi bộ giải, không thay bằng x_c; macro-F1 chính bỏ nhịp lệch, dòng phụ tính nhịp lệch là sai (FN của lớp thật), báo số nhịp lệch (như B4) | `s0c` CPU (FP32) của SV3 |
 | s1…s9 | DPU (SV2) | DPU nếu có, không thì `INT8_ref` |
 | (s1, `p3`) | §3.1 | DS1 val, đường của SV3 |
 | s10 | FP32 (`fp32_A`), kèm tỉ lệ khớp nhãn code C trên dongle với PyTorch từ golden test | FP32 |
@@ -452,7 +473,8 @@ Seed eval: 30 seed (101–130). So sánh theo cặp cùng seed: d_X = (N_ok,DPP 
 không xác định: báo hiệu tuyệt đối ΔN_ok và không tính là đạt.
 
 - **N1 đạt** khi ở K1: mean d_static-best ≥ 10 %, cận dưới CI95 > 0, p Wilcoxon (Holm, họ K1 ở §15) < 0,05; đồng
-  thời DPP thỏa Y (§4) và tỉ lệ trễ hạn trên nhịp được phục vụ ≤ 5 %.
+  thời DPP thỏa Y (§4) và tỉ lệ trễ hạn trên nhịp được phục vụ ≤ 5 %, **trên từng seed eval** (như §13 trên seed dev;
+  draft4). Seed nào vi phạm thì báo, và N1 không đạt.
 - **R1 đạt** khi ở K1 hoặc ở K5: mean d_không-hành-động-radio ≥ 5 %, cận dưới CI95 > 0 và p Wilcoxon (Holm, họ
   {K1, K5}) < 0,05.
 - Fixed budget, Neurosurgeon-E, Z̃ ≡ 0, bỏ q, bỏ kênh, p = 0, kịch bản phụ: báo đủ, không có ngưỡng. Nếu DPP không
@@ -595,6 +617,20 @@ của SV3; không mục nào dưới đây chọn theo các số đó.
 | SV2 3 | t_edge = t_decode + t_tail, giữ tổng cho mô phỏng | §5.1 |
 | SV2 4 | q = job đang chờ, không gồm job đang chạy; biên t_q, t_switch, t_edge, t_svc; q̂ = giá trị thực nhận kèm tuổi; thêm t_switch vào T | §2, §5.1, §6 |
 
+## 21. Sửa tối 03/12 (draft4)
+
+Viết **sau khi thấy số H5** (03/12, `results/week12/device`). Chỉ hai mục dùng số H5, và chỉ ở dạng đầu vào hoặc
+mô hình lỗi, không đổi chỉ số, tiêu chí hay baseline: §3.2 (p_fail đổi PHY, R18) và §5.2 (nguồn E_sw, E_link,
+E_tx,full). Ba điểm còn lại theo tin SV3 ngày 03/12 (mục 6), không phụ thuộc số đo.
+
+| Mã | Sửa | Mục |
+|---|---|---|
+| R18 | Đổi PHY 1M → 2M thất bại 2/11 lần ở H5: p_fail trong mô phỏng, giữ PHY cũ cả epoch, thử lại epoch sau, quét {0; 2/11; 0,5} | §3.2 |
+| H5 | E_sw, t_sw từ op STATE; E_link từ op RECONNECT; E_tx,full đường suy luận = TC5 + hiệu theo trạng thái của H5 | §5.2 |
+| SV3 6(a) | Nhịp S0c lệch SHA: số chính bỏ, dòng phụ tính là sai, báo số nhịp lệch | §14.1 |
+| SV3 6(b) | Y và trễ hạn ≤ 5 % xét trên từng seed eval | §14.3 |
+| SV3 6(c) | Câu về chu kỳ của G(r) với nhịp lặp đều | §10.1 |
+
 ### Lịch sử phiên bản
 
 | Bản | Ngày | Nội dung | Thấy số đo / kết quả? |
@@ -602,3 +638,4 @@ của SV3; không mục nào dưới đây chọn theo các số đó.
 | v2-draft1 | 01/12/2026 | Nháp đầu theo hướng 19–20/11, biên bản TC3 27/11, R đóng 28/11 | thấy số tuần 9–11, Π DS1, pilot DPP, thống kê EnHANTs; chưa thấy H5, DS2, kết quả mô phỏng |
 | v2-draft2 | 01/12/2026 | SV1 chốt 6 quyết định §19: K4 phụ, N1 so static-best ở K1, fixed budget chỉ báo, κ = 1,0, static-best mạnh hơn (chọn cả tỉ lệ tại chỗ, gom nhịp ở K5), W = 50, R1 ở K1 hoặc K5; pin và thu năng lượng chỉ là mô phỏng | như draft1 |
 | v2-draft3 | 03/12/2026 | Sửa theo review SV3 và review bước đầu SV2 (§20) | như draft2, thêm số H6 của SV2 (tin 03/12) và bảng chi phí bản 2 của SV3; chưa thấy H5, DS2, kết quả mô phỏng |
+| v2-draft4 | 03/12/2026 (tối) | R18 (đổi PHY có thể thất bại), nguồn số H5 cho E_sw, E_link, E_tx,full (§3.2, §5.2); ba điểm soát của SV3 (§21) | như draft3, **thêm số H5** (`results/week12/device`); chưa thấy DS2, kết quả mô phỏng |

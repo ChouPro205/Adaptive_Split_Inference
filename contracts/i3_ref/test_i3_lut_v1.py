@@ -84,6 +84,8 @@ def main() -> int:
     case("L7", "t_rx_ms đã bỏ", lambda d: first(d, "t_edge_ms").update(metric="t_rx_ms"))
     case("L9", "Π trên codec_ref", lambda d: first(d, "Pi").update(path="codec_ref"))
     case("L13", "n_patients = 0", lambda d: first(d, "Pi").update(n_patients=0))
+    case("L13", "percentile_draws thiếu n_draws", lambda d: first(d, "Pi").update(ci_method="percentile_draws"))
+    case("L13", "n_draws khi không percentile_draws", lambda d: first(d, "Pi").update(n_draws=200))
     case("L9", "payload_B trên bench", lambda d: d["rows"].append(payload_row(dataset="bench", path="bench")))
     case("L9", "payload_B stat median", lambda d: d["rows"].append(payload_row(stat="median")))
     case("L13", "payload_B âm", lambda d: d["rows"].append(payload_row(value=-1.0)))
