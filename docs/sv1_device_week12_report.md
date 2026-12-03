@@ -5,7 +5,7 @@
 > - H4 (30/11, không PPK2) và H5 (03/12, PPK2, 2 phiên) chạy đúng plan W11-D6 (SHA plan s0 `4054816b…`, s1 `862808fb…`).
 >   Hai phiên dùng: `s0-1555` (15/15 khối) và `s1-1659` (15/15 khối).
 > - Có hai quyết định sau khi thấy dữ liệu, ghi rõ ở §2: W12-D7 (chốt trước khi chạy lại phiên 1) và W12-D8 (đề xuất
->   03/12 tối, sau khi import log KV260). Công cụ tuần 11 đã khóa không bị sửa; hai luật nằm trong
+>   03/12 tối, sau khi import log KV260; Châu xác nhận cùng ngày). Công cụ tuần 11 đã khóa không bị sửa; hai luật nằm trong
 >   `device/scripts/week12_h5.py` (file mới).
 > - Kết quả ở `results/week12/device`; manifest tính SHA-256 trên bản LF trong Git. raw.bin (4 × ~560 MB), btsnoop và
 >   btmon nằm ngoài Git, có SHA-256 trong manifest.
@@ -62,7 +62,7 @@ dùng. Khối `base` FAIL ở lần 2 thì dùng `s1-1626`. Áp: `s1-1659` có 1
 nằm đúng 254,0 s sau khi plan s1 xong ở **cả hai** lần chạy image s1, không có ở s0 → sự kiện cố định của
 firmware/plan s1, không phải radio. Chưa tìm nguồn (không ảnh hưởng số đo).
 
-**W12-D8 (đề xuất 03/12 tối, sau khi import log KV260; Châu xác nhận).** `week11_ppk2.py import` FAIL check
+**W12-D8 (đề xuất 03/12 tối sau khi import log KV260; Châu xác nhận cùng ngày).** `week11_ppk2.py import` FAIL check
 `kv260_one_echo_record_per_entry` ở cả bốn lượt, chỉ vì vế thời gian: t_rx của KV260 (nhận đủ khung) so với cuối
 marker D2 (gói cuối vào bộ đệm controller), lệch quanh trung vị phải < 30 ms hai phía. Giới hạn 30 ms lấy từ tuần 7
 (đồng hồ laptop, một interval 15 ms). Ở các trạng thái chậm, gói trong bộ đệm còn xả trên không khí sau khi D2 tắt, nên
@@ -194,7 +194,7 @@ tác giả liên hệ là thầy; thầy lo phí. Còn hỏi: thầy có đứng
 
 1. Châu gửi: khung ICISN v0 + 2 tin (TC2); tin SV3 kèm số H5 (TC5); tin SV2; PDF Kiranyaz 2016, Acharya 2017,
    Yildirim 2018 cho Kỳ Anh.
-2. Châu xác nhận W12-D8 và các lựa chọn trong hai tin trả lời (protocol draft4 §21, I3 draft3).
+2. [XONG 03/12] Châu xác nhận W12-D8 và các lựa chọn trong hai tin trả lời (protocol draft4 §21, I3 draft3).
 3. Dry-run `evaluate_ds2_quality_v2.py` (SHA `013b86eb…`) trên CPU + RTX 3050 ≤ 08/12 → tin duyệt lượt DS2 10/12.
 4. Cổng K 09/12 (SV3 tính theo ngưỡng; Châu quyết cùng H6). Hình 4 ICISN 09/12.
 5. Review protocol draft4 + I3 draft3 của hai bạn ≤ 11/12; khóa protocol `v2` 13/12; I3 + registry r3 xác nhận tuần 13.
@@ -210,7 +210,7 @@ Kế hoạch lập 29/11 (CLAUDE.local, không file kế hoạch trong repo). Qu
 - W12-D4: ưu tiên H4/H5 → G5 v2 → khung ICISN → I3 → báo cáo.
 - W12-D5 (01/12): protocol §19 (pin mô phỏng, K4 phụ, N1 so static-best ở K1, …).
 - W12-D6 (01/12): tên bài ICISN, ≤ 8 trang.
-- W12-D7 (03/12): §2. W12-D8 (03/12 tối, chờ Châu xác nhận): §2.
+- W12-D7 (03/12): §2. W12-D8 (03/12 tối, Châu xác nhận cùng ngày): §2.
 
 TC1–TC8 như bảng đầu báo cáo. Test host (TC8): `test_week11_host.py` 5/5, `test_week11_analysis_host.py` 13/13,
 `test_week12_h5_host.py` 6/6, `contracts/i3_ref/test_i3_lut_v1.py` PASS (31 ca sai bị từ chối).
