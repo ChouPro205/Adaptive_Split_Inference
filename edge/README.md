@@ -47,6 +47,18 @@ ONNX bàn giao phục vụ kiểm hợp đồng FP32; không đưa FP32 ONNX tr�
 `vai_c_xir`. Kiểm trên bộ calibration không thay thế accuracy trên test độc lập.
 CLI `quantize_tail.py` bắt buộc chỉ định `--output_dir` để không tạo output ngầm.
 
+## Gói A của C5
+
+Trên PC, từ gốc repo và trong môi trường PyTorch đã chuẩn bị, chạy
+`python -B edge/build_and_audit_models.py preflight --profile package-a --output <thư-mục-mới>`.
+Lệnh kiểm manifest và toàn bộ file gói A, chạy FP32 trên 20 nhịp tại mỗi
+split s0–s9 và lưu `provenance/fp32_preflight.json`.
+
+Trong container Vitis AI 2.5, dùng `build --profile package-a` với một thư mục
+output mới. Batch chạy lại preflight trước khi calib và dùng 1.000 activation
+DS1 train cho mỗi split. Nếu gói nằm ngoài đường dẫn mặc định, truyền thêm
+`--package <thư-mục-gói>`. Profile mặc định `registry-v2` vẫn phục vụ các lượt cũ.
+
 ## Audit model đã có — không rebuild
 
 Chạy trong container 2.5, checkout mount tại `/workspace/asi`. Lệnh mở container

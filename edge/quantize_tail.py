@@ -29,6 +29,8 @@ from torch import nn
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
+from edge.model_profiles import CHECKPOINT_SHAS, PACKAGE_A, PACKAGE_A_MODEL_SOURCE_SHA, PACKAGES, REGISTRY_V2
+
 # Định nghĩa hình dạng tensor z_s theo hợp đồng kỹ thuật sv3-sv2-week3-fp32-v1
 SHAPES = {
     0: (1, 1, 360),    # NCL - raw input
@@ -46,8 +48,8 @@ SHAPES = {
 CUTS = (0, 2, 5, 7, 10, 12, 15, 17, 20, 24, 25)
 
 # Checkpoint của approved registry (contracts/sv3_week5_approved_registry_v2.json).
-CHECKPOINT_SHA256 = "9b8be076356e8d42d1d8cb1a8b42fa33a3997f16a5b797e2541ee79392141f90"
-DEFAULT_CHECKPOINT = REPO_ROOT / "ml/artifacts/week3/mitdb-week3-sv2-fp32-20261001-v1/model/checkpoint.pt"
+CHECKPOINT_SHA256 = CHECKPOINT_SHAS[REGISTRY_V2]
+DEFAULT_CHECKPOINT = PACKAGES[REGISTRY_V2] / "model/checkpoint.pt"
 PROCESSED_DIR = REPO_ROOT / "ml/data/processed/mitdb"
 # Hash raw của dữ liệu processed đã chuẩn hóa, được track trong repo.
 DATASET_MANIFEST = REPO_ROOT / "ml/results/week5/dataset_manifest.json"
@@ -120,7 +122,12 @@ def baseline_model() -> nn.Module:
     return MitdbBaselineCNN(dropout=0.0).eval()
 
 
-def load_full_model(checkpoint_path: Optional[Path], synthetic: bool = False) -> nn.Module:
+def checkpoint_sha(profile: str) -> str:
+    return CHECKPOINT_SHA256 if profile == REGISTRY_V2 else CHECKPOINT_SHAS[profile]
+
+
+def load_full_model(checkpoint_path: Optional[Path], synthetic: bool = False,
+                    profile: str = REGISTRY_V2) -> nn.Module:
     """Nạp checkpoint đã duyệt; chỉ khởi tạo ngẫu nhiên khi synthetic được chọn tường minh."""
     if synthetic:
         torch.manual_seed(42)
@@ -129,8 +136,11 @@ def load_full_model(checkpoint_path: Optional[Path], synthetic: bool = False) ->
     if checkpoint_path is None or not Path(checkpoint_path).is_file():
         raise TailQuantizationError(f"Checkpoint not found: {checkpoint_path}. {HYDRATE_HINT}")
     actual = sha256(checkpoint_path)
-    if actual != CHECKPOINT_SHA256:
-        raise TailQuantizationError(f"Checkpoint SHA-256 {actual} differs from the approved {CHECKPOINT_SHA256}")
+    expected = checkpoint_sha(profile)
+    if actual != expected:
+        raise TailQuantizationError(f"Checkpoint SHA-256 {actual} differs from the approved {expected}")
+    if profile == PACKAGE_A and sha256(REPO_ROOT / "ml/src/mitdb_baseline_model.py") != PACKAGE_A_MODEL_SOURCE_SHA:
+        raise TailQuantizationError("Model source SHA-256 differs from package A")
     try:
         ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
     except TypeError:  # Older PyTorch in the Vitis AI container; the file hash is already verified.
@@ -230,13 +240,14 @@ def write_provenance(output_dir: Path, record: dict) -> None:
 def run_quantization(s: int, quant_mode: str, output_dir: Path, checkpoint_path: Optional[Path],
                      calib_data_path: Optional[Path] = None, dry_run: bool = False,
                      calib_split: str = "train", calib_samples: int = DEFAULT_CALIBRATION_SAMPLES,
-                     calib_data_split: Optional[str] = None, synthetic: bool = False) -> int:
+                     calib_data_split: Optional[str] = None, synthetic: bool = False,
+                     profile: str = REGISTRY_V2) -> int:
     """Thực hiện lượng tử hóa tail_s bằng vai_q_pytorch (hoặc dry-run)."""
     shape = SHAPES[s]
     marker = output_dir / SYNTHETIC_MARKER
     if marker.exists() and not synthetic:
         raise TailQuantizationError(f"{output_dir} holds synthetic results; use a fresh output directory")
-    full_model = load_full_model(checkpoint_path, synthetic)
+    full_model = load_full_model(checkpoint_path, synthetic, profile)
     tail_model = split_modules(full_model, s)[1]
     calib_samples_list, calibration = get_calibration_data(s, full_model, calib_split, calib_samples,
                                                            calib_data_path, calib_data_split, synthetic)
@@ -244,7 +255,8 @@ def run_quantization(s: int, quant_mode: str, output_dir: Path, checkpoint_path:
     if synthetic:
         marker.write_text("Random weights/calibration; never acceptance evidence.\n", encoding="utf-8")
     record = {"split_point_s": s, "quant_mode": quant_mode, "input_shape": list(shape),
-              "checkpoint": None if synthetic else {"path": str(checkpoint_path), "sha256": CHECKPOINT_SHA256},
+              "checkpoint": None if synthetic else {"path": str(checkpoint_path), "sha256": checkpoint_sha(profile)},
+              "model_profile": profile,
               "calibration": calibration, "synthetic": synthetic, "acceptance_evidence": not synthetic,
               "dry_run": dry_run, "dpu_validation": "NOT_RUN"}
 
@@ -297,14 +309,16 @@ def run_quantization(s: int, quant_mode: str, output_dir: Path, checkpoint_path:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Lượng tử hóa Tail Model cho Vitis AI DPU (SV2 Week 4)")
+    parser = argparse.ArgumentParser(description="Lượng tử hóa Tail Model cho Vitis AI DPU")
     parser.add_argument("-s", "--split", type=int, required=True, choices=range(10),
                         help="Điểm cắt s (0..9)")
     parser.add_argument("--quant_mode", choices=["calib", "test"], default="test",
                         help="Chế độ lượng tử hóa (calib để hiệu chỉnh dải động, test để xuất file _int.xmodel)")
     parser.add_argument("--output_dir", type=Path, required=True,
                         help="Thư mục lưu kết quả lượng tử hóa")
-    parser.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT,
+    parser.add_argument("--profile", choices=PACKAGES, default=REGISTRY_V2,
+                        help="Phiên bản checkpoint đã khóa")
+    parser.add_argument("--checkpoint", type=Path,
                         help="Checkpoint PyTorch đã duyệt (kiểm SHA-256)")
     parser.add_argument("--calib-split", choices=CALIBRATION_SPLITS, default="train",
                         help="Split processed dùng sinh activation calibration (không bao giờ là test)")
@@ -320,15 +334,18 @@ def main():
                         help="Kiểm tra checkpoint, calibration và forward pass; không gọi vai_q_pytorch, không tạo xmodel")
 
     args = parser.parse_args()
+    if args.profile == PACKAGE_A and args.calib_data is None:
+        parser.error("--profile package-a requires explicit --calib_data and --calib-data-split; use the batch for the frozen package")
 
     s = args.split
     output_dir = args.output_dir
     try:
         exit_code = run_quantization(
             s=s, quant_mode=args.quant_mode, output_dir=output_dir,
-            checkpoint_path=args.checkpoint, calib_data_path=args.calib_data,
+            checkpoint_path=args.checkpoint or PACKAGES[args.profile] / "model/checkpoint.pt",
+            calib_data_path=args.calib_data,
             dry_run=args.dry_run, calib_split=args.calib_split, calib_samples=args.calib_samples,
-            calib_data_split=args.calib_data_split, synthetic=args.synthetic_demo)
+            calib_data_split=args.calib_data_split, synthetic=args.synthetic_demo, profile=args.profile)
     except TailQuantizationError as error:
         print(f"[ERROR] {error}", file=sys.stderr)
         exit_code = 2
