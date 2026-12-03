@@ -106,7 +106,7 @@ class Transport:
             self.log.close()
 
 
-def authenticated_backend(binary, deploy, cpu_ops, expected_file):
+def authenticated_backend(binary, deploy, cpu_ops, expected_file, *, verify_models=models):
     binary, deploy, cpu_ops = map(lambda p: Path(p).resolve(), (binary, deploy, cpu_ops))
     if platform.system() != 'Linux' or platform.machine() != 'aarch64':
         raise ValueError('Real backend requires KV260 Linux aarch64')
@@ -114,7 +114,7 @@ def authenticated_backend(binary, deploy, cpu_ops, expected_file):
     if header[:5] != b'\x7fELF\x02' or header[5:6] != b'\x01' or header[18:20] != b'\xb7\x00':
         raise ValueError('Worker must be little-endian ARM64 ELF')
     expected = json.loads(Path(expected_file).read_text())
-    model_hashes = models(deploy)
+    model_hashes = verify_models(deploy)
     if expected['models'] != model_hashes:
         raise ValueError('Models differ from prepared source session')
     actual = {p.name: sha(p) for p in cpu_ops.glob('libvart_op_imp_*.so')}
@@ -126,8 +126,8 @@ def authenticated_backend(binary, deploy, cpu_ops, expected_file):
 
 
 class CacheBackend:
-    def __init__(self, binary, deploy, cpu_ops, expected_file, log_path):
-        self.metadata = authenticated_backend(binary, deploy, cpu_ops, expected_file)
+    def __init__(self, binary, deploy, cpu_ops, expected_file, log_path, *, verify_models=models):
+        self.metadata = authenticated_backend(binary, deploy, cpu_ops, expected_file, verify_models=verify_models)
         env = os.environ.copy()
         env['LD_LIBRARY_PATH'] = str(Path(cpu_ops).resolve()) + ':' + env.get('LD_LIBRARY_PATH', '')
         self.transport = Transport([str(Path(binary).resolve()), str(Path(deploy).resolve() / 'release/models')], log_path, env)

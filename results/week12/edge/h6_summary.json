@@ -1,0 +1,96 @@
+{
+  "status": "REVIEW_LABEL_DEVIATIONS",
+  "scope": "Offline full H2 draft frame replay on KV260 with Package A",
+  "previous_measurement_scope": "Week 10 original uncompressed S0 and S1; timing boundaries differ",
+  "timing": {
+    "S0c": {
+      "n": 200,
+      "week10_mean_ms": 57.4,
+      "decode_ms": {
+        "mean": 32.750273854999996,
+        "p50": 32.732529,
+        "p95": 32.83536305
+      },
+      "tail_ms": {
+        "mean": 49.845705194999994,
+        "p50": 49.823941500000004,
+        "p95": 49.9670585
+      },
+      "native_tail_ms": {
+        "mean": 48.76224674499999,
+        "p50": 48.755948000000004,
+        "p95": 48.82817625
+      },
+      "total_ms": {
+        "mean": 82.736551365,
+        "p50": 82.7092615,
+        "p95": 82.88353185
+      },
+      "overhead_ms": {
+        "mean": 0.14057231499999975,
+        "p50": 0.14024649999999994,
+        "p95": 0.1441774499999955
+      }
+    },
+    "S1": {
+      "n": 200,
+      "week10_mean_ms": 99.5,
+      "decode_ms": {
+        "mean": 160.79867799,
+        "p50": 160.73620699999998,
+        "p95": 161.02672675
+      },
+      "tail_ms": {
+        "mean": 55.595452769999994,
+        "p50": 55.5918865,
+        "p95": 55.697294049999996
+      },
+      "native_tail_ms": {
+        "mean": 53.221560645,
+        "p50": 53.218464,
+        "p95": 53.2879728
+      },
+      "total_ms": {
+        "mean": 216.53623205000002,
+        "p50": 216.473142,
+        "p95": 216.80269810000001
+      },
+      "overhead_ms": {
+        "mean": 0.1421012899999998,
+        "p50": 0.14197599999999966,
+        "p95": 0.1453379499999986
+      }
+    }
+  },
+  "labels": {
+    "S0c": {
+      "golden20": {
+        "n": 20,
+        "match": 20,
+        "tensor_match": 20
+      },
+      "ds1_val": {
+        "n": 80,
+        "match": 78,
+        "tensor_match": 80
+      }
+    },
+    "S1": {
+      "golden20": {
+        "n": 20,
+        "match": 20,
+        "tensor_match": 20
+      },
+      "ds1_val": {
+        "n": 80,
+        "match": 80,
+        "tensor_match": 80
+      }
+    }
+  },
+  "raw_manifests": {
+    "timing": "519b5f55eebff78b547e8f86d7fcf6db077f074fdb11914cd37d2e19ef00902a",
+    "labels": "7808774dd69b77e33748205f16791939ba72071b41edae3ff4913ea6255beca8",
+    "reference": "990b08807aff70678e395a80a3d13c404983d55e6a0f18947240794c72e5ebe4"
+  }
+}

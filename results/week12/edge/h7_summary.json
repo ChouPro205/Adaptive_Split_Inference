@@ -1,0 +1,85 @@
+{
+  "checkpoint_sha256": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c",
+  "manifest_sha256": "f005b3ea4e2440186bce4218c537b12f3b54fe734631c56a90c2378748aedf2f",
+  "fp32_pairs": 200,
+  "fp32_failed_samples": 0,
+  "calibration_split": "DS1 train",
+  "calibration_samples_per_split": 1000,
+  "model_audit": [
+    {
+      "split": "0",
+      "status": "PASS_HOST_ONLY",
+      "classification": "HAS_DPU_AND_CPU",
+      "model_sha256": "1fa17c4c0fef46a82c4383508238a0ed4259b7e4f7b83ad76fe05d2ef81c0acc"
+    },
+    {
+      "split": "1",
+      "status": "PASS_HOST_ONLY",
+      "classification": "HAS_DPU_AND_CPU",
+      "model_sha256": "ffc5294db63ef064b58ffaacb16e7a5d6557ee6add81d5e379410e6c58b25436"
+    },
+    {
+      "split": "2",
+      "status": "PASS_HOST_ONLY",
+      "classification": "HAS_DPU_AND_CPU",
+      "model_sha256": "36f5e775d55dfd7647160f88ca14e584af87ec12feefdba5956e839dbf1a6966"
+    },
+    {
+      "split": "3",
+      "status": "PASS_HOST_ONLY",
+      "classification": "HAS_DPU_AND_CPU",
+      "model_sha256": "4d9fd945807cc4eed0a739d202e2c5497a490394509f25c91209f0acdb6e62bf"
+    },
+    {
+      "split": "4",
+      "status": "PASS_HOST_ONLY",
+      "classification": "HAS_DPU_AND_CPU",
+      "model_sha256": "fcb581e40a40c5d2bd9dab9b9aa6517cdd4762f6b9ff984089296b88e67836c9"
+    },
+    {
+      "split": "5",
+      "status": "PASS_HOST_ONLY",
+      "classification": "HAS_DPU_AND_CPU",
+      "model_sha256": "cd1e6ac4010b0c208d09f1c0a7166a22424b174b4fc9525e1c4825e5a575a0b0"
+    },
+    {
+      "split": "6",
+      "status": "PASS_HOST_ONLY",
+      "classification": "HAS_DPU_AND_CPU",
+      "model_sha256": "9906b3d0769e26e8e882cf63cd8408128ac1bcc1f173f6b0f29e90e4bd3ee78d"
+    },
+    {
+      "split": "7",
+      "status": "PASS_HOST_ONLY",
+      "classification": "HAS_DPU_AND_CPU",
+      "model_sha256": "69c149a26389fba654f7247ccb7583cebe1f1e5616e4bd1a54bf49b564df664c"
+    },
+    {
+      "split": "8",
+      "status": "PASS_HOST_ONLY",
+      "classification": "HAS_DPU_AND_CPU",
+      "model_sha256": "ea30d59d7f5dd4e69e09740a6e6ff5407fe91a73a988f73ee38b7147b7e216f9"
+    },
+    {
+      "split": "9",
+      "status": "PASS_HOST_ONLY",
+      "classification": "HAS_DPU_AND_CPU",
+      "model_sha256": "fc34d3c8efd37faa509054a028932b14fed5ecbd5f641f3be8bb20fa9befda09"
+    }
+  ],
+  "t6": {
+    "status": "PASS",
+    "splits": 10,
+    "measured_iterations": 5000,
+    "baseline_sha256": "c36e93ecd2d9ad6963475dea46e094673e4af71d838648b7cad53a6ee01b9981",
+    "comparison_scope": "Same profiler settings; original Week 6 inputs and Package A golden differ"
+  },
+  "t7": {
+    "status": "PASS",
+    "vectors": 50,
+    "model_contexts": 10,
+    "transport": "offline I1 P0",
+    "parity": "bit-exact versus Package A single-input runner",
+    "worker_exit": 0
+  }
+}
