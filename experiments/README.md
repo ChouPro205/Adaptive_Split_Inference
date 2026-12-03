@@ -57,3 +57,10 @@ không phải điều kiện của báo cáo hoặc W10.
 ## SV2 / Edge tuần 11
 
 [Cấu hình](configs/sv2_edge_week11.json), [notebook chỉ đọc](notebooks/sv2_edge_week11.ipynb) và [kết quả đã kiểm SHA](../results/week11/edge/README.md).
+
+## SV2 / Edge tuần 12
+
+[Cấu hình](configs/sv2_edge_week12.json), [notebook chỉ đọc](notebooks/sv2_edge_week12.ipynb) và [kết quả đã kiểm SHA](../results/week12/edge/README.md).
+
+Mở notebook trong JupyterLab trên laptop/WSL, chọn kernel Python có Matplotlib
+và chạy từng ô bằng Shift+Enter. Ô đầu kiểm SHA trước khi các ô sau đọc kết quả.
