@@ -38,8 +38,8 @@
  "energy_reference": "gross_5V_VBUS",
  "lut_id": "example-week10-draft",
  "protocol": {
-  "id": "ASI-G5-SIM-PROTOCOL v2-draft2",
-  "sha256": "a171d8c095cf354666cfe642a7c9c1b3a48716e62c951c9d4bc3aa67370df9ee"
+  "id": "ASI-G5-SIM-PROTOCOL v2-draft3",
+  "sha256": "0c8c34d80e8b0db75a32c5514a39b58dbc43952cc7c88af0aa5f930ad6d533b6"
  },
  "radio_states": [
   {
@@ -819,6 +819,7 @@
    "dataset": "DS1_val",
    "metric": "macro_F1",
    "n": 9523,
+   "n_patients": 4,
    "n_unit": "beat",
    "note": "Toàn mô hình (s10 = mọi s khi không nén); 9.523 nhịp DS1 validation, 4 bệnh nhân; nguồn chỉ có số điểm.",
    "path": "FP32",
@@ -839,9 +840,10 @@
    "ci_method": "bootstrap_block",
    "dataset": "DS1",
    "metric": "Pi",
-   "n": 22,
-   "n_unit": "patient",
-   "note": "Π = 1 − Adv (bacc tái định danh); DS1, 22 bệnh nhân đã có trong tập train của A; chỉ cảnh báo sớm.",
+   "n": 24475,
+   "n_patients": 22,
+   "n_unit": "beat",
+   "note": "Π = 1 − Adv (bacc tái định danh), k = 1; DS1, 22 bệnh nhân đã có trong tập train của A; chỉ cảnh báo sớm. n = số nhịp test (đơn vị lấy mẫu lại của CI, bootstrap khối 10 nhịp, 2000 lần).",
    "path": "FP32",
    "protocol_sha256": "9235b795ec53b9d4c79e90cad4f1114c260e05b8070c67a62fc23be656ca82fb",
    "radio_id": null,
@@ -860,9 +862,10 @@
    "ci_method": "bootstrap_block",
    "dataset": "DS1",
    "metric": "Pi",
-   "n": 22,
-   "n_unit": "patient",
-   "note": "Π = 1 − Adv (bacc tái định danh); DS1, 22 bệnh nhân đã có trong tập train của A; chỉ cảnh báo sớm.",
+   "n": 24475,
+   "n_patients": 22,
+   "n_unit": "beat",
+   "note": "Π = 1 − Adv (bacc tái định danh), k = 1; DS1, 22 bệnh nhân đã có trong tập train của A; chỉ cảnh báo sớm. n = số nhịp test (đơn vị lấy mẫu lại của CI, bootstrap khối 10 nhịp, 2000 lần).",
    "path": "FP32",
    "protocol_sha256": "9235b795ec53b9d4c79e90cad4f1114c260e05b8070c67a62fc23be656ca82fb",
    "radio_id": null,
@@ -881,8 +884,9 @@
    "ci_method": "bootstrap_block",
    "dataset": "DS1",
    "metric": "Pi",
-   "n": 22,
-   "n_unit": "patient",
+   "n": 24475,
+   "n_patients": 22,
+   "n_unit": "beat",
    "note": "Π nếu logits s10 bị gửi đi. Ở G5, s10 không gửi gì nên protocol dùng Π(s10) = 1 theo cấu tạo.",
    "path": "FP32",
    "protocol_sha256": "9235b795ec53b9d4c79e90cad4f1114c260e05b8070c67a62fc23be656ca82fb",
@@ -899,6 +903,7 @@
   {
    "commit": "0428d74",
    "description": "Chu kỳ mọi s, radio bật, 2M/15 ms/L 0, hàng đợi trống, phiên B1 + B2 (W10-D4)",
+   "kind": "summary",
    "owner": "SV1",
    "path": "results/week10/device/summaries/summary-alls-20261119-1614/alls_summary.json",
    "sha256": "378866a23ad047895796e9804b72f346479c87be98124326c1b77d213504dc4e",
@@ -907,6 +912,7 @@
   {
    "commit": "0428d74",
    "description": "Phiên B1: build firmware và SHA plan",
+   "kind": "summary",
    "owner": "SV1",
    "path": "results/week10/device/sessions/alls_B1-20261119-1537/session.json",
    "sha256": "26bd7d44c5216d65a25f07ab12a99b477cf3f797bc6e0eaadfbed4466e259dcc",
@@ -915,6 +921,7 @@
   {
    "commit": "0428d74",
    "description": "Phiên A1: build firmware và SHA CSV tải",
+   "kind": "summary",
    "owner": "SV1",
    "path": "results/week10/device/sessions/ewait_A1-20261119-1500/session.json",
    "sha256": "d32788c6ff67ebd06a96045ba2258f3f28979fab3af944e657bcdeb2da8f79fa",
@@ -923,6 +930,7 @@
   {
    "commit": "0428d74",
    "description": "Hồi quy E_wait theo t_wait và t_wait theo q (W10-D3), phiên A1 + A2",
+   "kind": "summary",
    "owner": "SV1",
    "path": "results/week10/device/analysis/week10_analysis.json",
    "sha256": "b992114d0f024da6f2a4b61a0fb15a24a34c3b3645dc4cb3cbe702c681497728",
@@ -931,6 +939,7 @@
   {
    "commit": "0428d74",
    "description": "Byte payload danh nghĩa theo s",
+   "kind": "summary",
    "owner": "SV1",
    "path": "results/week10/device/analysis/table_iii_week10.csv",
    "sha256": "b43f94bc7002a59fea9758d385602d8150c97697645f4e125d7862be9a128384",
@@ -939,6 +948,7 @@
   {
    "commit": "2398cda",
    "description": "E_tx,full theo connection event (TC5 tuần 11), tính lại trên B1 + B2",
+   "kind": "summary",
    "owner": "SV1",
    "path": "results/week11/device/tc5_etx-20261127/summary.json",
    "sha256": "4953e5694d416ae6215164d6fe15029b9dff9037aaaf116c89e6f671044ddbec",
@@ -947,6 +957,7 @@
   {
    "commit": "dfa88f8",
    "description": "macro-F1 validation của checkpoint A (C5, seed 20261101)",
+   "kind": "summary",
    "owner": "SV3",
    "path": "docs/sv3_ml_week9_report.md",
    "sha256": "a23e2cd364d4b4d0e2a472a71794165ade7f9e23a313eb2a65b885862528ae1c",
@@ -955,6 +966,7 @@
   {
    "commit": "7dba869",
    "description": "Π_v3 theo nhịp, DS1, attack v3 r5 phần b",
+   "kind": "summary",
    "owner": "SV3",
    "path": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json",
    "sha256": "c3ffb3986c4c4aeb793bf8cee654c8b08416b62653f2cbf6a6820fe65e22c159",
@@ -963,6 +975,7 @@
   {
    "commit": "7dba869",
    "description": "Π trên logits s10, DS1, attack v3 r5 phần a",
+   "kind": "summary",
    "owner": "SV3",
    "path": "ml/provenance/m1-attack-v3-abd-run-20261127/results/s10-rho0.json",
    "sha256": "c94de04f150db3ceead8ed86b4388e8f1e476660055040327d89b7b12225de03",

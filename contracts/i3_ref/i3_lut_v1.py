@@ -1,10 +1,10 @@
-"""I3 v1: kiểm tra file lut.json (contract `contracts/i3_lut_v1.md`, bản NHÁP).
+"""I3 v1: kiểm tra file lut.json (contract `contracts/i3_lut_v1.md`, bản NHÁP v1-draft2).
 
 Chỉ dùng thư viện chuẩn. Cách dùng:
     python -B contracts/i3_ref/i3_lut_v1.py check <lut.json>
     python -B contracts/i3_ref/i3_lut_v1.py sha <lut.json>   # SHA-256 của bản chuẩn hóa
 
-Mọi luật đánh số L1…L16 khớp mục 6 của contract.
+Mọi luật đánh số L1…L17 khớp mục 6 của contract.
 """
 from __future__ import annotations
 
@@ -24,11 +24,15 @@ ID = re.compile(r"^[a-z0-9][a-z0-9_.-]{0,63}$")
 PAYLOADS = {"raw", "rice", "s0c", "tensor_int8", "p3", "none"}
 PHYS = {"1M", "2M", "coded_s8"}
 DATASETS = {"bench", "DS1", "DS1_val", "DS2"}
-PATHS = {"bench", "FP32", "DPU"}
-STATS = {"mean", "median", "p95", "point", "estimate", "fit_intercept", "fit_slope"}
-CI_METHODS = {"t", "bootstrap_block", "bootstrap", "fit_ols", "wilson", "none"}
+PATHS = {"bench", "FP32", "INT8_ref", "DPU", "codec_ref"}
+ML_PATHS = {"FP32", "INT8_ref", "DPU"}
+ML_DATASETS = {"DS1", "DS1_val", "DS2"}
+STATS = {"mean", "median", "p95", "max", "point", "estimate", "fit_intercept", "fit_slope"}
+CI_METHODS = {"t", "bootstrap_block", "bootstrap", "percentile_draws", "fit_ols", "wilson", "none"}
 N_UNITS = {"cycle", "beat", "patient", "session", "fit_point", "window", "block"}
 OWNERS = {"SV1", "SV2", "SV3"}
+SOURCE_KINDS = {"summary", "per_beat"}
+EDGE_SUM_TOL_MS = 0.005
 
 # Từ vựng chỉ số (contract mục 5): tên -> (đơn vị, nhóm, chủ sở hữu số đo).
 METRICS = {
@@ -59,11 +63,17 @@ METRICS = {
     "E_wait_uJ_per_ms": ("uJ/ms", "device", "SV1"),
     "t_wait_ms": ("ms", "edge", "SV1"),
     "t_wait_ms_per_job": ("ms/job", "edge", "SV1"),
-    # Edge (SV2)
+    # Edge (SV2), biên đo theo protocol G5 v2 §5.1
+    "t_q_ms": ("ms", "edge", "SV2"),
+    "t_switch_ms": ("ms", "edge", "SV2"),
+    "t_decode_ms": ("ms", "edge", "SV2"),
+    "t_tail_ms": ("ms", "edge", "SV2"),
     "t_edge_ms": ("ms", "edge", "SV2"),
     "t_svc_ms": ("ms", "edge", "SV2"),
-    "t_rx_ms": ("ms", "edge", "SV2"),
-    "t_switch_ms": ("ms", "edge", "SV2"),
+    # Ghép marker D3 của dongle với log KV260 (SV1), thay t_rx_ms của draft1
+    "t_air_rt_ms": ("ms", "edge", "SV1"),
+    # Dữ liệu: cỡ payload phụ thuộc từng nhịp (S0c, Rice), theo tập dữ liệu
+    "payload_B": ("B", "data", "SV3"),
     # ML và riêng tư (SV3)
     "macro_F1": ("1", "ml", "SV3"),
     "Pi": ("1", "privacy", "SV3"),
@@ -75,7 +85,7 @@ TOP_KEYS = {"schema", "lut_id", "status", "created_utc", "energy_reference", "pr
 ROW_KEYS = {"row_id", "action_id", "radio_id", "dataset", "path", "metric", "unit", "stat", "value",
             "ci95_low", "ci95_high", "ci_method", "n", "n_unit", "session_means", "session_range_pct",
             "value_core", "model_id", "regressor", "attack", "checkpoint_sha256", "protocol_sha256",
-            "firmware_build", "source_id", "note"}
+            "firmware_build", "source_id", "note", "n_patients", "n_beats"}
 ROW_REQUIRED = {"row_id", "action_id", "radio_id", "dataset", "path", "metric", "unit", "stat", "value",
                 "ci95_low", "ci95_high", "ci_method", "n", "n_unit", "attack", "checkpoint_sha256",
                 "protocol_sha256", "source_id"}
@@ -170,13 +180,14 @@ def check(doc: dict) -> list[str]:
         _need(isinstance(sid, str) and bool(ID.match(sid)) and sid not in sources, "L5", f"source_id trùng/sai: {sid}", e)
         sources[sid] = src
         _need(src.get("owner") in OWNERS, "L5", f"{sid}: owner", e)
+        _need(src.get("kind") in SOURCE_KINDS, "L5", f"{sid}: kind phải thuộc {sorted(SOURCE_KINDS)}", e)
         _need(isinstance(src.get("path"), str) and not re.match(r"^[A-Za-z]:|^/|\\", src.get("path", "")),
               "L5", f"{sid}: path phải là đường dẫn tương đối trong repo, dùng /", e)
         _need(bool(HEX64.match(str(src.get("sha256", "")))), "L5", f"{sid}: sha256", e)
         _need(isinstance(src.get("commit"), str) and bool(re.match(r"^[0-9a-f]{7,40}$", src.get("commit", ""))),
               "L5", f"{sid}: commit", e)
 
-    seen_ids, seen_keys, fits = set(), set(), {}
+    seen_ids, seen_keys, fits, edge_parts = set(), set(), {}, {}
     for row in doc.get("rows") or []:
         rid = row.get("row_id")
         tag = f"row {rid}"
@@ -202,9 +213,15 @@ def check(doc: dict) -> list[str]:
                   f"{tag}: số đo bàn cần firmware_build", e)
             _need(row.get("radio_id") is not None, "L9", f"{tag}: số đo bàn cần radio_id", e)
         if group in ("ml", "privacy"):
-            _need(row.get("dataset") in {"DS1", "DS1_val", "DS2"} and row.get("path") in {"FP32", "DPU"}, "L9",
-                  f"{tag}: số ML cần dataset DS* và path FP32/DPU", e)
+            _need(row.get("dataset") in ML_DATASETS and row.get("path") in ML_PATHS, "L9",
+                  f"{tag}: số ML cần dataset DS* và path {sorted(ML_PATHS)}", e)
             _need(bool(HEX64.match(str(row.get("checkpoint_sha256") or ""))), "L10", f"{tag}: cần checkpoint_sha256", e)
+        if group == "data":
+            _need(row.get("dataset") in ML_DATASETS and row.get("path") == "codec_ref"
+                  and row.get("action_id") is not None and row.get("stat") in {"mean", "p95", "max"}, "L9",
+                  f"{tag}: payload_B cần dataset DS*, path codec_ref, action_id và stat mean/p95/max", e)
+        if group != "data":
+            _need(row.get("path") != "codec_ref", "L9", f"{tag}: path codec_ref chỉ dành cho payload_B", e)
         _need(bool(HEX64.match(str(row.get("protocol_sha256") or ""))), "L10", f"{tag}: cần protocol_sha256", e)
         if row.get("checkpoint_sha256") is not None:
             _need(bool(HEX64.match(str(row.get("checkpoint_sha256")))), "L10", f"{tag}: checkpoint_sha256 sai dạng", e)
@@ -230,8 +247,14 @@ def check(doc: dict) -> list[str]:
         n = row.get("n")
         _need(isinstance(n, int) and not isinstance(n, bool) and n >= 1, "L13", f"{tag}: n ≥ 1", e)
         _need(row.get("n_unit") in N_UNITS, "L13", f"{tag}: n_unit", e)
+        for key in ("n_patients", "n_beats"):
+            x = row.get(key)
+            _need(x is None or (isinstance(x, int) and not isinstance(x, bool) and x >= 1), "L13",
+                  f"{tag}: {key} phải là số nguyên ≥ 1", e)
         if group in ("ml", "privacy") and _finite(v):
             _need(0.0 <= v <= 1.0, "L13", f"{tag}: {metric} phải trong [0, 1]", e)
+        if group == "data" and _finite(v):
+            _need(v >= 0.0, "L13", f"{tag}: payload_B phải ≥ 0", e)
         sm = row.get("session_means")
         if sm is not None:
             _need(isinstance(sm, dict) and len(sm) >= 1 and all(_finite(x) for x in sm.values()), "L14",
@@ -251,8 +274,15 @@ def check(doc: dict) -> list[str]:
                row.get("attack"), mid)
         _need(key not in seen_keys, "L6", f"{tag}: trùng khóa (action, radio, dataset, path, metric, stat, attack, model)", e)
         seen_keys.add(key)
+        if metric in ("t_decode_ms", "t_tail_ms", "t_edge_ms") and stat == "mean" and _finite(v):
+            edge_parts.setdefault((row.get("action_id"), row.get("radio_id"), row.get("dataset"), row.get("path")),
+                                  {})[metric] = v
     for mid, stats in fits.items():
         _need(sorted(stats) == ["fit_intercept", "fit_slope"], "L15", f"model {mid}: cần đúng một intercept + một slope", e)
+    for k, parts in edge_parts.items():
+        if len(parts) == 3:
+            _need(parts["t_decode_ms"] + parts["t_tail_ms"] <= parts["t_edge_ms"] + EDGE_SUM_TOL_MS, "L17",
+                  f"{k}: t_decode + t_tail > t_edge", e)
     return e
 
 

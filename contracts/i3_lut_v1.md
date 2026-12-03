@@ -1,6 +1,7 @@
 # I3 v1 — bảng tra cứu chung `lut.json` (NHÁP)
 
-Mã: `ASI-I3-LUT v1-draft1`. Người lập: SV1 (Lê Hải Châu), 01/12/2026.
+Mã: `ASI-I3-LUT v1-draft2`. Người lập: SV1 (Lê Hải Châu); nháp 1 ngày 01/12/2026, nháp 2 ngày 03/12/2026 (sửa theo
+review của SV3 và review bước đầu của SV2, mục 11).
 Trạng thái: **NHÁP**. SV2, SV3 góp ý trước 11/12/2026. Ba người xác nhận ở tuần 13, cùng registry r3.
 Bản này thay phần "OPEN" của [I3 input của SV3](I3_SV3_input.md) (giữ nguyên làm lịch sử).
 
@@ -33,11 +34,12 @@ tư của SV3 (bảng bàn giao H14, hướng dẫn 25/11 mục 5.3d). Mọi nă
 
 | Người | Chỉ số | Nguồn |
 |---|---|---|
-| SV1 | E_dev, t_dev, E_enc, t_enc, E_tx_full, E_wait, P_conn, P_off, E_link, t_link, E_sw, t_sw, E_ctrl, t_ctrl, hệ số mô hình | phiên PPK2 (tuần 10, H5, D4 tuần 13) |
-| SV2 | t_edge, t_svc, t_rx, t_switch | log KV260 (H6, tuần 13–15) |
-| SV3 | macro_F1 theo hành động (FP32, DPU), Π, Π_k10 | lượt DS2 chất lượng 10/12, lượt DS2 riêng tư tuần 14 |
+| SV1 | E_dev, t_dev, E_enc, t_enc, E_tx_full, E_wait, P_conn, P_off, E_link, t_link, E_sw, t_sw, E_ctrl, t_ctrl, hệ số mô hình; t_air_rt (ghép marker D3 với log KV260 của SV2) | phiên PPK2 (tuần 10, H5, D4 tuần 13) |
+| SV2 | t_q, t_switch, t_decode, t_tail, t_edge, t_svc; tệp dự đoán DPU từng nhịp | log KV260 (H6, tuần 13–15); lượt DS2 chất lượng 10/12 |
+| SV3 | macro_F1 theo hành động (FP32, INT8_ref; DPU chấm từ tệp của SV2), Π, Π_k10, payload_B của S0c | lượt DS2 chất lượng 10/12, lượt DS2 riêng tư tuần 14 |
 
 Người cấp số tự sinh dòng của mình bằng script có SHA và commit script đó; SV1 ghép các phần thành một `lut.json`.
+Dòng macro-F1 đường DPU: SV2 cấp tệp dự đoán, SV3 chấm bằng lệnh `score` và sinh dòng, SV2 xác nhận.
 
 ## 3. Cấu trúc file
 
@@ -68,7 +70,7 @@ JSON UTF-8, một object gốc với **đúng** các khóa sau:
 | `payload` | `raw` / `rice` / `s0c` / `tensor_int8` / `p3` / `none` | s0: raw, rice, s0c; s1–s9: tensor_int8 (s1 thêm p3 nếu cổng K đạt); s10: none |
 | `rho` | chuỗi | v1 chỉ có `rho0` (nhánh R đóng 28/11); giữ trường để không đổi schema nếu sau này có cơ chế bảo vệ |
 | `sends_data` | bool | false chỉ ở s10; dùng cho ràng buộc Y |
-| `payload_B` | số nguyên hoặc null | byte payload danh nghĩa; null khi phụ thuộc từng nhịp (S0c, Rice) |
+| `payload_B` | số nguyên hoặc null | byte payload danh nghĩa; null khi phụ thuộc từng nhịp (S0c, Rice): khi đó cỡ gói lấy từ dòng `payload_B` (mục 5) theo tập dữ liệu |
 
 ### 4.2 `radio_states`
 
@@ -86,9 +88,17 @@ Giá trị là **tham số central thực cấp** (đọc từ log), không ph�
 
 ### 4.3 `sources`
 
-`source_id`, `owner` (SV1/SV2/SV3), `path` (đường dẫn tương đối trong repo, dùng `/`), `sha256` (SHA của bản LF, khớp
-blob Git), `commit` (commit gần nhất của file), `description`. Số đo thô nằm ngoài Git thì nguồn là file tổng hợp đã
-commit, có manifest SHA trỏ về thô.
+| Trường | Luật |
+|---|---|
+| `source_id` | duy nhất, chữ thường |
+| `owner` | SV1 / SV2 / SV3 |
+| `kind` | `summary` (file tổng hợp) hoặc `per_beat` (dự đoán hay số byte từng nhịp, có cột `record_id`, `r_peak_sample`) |
+| `path` | đường dẫn tương đối trong repo, dùng `/` |
+| `sha256` | SHA-256 của nội dung file trong Git (bản LF), **không phải** blob ID của Git |
+| `commit` | commit gần nhất của file |
+| `description` | mô tả ngắn |
+
+Số đo thô nằm ngoài Git thì nguồn là file tổng hợp đã commit, có manifest SHA trỏ về thô.
 
 ### 4.4 `rows`
 
@@ -97,15 +107,16 @@ commit, có manifest SHA trỏ về thô.
 | `row_id` | có | chuỗi | duy nhất, chữ thường |
 | `action_id` | có | chuỗi / null | null khi số không phụ thuộc hành động (P_conn, hệ số mô hình) |
 | `radio_id` | có | chuỗi / null | bắt buộc với số đo bàn; null với số ML |
-| `dataset` | có | `bench` / `DS1` / `DS1_val` / `DS2` | `bench` = đo trên bàn; `DS1` = phần test DS1 của protocol tấn công |
-| `path` | có | `bench` / `FP32` / `DPU` | số đo bàn dùng `bench` |
+| `dataset` | có | `bench` / `DS1` / `DS1_val` / `DS2` | `bench` = đo trên bàn; `DS1` = phần test DS1 của protocol tấn công; `DS2` = 21 bản ghi, bỏ 202 (`test_main`) |
+| `path` | có | `bench` / `FP32` / `INT8_ref` / `DPU` / `codec_ref` | số đo bàn dùng `bench`; `INT8_ref` = head FP32, biên INT8 + scale FP16, tail FP32 trên CPU; `codec_ref` = bộ mã tham chiếu (byte khớp dongle) |
 | `metric`, `unit` | có | chuỗi | theo từ vựng mục 5 |
-| `stat` | có | `mean` / `median` / `p95` / `point` / `estimate` / `fit_intercept` / `fit_slope` | |
+| `stat` | có | `mean` / `median` / `p95` / `max` / `point` / `estimate` / `fit_intercept` / `fit_slope` | |
 | `value` | có | số hữu hạn | số chính: thô gộp các phiên (R4) |
 | `ci95_low`, `ci95_high` | có | số / null | null chỉ khi `ci_method = none` |
-| `ci_method` | có | `t` / `bootstrap_block` / `bootstrap` / `fit_ols` / `wilson` / `none` | `none` thì `note` phải ghi lý do |
-| `n`, `n_unit` | có | số nguyên ≥ 1; `cycle` / `beat` / `patient` / `session` / `fit_point` / `window` / `block` | |
-| `attack` | có | chuỗi / null | bắt buộc với Π, null với chỉ số khác |
+| `ci_method` | có | `t` / `bootstrap_block` / `bootstrap` / `percentile_draws` / `fit_ols` / `wilson` / `none` | `none` thì `note` phải ghi lý do |
+| `n`, `n_unit` | có | số nguyên ≥ 1; `cycle` / `beat` / `patient` / `session` / `fit_point` / `window` / `block` | **n là số đơn vị lấy mẫu lại của CI** (vd Π k = 1: số nhịp test; macro-F1 DS2: số bệnh nhân); không CI thì là số đơn vị đã đo |
+| `n_patients`, `n_beats` | không | số nguyên ≥ 1 | số bệnh nhân, số nhịp sau `n` (dùng cho Π và macro-F1) |
+| `attack` | có | chuỗi / null | bắt buộc với Π, null với chỉ số khác; ghi kẻ thắng kèm chế độ chọn nhịp và cách gộp |
 | `checkpoint_sha256` | có | hex 64 / null | bắt buộc với số ML |
 | `protocol_sha256` | có | hex 64 | văn bản khai trước của phép đo: plan phiên (SV1), protocol tấn công (SV3), cấu hình đo (SV2) |
 | `source_id` | có | chuỗi | trỏ vào `sources` |
@@ -123,12 +134,28 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 | Nhóm | Chỉ số (đơn vị) |
 |---|---|
 | Thiết bị, theo pha | `E_dev_uJ`, `t_dev_ms`, `E_enc_uJ`, `t_enc_ms`, `E_tx_full_uJ`, `t_tx_full_ms`, `E_cycle_uJ`, `t_cycle_ms` |
-| Thiết bị, cửa sổ marker tuần 10 | `E_tx_D2_uJ`, `t_tx_D2_ms`, `E_wait_D3_uJ`, `t_wait_D3_ms` (event cuối rơi vào WAIT, TC5; không cộng với `E_tx_full_uJ`) |
+| Thiết bị, cửa sổ marker | `E_tx_D2_uJ`, `t_tx_D2_ms`, `E_wait_D3_uJ`, `t_wait_D3_ms` (event cuối rơi vào WAIT, TC5; không cộng với `E_tx_full_uJ`) |
 | Radio | `P_conn_mW`, `P_off_mW`, `E_link_uJ`, `t_link_ms`, `E_sw_uJ`, `t_sw_ms` |
 | Controller | `E_ctrl_uJ`, `t_ctrl_ms` |
 | Hệ số mô hình | `E_tx_full_uJ` + `E_tx_full_uJ_per_B` (theo `payload_B`); `E_wait_uJ` + `E_wait_uJ_per_ms` (theo `t_wait_ms`); `t_wait_ms` + `t_wait_ms_per_job` (theo `q_job`) |
-| Edge | `t_edge_ms`, `t_svc_ms`, `t_rx_ms`, `t_switch_ms` |
+| Edge (SV2) | `t_q_ms`, `t_switch_ms`, `t_decode_ms`, `t_tail_ms`, `t_edge_ms`, `t_svc_ms` |
+| Ghép dongle–edge (SV1) | `t_air_rt_ms` |
+| Dữ liệu | `payload_B` (đơn vị `B`; stat `mean`, `p95`, `max`; path `codec_ref`; theo tập dữ liệu) |
 | ML, riêng tư | `macro_F1`, `Pi`, `Pi_k10` (đơn vị `1`, trong [0, 1]) |
+
+Định nghĩa:
+- Biên đo phía edge (protocol §5.1), trên đồng hồ KV260: `t_q_ms` từ lúc nhận đủ request tới lúc bắt đầu phục vụ;
+  `t_switch_ms` từ lúc bắt đầu phục vụ tới khi xmodel sẵn sàng (chỉ khi đổi xmodel); `t_edge_ms` từ khi xmodel sẵn
+  sàng tới khi có kết quả, = `t_decode_ms` + `t_tail_ms` + khoảng hở (ghi ở `note` nếu > 0,005 ms); `t_svc_ms` thời
+  gian phục vụ job nền.
+- `t_air_rt_ms` = cửa sổ marker D3 trên dongle − (t_result − t_req_done) trên KV260, ghép theo `request_id`; thay cho
+  `t_rx_ms` của draft1.
+- `macro_F1` là macro-F1 bốn lớp N, S, V, F (số chính của M1 v4). Macro-F1 năm lớp và dòng đủ 22 bản ghi chỉ để ở
+  bảng của bài, không vào LUT.
+- `Pi` = Π_v3 ở k = 1 với kẻ tấn công mạnh nhất; `Pi_k10` = giá trị xấu nhất trên hai chế độ chọn nhịp, ba cách gộp
+  và mọi biến thể (định nghĩa r5). Bảng theo từng chế độ để ở bảng của bài, trỏ qua `sources`.
+- Π có cho mọi hành động trong tập A (gồm s1–s9 qua lọc), không chỉ s0, S0c, s10. Controller không dùng Π (Y chỉ
+  dùng `sends_data`).
 
 ## 6. Luật (bộ kiểm `i3_lut_v1.py`)
 
@@ -138,18 +165,19 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 | L2 | `status` hợp lệ; `CONFIRMED` cần đúng ba xác nhận SV1, SV2, SV3 |
 | L3 | Hành động nhất quán: s10 ⇔ `none` ⇔ không gửi; s0 dùng raw/rice/s0c; s1–s9 dùng tensor_int8 (s1 có thể p3); chỉ `rho0` |
 | L4 | Trạng thái radio hợp lệ (interval bội 1,25, latency, độ dài gói); chỉ `off` không kết nối |
-| L5 | Nguồn: đường dẫn tương đối, SHA 64 hex, commit |
+| L5 | Nguồn: `kind` hợp lệ, đường dẫn tương đối, SHA 64 hex, commit |
 | L6 | `row_id` duy nhất; đủ trường bắt buộc, không trường lạ; khóa (action, radio, dataset, path, metric, stat, attack, model) duy nhất |
 | L7 | `metric` thuộc từ vựng, `unit` khớp |
 | L8 | `action_id`, `radio_id`, `source_id` trỏ tới mục có thật |
-| L9 | Số đo bàn: `bench`/`bench`, có `firmware_build`, có `radio_id`. Số ML: `DS*` và `FP32`/`DPU` |
+| L9 | Số đo bàn: `bench`/`bench`, có `firmware_build`, có `radio_id`. Số ML: `DS*` và `FP32`/`INT8_ref`/`DPU`. `payload_B`: `DS*`, `codec_ref`, có `action_id`, stat `mean`/`p95`/`max` |
 | L10 | Số ML có `checkpoint_sha256`; mọi dòng có `protocol_sha256` |
 | L11 | Π có `attack`; chỉ số khác không có |
 | L12 | `value` hữu hạn (không NaN/Inf); có CI thì `ci95_low ≤ value ≤ ci95_high`; không CI thì `note` ghi lý do; `point` không có CI |
-| L13 | `n ≥ 1`, `n_unit` hợp lệ; chỉ số ML trong [0, 1] |
+| L13 | `n ≥ 1`, `n_unit` hợp lệ; `n_patients`, `n_beats` (nếu có) là số nguyên ≥ 1; chỉ số ML trong [0, 1]; `payload_B` ≥ 0 |
 | L14 | `session_means`, `session_range_pct`, `value_core` là số hữu hạn nếu có |
 | L15 | Hệ số fit có `model_id` + `regressor`, mỗi `model_id` đúng một intercept và một slope |
 | L16 | File ở dạng chuẩn: LF, `sort_keys`, `indent` 1, một LF cuối. SHA-256 của LUT là SHA của bản chuẩn này |
+| L17 | Cùng (action, radio, dataset, path, stat = `mean`): nếu có cả `t_decode_ms`, `t_tail_ms`, `t_edge_ms` thì decode + tail ≤ t_edge + 0,005 ms |
 
 ## 7. Mô phỏng đọc LUT thế nào
 
@@ -157,7 +185,14 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
   đọc qua `sources`, không qua `value`; `value` là số controller dùng.
 - Mô hình tuyến tính dựng từ cặp `fit_intercept` / `fit_slope` cùng `model_id`.
 - Độ nhạy E_dev ±15 % (R4) và "trung bình phiên nhỏ nhất/lớn nhất" dùng `session_means`.
-- Chất lượng ở G5-final lấy đường `DPU` trên `DS2`; `FP32` chỉ là tham chiếu.
+- Đường dự đoán của từng hành động theo protocol §14.1. Chất lượng ở G5-final dùng đường `DPU` trên `DS2` (s10 dùng
+  `FP32`); G5-early dùng `DS1_val`, thiếu `DPU` thì `INT8_ref` (s1–s9) hoặc `FP32` (s0 `raw`).
+- **macro-F1 thật của G5-final** tính bằng cách ghép từng nhịp theo (`record_id`, `r_peak_sample`) từ các nguồn
+  `kind = per_beat`, không lấy từ `value`. Dòng `macro_F1` trong `rows` là số của từng hành động khi dùng một mình
+  (lọc tiện ích, macro-F1 kỳ vọng của G5-early).
+- `rice` không mất: mô phỏng tra dòng của `raw` cho `macro_F1`, `Pi`, `Pi_k10` (không chép dòng).
+- Cỡ gói S0c: dòng `payload_B` (`mean`, `p95`, `max`) theo tập; mô phỏng G5-final lấy byte từng nhịp từ nguồn
+  `per_beat`.
 - Π(s10) = 1 theo cấu tạo trong protocol (không gửi gì); dòng Π trên logits s10 chỉ để báo.
 - Trước mỗi lượt G5, SHA-256 của `lut.json` (L16) được ghi vào manifest lượt chạy.
 
@@ -167,7 +202,8 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 
 - Chu kỳ s0, s2, s10 ở `base` (2M, 15 ms, L 0, 251 B, 0 dBm), phiên B1 + B2 tuần 10, n = 100 chu kỳ mỗi s.
 - P_conn ở `base` (2 phiên), hồi quy E_wait theo t_wait và t_wait theo q (A1 + A2), E_tx,full theo payload (TC5 tuần 11).
-- macro-F1 của checkpoint A trên DS1 validation (FP32), Π DS1 của s0, S0c, logits s10 (attack v3 r5).
+- macro-F1 của checkpoint A trên DS1 validation (FP32), Π DS1 của s0, S0c, logits s10 (attack v3 r5; n = 24 475 nhịp
+  test, CI bootstrap khối 10 nhịp).
 
 **Không dùng file này cho G5.** Lý do: firmware tuần 10 chạy head của checkpoint cũ (D1 tuần 13 thay bằng gói A);
 chưa có H5 (P_conn theo trạng thái, Coded, RECONNECT); số ML là DS1, không phải DS2.
@@ -177,21 +213,23 @@ Chạy lại: `python -B contracts/i3_ref/build_example_week10.py` rồi `python
 ## 9. Xác nhận và phiên bản
 
 1. Tuần 13: SV1 dựng `lut.json` đầu tiên cho G5-early (`lut_id` `g5-early-r0`) sau H5, D4; SV2, SV3 gửi dòng của mình
-   (file JSON cùng dạng `rows`, kèm script và SHA).
+   (file JSON cùng dạng `rows`, kèm script và SHA). SV3 gửi trước 10/12 các dòng DS1 (macro-F1 DS1 val của s0 `raw`,
+   S0c, `int8_s1…s9`, s10; Π DS1 phần a, b, d); dòng DS2 (H14) hạn 27/12.
 2. Mỗi người kiểm dòng của mình bằng bộ kiểm và đối chiếu nguồn, rồi thêm mục `confirmations`. Đủ ba mục thì
    `status = CONFIRMED`. Cùng lúc ba người xác nhận registry r3.
 3. LUT đã `CONFIRMED` không sửa. Có số mới thì dựng `lut_id` mới, giữ bản cũ.
 4. Sửa contract: tạo `v1.x`, ghi lý do ở mục 11; bộ kiểm đổi cùng commit.
 
-## 10. Câu hỏi cho SV2, SV3 (trả lời trước 11/12)
+## 10. Câu hỏi của draft1 (đã trả lời 03/12)
 
-- SV2: `t_edge_ms` nên tách giải mã (S0c, Rice) với tail không? `t_rx_ms` đo từ lúc nào ở phía KV260?
-- SV3: bảng H14 có cần thêm `Pi` theo từng chế độ gộp (liên tiếp, rải rác) hay chỉ giá trị xấu nhất? `n` của Π
-  dùng số bệnh nhân hay số nhịp?
-- Cả hai: còn chỉ số nào cần cho mô phỏng hoặc bài mà từ vựng mục 5 chưa có?
+- SV2: tách `t_edge` thành giải mã và tail, giữ tổng cho mô phỏng (→ `t_decode_ms`, `t_tail_ms`). `t_rx` thay bằng
+  `t_air_rt_ms` đo bằng hiệu thời lượng, không cần đồng bộ đồng hồ.
+- SV3: LUT chỉ giữ giá trị quyết định (`Pi` k = 1, `Pi_k10` xấu nhất); `n` là số đơn vị lấy mẫu lại của CI.
+- Cả hai: thêm `payload_B`, nguồn `per_beat`, `INT8_ref`, `t_q_ms`, `t_switch_ms`.
 
 ## 11. Lịch sử
 
 | Bản | Ngày | Nội dung |
 |---|---|---|
 | v1-draft1 | 01/12/2026 | Nháp đầu: schema, từ vựng, 16 luật, bộ kiểm, file ví dụ tuần 10 |
+| v1-draft2 | 03/12/2026 | Theo review SV3 (mục E) và SV2 (mục 2–4): `sources.kind`; path `INT8_ref`, `codec_ref`; stat `max`; `ci_method` `percentile_draws`; luật n = đơn vị lấy mẫu lại, trường `n_patients`, `n_beats`; chỉ số `payload_B`, `t_q_ms`, `t_decode_ms`, `t_tail_ms`, `t_air_rt_ms` (bỏ `t_rx_ms`); định nghĩa macro_F1, DS2, Pi, Pi_k10; L17; ai sinh dòng DPU; câu SHA mục 4.3; file ví dụ: ba dòng Π n = 24 475 nhịp |

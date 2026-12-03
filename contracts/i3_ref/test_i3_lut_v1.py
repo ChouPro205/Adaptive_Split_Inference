@@ -1,4 +1,4 @@
-"""Test host cho contract I3 v1 (NHÁP): python -B contracts/i3_ref/test_i3_lut_v1.py"""
+"""Test host cho contract I3 v1 (NHÁP v1-draft2): python -B contracts/i3_ref/test_i3_lut_v1.py"""
 from __future__ import annotations
 
 import copy
@@ -17,6 +17,30 @@ EXAMPLE = HERE / "lut_example_week10.json"
 
 def first(doc: dict, metric: str) -> dict:
     return next(r for r in doc["rows"] if r["metric"] == metric)
+
+
+SHA_A = "a" * 64
+
+
+def payload_row(**kw) -> dict:
+    r = {"row_id": "ds1val-s0-s0c-payload_b-mean", "action_id": "s0-s0c", "radio_id": None, "dataset": "DS1_val",
+         "path": "codec_ref", "metric": "payload_B", "unit": "B", "stat": "mean", "value": 38.4, "ci95_low": None,
+         "ci95_high": None, "ci_method": "none", "n": 9523, "n_unit": "beat", "attack": None,
+         "checkpoint_sha256": None, "protocol_sha256": SHA_A, "source_id": "sv1-w10-alls",
+         "note": "thử nghiệm: số giả cho test"}
+    r.update(kw)
+    return r
+
+
+def edge_rows(decode: float, tail: float, total: float) -> list[dict]:
+    rows = []
+    for metric, v in (("t_decode_ms", decode), ("t_tail_ms", tail), ("t_edge_ms", total)):
+        rows.append({"row_id": f"h6-s0-s0c-{metric}".lower(), "action_id": "s0-s0c", "radio_id": "base",
+                     "dataset": "bench", "path": "bench", "metric": metric, "unit": "ms", "stat": "mean", "value": v,
+                     "ci95_low": None, "ci95_high": None, "ci_method": "none", "n": 200, "n_unit": "cycle",
+                     "attack": None, "checkpoint_sha256": None, "protocol_sha256": SHA_A, "source_id": "sv1-w10-alls",
+                     "firmware_build": "test", "note": "thử nghiệm: số giả cho test"})
+    return rows
 
 
 def expect_fail(doc: dict, rule: str, label: str) -> None:
@@ -54,8 +78,26 @@ def main() -> int:
     case("L12", "không CI và không note", lambda d: first(d, "P_conn_mW").pop("note"))
     case("L13", "Π > 1", lambda d: first(d, "Pi").update(value=1.2, ci95_high=1.3))
     case("L15", "fit thiếu slope", lambda d: d.update(rows=[r for r in d["rows"] if r["metric"] != "E_tx_full_uJ_per_B"]))
+    # draft2
+    case("L5", "nguồn thiếu kind", lambda d: d["sources"][0].pop("kind"))
+    case("L5", "kind lạ", lambda d: d["sources"][0].update(kind="raw"))
+    case("L7", "t_rx_ms đã bỏ", lambda d: first(d, "t_edge_ms").update(metric="t_rx_ms"))
+    case("L9", "Π trên codec_ref", lambda d: first(d, "Pi").update(path="codec_ref"))
+    case("L13", "n_patients = 0", lambda d: first(d, "Pi").update(n_patients=0))
+    case("L9", "payload_B trên bench", lambda d: d["rows"].append(payload_row(dataset="bench", path="bench")))
+    case("L9", "payload_B stat median", lambda d: d["rows"].append(payload_row(stat="median")))
+    case("L13", "payload_B âm", lambda d: d["rows"].append(payload_row(value=-1.0)))
+    case("L17", "decode + tail > tổng", lambda d: d["rows"].extend(edge_rows(decode=60.0, tail=49.85, total=82.74)))
     for rule, label, d in cases:
         expect_fail(d, rule, label)
+
+    good = copy.deepcopy(doc)
+    good["rows"].append(payload_row())
+    good["rows"].extend(edge_rows(decode=32.75, tail=49.85, total=82.74))
+    int8 = copy.deepcopy(first(good, "macro_F1"))
+    int8.update(row_id="ds1val-s2-int8ref-macro_f1", action_id="s2-int8", path="INT8_ref")
+    good["rows"].append(int8)
+    assert lut.check(good) == [], f"dòng hợp lệ của draft2 bị từ chối: {lut.check(good)}"
 
     with tempfile.TemporaryDirectory() as tmp:
         crlf = Path(tmp) / "crlf.json"

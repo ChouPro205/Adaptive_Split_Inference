@@ -40,6 +40,7 @@ SOURCES = {
 }
 CHECKPOINT_A = "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c"
 M1_V4_PROTOCOL = "7f9eb564176f1a14e521c91e464f4fb79eb77b792e6be69fd884374b8b471e18"
+ATTACK_SPLIT_CONFIG = "ml/configs/mitdb_m1_attack_protocol_v2.json"  # số nhịp test DS1 của phép chia tấn công
 
 
 def lf_sha256(rel: str) -> str:
@@ -67,7 +68,8 @@ def row(**kw) -> dict:
 
 
 def build() -> dict:
-    sources = [{"source_id": sid, "owner": owner, "path": rel, "sha256": lf_sha256(rel), "commit": last_commit(rel),
+    sources = [{"source_id": sid, "owner": owner, "kind": "summary", "path": rel, "sha256": lf_sha256(rel),
+                "commit": last_commit(rel),
                 "description": desc} for sid, (owner, rel, desc) in SOURCES.items()]
 
     b1 = jload(SOURCES["sv1-w10-alls-b1"][1])
@@ -170,10 +172,11 @@ def build() -> dict:
         raise SystemExit("không tìm thấy macro-F1 của checkpoint A trong báo cáo SV3 tuần 9")
     rows.append(row(
         row_id="ds1val-s10-fp32-macro_f1", action_id="s10", dataset="DS1_val", path="FP32", metric="macro_F1",
-        unit="1", stat="point", value=float(m.group(1).replace(",", ".")), n=9523, n_unit="beat",
+        unit="1", stat="point", value=float(m.group(1).replace(",", ".")), n=9523, n_unit="beat", n_patients=4,
         checkpoint_sha256=CHECKPOINT_A, protocol_sha256=M1_V4_PROTOCOL, source_id="sv3-w9-report",
         note="Toàn mô hình (s10 = mọi s khi không nén); 9.523 nhịp DS1 validation, 4 bệnh nhân; nguồn chỉ có số điểm."))
 
+    n_test = jload(ATTACK_SPLIT_CONFIG)["data"]["trial_week11"]["counts"]["test"]
     partb = jload(SOURCES["sv3-ds1-partb"][1])["Pi_v3"]
     attack_protocol = jload("ml/provenance/m1-attack-v3-abd-run-20261127/receipt.json")["bindings"]["protocol_sha256"]
     for s_key, aid in (("s0", "s0-raw"), ("s0c", "s0-s0c")):
@@ -181,21 +184,22 @@ def build() -> dict:
         rows.append(row(
             row_id=f"ds1-{aid}-fp32-pi", action_id=aid, dataset="DS1", path="FP32", metric="Pi", unit="1",
             stat="estimate", value=rec["Pi_v3"], ci95_low=rec["ci95"]["low"], ci95_high=rec["ci95"]["high"],
-            ci_method="bootstrap_block", n=22, n_unit="patient", attack=f"attack-v3-r5 strongest: {rec['winner']}",
+            ci_method="bootstrap_block", n=n_test, n_unit="beat", n_patients=22, attack=f"attack-v3-r5 strongest: {rec['winner']}",
             checkpoint_sha256=CHECKPOINT_A, protocol_sha256=attack_protocol, source_id="sv3-ds1-partb",
-            note="Π = 1 − Adv (bacc tái định danh); DS1, 22 bệnh nhân đã có trong tập train của A; chỉ cảnh báo sớm."))
+            note=("Π = 1 − Adv (bacc tái định danh), k = 1; DS1, 22 bệnh nhân đã có trong tập train của A; chỉ cảnh báo sớm. "
+                  "n = số nhịp test (đơn vị lấy mẫu lại của CI, bootstrap khối 10 nhịp, 2000 lần).")))
     s10 = jload(SOURCES["sv3-ds1-s10"][1])["B_naive"]
     rows.append(row(
         row_id="ds1-s10-fp32-pi_logits", action_id="s10", dataset="DS1", path="FP32", metric="Pi", unit="1",
         stat="estimate", value=s10["Pi"], ci95_low=s10["ci95"]["low"], ci95_high=s10["ci95"]["high"],
-        ci_method="bootstrap_block", n=22, n_unit="patient", attack="attack-v3-r5 B_naive on s10 logits",
+        ci_method="bootstrap_block", n=n_test, n_unit="beat", n_patients=22, attack="attack-v3-r5 B_naive on s10 logits",
         checkpoint_sha256=CHECKPOINT_A, protocol_sha256=attack_protocol, source_id="sv3-ds1-s10",
         note="Π nếu logits s10 bị gửi đi. Ở G5, s10 không gửi gì nên protocol dùng Π(s10) = 1 theo cấu tạo."))
 
     return {
         "schema": lut.SCHEMA, "lut_id": "example-week10-draft", "status": "DRAFT",
         "created_utc": "2026-12-01T00:00:00Z", "energy_reference": "gross_5V_VBUS",
-        "protocol": {"id": "ASI-G5-SIM-PROTOCOL v2-draft2",
+        "protocol": {"id": "ASI-G5-SIM-PROTOCOL v2-draft3",
                      "sha256": lf_sha256("experiments/g5_sim/protocol_v2.md")},
         "confirmations": [], "actions": actions, "radio_states": radios, "sources": sources, "rows": rows,
     }
