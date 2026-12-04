@@ -7,6 +7,9 @@ Nơi lưu cấu hình thí nghiệm, metadata, dữ liệu đo đã xử lý và
 [Protocol v1](g5_sim/protocol_v1.md), khóa ngày 12/11/2026 trước khi có Π thử và số đo tuần 10–11:
 mô hình, controller, baseline, ablation, trace, tiêu chí G5, thống kê. Code mô phỏng viết sau, theo đúng file này.
 
+[Protocol v2](g5_sim/protocol_v2.md) (NHÁP, draft4 ngày 03/12/2026, khóa 13/12/2026): thay v1.1 theo hướng xử lý 19–20/11 và
+biên bản TC3 (hành động gồm trạng thái radio, ràng buộc tỉ lệ tại chỗ ≥ p, thu năng lượng, tiêu chí G5 v2).
+
 ## SV2 tuần 5–6
 
 Cấu hình thực thi: [configs/sv2_edge_week6.json](configs/sv2_edge_week6.json).
@@ -57,3 +60,10 @@ không phải điều kiện của báo cáo hoặc W10.
 ## SV2 / Edge tuần 11
 
 [Cấu hình](configs/sv2_edge_week11.json), [notebook chỉ đọc](notebooks/sv2_edge_week11.ipynb) và [kết quả đã kiểm SHA](../results/week11/edge/README.md).
+
+## SV2 / Edge tuần 12
+
+[Cấu hình](configs/sv2_edge_week12.json), [notebook chỉ đọc](notebooks/sv2_edge_week12.ipynb) và [kết quả đã kiểm SHA](../results/week12/edge/README.md).
+
+Mở notebook trong JupyterLab trên laptop/WSL, chọn kernel Python có Matplotlib
+và chạy từng ô bằng Shift+Enter. Ô đầu kiểm SHA trước khi các ô sau đọc kết quả.

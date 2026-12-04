@@ -64,6 +64,10 @@ class QuantizeTailTests(unittest.TestCase):
         torch.save({"state_dict": qt.baseline_model().state_dict()}, other)
         with self.assertRaisesRegex(qt.TailQuantizationError, "differs from the approved"):
             qt.load_full_model(other)
+        with unittest.mock.patch.object(torch, "load") as deserialize:
+            with self.assertRaisesRegex(qt.TailQuantizationError, qt.CHECKPOINT_SHAS[qt.PACKAGE_A]):
+                qt.load_full_model(qt.DEFAULT_CHECKPOINT, profile=qt.PACKAGE_A)
+            deserialize.assert_not_called()
 
     def test_flatten_has_explicit_ncl_axes_for_vai25(self):
         full = qt.load_full_model(qt.DEFAULT_CHECKPOINT)

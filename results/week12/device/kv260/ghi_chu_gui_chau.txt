@@ -1,0 +1,21 @@
+H5 · ngày 03/12/2026 · KV260, khoảng cách 80 cm cho hai phiên đo
+Commit service: 9cf29e76391a30fa865d1ca231d69d991eb64e9d
+
+(a) t_rx_ms là lúc reassembler nhận đủ toàn khung request ở KV260 (ngay sau fragment cuối được ghép), theo đồng hồ monotonic. Dòng echo giữ trường ev="echo" như H4. Các mốc t_result_ms, t_tx_start_ms và t_tx_done_ms lần lượt là có phản hồi, trước lần ghi GATT đầu và sau khi lần ghi cuối trả về.
+
+(b) Btsnoop lần 1: trong 90 giây kể từ kết nối đầu không thấy HCI LE Set PHY (0x0032) từ host và không thấy LE PHY Update Complete ở bất kỳ status nào. PHY Update Complete đầu tiên ở +122,169 giây, status 0x00, TX/RX LE 2M. Host có LE Read Remote Features và LE Connection Update trong cửa sổ đầu.
+
+(c) So với file central_h4.py thực chạy ở H4 (SHA-256 8c95645c3767fed10a6477018d08ba117bee2b0583bae408d607a3f7a91096d5), bản 9cf29e7 giữ cùng trình tự kết nối BLE, xác nhận GATT, MTU, CCC và không gửi Set PHY theo handle. Bổ sung hai mốc echo, mốc bắt đầu quét và thao tác mở/đóng JSONL theo phiên trong cùng tiến trình. 1312b3bd là HEAD nền của H4, không chứa file service H4.
+
+h5_phien_0_lan_1: capture đầu, bị loại theo luật base bắt buộc hợp lệ (timeout đổi PHY).
+h5_thu_phy: lượt thử riêng với link-usb-s0, 4/4 lượt lên 2M/2M, không phải capture đo PPK2.
+h5_phien_0_lan_2: được Châu xác nhận PASS, 15/15 khối.
+
+h5_phien_1: lần đầu FAIL theo xác nhận SV1 do xung 0,3 ms sau plan; giữ dữ liệu gốc 14/15 khối hợp lệ.
+Trace tx-8 phiên 1 lần đầu, theo thời gian tương đối của btsnoop:
+- 169,009392 s: LE PHY Update Complete status 0x00, 1M/1M (1M-k30).
+- 223,159097 s: LE Connection Update Complete status 0x00, 15 ms, latency 0, timeout 4 s (tx-8).
+- Sau mốc 223,159097 s và trong cửa sổ 8 s tiếp theo, không thấy lệnh LE Set PHY từ host hoặc LE PHY Update Complete, nên không có status PHY để báo.
+- Callback PHY gần nhất tiếp theo ở 283,474885 s, status 0x00, Coded/Coded. Đây là khối sau.
+
+h5_phien_1_lan_2: Châu xác nhận 15/15 khối hợp lệ và tx-8 được cấp. Xung 0,3 ms xuất hiện đúng 254 s sau plan ở cả hai lần link s1; Châu xác định là sự kiện cố định của firmware và chốt dùng lần 2. Buổi H5 kết thúc.

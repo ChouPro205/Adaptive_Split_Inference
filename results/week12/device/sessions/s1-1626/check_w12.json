@@ -1,0 +1,62 @@
+{
+  "schema": "week12-h5-accept/1",
+  "status": "PASS",
+  "checks": {
+    "lab_on_ac_power": true,
+    "capture_pass": true,
+    "idle_within_10pct_of_week2": true,
+    "no_data_loss": true,
+    "plan_not_refused": true,
+    "selftest_D0_D4": true,
+    "every_entry_found": true,
+    "base_block_valid": true,
+    "reconnect_block_valid": true,
+    "every_block_valid_or_refused": true,
+    "diff_below_3pct_valid_ops": true,
+    "unused_channels_low": true,
+    "idle_markers_low": true,
+    "post_window_at_least_20s": true,
+    "post_mean_at_idle": true,
+    "post_radio_off": true,
+    "kv260_one_echo_record_per_entry": true,
+    "kv260_granted_parameters_equal_plan": true,
+    "kv260_connections_1_plus_reconnects": true
+  },
+  "replaced_checks": {
+    "kv260_one_echo_record_per_entry": "W12-D8",
+    "post_radio_off": "W12-D7"
+  },
+  "source_check": "check_link.json",
+  "source_check_sha256": "1f00e86d82c105a2bd64365bc1e76000d05591edcc6846cae43069e2c74ecfe4",
+  "echo_match_w12d8": {
+    "pass": true,
+    "lengths_equal_plan": true,
+    "modes_equal_plan": true,
+    "request_ids_consecutive": true,
+    "time_lower_ok": true,
+    "min_centred_ms": -4.70168099924922,
+    "max_centred_ms": 144.00037200096995,
+    "two_sided_week11": {
+      "pass": false,
+      "max_abs_offset_ms": 144.00037200096995
+    },
+    "limit_ms": 30.0,
+    "rule": "W12-D8"
+  },
+  "post_w12d7": {
+    "pass": true,
+    "applied": true,
+    "events_outside_rtc_marks_s_from_on": [
+      1261.2482
+    ],
+    "outside_durations_ms": [
+      0.29
+    ],
+    "deviation_from_idle_pct": 0.6325177039516,
+    "rule": "W12-D7: <= 1 burst <= 0.5 ms outside the RTC marks and post mean within 1.0 % of idle"
+  },
+  "tool_sha256": {
+    "week12_h5.py": "b424c199c6aaa7a4ecb514cbba4173e0d6ed72948d4611c3538cf6b6b7c4cc97"
+  },
+  "created_utc": "2026-12-03T14:27:26.170811+00:00"
+}

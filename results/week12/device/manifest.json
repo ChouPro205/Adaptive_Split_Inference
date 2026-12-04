@@ -1,0 +1,972 @@
+{
+  "schema": "week12-results-manifest/1",
+  "created_utc": "2026-12-03T14:28:37.627290+00:00",
+  "plan": {
+    "folder": "results/week11/device/plan",
+    "s0_sha256": "4054816b8bb75268eaf7387eef862e3627947023c8166ad6093b4c12252f79c6",
+    "s1_sha256": "862808fbf8e3a0bbc92075144bcc0aadb0136b1f62d99f0727fb5ef640f4d6b3"
+  },
+  "decisions": {
+    "W12-D7": "session 1 re-run at most once; post_radio_off exception (<= 1 burst <= 0.5 ms outside RTC marks, post mean < 1 % from idle); the run with more valid blocks is used",
+    "W12-D8": "echo time match one-sided (KV260 t_rx not earlier than D2 end - 30 ms); the upper side is the on-air drain after D2 falls and is reported, not gated"
+  },
+  "sessions_used": [
+    "s0-1555",
+    "s1-1659"
+  ],
+  "check_reports": [
+    {
+      "session": "s0-1503",
+      "file": "sessions/s0-1503/check_session.json",
+      "status": "FAIL",
+      "note": "used: no (base refused, PHY 2M not granted in 8 s)"
+    },
+    {
+      "session": "s0-1503",
+      "file": "sessions/s0-1503/check_link.json",
+      "status": "FAIL",
+      "note": "used: no (base refused, PHY 2M not granted in 8 s)"
+    },
+    {
+      "session": "s0-1503",
+      "file": "sessions/s0-1503/check_w12.json",
+      "status": "FAIL",
+      "note": "used: no (base refused, PHY 2M not granted in 8 s)"
+    },
+    {
+      "session": "s0-1555",
+      "file": "sessions/s0-1555/check_session.json",
+      "status": "PASS",
+      "note": "used: plan session 0"
+    },
+    {
+      "session": "s0-1555",
+      "file": "sessions/s0-1555/check_link.json",
+      "status": "FAIL",
+      "note": "used: plan session 0"
+    },
+    {
+      "session": "s0-1555",
+      "file": "sessions/s0-1555/check_w12.json",
+      "status": "PASS",
+      "note": "used: plan session 0"
+    },
+    {
+      "session": "s1-1626",
+      "file": "sessions/s1-1626/check_session.json",
+      "status": "FAIL",
+      "note": "used: no (tx-8 refused; W12-D7 picks the run with more valid blocks)"
+    },
+    {
+      "session": "s1-1626",
+      "file": "sessions/s1-1626/check_link.json",
+      "status": "FAIL",
+      "note": "used: no (tx-8 refused; W12-D7 picks the run with more valid blocks)"
+    },
+    {
+      "session": "s1-1626",
+      "file": "sessions/s1-1626/check_w12.json",
+      "status": "PASS",
+      "note": "used: no (tx-8 refused; W12-D7 picks the run with more valid blocks)"
+    },
+    {
+      "session": "s1-1659",
+      "file": "sessions/s1-1659/check_session.json",
+      "status": "FAIL",
+      "note": "used: plan session 1 (W12-D7)"
+    },
+    {
+      "session": "s1-1659",
+      "file": "sessions/s1-1659/check_link.json",
+      "status": "FAIL",
+      "note": "used: plan session 1 (W12-D7)"
+    },
+    {
+      "session": "s1-1659",
+      "file": "sessions/s1-1659/check_w12.json",
+      "status": "PASS",
+      "note": "used: plan session 1 (W12-D7)"
+    },
+    {
+      "session": "h4-1612",
+      "file": "console/h4-1612/check_session-20261130T092840Z.json",
+      "status": "FAIL",
+      "note": "console run (no PPK2)"
+    },
+    {
+      "session": "preflight-verify-1502",
+      "file": "console/preflight-verify-1502/check_verify-20261130T080218Z.json",
+      "status": "PASS",
+      "note": "console run (no PPK2)"
+    }
+  ],
+  "raw_outside_git": [
+    {
+      "path": "D:\\HUST\\ASI_week12\\s0-1503\\ppk2\\raw.bin",
+      "sha256": "9a7f762fcf5b8cebbda8817795e7abfe2600f5c1093d1044217b6ebd8e23c2a9",
+      "bytes": 560273408,
+      "note": "H5 s0-1503: ppk2/raw.bin"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\s0-1503\\edge\\link.btsnoop",
+      "sha256": "ba560b9b867611b13ba946342d9e78716caa73a34eb42a8beb3895c47e578658",
+      "bytes": 1986618,
+      "note": "H5 s0-1503: edge/link.btsnoop"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\s0-1555\\ppk2\\raw.bin",
+      "sha256": "16ee1be5a9bd748fca299befbd99449900d2a6d2517696fbe1f64f48899adda6",
+      "bytes": 560279552,
+      "note": "H5 s0-1555: ppk2/raw.bin"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\s0-1555\\edge\\link.btsnoop",
+      "sha256": "e5733f10616c15f70d037e7142b1b5efc382198ec0514bf1ccc7d6bdb3672d13",
+      "bytes": 2195534,
+      "note": "H5 s0-1555: edge/link.btsnoop"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\s0-1555\\edge\\btmon.log",
+      "sha256": "ce5b82ccb98de9c0f792ece48b9e8bef06a8cbd08b435925e3118f296d7e4f74",
+      "bytes": 9802207,
+      "note": "H5 s0-1555: edge/btmon.log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\s1-1626\\ppk2\\raw.bin",
+      "sha256": "e08d01bcb3b07a2da5d9aec92bcbf10a421b826a798fcd2b06036416f80cbf9f",
+      "bytes": 560295936,
+      "note": "H5 s1-1626: ppk2/raw.bin"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\s1-1626\\edge\\link.btsnoop",
+      "sha256": "91d47b0acb3432bfbd2d90367cdd1c11179671be9f4e7a88da906f27f22dfa0a",
+      "bytes": 1966758,
+      "note": "H5 s1-1626: edge/link.btsnoop"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\s1-1659\\ppk2\\raw.bin",
+      "sha256": "e194e30a25bd4193891ce1a9691d5d9344d609ba30e6cc9573c2f3679afa554b",
+      "bytes": 560289792,
+      "note": "H5 s1-1659: ppk2/raw.bin"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\s1-1659\\edge\\link.btsnoop",
+      "sha256": "d7be46ffdbdae502cbc69f35126d52a5c31929ef61af2a549feb86f1140a6167",
+      "bytes": 1967284,
+      "note": "H5 s1-1659: edge/link.btsnoop"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\s1-1659\\edge\\btmon.log",
+      "sha256": "9d461bc0cf7eb74a9a36a750317c29fd5b301731e2e5419a2484165a7fa267e9",
+      "bytes": 7077569,
+      "note": "H5 s1-1659: edge/btmon.log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\h4-1552\\cdc.log",
+      "sha256": "1634fda502a33b9f5315e5ab0d12aa409bf9c551a6c29f14e005b3374330ebdf",
+      "bytes": 206105,
+      "note": "h4-1552: USB CDC console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\h4-1606\\cdc.log",
+      "sha256": "18ef5cfe9ac5ed6757a0fc469af0adbda9407943d77c7a5129eeb0df191e8612",
+      "bytes": 10400,
+      "note": "h4-1606: USB CDC console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\h4-1608\\cdc.log",
+      "sha256": "76a270f57514a2b9d744d61ccbde0201c9c321abbf808c745b2f1f8865e689e0",
+      "bytes": 93478,
+      "note": "h4-1608: USB CDC console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\h4-1612\\cdc.log",
+      "sha256": "68d5ee59997c58dd81ca1f9f6958c4c847026a8a669762302ec84832d08eaedd",
+      "bytes": 368450,
+      "note": "h4-1612: USB CDC console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\h4-phycheck-1637\\cdc.log",
+      "sha256": "47e7b48e696c266651a59c3727108f61901ba0ee2482557c661700450948336b",
+      "bytes": 5850,
+      "note": "h4-phycheck-1637: USB CDC console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\phytest-1540\\cdc.log",
+      "sha256": "2511a7ba7cb89178208a28b4cbcdd8258d1118bfbd8fe29fbe8173ef77e91d32",
+      "bytes": 74913,
+      "note": "phytest-1540: USB CDC console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\phytest-1545\\cdc.log",
+      "sha256": "f212e038cd61d4fc119a7b71887eaa9689338d31bdc14f6e00e5d87d00513dff",
+      "bytes": 12235,
+      "note": "phytest-1545: USB CDC console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\phytest-1547-replug\\cdc.log",
+      "sha256": "2739033f3f3bf87ed52f5cf0b4e3e3238e294a71607449fc81f60838da5c16b8",
+      "bytes": 2461,
+      "note": "phytest-1547-replug: USB CDC console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week12\\preflight-verify-1502\\cdc.log",
+      "sha256": "30a127a107a53d977e08a55e0fd0b1a9750ff9079d66ee365e4d84426658ae5e",
+      "bytes": 14353,
+      "note": "preflight-verify-1502: USB CDC console log"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\btmon.log",
+      "sha256": "a3765065813328cfaffc106cc3118841d895a041fd0e726137daa901b37d7bd6",
+      "bytes": 7289030,
+      "note": "SV2 bundle h5_phien_0_lan_1: btmon.log"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\link.btsnoop",
+      "sha256": "ba560b9b867611b13ba946342d9e78716caa73a34eb42a8beb3895c47e578658",
+      "bytes": 1986618,
+      "note": "SV2 bundle h5_phien_0_lan_1: link.btsnoop"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\service\\kv260_echo.jsonl",
+      "sha256": "777bc48c68d3f659db38364ea7bb15f7ebd9df4a161b8aac193ab913e64b73fa",
+      "bytes": 268064,
+      "note": "SV2 bundle h5_phien_0_lan_1: service/kv260_echo.jsonl"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\service\\kv260_link_events.jsonl",
+      "sha256": "d77b21bec1edea238d1b5ff4024b82220f223f12bbe46c724cf4bc3124d87c9d",
+      "bytes": 6432,
+      "note": "SV2 bundle h5_phien_0_lan_1: service/kv260_link_events.jsonl"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\btmon.log",
+      "sha256": "ce5b82ccb98de9c0f792ece48b9e8bef06a8cbd08b435925e3118f296d7e4f74",
+      "bytes": 9802207,
+      "note": "SV2 bundle h5_phien_0_lan_2: btmon.log"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\link.btsnoop",
+      "sha256": "e5733f10616c15f70d037e7142b1b5efc382198ec0514bf1ccc7d6bdb3672d13",
+      "bytes": 2195534,
+      "note": "SV2 bundle h5_phien_0_lan_2: link.btsnoop"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\service\\kv260_echo.jsonl",
+      "sha256": "2e4dd8fb8d2174cf1e13f9683cbc5e05a3b239e12646e0fe87b53c1e69672945",
+      "bytes": 268029,
+      "note": "SV2 bundle h5_phien_0_lan_2: service/kv260_echo.jsonl"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\service\\kv260_link_events.jsonl",
+      "sha256": "27faae4efaffb73497bb4fd37a45942ba89546617675c85541f737b0ec32a1d9",
+      "bytes": 6545,
+      "note": "SV2 bundle h5_phien_0_lan_2: service/kv260_link_events.jsonl"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\btmon.log",
+      "sha256": "55c29ebabf057e75db4daf13a8186f02cba8903f4cc2b3431ed5adeb7e80a8ac",
+      "bytes": 7083319,
+      "note": "SV2 bundle h5_phien_1: btmon.log"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\link.btsnoop",
+      "sha256": "91d47b0acb3432bfbd2d90367cdd1c11179671be9f4e7a88da906f27f22dfa0a",
+      "bytes": 1966758,
+      "note": "SV2 bundle h5_phien_1: link.btsnoop"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\service\\kv260_echo.jsonl",
+      "sha256": "cf4da5040c13fccadfb937990638dcad1ce871d6f67e35654de20933220b6029",
+      "bytes": 268018,
+      "note": "SV2 bundle h5_phien_1: service/kv260_echo.jsonl"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\service\\kv260_link_events.jsonl",
+      "sha256": "3916c9b526d7a379b13547b170e2c55b7df7400b18921da92a3d2db71629ca0a",
+      "bytes": 6308,
+      "note": "SV2 bundle h5_phien_1: service/kv260_link_events.jsonl"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\btmon.log",
+      "sha256": "9d461bc0cf7eb74a9a36a750317c29fd5b301731e2e5419a2484165a7fa267e9",
+      "bytes": 7077569,
+      "note": "SV2 bundle h5_phien_1_lan_2: btmon.log"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\link.btsnoop",
+      "sha256": "d7be46ffdbdae502cbc69f35126d52a5c31929ef61af2a549feb86f1140a6167",
+      "bytes": 1967284,
+      "note": "SV2 bundle h5_phien_1_lan_2: link.btsnoop"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\service\\kv260_echo.jsonl",
+      "sha256": "bf37b812a16c8e4fc47161d74b4a722d56cb8b922d03cd26badc3dedfc6becac",
+      "bytes": 268852,
+      "note": "SV2 bundle h5_phien_1_lan_2: service/kv260_echo.jsonl"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\service\\kv260_link_events.jsonl",
+      "sha256": "e4d2d7f85718c9647a55309f3e2069bebc07235945e9f63eefb7a5aa1d5a6a82",
+      "bytes": 6422,
+      "note": "SV2 bundle h5_phien_1_lan_2: service/kv260_link_events.jsonl"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_thu_phy\\btmon.log",
+      "sha256": "b9a36582421bbb858399a230c831d792ded6703cd2292292f55b2ad71d1bc0c4",
+      "bytes": 1192823,
+      "note": "SV2 bundle h5_thu_phy: btmon.log"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_thu_phy\\link.btsnoop",
+      "sha256": "7c2df7bbaa1b3b43142f925b277699a7b5f8e12e3924fd45279b6266b3b785c6",
+      "bytes": 105583,
+      "note": "SV2 bundle h5_thu_phy: link.btsnoop"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_thu_phy\\service\\kv260_echo.jsonl",
+      "sha256": "d317fce4c8037217257737ea9d6a5155a75611ac60cd8e19ab0517408717a0a5",
+      "bytes": 1074,
+      "note": "SV2 bundle h5_thu_phy: service/kv260_echo.jsonl"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_thu_phy\\service\\kv260_link_events.jsonl",
+      "sha256": "930acaccb751a216f38a901788e4da85e7551dc819460e198e49516123bcf090",
+      "bytes": 1683,
+      "note": "SV2 bundle h5_thu_phy: service/kv260_link_events.jsonl"
+    },
+    {
+      "path": "D:\\HUST\\Trung\\0312\\H5_KV260_gui_Chau.zip",
+      "sha256": "0462f3cca4c96fd7d5cc904fd7abed945e9a7a13a3962ee53c4ce62c023d8dcc",
+      "bytes": 4392021,
+      "note": "SV2 bundle as received 03/12 (Zalo)"
+    }
+  ],
+  "eol_note": "files[].sha256/bytes are of the LF bytes stored in Git (text files hashed with CRLF -> LF)",
+  "files": [
+    {
+      "path": "console/h4-1552/session.json",
+      "sha256": "789744248bf91e95f1570da1e262dd589897982012bd70e4d2098fd089433060",
+      "bytes": 1727,
+      "source": "D:\\HUST\\ASI_week12\\h4-1552\\session.json"
+    },
+    {
+      "path": "console/h4-1606/session.json",
+      "sha256": "aab20e7392bac79e599f6d2bebffffae01ae7dc07847b47795249d2d37afae02",
+      "bytes": 1727,
+      "source": "D:\\HUST\\ASI_week12\\h4-1606\\session.json"
+    },
+    {
+      "path": "console/h4-1608/session.json",
+      "sha256": "d00cedd0a00b9f1fc7e24276f85469e4cb0f6bd0c0ec582899cbdc76a44e52cf",
+      "bytes": 1727,
+      "source": "D:\\HUST\\ASI_week12\\h4-1608\\session.json"
+    },
+    {
+      "path": "console/h4-1612/check_session-20261130T092840Z.json",
+      "sha256": "d548ea74211d52bfb6468458a6170cf5ea86bd47da73412c1e0b0562c66f0590",
+      "bytes": 32100,
+      "source": "D:\\HUST\\ASI_week12\\h4-1612\\check_session-20261130T092840Z.json"
+    },
+    {
+      "path": "console/h4-1612/session.json",
+      "sha256": "6ad07f5f4b36bcb75df794d6812c28ff2d5390444122ed13c42bc04ea086e0d3",
+      "bytes": 1727,
+      "source": "D:\\HUST\\ASI_week12\\h4-1612\\session.json"
+    },
+    {
+      "path": "console/h4-phycheck-1637/session.json",
+      "sha256": "63c1b78b6026c5544348320a20ad078bbb53703993da79534802bed8c29f470f",
+      "bytes": 1955,
+      "source": "D:\\HUST\\ASI_week12\\h4-phycheck-1637\\session.json"
+    },
+    {
+      "path": "console/phytest-1540/session.json",
+      "sha256": "c36f0bece77bf044939cc94cfa4a16e223a6e3deb2dcdeabc689c17c5551be80",
+      "bytes": 1851,
+      "source": "D:\\HUST\\ASI_week12\\phytest-1540\\session.json"
+    },
+    {
+      "path": "console/phytest-1545/session.json",
+      "sha256": "d7bec90c5d158d4a398ca27e1ffc6bb318e72613971b0950ff14e8b70ac8e6aa",
+      "bytes": 1851,
+      "source": "D:\\HUST\\ASI_week12\\phytest-1545\\session.json"
+    },
+    {
+      "path": "console/phytest-1547-replug/session.json",
+      "sha256": "188274ae80fd5cae8ed07d13cdccd78c0dab14cca630a7254786677b41909739",
+      "bytes": 1730,
+      "source": "D:\\HUST\\ASI_week12\\phytest-1547-replug\\session.json"
+    },
+    {
+      "path": "console/preflight-verify-1502/check_verify-20261130T080218Z.json",
+      "sha256": "7940a8fdcd55828863ab12939f117734c86f37dbb5fb72acd2d113da3e7c648a",
+      "bytes": 739,
+      "source": "D:\\HUST\\ASI_week12\\preflight-verify-1502\\check_verify-20261130T080218Z.json"
+    },
+    {
+      "path": "console/preflight-verify-1502/session.json",
+      "sha256": "a1c6773d5aca56b12abe8ee7776d3f10c887ee45b693248edc4cb76ace13dfde",
+      "bytes": 1643,
+      "source": "D:\\HUST\\ASI_week12\\preflight-verify-1502\\session.json"
+    },
+    {
+      "path": "dfu/dfu-20261203-145524-week11-link-s0.json",
+      "sha256": "60ae6428c2aac9383c994e771ba9f426e73a547736aac462f1d0535f8258cef2",
+      "bytes": 1331,
+      "source": "D:\\HUST\\ASI_week12\\dfu\\dfu-20261203-145524-week11-link-s0.json"
+    },
+    {
+      "path": "dfu/dfu-20261203-145524-week11-link-s0.log.txt",
+      "sha256": "3993ec98fefbe94c6d0dd31e3060c1c5fe9d7ec15cb3e2de292ea7e6ac02fea8",
+      "bytes": 23,
+      "source": "D:\\HUST\\ASI_week12\\dfu\\dfu-20261203-145524-week11-link-s0.log"
+    },
+    {
+      "path": "dfu/dfu-20261203-154017-week11-link-usb-s0.json",
+      "sha256": "9c92c1f8678bb54e7f493e8e37ed156832812e0495c98b7c4fbb5f2d4ee18ccf",
+      "bytes": 1359,
+      "source": "D:\\HUST\\ASI_week12\\dfu\\dfu-20261203-154017-week11-link-usb-s0.json"
+    },
+    {
+      "path": "dfu/dfu-20261203-154017-week11-link-usb-s0.log.txt",
+      "sha256": "3993ec98fefbe94c6d0dd31e3060c1c5fe9d7ec15cb3e2de292ea7e6ac02fea8",
+      "bytes": 23,
+      "source": "D:\\HUST\\ASI_week12\\dfu\\dfu-20261203-154017-week11-link-usb-s0.log"
+    },
+    {
+      "path": "dfu/dfu-20261203-154940-week11-link-s0.json",
+      "sha256": "d230dcac4e7ef312ff5abc5be67ab638c37b4c85ef9dcae93045982d4a04de55",
+      "bytes": 1331,
+      "source": "D:\\HUST\\ASI_week12\\dfu\\dfu-20261203-154940-week11-link-s0.json"
+    },
+    {
+      "path": "dfu/dfu-20261203-154940-week11-link-s0.log.txt",
+      "sha256": "3993ec98fefbe94c6d0dd31e3060c1c5fe9d7ec15cb3e2de292ea7e6ac02fea8",
+      "bytes": 23,
+      "source": "D:\\HUST\\ASI_week12\\dfu\\dfu-20261203-154940-week11-link-s0.log"
+    },
+    {
+      "path": "dfu/dfu-20261203-162333-week11-link-s1.json",
+      "sha256": "76be1beeb01451db528f4c2085dc1166205a16f48b2f6c6ee2d543a90b9189b2",
+      "bytes": 1331,
+      "source": "D:\\HUST\\ASI_week12\\dfu\\dfu-20261203-162333-week11-link-s1.json"
+    },
+    {
+      "path": "dfu/dfu-20261203-162333-week11-link-s1.log.txt",
+      "sha256": "3993ec98fefbe94c6d0dd31e3060c1c5fe9d7ec15cb3e2de292ea7e6ac02fea8",
+      "bytes": 23,
+      "source": "D:\\HUST\\ASI_week12\\dfu\\dfu-20261203-162333-week11-link-s1.log"
+    },
+    {
+      "path": "kv260/btmgmt_phy.txt",
+      "sha256": "90a9944ad389bdf39f1d61fe05c4ab333a24710e9a77febb62f0855da0ef2d9c",
+      "bytes": 441,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\btmgmt_phy.txt"
+    },
+    {
+      "path": "kv260/ghi_chu_gui_chau.txt",
+      "sha256": "df56fb3761fa81d7231d211742216f47d98a73a504db9f3f64e5b0044457d549",
+      "bytes": 2480,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\ghi_chu_gui_chau.txt"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_1/control_close.txt",
+      "sha256": "07c201aaf7dc72d718b968b3c5717bbe64c451bc70f9a502462140290bd6251b",
+      "bytes": 82,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\control_close.txt"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_1/control_status.txt",
+      "sha256": "176fbf2471970d67922c73de218492145ba5b5bd48aab24af713edcc4a465b4c",
+      "bytes": 84,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\control_status.txt"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_1/phy.txt",
+      "sha256": "90a9944ad389bdf39f1d61fe05c4ab333a24710e9a77febb62f0855da0ef2d9c",
+      "bytes": 441,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\phy.txt"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_1/service.commit.txt",
+      "sha256": "305a938d264e8c31ae3652f80fe6792428e61ad4ef192cf6fa56879374ff9e47",
+      "bytes": 41,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\service.commit"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_1/service.sha256.txt",
+      "sha256": "56589cbef892b942dc4ef7961692ac7c3f9b3193bcbf2e99fb5a2adf453584c4",
+      "bytes": 233,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\service.sha256"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_1/session.txt",
+      "sha256": "a772669e28fd594ab9908917b032952d61012d68d4af028fe6ab32ee59a1c644",
+      "bytes": 42,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\session.txt"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_1/SHA256SUMS.txt",
+      "sha256": "3ef74398c3d1fede5d0495e53c757b77ac57056abeaf74381525bebd025a7a70",
+      "bytes": 847,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_1\\SHA256SUMS"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_2/control_close.txt",
+      "sha256": "07c201aaf7dc72d718b968b3c5717bbe64c451bc70f9a502462140290bd6251b",
+      "bytes": 82,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\control_close.txt"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_2/control_status.txt",
+      "sha256": "2c55b64c1aafd906c196eee9b4ae43917d05a7bd2f5450f04216e58b1ac3ff74",
+      "bytes": 90,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\control_status.txt"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_2/phy.txt",
+      "sha256": "90a9944ad389bdf39f1d61fe05c4ab333a24710e9a77febb62f0855da0ef2d9c",
+      "bytes": 441,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\phy.txt"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_2/service.commit.txt",
+      "sha256": "305a938d264e8c31ae3652f80fe6792428e61ad4ef192cf6fa56879374ff9e47",
+      "bytes": 41,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\service.commit"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_2/service.sha256.txt",
+      "sha256": "56589cbef892b942dc4ef7961692ac7c3f9b3193bcbf2e99fb5a2adf453584c4",
+      "bytes": 233,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\service.sha256"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_2/session.txt",
+      "sha256": "5bb608250cce8535db8377e9ae5d4ba1eb1e3856421fda9ee319c84c9912d755",
+      "bytes": 225,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\session.txt"
+    },
+    {
+      "path": "kv260/h5_phien_0_lan_2/SHA256SUMS.txt",
+      "sha256": "3fd5ab93fd1be09ef0d936a352e4d8301f1de65cb604260108e3d4393e225286",
+      "bytes": 925,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\SHA256SUMS"
+    },
+    {
+      "path": "kv260/h5_phien_1/control_close.txt",
+      "sha256": "07c201aaf7dc72d718b968b3c5717bbe64c451bc70f9a502462140290bd6251b",
+      "bytes": 82,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\control_close.txt"
+    },
+    {
+      "path": "kv260/h5_phien_1/control_status.txt",
+      "sha256": "18b1f2756213610dd390fe54f97bb7eaeaaf128ee0015563dc34875a01aa2fc0",
+      "bytes": 84,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\control_status.txt"
+    },
+    {
+      "path": "kv260/h5_phien_1/phy.txt",
+      "sha256": "90a9944ad389bdf39f1d61fe05c4ab333a24710e9a77febb62f0855da0ef2d9c",
+      "bytes": 441,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\phy.txt"
+    },
+    {
+      "path": "kv260/h5_phien_1/service.commit.txt",
+      "sha256": "305a938d264e8c31ae3652f80fe6792428e61ad4ef192cf6fa56879374ff9e47",
+      "bytes": 41,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\service.commit"
+    },
+    {
+      "path": "kv260/h5_phien_1/service.sha256.txt",
+      "sha256": "56589cbef892b942dc4ef7961692ac7c3f9b3193bcbf2e99fb5a2adf453584c4",
+      "bytes": 233,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\service.sha256"
+    },
+    {
+      "path": "kv260/h5_phien_1/session.txt",
+      "sha256": "bd701591948feae8547da3f44f963fea7c115f88badeb53154f03b8703d98ca2",
+      "bytes": 219,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\session.txt"
+    },
+    {
+      "path": "kv260/h5_phien_1/SHA256SUMS.txt",
+      "sha256": "c32e7cf2fc077aac1b52347fb66f67c9f044641410ecd28ca6458e87a083e007",
+      "bytes": 925,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1\\SHA256SUMS"
+    },
+    {
+      "path": "kv260/h5_phien_1_lan_2/control_close.txt",
+      "sha256": "07c201aaf7dc72d718b968b3c5717bbe64c451bc70f9a502462140290bd6251b",
+      "bytes": 82,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\control_close.txt"
+    },
+    {
+      "path": "kv260/h5_phien_1_lan_2/control_status.txt",
+      "sha256": "621291e3febfdb1ba7def611468d78d53f60ee3627742b4c1959b73e0aceeebf",
+      "bytes": 90,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\control_status.txt"
+    },
+    {
+      "path": "kv260/h5_phien_1_lan_2/phy.txt",
+      "sha256": "90a9944ad389bdf39f1d61fe05c4ab333a24710e9a77febb62f0855da0ef2d9c",
+      "bytes": 441,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\phy.txt"
+    },
+    {
+      "path": "kv260/h5_phien_1_lan_2/service.commit.txt",
+      "sha256": "305a938d264e8c31ae3652f80fe6792428e61ad4ef192cf6fa56879374ff9e47",
+      "bytes": 41,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\service.commit"
+    },
+    {
+      "path": "kv260/h5_phien_1_lan_2/service.sha256.txt",
+      "sha256": "56589cbef892b942dc4ef7961692ac7c3f9b3193bcbf2e99fb5a2adf453584c4",
+      "bytes": 233,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\service.sha256"
+    },
+    {
+      "path": "kv260/h5_phien_1_lan_2/session.txt",
+      "sha256": "c6beca4721385d3892253c0b67913834ee6a4d1e9b84c2bb5bb1233c7a921f0b",
+      "bytes": 225,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\session.txt"
+    },
+    {
+      "path": "kv260/h5_phien_1_lan_2/SHA256SUMS.txt",
+      "sha256": "38811c82f2882f1a3b1e368882a7142c36f1004915e229c8819150e93472337f",
+      "bytes": 925,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_1_lan_2\\SHA256SUMS"
+    },
+    {
+      "path": "kv260/h5_thu_phy/control_close.txt",
+      "sha256": "07c201aaf7dc72d718b968b3c5717bbe64c451bc70f9a502462140290bd6251b",
+      "bytes": 82,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_thu_phy\\control_close.txt"
+    },
+    {
+      "path": "kv260/h5_thu_phy/control_status.txt",
+      "sha256": "642aca0c6de2be5374a2ef35cbcd9844e097aac1e492f1c6be488ede1883ca4e",
+      "bytes": 84,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_thu_phy\\control_status.txt"
+    },
+    {
+      "path": "kv260/h5_thu_phy/phy.txt",
+      "sha256": "90a9944ad389bdf39f1d61fe05c4ab333a24710e9a77febb62f0855da0ef2d9c",
+      "bytes": 441,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_thu_phy\\phy.txt"
+    },
+    {
+      "path": "kv260/h5_thu_phy/SHA256SUMS.txt",
+      "sha256": "34a9f7aafa01e4b8fe021a50bc1d065731ff0d6128e52509db34fbf1ccccffc1",
+      "bytes": 679,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_thu_phy\\SHA256SUMS"
+    },
+    {
+      "path": "kv260/service.commit.txt",
+      "sha256": "305a938d264e8c31ae3652f80fe6792428e61ad4ef192cf6fa56879374ff9e47",
+      "bytes": 41,
+      "source": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\service.commit"
+    },
+    {
+      "path": "sessions/s0-1503/analysis/ops.csv",
+      "sha256": "76b16e1f6f5ec156138a1665f8ce56d39cccc6df0ab92ae120a24d2a0fc9d5b3",
+      "bytes": 455584,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\analysis\\ops.csv"
+    },
+    {
+      "path": "sessions/s0-1503/analysis/summary.json",
+      "sha256": "e38cff1b50391f6ffef4ab7bc2f899e402f6bf81ce87c84239046d41ba968fd5",
+      "bytes": 15598,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\analysis\\summary.json"
+    },
+    {
+      "path": "sessions/s0-1503/check_link.json",
+      "sha256": "3368d253791321d353dae50b7f43e58a060e077d3c6719eeecbbfde5793f8af3",
+      "bytes": 8432,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\check_link.json"
+    },
+    {
+      "path": "sessions/s0-1503/check_session.json",
+      "sha256": "2074de3c8133dfc731d2af0b41f98881eed449b9532fb3d4b034d8dbfd4e9981",
+      "bytes": 5706,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\check_session.json"
+    },
+    {
+      "path": "sessions/s0-1503/check_w12.json",
+      "sha256": "df219cf6d896cbc1b54bddc05916514bd76a2dcbcf92dec78ffc7617801a60eb",
+      "bytes": 1565,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\check_w12.json"
+    },
+    {
+      "path": "sessions/s0-1503/edge/kv260_echo_raw.jsonl",
+      "sha256": "777bc48c68d3f659db38364ea7bb15f7ebd9df4a161b8aac193ab913e64b73fa",
+      "bytes": 268064,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\edge\\kv260_echo_raw.jsonl"
+    },
+    {
+      "path": "sessions/s0-1503/edge/kv260_link_events.jsonl",
+      "sha256": "d77b21bec1edea238d1b5ff4024b82220f223f12bbe46c724cf4bc3124d87c9d",
+      "bytes": 6432,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\edge\\kv260_link_events.jsonl"
+    },
+    {
+      "path": "sessions/s0-1503/edge/summary.json",
+      "sha256": "b7853e7635219ae58809ca8dfadb7c9544217ec758ea361ad682b6f73066cd8e",
+      "bytes": 649,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\edge\\summary.json"
+    },
+    {
+      "path": "sessions/s0-1503/ops_valid_w12.csv",
+      "sha256": "ea05815d27e8d44487faa984799367319d58106c7a333467413b33d6bc7e57b7",
+      "bytes": 464349,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\ops_valid_w12.csv"
+    },
+    {
+      "path": "sessions/s0-1503/ppk2/capture.json",
+      "sha256": "4fc39a6c4fa1b5c7fbfd0fd95c899904757008e0aaa71a8544f0dab2d7a3e32c",
+      "bytes": 4134,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\ppk2\\capture.json"
+    },
+    {
+      "path": "sessions/s0-1503/session.json",
+      "sha256": "945c5e6375336aadce5f57515dafa6c924658eda49715fbf0457045fc860f6a7",
+      "bytes": 5324,
+      "source": "D:\\HUST\\ASI_week12\\s0-1503\\session.json"
+    },
+    {
+      "path": "sessions/s0-1555/analysis/ops.csv",
+      "sha256": "cef66e3753851cc20996c776dcc7711147ca64800a8a3f0be440486f7ea28cfa",
+      "bytes": 457524,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\analysis\\ops.csv"
+    },
+    {
+      "path": "sessions/s0-1555/analysis/summary.json",
+      "sha256": "9f6b20867c2c4758924b17437ffe84e2eae34384d3621f6d00c386ad8a136117",
+      "bytes": 15606,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\analysis\\summary.json"
+    },
+    {
+      "path": "sessions/s0-1555/check_link.json",
+      "sha256": "92f4a99f6f4b48aeeeb7b53d77013823feba6e822f60190e4769537a985a2b35",
+      "bytes": 8567,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\check_link.json"
+    },
+    {
+      "path": "sessions/s0-1555/check_session.json",
+      "sha256": "3864d7b89e9ff8d5d4ecaeef90d603f1b44ea80e3c469b9ef598ebfae8bae06b",
+      "bytes": 5680,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\check_session.json"
+    },
+    {
+      "path": "sessions/s0-1555/check_w12.json",
+      "sha256": "4558908df1cdc9b39a3ab5596dfb9725a047868791133011cc542fbecece2493",
+      "bytes": 1566,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\check_w12.json"
+    },
+    {
+      "path": "sessions/s0-1555/edge/kv260_echo_raw.jsonl",
+      "sha256": "2e4dd8fb8d2174cf1e13f9683cbc5e05a3b239e12646e0fe87b53c1e69672945",
+      "bytes": 268029,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\edge\\kv260_echo_raw.jsonl"
+    },
+    {
+      "path": "sessions/s0-1555/edge/kv260_link_events.jsonl",
+      "sha256": "27faae4efaffb73497bb4fd37a45942ba89546617675c85541f737b0ec32a1d9",
+      "bytes": 6545,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\edge\\kv260_link_events.jsonl"
+    },
+    {
+      "path": "sessions/s0-1555/edge/summary.json",
+      "sha256": "95916fd3c3f9724fdaa19d0a1516d51721e58fed8880cea301efde23b2380bbf",
+      "bytes": 734,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\edge\\summary.json"
+    },
+    {
+      "path": "sessions/s0-1555/ops_valid_w12.csv",
+      "sha256": "48aedcd47cc44adeceb024f4c80cfd6458feb92657c58d9b374b5d95cdaaab94",
+      "bytes": 518018,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\ops_valid_w12.csv"
+    },
+    {
+      "path": "sessions/s0-1555/ppk2/capture.json",
+      "sha256": "c9352f0504e63c8b4aac748ae789e083d2013f5adc3848a03b3d854c29b7c057",
+      "bytes": 4224,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\ppk2\\capture.json"
+    },
+    {
+      "path": "sessions/s0-1555/session.json",
+      "sha256": "46defd3bef4f31810b2c08485f46cbaa3c010e171482748a49e317bc86d2e11d",
+      "bytes": 5504,
+      "source": "D:\\HUST\\ASI_week12\\s0-1555\\session.json"
+    },
+    {
+      "path": "sessions/s1-1626/analysis/ops.csv",
+      "sha256": "4717d0094c57d61f156d20a6aec5ea4be88042e871d20a7efbc10899321ea331",
+      "bytes": 460676,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\analysis\\ops.csv"
+    },
+    {
+      "path": "sessions/s1-1626/analysis/summary.json",
+      "sha256": "fbb9b40a74745aac1e6229ab8a93a39d4cb79057c1b1a6979d4114f27dea9bdb",
+      "bytes": 15614,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\analysis\\summary.json"
+    },
+    {
+      "path": "sessions/s1-1626/check_link.json",
+      "sha256": "198c6fc3941e6ef813403dc0ea733d2c973d6c14ad5a11dc7eb3ac835d58c8ca",
+      "bytes": 8580,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\check_link.json"
+    },
+    {
+      "path": "sessions/s1-1626/check_session.json",
+      "sha256": "44759a55813b81436afdde3c2147a085666192af7f36dcf75f89f15b80db61c1",
+      "bytes": 5856,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\check_session.json"
+    },
+    {
+      "path": "sessions/s1-1626/check_w12.json",
+      "sha256": "9e9569de8cbca16e82751401d68917952659da2b72b3619df0fe876115e4123f",
+      "bytes": 1860,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\check_w12.json"
+    },
+    {
+      "path": "sessions/s1-1626/edge/kv260_echo_raw.jsonl",
+      "sha256": "cf4da5040c13fccadfb937990638dcad1ce871d6f67e35654de20933220b6029",
+      "bytes": 268018,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\edge\\kv260_echo_raw.jsonl"
+    },
+    {
+      "path": "sessions/s1-1626/edge/kv260_link_events.jsonl",
+      "sha256": "3916c9b526d7a379b13547b170e2c55b7df7400b18921da92a3d2db71629ca0a",
+      "bytes": 6308,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\edge\\kv260_link_events.jsonl"
+    },
+    {
+      "path": "sessions/s1-1626/edge/summary.json",
+      "sha256": "b1419e86ecb4ba81114eb1c28929f25d298c43e84af0902b009ce3953d55d878",
+      "bytes": 637,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\edge\\summary.json"
+    },
+    {
+      "path": "sessions/s1-1626/ops_valid_w12.csv",
+      "sha256": "5b8354b767d8762155f2c854404c08625d503f521297a1a94e287051e20362a7",
+      "bytes": 489755,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\ops_valid_w12.csv"
+    },
+    {
+      "path": "sessions/s1-1626/ppk2/capture.json",
+      "sha256": "5664a1e999c47f1eaedb6a3a2d9843d8895dc0a2a83b8fe31cb8dd6f249a936c",
+      "bytes": 4150,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\ppk2\\capture.json"
+    },
+    {
+      "path": "sessions/s1-1626/session.json",
+      "sha256": "3d50bdf61f93cfb6bdef4f43d740baa6dde87833efba4bc26531684410142ed6",
+      "bytes": 5324,
+      "source": "D:\\HUST\\ASI_week12\\s1-1626\\session.json"
+    },
+    {
+      "path": "sessions/s1-1659/analysis/ops.csv",
+      "sha256": "69eb2dfb515fcd65881ac217abf58f8a9b3c2572cfc1f8e8886ac2e6686baf31",
+      "bytes": 460319,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\analysis\\ops.csv"
+    },
+    {
+      "path": "sessions/s1-1659/analysis/summary.json",
+      "sha256": "c6c487c88e30bdef1ee0692b743a04671c5b0fa993d62bbcd254e79bb6365c9f",
+      "bytes": 15555,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\analysis\\summary.json"
+    },
+    {
+      "path": "sessions/s1-1659/check_link.json",
+      "sha256": "871b490938e8b0cf53f0201d8d187152f7f18b43ebba25d34f3ad0f10d558b49",
+      "bytes": 8729,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\check_link.json"
+    },
+    {
+      "path": "sessions/s1-1659/check_session.json",
+      "sha256": "75978764607e4ad90395b20a0129fd0f59015e39dad8e50b40e60eba54c86270",
+      "bytes": 5845,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\check_session.json"
+    },
+    {
+      "path": "sessions/s1-1659/check_w12.json",
+      "sha256": "a785046285a64efa5cc4d6a85b25df583d5552a17824fcc68ae74b57914b4f51",
+      "bytes": 1865,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\check_w12.json"
+    },
+    {
+      "path": "sessions/s1-1659/edge/kv260_echo_raw.jsonl",
+      "sha256": "bf37b812a16c8e4fc47161d74b4a722d56cb8b922d03cd26badc3dedfc6becac",
+      "bytes": 268852,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\edge\\kv260_echo_raw.jsonl"
+    },
+    {
+      "path": "sessions/s1-1659/edge/kv260_link_events.jsonl",
+      "sha256": "e4d2d7f85718c9647a55309f3e2069bebc07235945e9f63eefb7a5aa1d5a6a82",
+      "bytes": 6422,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\edge\\kv260_link_events.jsonl"
+    },
+    {
+      "path": "sessions/s1-1659/edge/summary.json",
+      "sha256": "084901e7ea9a3ff3f90cf20cd95f84bea717c1896c9628cdb59753e04b65ae40",
+      "bytes": 734,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\edge\\summary.json"
+    },
+    {
+      "path": "sessions/s1-1659/ops_valid_w12.csv",
+      "sha256": "c315ca743c3768924728494e7c28498b7bff9bd2b0747755815923ba84224ce6",
+      "bytes": 519102,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\ops_valid_w12.csv"
+    },
+    {
+      "path": "sessions/s1-1659/ppk2/capture.json",
+      "sha256": "027b5ae3f42a6e570561a8cbeff315e6a4f94c9e74535c30bb62670a636b05a7",
+      "bytes": 4236,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\ppk2\\capture.json"
+    },
+    {
+      "path": "sessions/s1-1659/session.json",
+      "sha256": "0658729f9ea0d4fb4c425526fa49ed72e803e050ad49dcfafe771da741229b5b",
+      "bytes": 5496,
+      "source": "D:\\HUST\\ASI_week12\\s1-1659\\session.json"
+    },
+    {
+      "path": "summary/summary-h5-20261203/air_rt.csv",
+      "sha256": "55ad7e57548b5b3c163c4dc26dd09d996e527d7279df2827c11122a71d51efc1",
+      "bytes": 2181,
+      "source": "D:\\HUST\\ASI_week12\\summary-h5-20261203\\air_rt.csv"
+    },
+    {
+      "path": "summary/summary-h5-20261203/echo_cells.csv",
+      "sha256": "82e6de28faac0a1c86b9d68cf40cb12f24c5cca953fc81505cbc84c88298e0e8",
+      "bytes": 179008,
+      "source": "D:\\HUST\\ASI_week12\\summary-h5-20261203\\echo_cells.csv"
+    },
+    {
+      "path": "summary/summary-h5-20261203/echo_offsets.csv",
+      "sha256": "b8a1bd66bb1aef04f95c86d17bf3be8747b913f0325febdb306d1121bca816f7",
+      "bytes": 2760,
+      "source": "D:\\HUST\\ASI_week12\\summary-h5-20261203\\echo_offsets.csv"
+    },
+    {
+      "path": "summary/summary-h5-20261203/etx_fits.csv",
+      "sha256": "6e7bfa496bd13f02e7b12197b3e0ab158eb1f7e4bb6fb36506d022a2e6d788ed",
+      "bytes": 4344,
+      "source": "D:\\HUST\\ASI_week12\\summary-h5-20261203\\etx_fits.csv"
+    },
+    {
+      "path": "summary/summary-h5-20261203/p_conn.csv",
+      "sha256": "705d2e21004349b063e28eb798caf13ae142557f0f910ed1bceca295036a960d",
+      "bytes": 1552,
+      "source": "D:\\HUST\\ASI_week12\\summary-h5-20261203\\p_conn.csv"
+    },
+    {
+      "path": "summary/summary-h5-20261203/summary.json",
+      "sha256": "16eb695cfda6e86cbee276d942608f4dd0e151fe226773a8126a1f04eb133d48",
+      "bytes": 1921380,
+      "source": "D:\\HUST\\ASI_week12\\summary-h5-20261203\\summary.json"
+    }
+  ]
+}
