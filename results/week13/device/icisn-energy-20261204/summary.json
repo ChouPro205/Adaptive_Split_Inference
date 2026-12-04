@@ -1,0 +1,151 @@
+{
+  "schema": "week13-icisn-energy/1",
+  "created_utc": "2026-12-04T07:46:53.829891+00:00",
+  "energy": "gross at the 5 V VBUS input; battery life is an illustration only",
+  "rules": "W13-D13: marker phases in Table 1, burst accounting reported; per-beat/break-even/battery from measured per-split values, never from the fitted transmit line",
+  "tool": {
+    "path": "device/scripts/week13_icisn_energy.py",
+    "sha256": "593ce4a238ed7a42a62bffba21c7e2bb78aa8b56033aca739b9871c2e9d07c7a"
+  },
+  "inputs": {
+    "git_ref": "HEAD",
+    "commit": "5e1d8d2379403b852912d2ae69ca6972dfe3fd0d",
+    "files": {
+      "table_w10": {
+        "path": "results/week10/device/analysis/table_iii_week10.csv",
+        "sha256": "b43f94bc7002a59fea9758d385602d8150c97697645f4e125d7862be9a128384",
+        "bytes": 3065
+      },
+      "analysis_w10": {
+        "path": "results/week10/device/analysis/week10_analysis.json",
+        "sha256": "b992114d0f024da6f2a4b61a0fb15a24a34c3b3645dc4cb3cbe702c681497728",
+        "bytes": 19664
+      },
+      "table_w9": {
+        "path": "results/week9/device/analysis/table_iii_e_dev.csv",
+        "sha256": "e6ef12d7f334927e3e82dc1196544fa8809cee5a0683686d0f3839820cb500ad",
+        "bytes": 2554
+      },
+      "analysis_w9": {
+        "path": "results/week9/device/analysis/week9_analysis.json",
+        "sha256": "36e56ebb8de95e5193128fefe70f948f2be715d1c83a8009acd9dd55950729d6",
+        "bytes": 182595
+      },
+      "tc5": {
+        "path": "results/week11/device/tc5_etx-20261127/summary.json",
+        "sha256": "4953e5694d416ae6215164d6fe15029b9dff9037aaaf116c89e6f671044ddbec",
+        "bytes": 15373
+      },
+      "h5_pconn": {
+        "path": "results/week12/device/summary/summary-h5-20261203/p_conn.csv",
+        "sha256": "705d2e21004349b063e28eb798caf13ae142557f0f910ed1bceca295036a960d",
+        "bytes": 1552
+      }
+    }
+  },
+  "constants": {
+    "V_supply_V": 5.0,
+    "battery_mAh": 100.0,
+    "battery_V": 3.7,
+    "battery_J": 1332.0,
+    "deltas_s": [
+      1.0,
+      0.8,
+      0.6
+    ],
+    "delta_main_s": 0.8
+  },
+  "P_conn": {
+    "main_mW": 1.5772355818249273,
+    "sensitivity_mW": {
+      "w10_B1-20261119-1537": 1.5743082538982085,
+      "w10_B2-20261119-1557": 1.5801629097516463,
+      "h5_base": 1.5750430726205151
+    },
+    "low_mW": 1.5743082538982085,
+    "high_mW": 1.5801629097516463
+  },
+  "P_idle_off": {
+    "I_idle_uA_sessions": {
+      "B4-1": 24.89905700741258,
+      "B4-2": 24.827061343937043,
+      "B4-3": 24.822862168363837
+    },
+    "I_idle_uA": 24.849660173237822,
+    "P_idle_off_mW": 0.12424830086618911
+  },
+  "headline": {
+    "delta_main_s": 0.8,
+    "P_conn_main_mW": 1.5772355818249273,
+    "P_idle_off_mW": 0.12424830086618911,
+    "per_beat_mJ": {
+      "s0": 1.4300062520495604,
+      "s0_keep_share_pct": 79.05673492190995,
+      "s0_keep_mJ": 1.1305162520495606,
+      "s2": 2.7095518137200925,
+      "s10_connection_kept": 7.202648619830081,
+      "s10_radio_off": 5.290863039415013
+    },
+    "battery_illustration": {
+      "battery_J": 1332.0,
+      "s0": {
+        "P_avg_mW": 1.7875078150619508,
+        "days": 8.624670917107213
+      },
+      "s10_connection_kept": {
+        "P_avg_mW": 9.003310774787602,
+        "days": 1.7123330575057665
+      },
+      "s10_radio_off": {
+        "P_avg_mW": 6.613578799268766,
+        "days": 2.3310626719033296
+      },
+      "s0_days_by_delta_s": {
+        "1.0": 8.83247123391795,
+        "0.8": 8.624670917107213,
+        "0.6": 8.299245597514702
+      }
+    },
+    "breakeven": {
+      "n_split_pays": 0,
+      "s1_s8_tx_term_marker_uJ": [
+        -1359.7705,
+        -379.5515
+      ],
+      "s1_s8_max_wait_saving_uJ": 63.307000000000016,
+      "s1_s8_max_wait_saving_split": 8,
+      "s1_s8_rhs_max_uJ": -316.24449999999996,
+      "s1_s8_lhs_min_uJ": 184.43994,
+      "s9": {
+        "lhs_dE_dev_uJ": 6550.16594,
+        "tx_term_marker_uJ": 2.951900000000002,
+        "wait_term_marker_uJ": 108.47800000000001,
+        "rhs_uJ": 111.4299
+      }
+    },
+    "tc5_transmit_models": {
+      "burst_line": {
+        "alpha_uJ": 113.20159121314586,
+        "beta_uJ_per_B": 0.235960962557863,
+        "r2": 0.9947621737457863,
+        "n_points": 10
+      },
+      "marker_line": {
+        "alpha_uJ": 4.39874226637205,
+        "beta_uJ_per_B": 0.23974903006534892,
+        "r2": 0.9960389394428393
+      },
+      "fit_range_B": [
+        96,
+        5824
+      ],
+      "s0_burst_line_uJ": 198.61945965909229,
+      "s0_burst_measured_uJ": 133.8686821578396,
+      "s0_line_minus_measured_uJ": 64.75077750125268
+    }
+  },
+  "outputs_sha256": {
+    "per_beat.csv": "7721eeaba445ec8a8275ccd7aa9cdf8e608506095049f6f8d9cc165ec7452155",
+    "breakeven.csv": "48beda92e81fdc12289ad7098740dea47b3c54865660eaf6d6b0c6c54b0b55bc"
+  }
+}
