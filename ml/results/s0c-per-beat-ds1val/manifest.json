@@ -1,0 +1,90 @@
+{
+ "basis": "SV1 message 2026-12-03 evening, part 4 (e) (ml/provenance/m1-sv1-evidence-20261203/tra_loi_Ky_Anh_tong_hop_va_so_H5_20261203.txt, sha256 75cbb421b2c860cbd216d57fef71ac3bd497b69c349841b76a4bd52437f455b4)",
+ "beats": 9523,
+ "checks": {
+  "body_B_equals_body_hex_length": 9523,
+  "decoded_xc_sha256_equal": 9523,
+  "join_key_unique": true,
+  "row_index_contiguous": true,
+  "rows_parsed": 9523,
+  "stats_equal_dry_run_summary": true,
+  "stats_equal_s0c_v1_check_20261125": true
+ },
+ "created": "2026-12-03",
+ "dataset": "DS1_val",
+ "full_stream": {
+  "beats": 9523,
+  "bytes": 1596063,
+  "columns": [
+   "row_index",
+   "record_id",
+   "patient_id",
+   "r_peak_sample",
+   "body_B",
+   "body_hex",
+   "scale_fp16_le_hex",
+   "xc_sha256"
+  ],
+  "committed": false,
+  "file": "s0c_stream.csv",
+  "kept_at": "ml/data/ds2q-v2-dryrun-20261203/ (ignored by Git, not committed)",
+  "scale": "FP16, 2 bytes little-endian (S0c v1 step 5)",
+  "sent_to": "SV2, with this SHA-256, to check the H6 decoder on every beat before the DS2 run of 2026-12-10",
+  "sha256": "0b7a30131dd2188c853379edca99e5f30073b299cc64d68d4d80acf8937680fc",
+  "xc_hash": "sha256 of x_c = decode()[1] of the S0c v1 reference, 360 float32 little-endian samples (1440 bytes)"
+ },
+ "per_beat": {
+  "body_B": "Rice body bytes of S0c v1; payload_B = body_B + 2 B FP16 scale; I1 frame header and BLE not included",
+  "bytes": 131770,
+  "columns": [
+   "record_id",
+   "r_peak_sample",
+   "body_B"
+  ],
+  "file": "s0c_per_beat_ds1val.csv",
+  "join_key": [
+   "record_id",
+   "r_peak_sample"
+  ],
+  "kind": "per_beat (contract I3 v1 section 4.3); G5 v2 section 17, Byte S0c theo nhip, DS1 val",
+  "order": "row_index of s0c_stream.csv, which has the same rows and order as each path of predictions.csv",
+  "sha256": "1c103431d2bbde0179fcbcb09a4899ad8ce014e08f5212377479cc28543b7a53"
+ },
+ "produced_by": {
+  "run": {
+   "path": "ml/provenance/ds2-quality-v2-dryrun-20261203/run.txt",
+   "sha256": "4649c81148320b509cdee820d10fc4247e2959a1505194807a25375948a1785c"
+  },
+  "script": {
+   "path": "ml/scripts/evaluate_ds2_quality_v2.py",
+   "sha256": "013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124"
+  },
+  "summary": {
+   "path": "ml/provenance/ds2-quality-v2-dryrun-20261203/summary.json",
+   "sha256": "869c12bfd8a492773de1b9ca070d4762448d11e36d199d57f7c17157d34ba789"
+  }
+ },
+ "records": {
+  "118": 2277,
+  "119": 1987,
+  "205": 2655,
+  "223": 2604
+ },
+ "s0c_reference": {
+  "path": "ml/provenance/s0c-v1/s0c_v1_ref.py",
+  "sha256": "323ffabaa255f80de9730279e7d0abee7571125bb61d1c36e871dc113bcaf0a0"
+ },
+ "schema": "sv3-s0c-per-beat/1",
+ "stats": {
+  "body_B": {
+   "max": 44,
+   "mean": 36.437152157933426,
+   "p95": 41.0
+  },
+  "payload_B": {
+   "max": 46,
+   "mean": 38.437152157933426,
+   "p95": 43.0
+  }
+ }
+}

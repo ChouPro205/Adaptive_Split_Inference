@@ -1,0 +1,54 @@
+{
+ "schema_version": 1,
+ "id": "layer-cost-model-criteria-v1",
+ "status": "Written and pushed before any candidate model is surveyed or any per-layer number is computed (guidance weeks 11-24, section 5.2 week 12 and 5.3b-c; SV1 2026-11-29 section 6)",
+ "prepared_by": "SV3",
+ "date": "2026-11-30",
+ "purpose": "Select the models of the per-layer cost table (break-even map, version 1 due 2026-12-06, version 2 due 2026-12-09) and of the shortlist of auxiliary models for the 2026-12-13 decision. The table is a projection with bands, not a measurement; it uses no MITDB data and needs no lock, but its script carries SHA-256.",
+ "sources": {
+  "C5": "The project model (ml/src/mitdb_baseline_model.py), reference point: its projection is compared with the 11 measured split points",
+  "MLPerf_Tiny": "The four reference models of MLPerf Tiny v1.x as published by the benchmark (Banbury et al., NeurIPS Datasets and Benchmarks 2021, and the official mlcommons/tiny repository): keyword spotting DS-CNN, visual wake words MobileNetV1 0.25, image classification ResNet-8, anomaly detection FC autoencoder",
+  "MobileNetV2": "Sandler et al., CVPR 2018, width multiplier 0.35, input 96 x 96 x 3 (a common MCU configuration, fixed here before any number is computed)",
+  "ECG_CNN_candidates_in_order": [
+   "Kiranyaz, Ince, Gabbouj, Real-time patient-specific ECG classification by 1-D convolutional neural networks, IEEE Trans. Biomed. Eng., 2016",
+   "Acharya et al., A deep convolutional neural network model to classify heartbeats, Computers in Biology and Medicine, 2017",
+   "Kachuee, Fazeli, Sarrafzadeh, ECG heartbeat classification: a deep transferable representation, IEEE ICHI, 2018",
+   "Yildirim et al., Arrhythmia detection using deep convolutional neural network with long duration ECG signals, Computers in Biology and Medicine, 2018",
+   "Hannun et al., Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network, Nature Medicine, 2019"
+  ],
+  "ECG_rule": "Read the full text (and official code if cited by the paper) of each candidate in the listed order; include a candidate if it meets every inclusion criterion and no exclusion criterion; stop after 4 ECG CNNs are included. Bibliographic details are checked against the published version when the candidate is read. No candidate is added or removed after any number of the table has been computed; a change makes a version 2 of this file with the reason."
+ },
+ "inclusion": {
+  "I1_specified": "The architecture is specified in the paper or its official code well enough to compute every layer's output shape, MAC count and weight count. At most one missing hyperparameter may be filled by a stated assumption; more than one excludes the model.",
+  "I2_feedforward": "Feed-forward network of convolution, depthwise convolution, pooling, normalization that can be folded into the preceding layer, activation, element-wise add, concatenation and fully connected layers, with a fixed input size.",
+  "I3_splittable": "Split points are the boundaries where exactly one tensor crosses from head to tail; inside residual or branching blocks only block outputs are split points.",
+  "I4_single_device_input": "Input from one wearable sensor stream (ECG: one lead), or the reference input of the MLPerf Tiny task or of MobileNetV2 as fixed above."
+ },
+ "exclusion": {
+  "E1": "Recurrent or attention layers in the model.",
+  "E2": "Architecture not recoverable under I1.",
+  "E3": "Layer types outside the DPU-supported set of Vitis AI on the KV260 in the tail of every candidate split (screening of guidance 5.3c); the model then stays in the table only as device-only reference and is marked so."
+ },
+ "not_exclusion_reasons": "Memory does not exclude a model: models whose head does not fit 256 KB RAM or 1 MB flash of the nRF52840 at a split are kept and marked per split. Accuracy is not used: no task metric is compared across models.",
+ "quantities_per_split_boundary": [
+  "Output tensor shape (C x L or H x W x C) and element count",
+  "Bytes sent: INT8 values plus one FP16 scale per channel, the same rule as C5",
+  "I1 v2 frame bytes = bytes sent + 74 B header, and BLE fragments = ceil(frame / (ATT_MTU - 11)) with ATT_MTU 247 (contracts/i1_ble_binding_v1.md)",
+  "Cumulative head MACs and head weight bytes (INT8 and FP32)",
+  "Peak head RAM under layer-by-layer execution: max over head layers of input plus output activation bytes, INT8 and FP32, plus the send buffer",
+  "Flags: head fits 256 KB RAM; head weights fit 1 MB flash"
+ ],
+ "energy_projection": {
+  "radio_state_v1": "PHY 2M, connection interval 15 ms, peripheral latency 0, edge queue empty (week 10 measurement conditions); Coded and P_conn per interval and latency enter version 2 after lab H5",
+  "E_dev": "Head MACs x 1.21 nJ per FP32 MAC with radio on (week 10); INT8 as a band 2 to 4 times cheaper, applied to S10 too",
+  "E_tx": "Connection-event model of TC5 (results/week11/device/tc5_etx-20261127/, SV1 week 11 report section 3), not 0.24 uJ/B for payloads that fit one event (TC3 decision of 2026-11-27); the number of events per payload is taken from the TC5 per-split data",
+  "E_wait_and_P_conn": "E_wait = 115 + 1.70 t_wait uJ and P_conn 1.58 mW (week 10). Part of the E_wait intercept is the last data event of E_tx (TC5 section 3.3); the script states how the double count is removed",
+  "t_edge_other_models": "Not measured; reported as a band taken from the measured C5 tail times (7.4-99.5 ms, week 10) unless a published DPU latency exists for the model",
+  "validation": "The same formulas applied to C5 are compared with the 11 measured cycle energies of week 10; the per-split error is reported in the table"
+ },
+ "questions_answered": [
+  "For each model: which split points have a region where they cost less energy per inference than both offloading the input (raw INT8 input; for C5 also S0c) and running the whole model on the device (S10 of the same model), and under which radio state",
+  "For C5: projected versus measured energy at the 11 split points, error per split"
+ ],
+ "auxiliary_model_shortlist": "Candidates for the 2026-12-13 decision are the included ECG CNNs that (a) have a light head with early narrowing, (b) pass E3, (c) fit device RAM at some split and (d) show a projected winning region at a feasible load or channel condition; each criterion is reported per candidate (guidance 5.3c)."
+}
