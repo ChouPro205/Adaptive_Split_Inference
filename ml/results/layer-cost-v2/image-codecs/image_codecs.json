@@ -1,0 +1,64 @@
+{
+ "type": "LAYER_COST_V2_IMAGE_CODECS",
+ "prepared_by": "SV3",
+ "date": "2026-12-01",
+ "criteria": {
+  "path": "ml/configs/layer_cost_model_criteria_v2.json",
+  "sha256": "b55c07f110f782c511a6c891d2de12931e361de20487a0dff4b451f13c72c0e5"
+ },
+ "index": {
+  "repository": "mlcommons/tiny",
+  "path": "benchmark/evaluation/datasets/vww01/y_labels.csv",
+  "commit": "6dff252349fcdcca762fd1aa0d1c47319d37d6f3",
+  "sha256": "3697ca57c48b23b21602ae9bdb32b1925407a1d41d79167cdfb365054cb9c33d"
+ },
+ "source_url": "http://images.cocodataset.org/val2017/<coco_id>.jpg",
+ "images": 100,
+ "per_label": 50,
+ "replaced_rows": [],
+ "pillow": "12.3.0",
+ "preprocessing": "Image.open, convert('RGB'), resize((96, 96)) with the default filter",
+ "encoders": {
+  "png": {
+   "format": "PNG",
+   "optimize": true
+  },
+  "jpeg75": {
+   "format": "JPEG",
+   "quality": 75,
+   "optimize": true
+  },
+  "jpeg90": {
+   "format": "JPEG",
+   "quality": 90,
+   "optimize": true
+  }
+ },
+ "raw_input_B": 27648,
+ "stats": {
+  "png": {
+   "mean_B": 18601.86,
+   "p95_B": 23439.2,
+   "min_B": 10363,
+   "max_B": 27482
+  },
+  "jpeg75": {
+   "mean_B": 2547.03,
+   "p95_B": 3443.3,
+   "min_B": 1054,
+   "max_B": 3615
+  },
+  "jpeg90": {
+   "mean_B": 3985.39,
+   "p95_B": 5283.849999999999,
+   "min_B": 1800,
+   "max_B": 5649
+  }
+ },
+ "headline_encoder": "jpeg75",
+ "notes": [
+  "Payload = encoded file length, no FP16 scale",
+  "Encoding energy and time on the device are set to 0 in the table",
+  "Model accuracy on decoded images is not measured; assumed unchanged"
+ ]
+}

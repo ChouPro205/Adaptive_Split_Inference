@@ -1,0 +1,15 @@
+basis: contract I3 v1-draft2 (contracts/i3_lut_v1.md, dev/device-sv1 9e27d91, section 9 item 1) and SV1 message 2026-12-03 part II question 3: SV3 sends the DS1 rows before 2026-12-10 (macro-F1 DS1 val of s0-raw, S0c, int8_s1..s9, s10; Pi DS1 parts a, b, d) with a script that carries SHA-256
+script: ml/scripts/make_i3_ds1_rows.py sha256 4942694b4f31f58e6f887b1f70cf21d477b42988d4b09041346e16f038bfddea; reads only committed files pinned by SHA-256 of their content in Git; no MITDB, no DS2, no model run
+tests: ml/scripts/test_make_i3_ds1_rows.py sha256 2c7119fa39256569cbb03c7d7ebaa5e6f171e93c34eb174bd8cf2c32432e5ced (8 tests) pass in normal and -O mode on Python 3.11.9 (ml/.venv) and 3.12.3. Run from the repository root: python -B ml/scripts/test_make_i3_ds1_rows.py
+validator: i3_lut_v1_sv1_9e27d91.py is a byte copy of contracts/i3_ref/i3_lut_v1.py at dev/device-sv1 9e27d91 (git show), sha256 1f16c4bb2cf5b8472ade2943f8bd55efcc18f7dfaa6d61ca1236916ef66f6519; kept here so the tests can run on dev/ml-sv3
+generate: python -I -B ml/scripts/make_i3_ds1_rows.py --output ml/results/i3-ds1-rows (ml/.venv, Python 3.11.9, Windows), exit 0, 32 rows
+validate: python -B ml/provenance/i3-ds1-rows-20261203/i3_lut_v1_sv1_9e27d91.py check ml/results/i3-ds1-rows/sv3_ds1_rows.json -> PASS, 32 rows, status DRAFT, canonical sha256 35ccbd46e1ee5b60492cc682b950d13486e037ff189c36e1fb37c4ca2167b525
+check: python -I -B ml/scripts/make_i3_ds1_rows.py --output ml/results/i3-ds1-rows --check: exit 0 in normal and -O mode on Python 3.11.9 and 3.12.3
+output ml/results/i3-ds1-rows/:
+  35ccbd46e1ee5b60492cc682b950d13486e037ff189c36e1fb37c4ca2167b525 *sv3_ds1_rows.json
+  a0e8d098334d4a78ba82320ef7e1e02a7682a684e975c540f1032f535782a64c *gaps.json
+  97285e9ea341d52ba304f3327f7f794647bb78d62feb39f3170d1ffa690a7e07 *SHA256SUMS.txt
+rows: 13 macro_F1 on DS1_val (s0-raw FP32 and INT8_ref, s0-s0c FP32, s1..s9-int8 INT8_ref, s10 FP32; row validation_all of the DS2 quality dry run v2, 4 patients, 9,523 beats, patient bootstrap CI); 3 payload_B of s0-s0c (Rice body + 2 B FP16 scale: mean 38.437, p95 43, max 46); 8 Pi (k = 1) and 8 Pi_k10 on DS1 (s0, s0c, s2, s4, s5, s8, s9, s10 logits; attack v3 r5 parts b and d)
+gaps: attack v3 r5 did not measure s1, s3, s6, s7, so there is no Pi or Pi_k10 row for s1-int8, s3-int8, s6-int8, s7-int8 (gaps.json)
+choices to confirm with SV1: path of the Pi rows is the path of the observed tensor (INT8_ref for s0 raw, s1..s9 and s10 logits; FP32 for S0c); payload_B includes the 2 B scale; Pi_k10 CI is over 200 draws but I3 has no n_unit for draws, so n = 4,400 blocks
+HEAD at run: 8e51d08 (dev/ml-sv3); new files not yet committed

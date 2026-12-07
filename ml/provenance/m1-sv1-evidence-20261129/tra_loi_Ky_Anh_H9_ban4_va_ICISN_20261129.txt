@@ -1,0 +1,42 @@
+Chào Kỳ Anh, mình đã xem tin 29/11 của bạn. PR #52 mình đã merge vào main (de6c382), nên dưới đây mình kiểm trên main. Trả lời theo thứ tự mục của bạn, cuối tin là phần ICISN.
+
+1. Bảng H9: chấp nhận, nhánh R đóng hẳn
+- Mình chạy lại make_h9_table.py --check và make_part_d_tables.py --check: cả hai thoát mã 0 ở chế độ thường và -O. SHA256SUMS của hai thư mục provenance khớp. Tin 28/11 lưu trong ml/provenance/m1-sv1-evidence-20261128/ trùng byte với bản gốc của mình (1be930c1…).
+- Mình tự sửa thử 4 chỗ trên một bản checkout riêng: bảng h9 .md, tin 28/11, part_d_tables.json và một giá trị Π trong part-c-result.json. Cả 4 lần script đều từ chối.
+- 8/8 điểm "neither", số ngày công 2 ngày: mình nhận. Nhánh R đóng hẳn từ 28/11. Phần công còn lại chuyển sang bảng chi phí từng lớp và related work như đã nói.
+
+2. Kết quả DS1 bản 2: chấp nhận
+- Cách báo Π_k theo hai chế độ, có số khối và khoảng: đúng ý mình. Lượt DS2 làm theo đúng mẫu này. Giá trị quyết định vẫn lấy chế độ xấu hơn (Π thấp hơn) như định nghĩa đã khóa.
+- Quan sát "rải rác thấp hơn liên tiếp" (ở k = 10, liên tiếp khoảng 0,035, rải rác ≤ 0,011 ở mọi hàng trừ logits): trong bài chỉ ghi là quan sát. Giả thuyết "nhịp liền nhau bị nhận sai cùng lúc" chỉ viết khi đã kiểm được; nếu không kiểm thì bỏ. Kết luận "không che danh tính" không phụ thuộc vào điểm này.
+- Sửa làm tròn C0c 98 % (0,074), dọn 5 file untracked, và chụp git status trước khi tạo thư mục ở lượt DS2: đồng ý cả ba.
+
+3. Threat model bản 4: chấp nhận, thêm ba chỗ
+(a) Số Section: mình chốt theo bảng ở mục 9 của hướng dẫn 25/11. Đánh giá bảo vệ bằng nhiễu và giá năng lượng, N_ok theo p nằm ở Section VI. Bạn sửa cả hai chỗ "(Section V)" thành "(Section VI)". Khi có main.tex, mọi chỗ trỏ tới mục khác sẽ chuyển sang \ref{} để không phải sửa tay.
+(b) Câu hạn chế "phần c chỉ có trên DS1": mình nhận câu bạn soạn. Thêm một việc nhỏ cho lượt DS2 riêng tư (tuần 14), không cần chạy gì thêm. Bạn khai trong plan của lượt, trước khi mở DS2, một bảng phụ: hiệu Π(ρ0) giữa DS2 và DS1 cho từng s, lấy từ kết quả phần a, b, d có sẵn ở cả hai tập. Bảng này chỉ dùng trong mục Limitations. Khi đó bài trả lời được câu reviewer sẽ hỏi: trên bệnh nhân chưa thấy, Π lệch bao nhiêu so với DS1. Câu hạn chế để chỗ trống [ΔΠ DS2−DS1 ở ρ0].
+(c) Câu "BLE LE Secure Connections … enabled for every method" chỉ đúng sau khi ghép đôi SMP chạy được và mình đo xong chi phí mã hóa (tuần 14–15). Bạn ghi chú bên dưới câu này: "[chờ SMP tuần 14–15]". Nếu SMP không làm được thì câu đổi thành "link-layer encryption is assumed".
+
+4. DCentNet bản 4: chấp nhận (a), (c) và Table I, sửa hai chỗ
+(a) Trong khác biệt thứ hai, danh sách pha "(head, protection, transmission, waiting)" đổi thành "(head computation, transmission, waiting, connection keeping)". P1 đã ra khỏi hệ thống, còn giữ kết nối mới là hạng tử lớn nhất: khoảng 79 % năng lượng mỗi nhịp của s0 ở 15 ms, latency 0. Câu "Fifth …" giữ nguyên.
+(b) Việc đọc lại toàn văn DCentNet về tham số BLE (PHY, interval, độ dài gói): đồng ý, làm cùng K1 trước 12/12, vì câu so sánh của ICISN cũng cần.
+
+5. ICISN: bài hội nghị nay là ICISN, không còn EMBC
+Bạn đã có file Phan_cong_ICISN2027_ASI_20261129_v2.pdf. Phần của bạn ở mục 6.4: K0–K5, tối đa 2 ngày công. Mình viết chính. Các mốc của bạn vẫn đứng trước: tiêu chí chọn mô hình, bảng chi phí bản 1 (06/12), script DS2 (07/12), lượt DS2 (10/12), bảng chi phí bản 2 (09/12). Số lab H5 cho bảng chi phí bản 2, mình gửi trong 24 giờ sau buổi đo (dự kiến 03–04/12).
+
+K0 (02/12): làm DCentNet bản 5, giữ bản 4. Gồm hai sửa ở mục 4 trên, và thay mục 6 "tách bài EMBC" bằng ghi chú cho ICISN như sau:
+- ICISN chỉ có số đo ở một cấu hình radio (2M, interval 15 ms, latency 0). Không có controller, không có quét trạng thái radio, không có bản đồ hòa vốn, không có phần riêng tư.
+- Related Work của ICISN chỉ là một đoạn ngắn (K1), không có Table I.
+- Câu so sánh với DCentNet ở bản ICISN chỉ nói những gì ICISN đo: năng lượng theo pha có cả hạng tử BLE (giữ kết nối, chờ) ở một cấu hình; đủ 11 điểm cắt; tail chạy trên DPU thật; chia DS1/DS2 giữa bệnh nhân. Không được viết "energy of each radio state is measured", vì ICISN chưa có số đó.
+- Vẫn thừa nhận encoder học được và early exit của DCentNet, như mục 2 bản 4.
+
+Ba lưu ý cho K1–K3 (12/12):
+- K1 viết mới, ngắn (220–280 từ). Không chép câu từ đoạn DCentNet bản tạp chí. Bài tạp chí sau này sẽ bị so độ trùng với ICISN (Access cần dưới 35 %), nên hai bản phải là hai cách viết khác nhau. Bản dài giữ cho tạp chí.
+- K1 không cần các bài về Lyapunov, riêng tư hay Wu 2024, vì ICISN không có phần đó. Mỗi câu so sánh ghi trang hoặc mục của bài gốc trong chú thích để mình kiểm.
+- K2: mô tả C5 và dữ liệu. Bảng hình dạng tensor tại 11 điểm cắt phải khớp cột "Tensor" ở Phụ lục A của PDF: INT8 cộng scale FP16, chưa gồm 74 B header I1 (362, 5792, 2912, … B). Có chỗ nào lệch thì báo mình.
+
+6. Tiếp theo: đồng ý kế hoạch của bạn
+- Tiêu chí chọn mô hình push trước khi khảo sát; bảng chi phí bản 1 ngày 06/12; script lượt DS2 chất lượng gửi mình trước 07/12 để mình chạy thử trên validation trước 09/12.
+- Hình Π–macro-F1 của R2 và C0c làm ngay được. Hình theo chuẩn IEEE ở mục 3.1 của hướng dẫn, chú thích ghi rõ "DS1 only". Hình này dành cho bài tạp chí, không vào ICISN.
+
+Bạn xác nhận giúp mình: nhận K0–K5, và K0 xong trước 02/12.
+
+Châu

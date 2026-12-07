@@ -1,0 +1,16 @@
+command: python -B evaluate_ds2_quality_v2.py dry-run --output ../data/ds2q-v2-dryrun-20261203 (run from ml/scripts; python = ml/.venv, Python 3.11.9, torch 2.14.0+cu130, CPU)
+script: ml/scripts/evaluate_ds2_quality_v2.py sha256 013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124
+tests: ml/scripts/test_evaluate_ds2_quality_v2.py sha256 c109ab9061fb0c3acea7cdc9d96965857a2adda343527395eca8cf2f9697233f (20 tests, normal and -O); version 1 tests (12) still pass
+version 1: ml/scripts/evaluate_ds2_quality.py sha256 9c06f1fb50e9b4ced35ff0984975ee264e99d5c1de9a312511ab46e018397e8d unchanged; diffs in evaluate_ds2_quality_v1_to_v2.diff and test_v1_to_v2.diff
+basis: SV1 message 2026-12-03 (ml/provenance/m1-sv1-evidence-20261203/, sha256 064deca9aca345da5fe586d0e97b19b47b7bed8e5e22821db0d8ea84e18aab22), part II question 1 and B1
+start: 2026-12-03T10:18:49+07:00
+HEAD at run: 126c242d9710932a4c8d06f90c5293b6bd75af6c; git status --short before the output directory was created:
+  ?? ml/provenance/ds2-quality-v2-dryrun-20261203/
+  ?? ml/provenance/m1-sv1-evidence-20261203/
+  ?? ml/scripts/evaluate_ds2_quality_v2.py
+  ?? ml/scripts/test_evaluate_ds2_quality_v2.py
+result: exit=0 seconds=102, status VALIDATION_REPRODUCED_FP32_3_CHECKPOINTS_S0C_AND_S0C_BYTES, DS2_opened false
+same as the 2026-11-30 dry run (version 1): paths, gate and s0c_checks of summary.json are equal; every version 1 column of predictions.csv is equal row by row
+S0c body bytes on DS1 validation (9,523 beats): mean 36.437152157933426, p95 41.0, max 44, equal to ml/provenance/s0c-v1/s0c_v1_check_ds1val.json; join key (record_id, r_peak_sample) unique
+kept under ignored ml/data, not committed: predictions.csv sha256 d662cca53d12901803c2ca095dcb0c450c566df5f0ee3f626caa62c8854fa787 (20424788 bytes); s0c_stream.csv sha256 0b7a30131dd2188c853379edca99e5f30073b299cc64d68d4d80acf8937680fc (1596063 bytes)
+note: a first run of an earlier draft of version 2 (without the join-key check) passed the same checks in 100 s; its output was deleted and the run repeated with the final script
