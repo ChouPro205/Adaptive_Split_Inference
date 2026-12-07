@@ -1,0 +1,115 @@
+diff --git a/ml/scripts/test_evaluate_ds2_quality.py b/ml/scripts/test_evaluate_ds2_quality_v2.py
+index 6687a1b..e5b6d10 100644
+--- a/ml/scripts/test_evaluate_ds2_quality.py
++++ b/ml/scripts/test_evaluate_ds2_quality_v2.py
+@@ -1,8 +1,10 @@
+-"""DS2 quality script on synthetic data only: exact metrics, patient bootstrap, the 19/20 gate, the INT8 and S0c paths,
+-authorization and one-time checks. Never reads MITDB or DS2."""
++"""DS2 quality script version 2 on synthetic data only: exact metrics, patient bootstrap, the 19/20 gate, the INT8 and S0c
++paths, the S0c stream for the edge, S0c payload statistics, authorization and one-time checks. Never reads MITDB or DS2."""
+ import csv
++import hashlib
+ import io
+ import json
++import struct
+ import sys
+ import tempfile
+ import unittest
+@@ -12,7 +14,7 @@ from pathlib import Path
+ import numpy as np
+ import torch
+ 
+-import evaluate_ds2_quality as q
++import evaluate_ds2_quality_v2 as q
+ from quantization import dequantize_per_channel, from_ncl, quantize_per_channel, to_ncl
+ from week3_common import sha
+ from week3_sv2_common import wrappers
+@@ -100,6 +102,88 @@ class PathTests(unittest.TestCase):
+         model, x, y, rows = synthetic(10)
+         table = q.prediction_rows('int8_s2', 1, 'deployment', q.logits_int8(model, x, 2), y, rows)
+         self.assertEqual(len(table[0]), len(q.FIELDS))
++        self.assertEqual(q.FIELDS[-1], 's0c_body_B')
++        self.assertEqual({r[-1] for r in table}, {''})
++
++    def test_s0c_rows_carry_the_body_bytes(self):
++        model, x, y, rows = synthetic(10)
++        sizes = np.arange(30, 40)
++        table = q.prediction_rows('s0c', 1, 'deployment', q.logits_s0c(model, x), y, rows, sizes)
++        self.assertEqual([r[-1] for r in table], list(range(30, 40)))
++        with self.assertRaises(ValueError):
++            q.prediction_rows('s0c', 1, 'deployment', q.logits_s0c(model, x), y, rows, sizes[:5])
++
++
++class StreamTests(unittest.TestCase):
++    """S0c stream for the edge (SV1 03/12, B1): reference coder bytes, FP16 scale little-endian, x_c hash."""
++
++    @classmethod
++    def setUpClass(cls):
++        cls.ref = q.v3.s0c_reference()
++        _, cls.x, _, cls.rows = synthetic(25, seed=3)
++        cls.xc = q.s0c_beats(cls.x)
++        cls.table, cls.sizes = q.s0c_stream(cls.x, cls.rows, cls.ref, cls.xc)
++
++    def test_stream_decodes_to_the_hashed_x_c_of_the_s0c_path(self):
++        self.assertEqual(len(self.table), 25)
++        for i, line in enumerate(self.table):
++            row = dict(zip(q.STREAM_FIELDS, line))
++            self.assertEqual((row['row_index'], row['record_id'], row['r_peak_sample']),
++                             (i, self.rows[i]['record_id'], self.rows[i]['r_peak_sample']))
++            body = bytes.fromhex(row['body_hex'])
++            scale = np.frombuffer(bytes.fromhex(row['scale_fp16_le_hex']), dtype='<f2')[0]
++            self.assertEqual(len(bytes.fromhex(row['scale_fp16_le_hex'])), 2)
++            self.assertEqual(row['body_B'], len(body))
++            self.assertEqual(self.sizes[i], len(body))
++            _, decoded = self.ref.decode(body, np.float16(scale))
++            self.assertEqual(row['xc_sha256'], hashlib.sha256(decoded.astype('<f4').tobytes()).hexdigest())
++            self.assertEqual(row['xc_sha256'], hashlib.sha256(self.xc[i].astype('<f4').tobytes()).hexdigest())
++
++    def test_stream_equals_the_reference_encoder(self):
++        for i in (0, 7, 24):
++            body, scale, _ = self.ref.encode(self.x[i])
++            row = dict(zip(q.STREAM_FIELDS, self.table[i]))
++            self.assertEqual(row['body_hex'], body.hex())
++            self.assertEqual(row['scale_fp16_le_hex'], struct.pack('<e', float(scale)).hex())
++
++    def test_stream_refuses_a_one_bit_difference_in_x_c(self):
++        xc = self.xc.copy()
++        xc[4, 100] = np.nextafter(xc[4, 100], np.float32(np.inf), dtype=np.float32)
++        with self.assertRaises(ValueError):
++            q.s0c_stream(self.x, self.rows, self.ref, xc)
++
++    def test_x_c_hash_is_float32_little_endian(self):
++        v = np.linspace(-1, 1, 360, dtype=np.float32)
++        self.assertEqual(q.xc_sha256(v), hashlib.sha256(b''.join(np.float32(t).astype('<f4').tobytes() for t in v)).hexdigest())
++        with self.assertRaises(ValueError):
++            q.xc_sha256(v.astype(np.float64))
++        with self.assertRaises(ValueError):
++            q.xc_sha256(v[:359])
++
++    def test_join_key_must_be_unique(self):
++        self.assertTrue(q.require_unique_join_key(self.rows))
++        with self.assertRaises(ValueError):
++            q.require_unique_join_key([*self.rows, dict(self.rows[3])])
++
++    def test_stream_csv_round_trip(self):
++        text = q.csv_text(q.STREAM_FIELDS, self.table)
++        back = list(csv.DictReader(io.StringIO(text)))
++        self.assertEqual(len(back), 25)
++        self.assertEqual([int(r['body_B']) for r in back], self.sizes.tolist())
++        self.assertNotIn('\r', text)
++
++
++class PayloadTests(unittest.TestCase):
++    def test_payload_statistics_per_row(self):
++        rows = [{'record_id': '202' if i < 4 else '100'} for i in range(24)]
++        sizes = np.array([60, 60, 60, 60] + list(range(30, 50)))
++        p = q.payload_stats(sizes, rows, '202', ['main', 'all'])
++        self.assertEqual(p['main']['beats'], 20)
++        self.assertEqual(p['main']['body_B'], {'mean': 39.5, 'p95': float(np.percentile(np.arange(30, 50), 95)), 'max': 49})
++        self.assertEqual(p['main']['body_plus_fp16_scale_B'], {'mean': 41.5, 'p95': p['main']['body_B']['p95'] + 2, 'max': 51})
++        self.assertEqual(p['all']['beats'], 24)
++        self.assertEqual(p['all']['body_B']['max'], 60)
++        self.assertAlmostEqual(p['all']['body_B']['mean'], float(sizes.mean()))
+ 
+ 
+ class GuardTests(unittest.TestCase):
