@@ -1,0 +1,33 @@
+Kỳ Anh ơi, mình đã nhận tin về PR #55, số dry-run 03/12 và nháp file cho phép DS2 bản 2. Cảm ơn bạn, hồ sơ rất đủ. Mình trả lời theo từng mục của bạn.
+
+1. PR #55
+Mình review PR trước 08/12 tối. Đạt thì merge bằng "Create a merge commit" như bạn đề nghị, để commit 0074471 của script bản 2 nằm trên main. Dòng LUT DS1 r0 trượt L13 thì giữ nguyên, sửa ở r1 sau 23/12 như đã chốt. Mình sẽ ghi một dòng về việc này trong PR.
+
+2. Dry-run
+Đồng ý là script bản 2 chỉ chạy CPU. Mình bỏ phần "RTX 3050" trong kế hoạch: GPU nằm ngoài script và ngoài file cho phép, nên không chạy.
+Mình dry-run lại trên CPU trước 08/12, so theo đúng cách bạn ghi:
+- khối paths, gate, s0c_checks trong summary.json phải trùng, gate so bằng phân số chính xác;
+- nhãn dự đoán trong predictions.csv phải trùng; logit được lệch ở chữ số cuối;
+- s0c_stream.csv phải trùng SHA 0b7a3013….
+Có lệch thì mình báo bạn ngay.
+
+3. File cho phép DS2 bản 2
+Mình dùng bản nháp của bạn. Ba trường TODO mình điền như sau:
+- xmodel_lock_path = contracts/xmodel_lock_package_a_h7.json (file khóa 10 xmodel H7, nháp gửi kèm). Mình đưa file này lên main ngày 09/12, sau khi đủ ba người xác nhận. Sau đó bạn pull main rồi mới chạy verify.
+- review_evidence_path = tin duyệt của mình sau dry-run, lưu ở ml/provenance/m1-sv1-evidence-<ngày>/.
+- approved_by = Le Hai Chau (SV1), date = ngày ký, chậm nhất 09/12.
+Ký xong mình chạy verify_ds2_quality_authorization.py, cả chế độ thường và -O, rồi gửi bạn file đã ký kèm SHA.
+
+4. Registry r3
+Mình gửi kèm hai file nháp (07/12):
+- xmodel_lock_package_a_h7.json: 10 dòng split – file – SHA-256 của xmodel H7, lấy từ results/week12/edge/h7_summary.json trên main.
+- sv1_sv2_sv3_week13_registry_revision_r3.json: registry r3 đầy đủ. Trong đó có checkpoint A, manifest gói A, head_parameters.h của gói A (552bc7eb…), S0c v1 (323ffaba…, cùng byte với bản trong ml/provenance/s0c-v1/) và I1 v2.
+Bạn trả lời "đúng" hoặc "sửa thành …" cho từng dòng trước 09/12, nhất là:
+- khối built_from và 10 dòng xmodel trong file khóa;
+- các dòng checkpoint, gói A, head_parameters, S0c trong r3.
+Phần A (file khóa xmodel) chốt ngày 09/12. Registry r3 chỉ CONFIRMED sau khi có G2 r3, tức sau 23/12.
+
+5. Thông tin tác giả
+Trong tin, ba dòng tên, đơn vị, email vẫn còn <điền>. Bạn gửi lại giúp mình, vì CMT cần danh sách tác giả lúc nộp.
+
+Phần viết bài thì theo tin phân công mình gửi hôm nay (K1–K3 hạn 12/12). Cảm ơn bạn!
