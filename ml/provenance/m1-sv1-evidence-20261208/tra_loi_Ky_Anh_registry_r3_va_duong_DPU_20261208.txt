@@ -1,0 +1,79 @@
+Kỳ Anh ơi, mình đã đọc hai tin 07/12 của bạn (tin tổng hợp và tin đính chính shape). Mình đã kiểm lại từng điểm bạn nêu và thấy đều đúng. Dưới đây là phần mình đã sửa và quyết định cho từng mục.
+
+A. TIN 07/12
+
+- Cảm ơn bạn đã gửi thông tin tác giả. Bạn gửi thêm đơn vị (trường, khoa/viện) đúng như sẽ in trong bài nhé.
+- Phân công viết: mình ghi nhận K1–K3 hạn 12/12, K4 và phần kiểm 2510.18668 + 2402.10748 hạn 15/12, K5 trước 21:00 ngày 18/12.
+- Đính chính shape: đúng. test_aux22_X.npy là [49687, 360] float32, val_X.npy là [9523, 360]. Mình đã đọc header file để kiểm. Trường dpu_path không ghi shape nên không phải sửa gì.
+
+B. FILE KHÓA XMODEL VÀ REGISTRY R3: ĐÃ SỬA THEO GÓP Ý CỦA BẠN
+
+Mình gửi kèm bản nháp mới của cả hai file. Bản trong repo vẫn chưa commit.
+
+B1. xmodel_lock_package_a_h7.json: SHA mới db4bc553… (bản bạn kiểm là 0a3964c6…)
+- Chỉ sửa source_evidence.checks: "model audit 10/10 PASS_HOST_ONLY (audit run on the host), HAS_DPU_AND_CPU; …". Mình đã kiểm: h7_summary ghi PASS_HOST_ONLY cho cả 10 model.
+- 10 dòng model, built_from, deploy_path và not_covered không đổi.
+- Bản này khác bản bạn kiểm ở hai chỗ: câu checks vừa sửa, và dòng xác nhận CORRECT ngày 07/12 của Trung.
+- Nếu bạn thấy đúng, bạn chỉ cần trả lời "đúng, db4bc553…". Mình sẽ ghi ml_SV3 = CORRECT với ngày bạn trả lời.
+
+B2. sv1_sv2_sv3_week13_registry_revision_r3.json: SHA mới 7ec668ba… (bản bạn kiểm là 5044c06b…)
+1. Bỏ "model.checkpoint". Thay bằng field "checkpoint_sha256", from 9b8be076… → to fcf3f846… (checkpoint A, C5-seed20261101). Evidence vẫn là file khóa 6848b08d….
+2. Thêm hai dòng model_name và model_version, from "mitdb_week2_cnn_v1" → to "mitdb_m1_v4_c5_A". Mình chốt dùng tên bạn đề xuất cho cả hai trường, giống registry gốc dùng một tên cho cả hai.
+3. model_profile_id: ghi vào unchanged_on_purpose là giữ 1296651265 cho lượt 10/12 (T7 đã chạy với giá trị này). Đổi hay không thì quyết ở phần B (G2 r3).
+4. device.head_parameters.from: ghi thêm 2.659.792 B và nguồn SHA là ml/results/week4-r3/manifest.json (file .h bị .gitignore). Mình đã kiểm manifest đó: SHA là 3f811758….
+5. unchanged_on_purpose: chép nguyên văn r2 cho runtime.provisioning ("NOT_ACCEPTED (only the bench key 65537, …)"), thêm runtime.i1_status = "REVIEW_CANDIDATE".
+Bạn kiểm giúp mình 5 dòng trên. Registry r3 chỉ CONFIRMED sau G2 r3 (phần B), nên ngày 09/12 chỉ cần bạn xác nhận file khóa xmodel.
+
+C. ĐƯỜNG DPU TRONG LƯỢT 10/12: MÌNH CHỐT
+
+C1. Giao mảng DS2 cho Trung: đồng ý.
+- Bạn giao đúng hai file test_aux22_X.npy (00681688…) và test_aux22_metadata.csv (6bf4963a…), không tạo file mới.
+- Gửi riêng cho Trung, không lên GitHub hay Release, kèm SHA trong processed-manifest (7de30a1c…) để Trung tự kiểm.
+- Bạn gửi ngay sau khi mình ký. Việc giao này được ghi trong file cho phép, ở trường dpu_path, mục inputs_from_SV3 (xem C8).
+- Trung được chuẩn bị đầu vào KV260 trước 10/12 (tính z_s, chép lên board). Từ lúc nhận file, mọi thứ trong đường DPU coi như đã khóa: không đổi script, xmodel hay cách tiền xử lý.
+
+C2. dpu_sN đi qua I1 như T7: đồng ý. Head FP32 của checkpoint A → INT8 + scale FP16 (quantization_scheme của registry v2) → giải lượng tử → tail_sN.xmodel. Như vậy số DPU là số của hệ thật, và chỉ khác int8_sN ở phần lượng tử DPU của tail.
+
+C3. Trung tính z_s1…z_s9 trên PC/WSL bằng checkpoint A: đồng ý. Script của bạn (013b86eb…) giữ nguyên, không dry-run lại. Script của Trung phải có commit + SHA trước khi ký và được dùng y nguyên cho dry-run ở C5.
+
+C4. Tầng 2 của T4: bỏ bước thử lại. Mình đã chốt 07/12 (W13-D14) và báo Trung cùng ngày. Lượt 10/12 báo số DPU và kết quả hai tầng như đã có. Muốn thử biện pháp thì làm trên DS1 val sau 23/12, với file khóa mới và file cho phép mới. Riêng lỗi kỹ thuật (crash, I/O) xảy ra trước khi file kết quả ghi xong thì được chạy lại một lần, có ghi nguyên nhân. File kết quả đã ghi xong là bản cuối.
+
+C5. Dry-run DPU trên DS1 val: đồng ý. Mình đặt hạn và điều kiện như sau.
+- Trung chạy đủ 11 đường (dpu_s0…dpu_s9, dpu_s0c) trên 9.523 nhịp, dùng đúng script sẽ chạy DS2. Trung gửi file, SHA và log cho bạn và mình trước 12:00 ngày 09/12.
+- Bạn chấm và so với int8_sN và s0c của dry-run 03/12, báo mình trước 15:00 ngày 09/12. Gọi score với excluded='118' như bạn nói là được.
+- Điều kiện để mình ký khối dpu_path:
+  + mỗi file đủ 9.523 dòng, đúng thứ tự fp32_A của dry-run 03/12, 0 dòng thiếu hoặc lỗi;
+  + dpu_s0c có cột xc_match.
+- Tầng 1, tầng 2 và tỉ lệ khớp nhãn với int8_sN trên val chỉ để báo, không chặn. Nếu một s trượt tầng 1 trên val, Trung tìm lỗi pipeline (scale, thứ tự, giải lượng tử). Được sửa runner trước khi ký, kèm SHA mới. Không đổi xmodel.
+- Nếu đến 15:00 ngày 09/12 vẫn chưa đủ, mình ký file cho phép không có khối dpu_path. Lượt CPU 10/12 của bạn vẫn chạy như kế hoạch. Đường DPU chuyển sang một file cho phép riêng sau đó (xmodel đã khóa trước khi mở DS2 nên không phát sinh lựa chọn sau DS2). Câu K4 trong bài khi đó chỉ báo FP32, ghi DPU đang chạy.
+
+C6. Nhịp S0c lệch SHA: đồng ý. Trung giữ đủ dòng và thêm cột xc_match. Nếu có nhịp lệch, bạn tính thêm theo §14.1: số chính bỏ nhịp lệch, dòng phụ tính nhịp lệch là sai, báo số nhịp lệch. Nhịp lệch là lỗi bộ giải, không thay bằng x_c tham chiếu.
+
+C7. Ai tính T4: giữ như bản 1.2. Trung tính hai tầng, bạn đối chiếu.
+- Tầng 1: N_test = 47.552 (DS2 bỏ 202, mình đã kiểm test_main_y). DPU đúng ít hơn FP32 tối đa 237 nhịp.
+- Độ khớp nhãn và sai số logit theo row_index là số mô tả, không chặn. Script ghép do Trung viết, có thể viết sau 10/12, nhưng phải commit kèm SHA trước khi báo số; bạn đối chiếu.
+
+C8. Trường dpu_path: đồng ý thêm. Khi ký mình điền bản dưới đây. Hai chỗ <…> phải được thay bằng commit/SHA Trung gửi trước khi ký; còn để trống thì mình không ký khối này (xem C5).
+
+"dpu_path": {
+ "run_by": "SV2 on the KV260, same round",
+ "inputs_from_SV3": "sent privately by SV3 to SV2 right after signing, not published: ml/data/processed/mitdb-ds1ds2-m1-v3-r2/test_aux22_X.npy (sha256 0068168834593bc58dd8fd18385e9557c2ebdafee673e9c9814a4460281483fb) and test_aux22_metadata.csv (sha256 6bf4963acb6a37df83d6a7da92fa1b6560456bc74c72a3e21c3e845b597801ca), pinned by ml/manifests/mitdb-ds1ds2-m1-v3-r2/processed-manifest.json (sha256 7de30a1ca230286545c3637430c83141f8f0913b9abc3476858df0d87423cc0f); for dpu_s0c, s0c_stream.csv of this round. From receipt the DPU path is frozen: no change of script, xmodel or preprocessing",
+ "definition": "dpu_sN: FP32 head of checkpoint A computed by SV2 on PC/WSL, I1 INT8 + FP16 scale (registry v2 quantization_scheme), dequantized, tail_sN.xmodel of the xmodel lock; dpu_s0c: H6 decoder on s0c_stream.csv, then tail_s0.xmodel; a beat whose x_c SHA-256 differs is kept, flagged xc_match = 0 and handled as G5 v2 section 14.1",
+ "runner": "head/I1 script <commit, sha256>; KV260 batch script <commit, sha256>; H6 decoder <commit, sha256>",
+ "dry_run": "DS1 validation, 9,523 beats, same scripts, 11 files with sha256 and logs sent to SV1 and SV3 by 2026-12-09 12:00; rows, order and completeness checked by SV3",
+ "output": "one CSV per path (dpu_s0 ... dpu_s9, dpu_s0c), 49,687 rows in test_aux22 order: row_index, record_id, patient_id, r_peak_sample, true_class, predicted_class, logit_N ... logit_Q (+ xc_match on dpu_s0c); scored with the score mode of the script above",
+ "t4": "SV2 computes tiers 1 and 2 (N_test = 47,552), SV3 cross-checks; label agreement and logit error are descriptive, matched by row_index with a script committed before the numbers are reported; no retry after DS2 is read; one rerun only for a technical failure before the result file is complete"
+}
+
+D. LỊCH 09/12
+
+- 08/12, 21:00: Trung gửi định nghĩa đầu vào, script và lệnh (mình đã hẹn Trung tối 07/12).
+- 09/12, 12:00: Trung gửi kết quả dry-run DPU. 15:00: bạn báo kết quả chấm.
+- 09/12, trước 18:00:
+  + file khóa xmodel CONFIRMED lên main;
+  + mình ký file cho phép (xmodel_lock_path, review_evidence, approved_by, date, kèm dpu_path nếu đủ điều kiện);
+  + chạy verify ở chế độ thường và -O, rồi gửi bạn và Trung file đã ký kèm SHA.
+- Sau đó bạn merge main vào dev/ml-sv3, chạy verify, rồi giao hai file DS2 cho Trung.
+- 10/12: lượt CPU của bạn, lượt DPU của Trung; mình kiểm receipt.
+
+Cảm ơn bạn!
