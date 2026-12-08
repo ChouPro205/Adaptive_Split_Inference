@@ -1,0 +1,40 @@
+{
+  "schema": "asi-xmodel-lock/1",
+  "id": "xmodel-lock-package-a-h7",
+  "status": "DRAFT_NOT_VALID: draft 2026-12-07 by SV1; becomes CONFIRMED only when SV1, SV2 and SV3 each answer 'correct' for every row (deadline 2026-12-09). After that this file is never edited; a new lock gets a new file",
+  "purpose": "Pins the 10 KV260 tail models (Vitis AI xmodel, split s0-s9) built in H7 from checkpoint A and package A, for the DS2 quality round of 2026-12-10 (DPU path) and for every later edge measurement. The DS2 authorization (M1_DS2_QUALITY_AUTHORIZATION, xmodel_lock_path) names this file",
+  "built_from": {
+    "checkpoint_A_sha256": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c",
+    "package_A_manifest_sha256": "f005b3ea4e2440186bce4218c537b12f3b54fe734631c56a90c2378748aedf2f",
+    "calibration": "DS1 train, 1000 activations per split",
+    "toolchain": "Vitis AI 2.5 (docs/sv2_edge_week12_report.md, section H7)"
+  },
+  "source_evidence": {
+    "path": "results/week12/edge/h7_summary.json",
+    "sha256": "f338887b5110f5c17eb8e083d83f897ecff189ff94f0f04f001736a94a6b7334",
+    "commit": "99f9f05 (on main since merge a56c4db)",
+    "checks": "model audit 10/10 PASS_HOST_ONLY (audit run on the host), HAS_DPU_AND_CPU; T6 PASS (5000 iterations); T7 PASS (50 offline I1 P0 vectors, bit-exact versus the package A single-input runner, worker exit 0)"
+  },
+  "deploy_path_on_kv260": "release/models/tail_s<k>.xmodel (edge/server/week12/package_a_board.py)",
+  "models": [
+    {"split": "s0", "file": "tail_s0.xmodel", "sha256": "1fa17c4c0fef46a82c4383508238a0ed4259b7e4f7b83ad76fe05d2ef81c0acc"},
+    {"split": "s1", "file": "tail_s1.xmodel", "sha256": "ffc5294db63ef064b58ffaacb16e7a5d6557ee6add81d5e379410e6c58b25436"},
+    {"split": "s2", "file": "tail_s2.xmodel", "sha256": "36f5e775d55dfd7647160f88ca14e584af87ec12feefdba5956e839dbf1a6966"},
+    {"split": "s3", "file": "tail_s3.xmodel", "sha256": "4d9fd945807cc4eed0a739d202e2c5497a490394509f25c91209f0acdb6e62bf"},
+    {"split": "s4", "file": "tail_s4.xmodel", "sha256": "fcb581e40a40c5d2bd9dab9b9aa6517cdd4762f6b9ff984089296b88e67836c9"},
+    {"split": "s5", "file": "tail_s5.xmodel", "sha256": "cd1e6ac4010b0c208d09f1c0a7166a22424b174b4fc9525e1c4825e5a575a0b0"},
+    {"split": "s6", "file": "tail_s6.xmodel", "sha256": "9906b3d0769e26e8e882cf63cd8408128ac1bcc1f173f6b0f29e90e4bd3ee78d"},
+    {"split": "s7", "file": "tail_s7.xmodel", "sha256": "69c149a26389fba654f7247ccb7583cebe1f1e5616e4bd1a54bf49b564df664c"},
+    {"split": "s8", "file": "tail_s8.xmodel", "sha256": "ea30d59d7f5dd4e69e09740a6e6ff5407fe91a73a988f73ee38b7147b7e216f9"},
+    {"split": "s9", "file": "tail_s9.xmodel", "sha256": "fc34d3c8efd37faa509054a028932b14fed5ecbd5f641f3be8bb20fa9befda09"}
+  ],
+  "not_covered": [
+    "s10 (whole model on the device, no tail)",
+    "The xmodel files themselves are kept by SV2 on the KV260 and SV2's machine, not in the repository; SV2 attaches the 10 files to a GitHub Release with SHA256SUMS (not blocking the 10/12 round)"
+  ],
+  "confirmations": {
+    "device_SV1": {"who": "Le Hai Chau (SV1, project lead)", "status": "PENDING", "date": null},
+    "edge_SV2": {"who": "Trung (SV2)", "status": "CORRECT", "date": "2026-12-07", "note": "Row-by-row answer of 2026-12-07: 10/10 rows correct against the locked H7 set and the KV260 deployment copy; built_from correct (4/4); PASS_HOST_ONLY = host audit, T6/T7 PASS on the KV260; release/models/ kept unchanged through 2026-12-10 and hashes rechecked on the KV260 before the round"},
+    "ml_SV3": {"who": "Ky Anh (SV3)", "status": "PENDING", "date": null}
+  }
+}

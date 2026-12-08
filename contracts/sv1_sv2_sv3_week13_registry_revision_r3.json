@@ -1,0 +1,70 @@
+{
+  "schema": "asi-project-registry-revision/1",
+  "revision": "mitdb-week5-i2-registry-v1-r3",
+  "supersedes_revision": "mitdb-week5-i2-registry-v1-r2",
+  "status": "DRAFT_NOT_VALID: draft 2026-12-07 by SV1. Part A (xmodel lock) is confirmed by the three members by 2026-12-09 through contracts/xmodel_lock_package_a_h7.json. The whole revision becomes CONFIRMED only after G2 r3 on the dongle with KV260 (part B, after 2026-12-23)",
+  "base_revision": {
+    "path": "contracts/sv1_sv2_week8_registry_revision_r2.json",
+    "sha256": "5ad6e38ab062dcdb7dab804328c4f728772cd38c8b40c5693e526783eeba8fa4",
+    "note": "r2 is not edited; every field not listed here keeps its r2 value"
+  },
+  "changes": [
+    {
+      "field": "checkpoint_sha256",
+      "from": "9b8be076356e8d42d1d8cb1a8b42fa33a3997f16a5b797e2541ee79392141f90",
+      "to": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c (checkpoint A, C5-seed20261101)",
+      "evidence": "ml/provenance/m1-v4-checkpoint-lock-20261105/m1_baseline_v4_checkpoint_lock.json (sha256 6848b08dc1f4f55d7d66a4e36b719d55c92eabf37b0c6edbbfdd6b921047d0bc)"
+    },
+    {
+      "field": "model_name",
+      "from": "mitdb_week2_cnn_v1",
+      "to": "mitdb_m1_v4_c5_A"
+    },
+    {
+      "field": "model_version",
+      "from": "mitdb_week2_cnn_v1",
+      "to": "mitdb_m1_v4_c5_A"
+    },
+    {
+      "field": "model.package",
+      "to": "package A m1-v4-package-a-20261105-v1, manifest.json sha256 f005b3ea4e2440186bce4218c537b12f3b54fe734631c56a90c2378748aedf2f",
+      "evidence": "ml/provenance/m1-v4-package-a-20261105/receipt.json; GitHub Release of package A"
+    },
+    {
+      "field": "device.head_parameters",
+      "to": "firmware/head_parameters.h of package A, sha256 552bc7eb3960ce84e17d30ce20f9c82f40468130457828892ae5c0fbeb78833e (2658881 B)",
+      "from": "ml/results/week4-r3/firmware/head_parameters.h, sha256 3f811758ca6fc6a8fdefa74ff50ccb48031c006e9a12b617604dad033657487b (2659792 B, week 9-10 images); the file is git-ignored, its hash is recorded in ml/results/week4-r3/manifest.json",
+      "evidence": "pending: week-13 build dev-usb/dev (D1), golden 20 beats on host and dongle; lab A (D0(a) + D4) for the energy comparison"
+    },
+    {
+      "field": "edge.tail_models",
+      "to": "the 10 xmodel of H7 pinned in contracts/xmodel_lock_package_a_h7.json",
+      "evidence": "results/week12/edge/h7_summary.json (sha256 f338887b5110f5c17eb8e083d83f897ecff189ff94f0f04f001736a94a6b7334)",
+      "part": "A, confirmed by SV1 + SV2 + SV3 by 2026-12-09"
+    },
+    {
+      "field": "codec.s0c",
+      "to": "S0c v1, contracts/s0c_v1_ref/s0c_v1_ref.py sha256 323ffabaa255f80de9730279e7d0abee7571125bb61d1c36e871dc113bcaf0a0 (same bytes as ml/provenance/s0c-v1/s0c_v1_ref.py)"
+    },
+    {
+      "field": "interface.i1",
+      "to": "I1 v2 unchanged, contracts/i1_device_edge_packet_v2.md sha256 9cdaf85e67f17a35854bf2fdd0e9926b62c19cbe27ace579cec1e0830d551d43"
+    }
+  ],
+  "unchanged_on_purpose": {
+    "model_profile_id": "1296651265, kept for the DS2 round of 2026-12-10 (T7 ran with it); whether it changes to tell checkpoint A from the week-2 model is decided in part B (G2 r3)",
+    "runtime.provisioning": "NOT_ACCEPTED (only the bench key 65537, provisioned over USB CDC; no provisioning process for real deployments)",
+    "runtime.p1_transmission_authorized": false,
+    "runtime.i1_status": "REVIEW_CANDIDATE",
+    "scope.production_authorized": false
+  },
+  "part_B_after_2026_12_23": [
+    "G2 r3: dongle image with package A weights + KV260 with the locked xmodel, end-to-end labels against the offline reference",
+    "VERIFY ALL on the week-8 samples and 100 DS2 samples (D3)"
+  ],
+  "confirmations": {
+    "device_SV1": {"who": "Le Hai Chau (SV1, project lead)", "status": "PENDING", "date": null},
+    "edge_SV2": {"who": "Trung (SV2)", "status": "PENDING", "date": null},
+    "ml_SV3": {"who": "Ky Anh (SV3)", "status": "PENDING", "date": null}
+  }
+}
