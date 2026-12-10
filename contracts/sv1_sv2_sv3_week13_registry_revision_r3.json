@@ -12,7 +12,8 @@
     {
       "field": "checkpoint_sha256",
       "from": "9b8be076356e8d42d1d8cb1a8b42fa33a3997f16a5b797e2541ee79392141f90",
-      "to": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c (checkpoint A, C5-seed20261101)",
+      "to": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c",
+      "note": "checkpoint A, C5-seed20261101",
       "evidence": "ml/provenance/m1-v4-checkpoint-lock-20261105/m1_baseline_v4_checkpoint_lock.json (sha256 6848b08dc1f4f55d7d66a4e36b719d55c92eabf37b0c6edbbfdd6b921047d0bc)"
     },
     {
@@ -52,7 +53,7 @@
     }
   ],
   "unchanged_on_purpose": {
-    "model_profile_id": "1296651265, kept for the DS2 round of 2026-12-10 (T7 ran with it); whether it changes to tell checkpoint A from the week-2 model is decided in part B (G2 r3)",
+    "model_profile_id and sender_scope.model_profile_id": "1296651265 (both copies), kept for the DS2 round of 2026-12-10 (T7 ran with it); whether it changes to tell checkpoint A from the week-2 model is decided in part B (G2 r3)",
     "runtime.provisioning": "NOT_ACCEPTED (only the bench key 65537, provisioned over USB CDC; no provisioning process for real deployments)",
     "runtime.p1_transmission_authorized": false,
     "runtime.i1_status": "REVIEW_CANDIDATE",

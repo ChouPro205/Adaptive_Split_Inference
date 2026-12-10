@@ -1,7 +1,7 @@
 {
   "schema": "asi-xmodel-lock/1",
   "id": "xmodel-lock-package-a-h7",
-  "status": "DRAFT_NOT_VALID: draft 2026-12-07 by SV1; becomes CONFIRMED only when SV1, SV2 and SV3 each answer 'correct' for every row (deadline 2026-12-09). After that this file is never edited; a new lock gets a new file",
+  "status": "CONFIRMED 2026-12-10: SV1, SV2 and SV3 each answered 'correct' for every row of draft sha256 db4bc55363b37debfe3201b2fcb4a921b9bed41c79dcaf8f42f9ea0901f78e2d; this version differs from that draft only in status and confirmations. This file is never edited; a new lock gets a new file",
   "purpose": "Pins the 10 KV260 tail models (Vitis AI xmodel, split s0-s9) built in H7 from checkpoint A and package A, for the DS2 quality round of 2026-12-10 (DPU path) and for every later edge measurement. The DS2 authorization (M1_DS2_QUALITY_AUTHORIZATION, xmodel_lock_path) names this file",
   "built_from": {
     "checkpoint_A_sha256": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c",
@@ -33,8 +33,8 @@
     "The xmodel files themselves are kept by SV2 on the KV260 and SV2's machine, not in the repository; SV2 attaches the 10 files to a GitHub Release with SHA256SUMS (not blocking the 10/12 round)"
   ],
   "confirmations": {
-    "device_SV1": {"who": "Le Hai Chau (SV1, project lead)", "status": "PENDING", "date": null},
+    "device_SV1": {"who": "Le Hai Chau (SV1, project lead)", "status": "CORRECT", "date": "2026-12-10", "note": "10/10 rows, built_from and checks compared with results/week12/edge/h7_summary.json on main (f338887b...) when drafting on 2026-12-07 and again for draft db4bc553... on 2026-12-08"},
     "edge_SV2": {"who": "Trung (SV2)", "status": "CORRECT", "date": "2026-12-07", "note": "Row-by-row answer of 2026-12-07: 10/10 rows correct against the locked H7 set and the KV260 deployment copy; built_from correct (4/4); PASS_HOST_ONLY = host audit, T6/T7 PASS on the KV260; release/models/ kept unchanged through 2026-12-10 and hashes rechecked on the KV260 before the round"},
-    "ml_SV3": {"who": "Ky Anh (SV3)", "status": "PENDING", "date": null}
+    "ml_SV3": {"who": "Ky Anh (SV3)", "status": "CORRECT", "date": "2026-12-09", "note": "Answer of 2026-12-09 'correct, db4bc553...' on draft db4bc553...: 10/10 rows match model_audit of results/week12/edge/h7_summary.json (f338887b...), all PASS_HOST_ONLY and HAS_DPU_AND_CPU; built_from 4/4; checks sentence matches h7_summary; commit 99f9f05 is in main through a56c4db; deploy_path matches package_a_board.py"}
   }
 }
