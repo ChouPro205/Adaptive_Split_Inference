@@ -1,0 +1,46 @@
+{
+ "type": "M1_DS2_QUALITY_AUTHORIZATION",
+ "status": "SIGNED by SV1 on 2026-12-10 (one day after the planned 2026-12-09; reasons in the review evidence). SV3 does not sign this file",
+ "basis": "SV1 message 2026-12-04, ICISN first, part 1 and 2 (ml/provenance/m1-sv1-evidence-20261204/yeu_cau_Ky_Anh_ICISN_truoc_20261204.txt, sha256 6773f9a3d9c350be415098cbe734d96550f6db18b1319e1511431e038d5335a5): SV1 signs this file no later than 2026-12-09; SV3 runs the CPU path on 2026-12-10 and sends the receipt with SHA-256 right after; SV1 checks the receipt (SHA-256, gate 19/20) and does not rerun",
+ "dataset": "DS2 test_aux22 (22 records), read once; test_main = test_aux22 without record 202",
+ "scope": "One CPU pass of ml/scripts/evaluate_ds2_quality_v2.py ds2: FP32 for the three locked C5 checkpoints, INT8/FP16 at s0-s9 and S0c for checkpoint A; metrics, patient bootstrap CI95 and the 19/20 gate as written in the script; predictions.csv with s0c_body_B, summary.json with s0c_payload, and s0c_stream.csv (S0c v1 stream and x_c SHA-256 per beat). The DPU path is run by SV2 in the same round and scored with `score` against this output",
+ "round": "DS2 quality round H12, 2026-12-10 (guidance weeks 11-24, 2.2 and 5.2)",
+ "one_time": "Output ml/data/ds2-m1-quality; the script refuses if it or ml/data/ds2-m1-v4-fp32 already exists. Version 1 (evaluate_ds2_quality.py) and the v4 FP32-only ds2 mode are not run on DS2",
+ "script_path": "ml/scripts/evaluate_ds2_quality_v2.py",
+ "script_sha256": "013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124",
+ "script_commit": "0074471",
+ "dry_run_evidence": {
+  "path": "ml/provenance/ds2-quality-v2-dryrun-20261203/summary.json",
+  "sha256": "869c12bfd8a492773de1b9ca070d4762448d11e36d199d57f7c17157d34ba789",
+  "status": "VALIDATION_REPRODUCED_FP32_3_CHECKPOINTS_S0C_AND_S0C_BYTES"
+ },
+ "checkpoint_lock_path": "ml/provenance/m1-v4-checkpoint-lock-20261105/m1_baseline_v4_checkpoint_lock.json",
+ "checkpoint_lock_sha256": "6848b08dc1f4f55d7d66a4e36b719d55c92eabf37b0c6edbbfdd6b921047d0bc",
+ "s0c_reference_path": "ml/provenance/s0c-v1/s0c_v1_ref.py",
+ "s0c_reference_sha256": "323ffabaa255f80de9730279e7d0abee7571125bb61d1c36e871dc113bcaf0a0",
+ "xmodel_lock_path": "contracts/xmodel_lock_package_a_h7.json",
+ "xmodel_lock_sha256": "fe30d85c46e6b39e8618a35a24e899cbd4dc7f112acf7260cf0f985048c12f16",
+ "review_evidence_path": "ml/provenance/m1-sv1-evidence-20261210/duyet_luot_DS2_sau_dry_run_20261210.txt",
+ "review_evidence_sha256": "23e406e512201c572c58dcb9e7e89192f43353547dad583ee0999277610b96c5",
+ "gate_note": "The script checks that review_evidence_sha256 is a SHA-256 but does not open the file; verify_ds2_quality_authorization.py pins every named path and checks its SHA-256",
+ "device": "cpu",
+ "fault_rule": "A technical failure (crash, I/O error) before summary.json is written may be rerun once after the cause is recorded and SV1 is told; any run that writes summary.json is final. No parameter, path or row is chosen after DS2 is read",
+ "not_covered": [
+  "The DS2 privacy round (week 14, separate authorization)",
+  "Any change to evaluate_ds2_quality_v2.py after the script_sha256 above",
+  "Version 1 of the script",
+  "Choosing the 100 G2 samples (SV1, after the round), by the rule fixed before the round in device/scripts/generate_week13_samples.py (sha256 bd7981a1308b1a39301662dcf2a93b246478d981cb2ab645dadcc30432930e7f, commit 203c813 on dev/device-sv1)"
+ ],
+ "approved_by": "Le Hai Chau (SV1)",
+ "date": "2026-12-10",
+ "dpu_path": {
+  "run_by": "SV2 on the KV260, same round",
+  "inputs_from_SV3": "ml/data/processed/mitdb-ds1ds2-m1-v3-r2/test_aux22_X.npy (sha256 0068168834593bc58dd8fd18385e9557c2ebdafee673e9c9814a4460281483fb) and test_aux22_metadata.csv (sha256 6bf4963acb6a37df83d6a7da92fa1b6560456bc74c72a3e21c3e845b597801ca), pinned by ml/manifests/mitdb-ds1ds2-m1-v3-r2/processed-manifest.json (sha256 7de30a1ca230286545c3637430c83141f8f0913b9abc3476858df0d87423cc0f): sent privately by SV3 to SV2 on 2026-12-07 at 16:29 (+07:00), before signing, by mistake of SV3; SV2 states in writing on 2026-12-10 that, on any machine or tool, the files were only checked against the manifest by SHA-256 (last check 2026-12-10 08:02:31 UTC): not copied to another machine or to the KV260, no z_s computed, no xmodel or other inference run on DS2, true_class not opened or counted (review evidence, part 5). For dpu_s0c: s0c_stream.csv of this round, sent privately by SV3 to SV2 right after the CPU run, with its sha256 from summary.json files_sha256. For T4: summary.json and predictions.csv of the CPU round, sent privately by SV3 to SV2 only after SV2 has sent the SHA256SUMS of the 11 DPU files to SV1 and SV3. Nothing is published",
+  "frozen": "the DS2 run uses the scripts and binaries of the DS1 validation dry run of 2026-12-09 byte for byte (runner below); only the input files and --lock (the CONFIRMED xmodel lock on main) change. run_ds2_dpu.py is called twice, each into a new output directory: --part raw (s0-s9) after signing, then --part s0c with --s0c-sha256 equal to the SHA-256 of s0c_stream.csv sent by SV3. Before running, SV2 checks the lock SHA-256 and the SHA-256 of the 10 xmodels on the board, and records sha256sum of asi-cache-worker and the three .so files in the output directory",
+  "definition": "dpu_sN: FP32 head of checkpoint A computed by SV2 on PC/WSL, I1 INT8 + FP16 scale (registry v2 quantization_scheme), dequantized, tail_sN.xmodel of the xmodel lock run by asi-cache-worker on the KV260 (Vitis AI 2.5, DPUCZDX8G_ISA1_B4096, 300 MHz; as checked by SV2 on all 10 H7 graphs: the remaining Conv1d, ReLU and MaxPool1d layers of the tail (s0-s7) run on the Arm cores as custom CPU operators, in FP32 on quantized values; the DPU runs the two Linear layers (s0-s8) or the last Linear layer (s9), compiled as conv2d-fix; tensor preparation and fix2float of the output run on the Arm cores); dpu_s0c: contracts/s0c_v1_ref/s0c_v1_ref.py (sha256 323ffabaa255f80de9730279e7d0abee7571125bb61d1c36e871dc113bcaf0a0) on s0c_stream.csv, then tail_s0.xmodel; a beat whose x_c SHA-256 differs is kept, flagged xc_match = 0 and handled as G5 v2 section 14.1",
+  "runner": "head/I1 preparation edge/server/week12/prepare_ds2_dpu.py (sha256 7a19c355d3924cab9943581360ec3ef592efca917234c04ff53dec4481dbfc80); edge/server/week12/run_ds2_dpu.py (sha256 cb62055ce00a3cdeef52ef02ef668ac1af04521f24ea738b1925d4269bd89f57); asi-cache-worker (sha256 2ce046aeff04ced12606d6d8edae2e1d1651ff02d3414d9224b53f007be0a545) built from commit 8c76fb1 (on main); CPU custom operators edge/runtime/cpu_ops (conv1d, relu, maxpool1d; source on main since 91aa696, build edge/runtime/build_cpu_ops.sh) as libvart_op_imp_conv1d.so (sha256 ba0eeaa3559c5d42c672536ebe3cc65f77558ead8eb43c77f99bb0e80829a2ee), libvart_op_imp_relu.so (sha256 6c3a30cd53404a9e691bed554056243e22d06ec42c07b222a1955b243f740f50) and libvart_op_imp_maxpool1d.so (sha256 7c81f9eb3d754bc52b2e995b77c895cdd73120c68ffa6515cc0eb9084a2f5b19), as in experiments/configs/sv2_edge_week9/expected_backend.json on main; sources in commit 38a949d of dev/edge-sv2 (SHA-256 of the files taken from git equal the dry-run receipt; edge/server/week12/run_validation.sh, sha256 87fd369088c7155691987659a49545fdc4827b18fe7214930a74eb4a7e1308ab, is the DS1 validation wrapper)",
+  "dry_run": "DS1 validation, 9,523 beats, 11 files (ds1val_dpu_kv260.zip sha256 f461362e3300b9ec9d8640beb86c85ef8aa230f5aa6412eeae9fe8055a8fd45c), run 2026-12-09 07:56-09:30 UTC, received 16:50 +07:00, after the 12:00 deadline; checked by SV3 with ml/scripts/check_dpu_predictions.py (sha256 263eebc5f02c60c96e18153326775ebffaac954897b246fe23fcef5547e83f62, commit b25b722; report check_dpu_val.json 796efc583367c95df56beef5e04448d6ef669c3470d12c939192a2cfe73ebffb, commit fe7e9bf) and re-checked independently by SV1 on 2026-12-10: all blocking conditions met. The dry-run receipt names xmodel lock draft 0a3964c6 (confirmed by SV2 on 2026-12-07); its 10 xmodel SHA-256 equal those of the CONFIRMED lock",
+  "output": "one CSV per path (dpu_s0 ... dpu_s9, dpu_s0c), 49,687 rows in test_aux22 order: row_index, record_id, patient_id, r_peak_sample, true_class, predicted_class, logit_N ... logit_Q (+ xc_match on dpu_s0c); scored with the score mode of ml/scripts/evaluate_ds2_quality_v2.py (sha256 013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124)",
+  "t4": "SV2 computes tiers 1 and 2 (N_test = 47,552), SV3 cross-checks with check_dpu_predictions.py --mode ds2; label agreement and logit error (DPU logits are multiples of 1/8, clipped at 127/8) are descriptive, matched by row_index with a script committed before the numbers are reported; no retry after DS2 is read; one rerun only for a technical failure before the result file is complete"
+ }
+}
