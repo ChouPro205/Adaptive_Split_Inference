@@ -76,7 +76,7 @@ controller trên dongle; mọi kết quả mô phỏng theo protocol này.
 | m | payload của nhịp gửi ở s0: `raw`, `rice` (S0 Rice không mất), `s0c` (S0c v1) | — |
 | c ∈ C | trạng thái radio: (PHY, k, L, độ dài gói) hoặc `off` | — |
 | a = (s, m, c) | hành động | — |
-| B(a) | số byte **cả khung** I1 v2 của nhịp: 68 + 8C + C·L (tensor C kênh, dài L); s0 `raw` 436, s9 356; `rice`, `s0c`: 76 + thân Rice của từng nhịp | B |
+| B(a) | số byte **cả khung** I1 v2 của nhịp: 68 + 8C + C·L (tensor C kênh, dài L); s0 `raw` 436, s9 356; `rice`, `s0c`: 76 + thân Rice của từng nhịp, `rice` không quá 436; gom n nhịp: 68 + 8n + tổng payload (I1 v2 r1) | B |
 | C(a, c) | năng lượng gửi và chờ của một nhịp, phần trên mức giữ kết nối, khi hàng đợi trống (§5.2) | µJ |
 | M(B, c) | như C, đo bằng ECHO-ACK của H5 với khung B byte ở trạng thái c | µJ |
 | q(t), q̂ | số job **đang chờ** ở edge (không gồm job đang chạy) / giá trị thiết bị nhận gần nhất | job |
@@ -135,7 +135,8 @@ không sửa plan. Thêm:
   (t_link, E_link). Ở `off` chỉ chọn được s10. H4 cho t_link ≈ 6 s > D, nên ngoài K5 thì `off` chỉ có ích khi
   có một chuỗi dài nhịp tại chỗ liên tiếp.
 - **Gom nhịp** (chỉ K5): đệm n nhịp rồi gửi một lượt ở s0 với payload m; n do controller chọn sao cho mọi nhịp
-  trong lượt xong trước hạn D_r của chính nó.
+  trong lượt xong trước hạn D_r của chính nó. n ≤ 16 (trần payload 5.760 B của I1 v2 r1). Cả lượt là một request, một job ở
+  edge và một câu trả lời; thời gian phục vụ của lượt = t_switch + n·t_edge.
 
 Ở trạng thái có L > 0, latency **giữ nguyên trong lúc chờ kết quả** (biến thể ECHO-ACK thường của H5, không dùng biến thể
 tắt latency trong WAIT), nên công suất nền lúc chờ vẫn là P_conn(c).
@@ -224,7 +225,7 @@ E_nền = P_conn(c) × (thời gian còn kết nối nằm ngoài cửa sổ ctr
      Payload có độ dài đổi theo nhịp (`rice`, `s0c`) thì cộng thêm M(B_n, c) − M(B̄, c), với B̄ là độ dài trung bình lúc đo.
   2. **Ước lượng** cho ô còn lại: C(a, c) = M(B(a), c) + ε_a + ε_c.
      ε_a = C(a, `base`) − M(B(a), `base`) là phần riêng của hành động (−51 … +31 µJ ở s0–s9); `rice`, `s0c` chưa đo trực tiếp
-     và lượt gom nhịp của K5 (B = tổng số byte các khung) dùng ε của s0 `raw`. ε_c = C(s0 `raw`, c) − M(436, c) − ε của s0
+     và lượt gom nhịp của K5 (B = độ dài của khung gom, §2) dùng ε của s0 `raw`. ε_c = C(s0 `raw`, c) − M(436, c) − ε của s0
      `raw`, chỉ có ở trạng thái lab C đã đo s0 `raw`; trạng thái khác ε_c = 0.
 - **M(B, c)** = năng lượng ECHO-ACK của H5 trên mức giữ kết nối (cột `E_op_marg` của `echo_cells.csv`), theo **độ dài cả
   khung**. Giữa hai cỡ đã đo kề nhau thì nội suy tuyến tính; ngoài dải 64–4096 B thì kéo dài đoạn cuối (s1, s3, s5 và lượt
@@ -243,7 +244,8 @@ E_nền = P_conn(c) × (thời gian còn kết nối nằm ngoài cửa sổ ctr
 - **Mã hóa lớp liên kết** (G5-final): C(a, c) cộng ΔC_sec(a), P_conn(c) cộng ΔP_sec, là hiệu bật trừ tắt đo ở lab C với s0
   `raw` và s2, ở `base` và k100; hành động khác nội suy theo số gói lớp liên kết. Đến hết 05/01/2027 mà ghép đôi chưa chạy
   được thì G5-final dùng số không mã hóa, ghi rõ ở bài và ở Limitations.
-- Năng lượng nhận notify trạng thái hàng đợi: cộng khi có số đo (T17).
+- Năng lượng nhận gói trạng thái mỗi 500 ms (ΔP_st(c)): cộng vào P_conn(c) của mọi phương pháp. Lab C đo ở `base` và k100; trạng
+  thái khác lấy năng lượng mỗi gói của ô đo gần hơn về P_conn. Chưa có số đo (G5-early) thì bằng 0.
 - **Kênh xấu** (K2, trace thật; draft4 chưa định nghĩa phần năng lượng): gọi g ∈ (0; 1] là goodput của trace chia cho goodput
   danh định ở cùng trạng thái. Khung B byte tính như B/g byte ở cả t_tx và M(·, c). g áp như nhau cho mọi trạng thái vì
   không có trace riêng theo PHY, nên mô phỏng **không** tính lợi thế tầm xa của Coded hay 1M; ghi ở Limitations. g = 0 là
@@ -285,8 +287,10 @@ Giữ khung v1.1 §5 (sự kiện rời rạc, đồng hồ ms float64), với c
 - Hàng đợi edge FIFO một server, **không giới hạn** job nền (R14). Job nền đến theo trace tải (§9); thời gian
   phục vụ lấy mẫu lại từ log t_svc của SV2. Request của thiết bị luôn được nhận. Trace thật của SV2 ghi giới hạn
   hàng đợi và số job bị drop (nếu có); mô phỏng không drop.
-- q và t_svc được gửi kèm gói kết quả; khi không có suy luận quá 500 ms, edge gửi notify định kỳ 500 ms. q̂ là giá
-  trị gần nhất thiết bị **thực sự nhận được**, kèm tuổi (thời điểm nhận); mô phỏng tính cả độ trễ của notify. Ở
+- q, cờ có job đang chạy và t_svc (trung bình 32 job nền xong gần nhất) được gửi kèm gói kết quả, chụp ngay trước khi đóng
+  gói. Khi không có suy luận, edge gửi gói trạng thái mỗi 500 ms; KV260 là central nên gói này là lệnh ghi xuống thiết bị, không
+  phải notify (I1 v2 r1 §4–5). q̂ là giá
+  trị gần nhất thiết bị **thực sự nhận được**, kèm tuổi (thời điểm nhận); mô phỏng tính cả độ trễ của gói trạng thái, tối đa (L+1)·k. Ở
   `off` thiết bị không nhận gì; q̂ quá một epoch thì đánh dấu stale.
 - Hết pin (b ≤ 0) thì dừng phục vụ. Nhịp đến sau đó tính là không phục vụ.
 - Thời gian chờ phản hồi tối đa 5 s; quá hạn tính là lỗi, vẫn trừ năng lượng chờ.
@@ -424,7 +428,7 @@ Không chạy battery-weighted của v1.1: với pin chỉ xả, chính sách t�
 | **Không hành động radio** | DPP với một trạng thái radio cố định suốt lượt (không epoch, không `off`); trạng thái đó và V chọn trên 10 seed dev bằng đúng luật §13 cho chính biến thể này. Ở K5: thêm cỡ gom n và giữ kết nối/`off` cố định, chọn trên dev như static-best | **tiêu chí R1** |
 | Hai điểm cắt | DPP chỉ với s ∈ {s0, s10}, cùng quyền chỉnh radio | báo chênh 11 điểm so với 2 điểm, CI95 ghép cặp, không ngưỡng |
 | Z̃ ≡ 0 | bỏ tín hiệu pin | chỉ báo (pin chỉ xả: chính sách tối ưu không phụ thuộc Z) |
-| Bỏ q | q̂ ≡ 0 (vẫn tốn năng lượng nhận notify) | chỉ báo |
+| Bỏ q | q̂ ≡ 0 (vẫn tốn năng lượng nhận gói trạng thái) | chỉ báo |
 | Bỏ kênh | r̂ ≡ danh định | chỉ báo |
 | p = 0 | bỏ Y | chỉ báo |
 
@@ -592,6 +596,7 @@ chỉ để báo, trừ khi phát hiện lỗi đo, khi ấy làm theo luật s�
 |---|---|---|
 | C1 | Radio tắt và bật xen kẽ trong cùng buổi (tắt, bật, bật, tắt): s0, s2, `s10-fp32`, `s10-int8` | E_dev(s, c), §5.2 |
 | C2 | Chu kỳ suy luận thật và năng lượng cả nhịp 0,8 s ở `base`, k100, L9, Coded k30; s0 `raw`, s0 `rice`, s10 | C(a, c), t_air,rt, S12 |
+| C2b | Kết nối rảnh ở `base` và k100, gói trạng thái 500 ms bật và tắt | ΔP_st, §5.2 |
 | C3 | Mã hóa bật và tắt: s0 `raw`, s2; ở `base` và k100 | ΔC_sec, ΔP_sec |
 | C4 | Nguồn 3,7 V thay 5 V: giữ kết nối, s0 `raw`, `s10-fp32`, `s10-int8`. Không cấp nguồn được thì bỏ khối | độ nhạy, §11 |
 
@@ -611,7 +616,8 @@ C1–C4 trên dongle A. Plan của lab C (thứ tự khối, số chu kỳ, lu�
   3,7 V khác); head của s1…s9 chỉ có bản FP32 khi cấu hình chính dùng `s10-int8`; ô năng lượng nào là ước lượng; chi phí
   gửi nhãn của nhịp tại chỗ chỉ ở độ nhạy; kênh xấu không có trace riêng theo PHY (§5.2); mã hóa lớp liên kết nếu không đo
   được; Y không che danh tính; Y chỉ đếm nội dung, không che kênh thời gian (edge biết thời điểm, tức RR, của các nhịp được
-  gửi); Oracle là mốc Lagrange; nhóm đã biết số DS2 đường CPU khi khóa (§0).
+  gửi); với `rice`, độ dài khung đổi theo hình dạng nhịp nên người nghe lén vẫn đoán được phần nào dù lớp liên kết đã mã hóa;
+  Oracle là mốc Lagrange; nhóm đã biết số DS2 đường CPU khi khóa (§0).
 - Sửa sau khi khóa: tạo bản v2.x, ghi lý do, ngày, và sửa trước hay sau khi thấy số đo/kết quả
   (**[sau đo]**, **[sau mô phỏng]**). Sửa sau khi thấy kết quả mô phỏng thì báo cả hai kết quả.
 
@@ -727,6 +733,7 @@ dùng số DS2. Chỉ số chính, N1, R1, cổng tiện ích, seed, kịch bả
 | D5-12 | Luật gộp phiên, vai trò dongle B, lịch và nội dung lab C | lab A: hai lượt cùng image cùng ngày lệch tới 9,7 % thô; lõi 1,2 % ở s2, ≤ 0,4 % ở s ≥ 3 | §17 |
 | D5-13 | Định nghĩa năng lượng khi kênh xấu | draft4 chỉ có thời gian | §5.2 |
 | D5-14 | Ngày khóa 13/12 → 22/12 | trễ lịch (bài hội nghị) | đầu tài liệu |
+| D5-15 | Định nghĩa gói trạng thái hàng đợi, khung gom n ≤ 16 nhịp, trần 436 B của `rice`; thêm khối C2b | đặc tả I1 v2 r1; KV260 là central nên không gửi notify được | §2, §3.2, §5.2, §6, §17.2 |
 
 D5-3 cũng sửa một kết luận sai trong báo cáo SV1 tuần 11 (§3.3–3.4): câu "96 B và 362 B chỉ chênh 6,8 µJ" so s9 với s0 theo
 payload, còn khung thật là 356 B và 436 B. Đính chính ghi ở báo cáo tuần 13; báo cáo tuần 11 giữ nguyên.
@@ -736,8 +743,9 @@ payload, còn khung thật là 356 B và 436 B. Đính chính ghi ở báo cáo 
 SV2:
 1. Trace kênh đo ở trạng thái radio nào, và "goodput danh định" của trạng thái đó là bao nhiêu (§5.2, kênh xấu)?
 2. t_switch: cấu hình edge khóa 03/01 có giữ sẵn mọi xmodel trong bộ nhớ không? Nếu có thì t_switch là bao nhiêu?
-3. Notify trạng thái hàng đợi mỗi 500 ms (§6): chạy được khi L > 0 không, và có gửi trong lúc thiết bị đang chờ kết quả không?
-4. Khi q = 0 vẫn có thể có một job đang chạy. Gói kết quả có gửi kèm `active_job` được không?
+3. Gói trạng thái mỗi 500 ms (§6, `contracts/i1_device_edge_packet_v2_addendum_r1.md` §5): làm được như đặc tả khi L > 0 không?
+4. Khối trạng thái kèm gói kết quả (cùng tài liệu, §4) có cờ job đang chạy, vì q = 0 vẫn có thể còn một job. Dispatcher chụp được
+   đúng lúc đó không?
 5. Từ 10/12 đến lúc nộp SHA, SV2 đã nhận thông tin nào về kết quả DS2 của đường CPU chưa? Chỉ trả lời có hay không và thời
    điểm (§0).
 

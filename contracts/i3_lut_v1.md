@@ -36,7 +36,7 @@ tư của SV3 (bảng bàn giao H14, hướng dẫn 25/11 mục 5.3d). Mọi nă
 
 | Người | Chỉ số | Nguồn |
 |---|---|---|
-| SV1 | E_dev, t_dev, E_enc, t_enc, E_comm, E_echo, t_tx_echo, dP_wait, dE_sec, dP_sec, P_conn, P_off, E_link, t_link, E_sw, t_sw, E_ctrl, t_ctrl, hệ số mô hình; payload_B của Rice; t_air_rt (ghép marker D3 với log KV260 của SV2) | phiên PPK2 (tuần 9, 10, H5, lab A 11/12, lab C 04–09/01) |
+| SV1 | E_dev, t_dev, E_enc, t_enc, E_comm, E_echo, t_tx_echo, dP_wait, dE_sec, dP_sec, dP_status, P_conn, P_off, E_link, t_link, E_sw, t_sw, E_ctrl, t_ctrl, hệ số mô hình; payload_B của Rice; t_air_rt (ghép marker D3 với log KV260 của SV2) | phiên PPK2 (tuần 9, 10, H5, lab A 11/12, lab C 04–09/01) |
 | SV2 | t_q, t_switch, t_decode, t_tail, t_edge, t_svc; tệp dự đoán DPU từng nhịp | log KV260 (H6; đo lại sau khi khóa cấu hình edge 03/01); lượt DS2 chất lượng theo file cho phép 10/12 |
 | SV3 | macro_F1 theo hành động (FP32, INT8_ref, INT8_full; DPU chấm từ tệp của SV2), Π, Π_k10, payload_B của S0c | lượt DS2 chất lượng 10/12, lượt DS2 riêng tư (khóa plan 03/01, chạy 05/01) |
 
@@ -142,7 +142,7 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 | Thiết bị, theo pha | `E_dev_uJ`, `t_dev_ms`, `E_enc_uJ`, `t_enc_ms`, `E_comm_uJ`, `E_cycle_uJ`, `t_cycle_ms` |
 | Thiết bị, cửa sổ marker | `E_tx_D2_uJ`, `t_tx_D2_ms`, `E_wait_D3_uJ`, `t_wait_D3_ms` (chỉ để phát lại chu kỳ, kiểm S6; không cộng với `E_comm_uJ`) |
 | Thiết bị, theo độ dài khung | `E_echo_uJ`, `t_tx_echo_ms` (H5, có `frame_B`) |
-| Radio | `P_conn_mW`, `P_off_mW`, `dP_wait_mW`, `E_link_uJ`, `t_link_ms`, `E_sw_uJ`, `t_sw_ms` |
+| Radio | `P_conn_mW`, `P_off_mW`, `dP_wait_mW`, `dP_status_mW`, `E_link_uJ`, `t_link_ms`, `E_sw_uJ`, `t_sw_ms` |
 | Mã hóa lớp liên kết | `dE_sec_uJ` (theo hành động), `dP_sec_mW` |
 | Controller | `E_ctrl_uJ`, `t_ctrl_ms` |
 | Hệ số mô hình | `t_wait_ms` + `t_wait_ms_per_job` (theo `q_job`) |
@@ -156,7 +156,7 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
   E_tx,D2 + E_wait,D3 − P_conn·(t_tx,D2 + t_wait,D3). `stat = mean` là đo trực tiếp; `stat = estimate` là ước lượng theo cách
   2 của protocol và `note` ghi cách tính. Có cả hai thì mô phỏng dùng `mean`.
 - `E_echo_uJ` = M(B, c): năng lượng một lần ECHO-ACK của H5 trên mức giữ kết nối (`E_op_marg_uJ`, biến thể giữ latency).
-- `dP_wait_mW` = δ_w; `dE_sec_uJ`, `dP_sec_mW` = hiệu bật trừ tắt mã hóa lớp liên kết (ΔC_sec, ΔP_sec).
+- `dP_wait_mW` = δ_w; `dE_sec_uJ`, `dP_sec_mW` = hiệu bật trừ tắt mã hóa lớp liên kết (ΔC_sec, ΔP_sec); `dP_status_mW` = hiệu bật trừ tắt gói trạng thái 500 ms khi kết nối rảnh (ΔP_st).
 - `t_air_rt_ms`: `stat = mean` là chu kỳ suy luận thật; `stat = estimate` là cận trên từ ECHO (protocol §5.1).
 - Bỏ ở draft4: `E_tx_full_uJ`, `E_tx_full_uJ_per_B`, `t_tx_full_ms`, `E_wait_uJ`, `E_wait_uJ_per_ms`. Cộng hai nhóm này tính event
   dữ liệu cuối hai lần (protocol §5.2), nên chúng không được có trong LUT; mô hình TC5 chỉ còn ở kết quả tuần 11.
@@ -222,7 +222,7 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 ## 8. File ví dụ `lut_example_week10.json`
 
 83 dòng sinh bằng `build_example_week10.py` từ các file đã commit. File chứa SHA-256 của protocol, nên mỗi lần sửa
-protocol phải sinh lại (draft4: SHA-256 bản chuẩn `f26cc85b6bd320fd51c18eff682c2bbf12eb86b744dac14340022f4129e80570`):
+protocol phải sinh lại (draft4: SHA-256 bản chuẩn `e61c7ed44cc4afb400cd45b6037e062905b43a392c1c381fc6ba47c1a554477f`):
 
 - Chu kỳ s0, s2, s10 ở `base` (2M, 15 ms, L 0, 251 B, 0 dBm), phiên B1 + B2 tuần 10, n = 100 chu kỳ mỗi s.
 - P_conn ở `base` (tuần 10) và k100 (H5); t_wait theo q và δ_w (A1 + A2).
@@ -260,4 +260,4 @@ Chạy lại: `python -B contracts/i3_ref/build_example_week10.py` rồi `python
 | v1-draft1 | 01/12/2026 | Nháp đầu: schema, từ vựng, 16 luật, bộ kiểm, file ví dụ tuần 10 |
 | v1-draft2 | 03/12/2026 | Theo review SV3 (mục E) và SV2 (mục 2–4): `sources.kind`; path `INT8_ref`, `codec_ref`; stat `max`; `ci_method` `percentile_draws`; luật n = đơn vị lấy mẫu lại, trường `n_patients`, `n_beats`; chỉ số `payload_B`, `t_q_ms`, `t_decode_ms`, `t_tail_ms`, `t_air_rt_ms` (bỏ `t_rx_ms`); định nghĩa macro_F1, DS2, Pi, Pi_k10; L17; ai sinh dòng DPU; câu SHA mục 4.3; file ví dụ: ba dòng Π n = 24 475 nhịp |
 | v1-draft3 | 03/12/2026 (tối) | Theo tin SV3 03/12 mục 4: path của dòng Π = tensor kẻ tấn công quan sát (file ví dụ: s0 `raw` và logits s10 đổi sang `INT8_ref`); trường `n_draws` (bắt buộc khi và chỉ khi `percentile_draws`, luật L13; Π_k10: n = 22 `block`, `n_draws` = 200); định nghĩa `payload_B` (thân + scale, chưa gồm đầu khung I1); Π DS1 được thiếu s1, s3, s6, s7 (`gaps.json`), đủ ở DS2. Test: 31 trường hợp sai bị từ chối |
-| v1-draft4 | 17/12/2026 | Theo protocol G5 v2 draft5: `E_comm_uJ`, `E_echo_uJ`, `t_tx_echo_ms`, `dP_wait_mW`, `dE_sec_uJ`, `dP_sec_mW`; bỏ `E_tx_full*`, `E_wait_uJ*` (cộng hai lần event cuối); hành động có `head`, `frame_B`; s10 thành `s10-fp32`, `s10-int8`; path `INT8_full`; bỏ payload `p3`; L18, L19; file ví dụ thêm H5 (base, k100). Test: 46 trường hợp sai bị từ chối |
+| v1-draft4 | 17/12/2026 | Theo protocol G5 v2 draft5: `E_comm_uJ`, `E_echo_uJ`, `t_tx_echo_ms`, `dP_wait_mW`, `dE_sec_uJ`, `dP_sec_mW`, `dP_status_mW`; bỏ `E_tx_full*`, `E_wait_uJ*` (cộng hai lần event cuối); hành động có `head`, `frame_B`; s10 thành `s10-fp32`, `s10-int8`; path `INT8_full`; bỏ payload `p3`; L18, L19; file ví dụ thêm H5 (base, k100). Test: 46 trường hợp sai bị từ chối |

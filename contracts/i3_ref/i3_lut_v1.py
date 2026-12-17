@@ -59,6 +59,7 @@ METRICS = {
     "dP_wait_mW": ("mW", "device", "SV1"),
     "dE_sec_uJ": ("uJ", "device", "SV1"),
     "dP_sec_mW": ("mW", "device", "SV1"),
+    "dP_status_mW": ("mW", "device", "SV1"),
     "E_link_uJ": ("uJ", "device", "SV1"),
     "t_link_ms": ("ms", "device", "SV1"),
     "E_sw_uJ": ("uJ", "device", "SV1"),
