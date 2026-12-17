@@ -48,10 +48,11 @@ def main(argv=None) -> int:
     if missing:
         raise SystemExit(f"missing in {lab}: {missing}")
     for rel in wanted:
-        copy(lab / rel, out / rel, sources, out)
+        dst = rel.replace("build-20261211-clean-", "builds/clean-")      # .gitignore drops build-*/
+        copy(lab / rel, out / dst, sources, out)
         name = Path(rel).name
         if name.startswith(("check_", "compare-", "week13_verify", "week9_build", "week13_build")):
-            reports.append({"file": rel, "status": load(lab / rel).get("status")})
+            reports.append({"file": dst, "status": load(lab / rel).get("status")})
     for src in sorted((lab / "dfu").glob("dfu-*")):
         copy(src, out / "dfu" / (src.name + (".txt" if src.suffix == ".log" else "")), sources, out)
     bad = [r for r in reports if r["status"] != "PASS"]
@@ -65,6 +66,8 @@ def main(argv=None) -> int:
         for z in (lab / build).glob("*.zip"):
             raw.append(raw_entry(z, "DFU package"))
     files = sorted(q for q in out.rglob("*") if q.is_file())
+    for q in files:                                                      # store the LF bytes that Git keeps
+        q.write_bytes(q.read_bytes().replace(b"\r\n", b"\n"))
     manifest = {
         "schema": "week13-lab-a-manifest/1", "created_utc": datetime.now(timezone.utc).isoformat(),
         "lab_date": "2026-12-11", "sessions": SESSIONS, "check_reports": reports, "raw_outside_git": raw,
