@@ -1,10 +1,10 @@
-"""I3 v1: kiểm tra file lut.json (contract `contracts/i3_lut_v1.md`, bản NHÁP v1-draft2).
+"""I3 v1: kiểm tra file lut.json (contract `contracts/i3_lut_v1.md`, bản NHÁP v1-draft4).
 
 Chỉ dùng thư viện chuẩn. Cách dùng:
     python -B contracts/i3_ref/i3_lut_v1.py check <lut.json>
     python -B contracts/i3_ref/i3_lut_v1.py sha <lut.json>   # SHA-256 của bản chuẩn hóa
 
-Mọi luật đánh số L1…L17 khớp mục 6 của contract.
+Mọi luật đánh số L1…L19 khớp mục 6 của contract.
 """
 from __future__ import annotations
 
@@ -21,11 +21,13 @@ ROLES = {"SV1", "SV2", "SV3"}
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 ID = re.compile(r"^[a-z0-9][a-z0-9_.-]{0,63}$")
 
-PAYLOADS = {"raw", "rice", "s0c", "tensor_int8", "p3", "none"}
+PAYLOADS = {"raw", "rice", "s0c", "tensor_int8", "none"}
+PER_BEAT_PAYLOADS = {"rice", "s0c"}  # độ dài đổi theo nhịp: payload_B, frame_B của hành động là null
+HEADS = {"fp32", "int8"}
 PHYS = {"1M", "2M", "coded_s8"}
 DATASETS = {"bench", "DS1", "DS1_val", "DS2"}
-PATHS = {"bench", "FP32", "INT8_ref", "DPU", "codec_ref"}
-ML_PATHS = {"FP32", "INT8_ref", "DPU"}
+PATHS = {"bench", "FP32", "INT8_ref", "INT8_full", "DPU", "codec_ref"}
+ML_PATHS = {"FP32", "INT8_ref", "INT8_full", "DPU"}
 ML_DATASETS = {"DS1", "DS1_val", "DS2"}
 STATS = {"mean", "median", "p95", "max", "point", "estimate", "fit_intercept", "fit_slope"}
 CI_METHODS = {"t", "bootstrap_block", "bootstrap", "percentile_draws", "fit_ols", "wilson", "none"}
@@ -43,14 +45,20 @@ METRICS = {
     "t_enc_ms": ("ms", "device", "SV1"),
     "E_tx_D2_uJ": ("uJ", "device", "SV1"),
     "t_tx_D2_ms": ("ms", "device", "SV1"),
-    "E_tx_full_uJ": ("uJ", "device", "SV1"),
-    "t_tx_full_ms": ("ms", "device", "SV1"),
+    # Năng lượng gửi + chờ trên mức giữ kết nối, hàng đợi trống: C(a, c) của protocol G5 v2 §5.2
+    "E_comm_uJ": ("uJ", "device", "SV1"),
+    # M(B, c) và cửa sổ D2 của ECHO-ACK H5: dòng theo độ dài khung, có trường frame_B
+    "E_echo_uJ": ("uJ", "device", "SV1"),
+    "t_tx_echo_ms": ("ms", "device", "SV1"),
     "E_wait_D3_uJ": ("uJ", "device", "SV1"),
     "t_wait_D3_ms": ("ms", "device", "SV1"),
     "E_cycle_uJ": ("uJ", "device", "SV1"),
     "t_cycle_ms": ("ms", "device", "SV1"),
     "P_conn_mW": ("mW", "device", "SV1"),
     "P_off_mW": ("mW", "device", "SV1"),
+    "dP_wait_mW": ("mW", "device", "SV1"),
+    "dE_sec_uJ": ("uJ", "device", "SV1"),
+    "dP_sec_mW": ("mW", "device", "SV1"),
     "E_link_uJ": ("uJ", "device", "SV1"),
     "t_link_ms": ("ms", "device", "SV1"),
     "E_sw_uJ": ("uJ", "device", "SV1"),
@@ -58,9 +66,6 @@ METRICS = {
     "E_ctrl_uJ": ("uJ", "device", "SV1"),
     "t_ctrl_ms": ("ms", "device", "SV1"),
     # Hệ số mô hình (SV1): đi theo cặp intercept/slope cùng model_id
-    "E_tx_full_uJ_per_B": ("uJ/B", "device", "SV1"),
-    "E_wait_uJ": ("uJ", "device", "SV1"),
-    "E_wait_uJ_per_ms": ("uJ/ms", "device", "SV1"),
     "t_wait_ms": ("ms", "edge", "SV1"),
     "t_wait_ms_per_job": ("ms/job", "edge", "SV1"),
     # Edge (SV2), biên đo theo protocol G5 v2 §5.1
@@ -80,12 +85,14 @@ METRICS = {
     "Pi_k10": ("1", "privacy", "SV3"),
 }
 FIT_STATS = {"fit_intercept", "fit_slope"}
+FRAME_METRICS = {"E_echo_uJ", "t_tx_echo_ms"}
+FRAME_FIXED_B, FRAME_PER_CHANNEL_B = 68, 6      # I1 v2: khung = payload_B + 68 + 6·C (payload_B đã có 2 B scale mỗi kênh)
 TOP_KEYS = {"schema", "lut_id", "status", "created_utc", "energy_reference", "protocol", "confirmations",
             "actions", "radio_states", "sources", "rows"}
 ROW_KEYS = {"row_id", "action_id", "radio_id", "dataset", "path", "metric", "unit", "stat", "value",
             "ci95_low", "ci95_high", "ci_method", "n", "n_unit", "session_means", "session_range_pct",
             "value_core", "model_id", "regressor", "attack", "checkpoint_sha256", "protocol_sha256",
-            "firmware_build", "source_id", "note", "n_patients", "n_beats", "n_draws"}
+            "firmware_build", "source_id", "note", "n_patients", "n_beats", "n_draws", "frame_B"}
 ROW_REQUIRED = {"row_id", "action_id", "radio_id", "dataset", "path", "metric", "unit", "stat", "value",
                 "ci95_low", "ci95_high", "ci_method", "n", "n_unit", "attack", "checkpoint_sha256",
                 "protocol_sha256", "source_id"}
@@ -143,17 +150,30 @@ def check(doc: dict) -> list[str]:
         _need(payload in PAYLOADS, "L3", f"{aid}: payload {payload}", e)
         _need(a.get("rho") == "rho0", "L3", f"{aid}: v1 chỉ có rho0 (nhánh R đóng 28/11)", e)
         _need(isinstance(sends, bool), "L3", f"{aid}: sends_data phải là bool", e)
+        head = a.get("head")
+        _need(head in HEADS, "L3", f"{aid}: head phải thuộc {sorted(HEADS)}", e)
         if s == 10:
             _need(payload == "none" and sends is False, "L3", f"{aid}: s10 không gửi dữ liệu", e)
+            _need(aid == f"s10-{head}", "L3", f"{aid}: s10 phải tên s10-fp32 hoặc s10-int8, khớp head", e)
         elif s == 0:
             _need(payload in {"raw", "rice", "s0c"} and sends is True, "L3", f"{aid}: s0 cần payload raw/rice/s0c", e)
         elif isinstance(s, int):
-            ok = payload == "tensor_int8" or (s == 1 and payload == "p3")
-            _need(ok and sends is True, "L3", f"{aid}: s1..s9 gửi tensor_int8 (s1 có thể p3)", e)
-        pb = a.get("payload_B")
-        _need(pb is None or (isinstance(pb, int) and pb >= 0), "L3", f"{aid}: payload_B", e)
+            _need(payload == "tensor_int8" and sends is True, "L3", f"{aid}: s1..s9 gửi tensor_int8", e)
+        if s != 10:
+            _need(head == "fp32", "L3", f"{aid}: v1 chỉ có head INT8 ở s10", e)
+        pb, fb = a.get("payload_B"), a.get("frame_B")
+        _need(all(x is None or (isinstance(x, int) and not isinstance(x, bool) and x >= 0) for x in (pb, fb)), "L3",
+              f"{aid}: payload_B, frame_B phải là số nguyên ≥ 0 hoặc null", e)
         if s == 10:
-            _need(pb in (None, 0), "L3", f"{aid}: s10 payload_B phải 0", e)
+            _need(pb == 0 and fb == 0, "L3", f"{aid}: s10 có payload_B = frame_B = 0", e)
+        elif payload in PER_BEAT_PAYLOADS:
+            _need(pb is None and fb is None, "L3", f"{aid}: độ dài đổi theo nhịp thì payload_B, frame_B là null", e)
+        elif isinstance(pb, int) and isinstance(fb, int):
+            extra = fb - pb - FRAME_FIXED_B
+            _need(extra >= FRAME_PER_CHANNEL_B and extra % FRAME_PER_CHANNEL_B == 0, "L3",
+                  f"{aid}: frame_B phải bằng payload_B + 68 + 6·C", e)
+        else:
+            _need(False, "L3", f"{aid}: cần payload_B và frame_B", e)
 
     radios = {}
     for r in doc.get("radio_states") or []:
@@ -216,6 +236,10 @@ def check(doc: dict) -> list[str]:
             _need(row.get("dataset") in ML_DATASETS and row.get("path") in ML_PATHS, "L9",
                   f"{tag}: số ML cần dataset DS* và path {sorted(ML_PATHS)}", e)
             _need(bool(HEX64.match(str(row.get("checkpoint_sha256") or ""))), "L10", f"{tag}: cần checkpoint_sha256", e)
+            head = (actions.get(row.get("action_id")) or {}).get("head")
+            if metric == "macro_F1":
+                _need((row.get("path") == "INT8_full") == (head == "int8"), "L9",
+                      f"{tag}: path INT8_full khi và chỉ khi hành động là s10-int8", e)
         if group == "data":
             _need(row.get("dataset") in ML_DATASETS and row.get("path") == "codec_ref"
                   and row.get("action_id") is not None and row.get("stat") in {"mean", "p95", "max"}, "L9",
@@ -240,7 +264,21 @@ def check(doc: dict) -> list[str]:
         else:
             _need(_finite(lo) and _finite(hi) and _finite(v) and lo <= v <= hi, "L12",
                   f"{tag}: cần ci95_low ≤ value ≤ ci95_high", e)
+        fb = row.get("frame_B")
+        if metric in FRAME_METRICS:
+            _need(isinstance(fb, int) and not isinstance(fb, bool) and fb >= 1 and row.get("action_id") is None, "L18",
+                  f"{tag}: {metric} cần frame_B ≥ 1 và action_id null", e)
+        else:
+            _need(fb is None, "L18", f"{tag}: frame_B chỉ dành cho {sorted(FRAME_METRICS)}", e)
         stat = row.get("stat")
+        if metric == "E_comm_uJ":
+            act = actions.get(row.get("action_id")) or {}
+            _need(act.get("sends_data") is True and (radios.get(row.get("radio_id")) or {}).get("connected") is True,
+                  "L19", f"{tag}: E_comm_uJ cần hành động có gửi và trạng thái có kết nối", e)
+            _need(stat in {"mean", "estimate"}, "L19", f"{tag}: E_comm_uJ dùng mean (đo) hoặc estimate (ước lượng)", e)
+            if stat == "estimate":
+                _need(isinstance(row.get("note"), str) and len(row.get("note", "")) > 0, "L19",
+                      f"{tag}: E_comm_uJ ước lượng cần note ghi cách tính", e)
         _need(stat in STATS, "L12", f"{tag}: stat", e)
         if stat == "point":
             _need(cim == "none", "L12", f"{tag}: point không có CI", e)
@@ -273,8 +311,8 @@ def check(doc: dict) -> list[str]:
             _need(mid is None and row.get("regressor") is None, "L15", f"{tag}: model_id/regressor chỉ cho fit", e)
 
         key = (row.get("action_id"), row.get("radio_id"), row.get("dataset"), row.get("path"), metric, stat,
-               row.get("attack"), mid)
-        _need(key not in seen_keys, "L6", f"{tag}: trùng khóa (action, radio, dataset, path, metric, stat, attack, model)", e)
+               row.get("attack"), mid, fb)
+        _need(key not in seen_keys, "L6", f"{tag}: trùng khóa (action, radio, dataset, path, metric, stat, attack, model, frame_B)", e)
         seen_keys.add(key)
         if metric in ("t_decode_ms", "t_tail_ms", "t_edge_ms") and stat == "mean" and _finite(v):
             edge_parts.setdefault((row.get("action_id"), row.get("radio_id"), row.get("dataset"), row.get("path")),
@@ -306,6 +344,7 @@ def load(path: str | Path) -> dict:
 
 
 def main(argv: list[str]) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     if len(argv) != 3 or argv[1] not in {"check", "sha"}:
         print(__doc__)
         return 2
