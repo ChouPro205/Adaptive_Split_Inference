@@ -5,20 +5,22 @@ param(
     [string]$ToolchainRoot='D:\ncs\toolchains\dcbdc366a1',
     [switch]$AllowDirty
 )
-# DEVICE STEP: USB DFU of a build_week13.ps1 output whose two static checks PASSED (week 9 checks +
-# package A header). Same steps and receipt fields as flash_week9.ps1 (hash-locked), plus the header
+# DEVICE STEP: USB DFU of a build_week13.ps1 (dev, dev-usb) or build_week13_ble.ps1 (ble, ble-usb) output
+# whose two static checks PASSED (week 9 or week 10 checks + package A header). Same steps and receipt fields as flash_week9.ps1 (hash-locked), plus the header
 # SHA-256 in the receipt. $Port must be the bootloader port (nRF52 SDFU USB, VID_1915&PID_521F), found
 # right before use (press RESET on the long edge; the red LED pulses). A dirty-tree image is refused
 # unless -AllowDirty (bench/debug only, never the image of a PPK2 session). The images end before the
 # NVS partition (check_week9_build.py), so the nonce store of weeks 6-12 is kept.
 $ErrorActionPreference = 'Stop'
 $ReportDir = [IO.Path]::GetFullPath($ReportDir)
-$check = Get-Content -LiteralPath (Join-Path $ReportDir 'week9_build_check.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$baseChecks = @('week9_build_check.json','week10_build_check.json' | Where-Object { Test-Path -LiteralPath (Join-Path $ReportDir $_) })
+if ($baseChecks.Count -ne 1) { throw "Expected one base check file in $ReportDir, found $($baseChecks.Count)" }
+$check = Get-Content -LiteralPath (Join-Path $ReportDir $baseChecks[0]) -Raw -Encoding UTF8 | ConvertFrom-Json
 $check13 = Get-Content -LiteralPath (Join-Path $ReportDir 'week13_build_check.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($check.status -ne 'PASS' -or $check13.status -ne 'PASS') { throw 'Static build checks are not both PASS; no DFU attempted' }
 if ($check13.build_id -ne $check.build_id) { throw 'week13_build_check.json belongs to another build' }
 $source = Get-Content -LiteralPath (Join-Path $ReportDir 'source.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($source.app -ne 'week13') { throw 'Not a build_week13.ps1 output' }
+if ($source.app -ne 'week13') { throw 'Not a week 13 build output' }
 if ($source.dirty -and -not $AllowDirty) { throw "Image $($source.build_id) was built from a dirty tree" }
 $variant = $check.variant
 $zip = Join-Path $ReportDir ('adaptive_split_week13_' + $variant + '.zip')

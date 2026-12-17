@@ -8,7 +8,8 @@ own -MD output) and requires:
   - head_fast.c (which includes week4_head.c, the user of the weights) depends on it;
   - no object depends on the R3 header of weeks 4-12 (ml/results/week4-r3/firmware);
   - the compile command of head_fast.c has no include path to the R3 firmware directory;
-  - week9_build_check.json (written before by check_week9_build.py) is PASS.
+  - the base check (--base-check: week9_build_check.json of check_week9_build.py for dev images, week10_build_check.json
+    of check_week10_build.py for ble images) is PASS.
 No device access. Exit 0 = PASS. Writes a JSON report to a new path.
 """
 from __future__ import annotations
@@ -63,6 +64,8 @@ def main() -> int:
     parser.add_argument("--build", required=True, type=pathlib.Path)
     parser.add_argument("--report-dir", required=True, type=pathlib.Path)
     parser.add_argument("--header-sha256", required=True)
+    parser.add_argument("--base-check", default="week9_build_check.json",
+                        choices=["week9_build_check.json", "week10_build_check.json"])
     parser.add_argument("--output", required=True, type=pathlib.Path)
     args = parser.parse_args()
     if args.output.exists():
@@ -74,10 +77,10 @@ def main() -> int:
     used = sorted({h for hs in header_users.values() for h in hs})
     head_fast_objs = [obj for obj in header_users if obj.endswith("week7/head_fast.c.obj")]
     flags = head_fast_flags(args.build)
-    w9_check = json.loads((args.report_dir / "week9_build_check.json").read_text(encoding="utf-8"))
+    base_check = json.loads((args.report_dir / args.base_check).read_text(encoding="utf-8"))
     used_hashes = {h: sha256(pathlib.Path(h)) for h in used}
     checks = {
-        "week9_build_check_pass": w9_check.get("status") == "PASS",
+        args.base_check.replace(".json", "_pass"): base_check.get("status") == "PASS",
         "head_fast_depends_on_a_header": len(head_fast_objs) == 1,
         "only_one_header_used": len(used) == 1,
         "header_is_generated_copy": len(used) == 1 and used[0].lower().startswith(generated + "/"),
@@ -93,8 +96,8 @@ def main() -> int:
         "header_sha256_expected": args.header_sha256,
         "headers_used": used_hashes,
         "objects_using_header": sorted(header_users),
-        "build_id": w9_check.get("build_id"),
-        "bin_sha256": w9_check.get("bin_sha256"),
+        "build_id": base_check.get("build_id"),
+        "bin_sha256": base_check.get("bin_sha256"),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

@@ -1,0 +1,355 @@
+{
+  "schema": "week13-lab-a-manifest/1",
+  "created_utc": "2026-12-17T09:10:54.342098+00:00",
+  "lab_date": "2026-12-11",
+  "sessions": {
+    "D0a-1444": "D0(a): week 9 dev image, first run",
+    "D4-1500": "D4: week 13 dev image, package A head",
+    "D0a2-1522": "D0(a) repeated: week 9 dev image, same day"
+  },
+  "check_reports": [
+    {
+      "file": "D0a-1444/check_session.json",
+      "status": "PASS"
+    },
+    {
+      "file": "D4-1500/check_session.json",
+      "status": "PASS"
+    },
+    {
+      "file": "D0a2-1522/check_session.json",
+      "status": "PASS"
+    },
+    {
+      "file": "build-20261211-clean-dev/week9_build_check.json",
+      "status": "PASS"
+    },
+    {
+      "file": "build-20261211-clean-dev/week13_build_check.json",
+      "status": "PASS"
+    },
+    {
+      "file": "build-20261211-clean-dev-usb/week9_build_check.json",
+      "status": "PASS"
+    },
+    {
+      "file": "build-20261211-clean-dev-usb/week13_build_check.json",
+      "status": "PASS"
+    },
+    {
+      "file": "compare-20261211.json",
+      "status": "PASS"
+    },
+    {
+      "file": "compare-D4-vs-D0a2-20261211.json",
+      "status": "PASS"
+    },
+    {
+      "file": "verify-a-1431/check_verify.json",
+      "status": "PASS"
+    },
+    {
+      "file": "verify-a-1431/week13_verify.json",
+      "status": "PASS"
+    }
+  ],
+  "raw_outside_git": [
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-a\\D0a-1444\\ppk2\\raw.bin",
+      "sha256": "f1302d07bbc7df2ce4e818a3a97e59de00d7de2e0066158fc850d26bfbb7dc49",
+      "bytes": 300288000,
+      "note": "D0(a): week 9 dev image, first run"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-a\\D4-1500\\ppk2\\raw.bin",
+      "sha256": "61bc8e7916d7b31ff303d60ed8e5ffeafc4f91be3a045159289fac89bc4df9a3",
+      "bytes": 300281856,
+      "note": "D4: week 13 dev image, package A head"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-a\\D0a2-1522\\ppk2\\raw.bin",
+      "sha256": "1cce330842c3322b86c8f97b164c46b27afab73a3722ced7ab0778babdd5a2e1",
+      "bytes": 300285952,
+      "note": "D0(a) repeated: week 9 dev image, same day"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-a\\verify-a-1431\\cdc.log",
+      "sha256": "414500727d1d253c787e875e094a8ff54d4ca1de4e6a6fd785f704ecb3f6f55b",
+      "bytes": 165213,
+      "note": "VERIFY ALL console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-a\\golden-a-20261211\\week4_inputs.h",
+      "sha256": "1286b87cf391f861da1898e15bf5d2a519b08c81ef98f383970a75c0f22a4977",
+      "bytes": 178827,
+      "note": "generated golden input header"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev\\adaptive_split_week13_dev.zip",
+      "sha256": "4519c7f65a971aa50af82c4150967941eb3426e07832402d990e58974238fa0a",
+      "bytes": 610257,
+      "note": "DFU package"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev-usb\\adaptive_split_week13_dev-usb.zip",
+      "sha256": "6b2b2797673158c79bb6f983ee4d0fb30bd648e8ea143504ab27366351b007ea",
+      "bytes": 648765,
+      "note": "DFU package"
+    }
+  ],
+  "eol_note": "files[].sha256/bytes are of the LF bytes stored in Git (text files hashed with CRLF -> LF)",
+  "files": [
+    {
+      "path": "build-20261211-clean-dev/source.json",
+      "sha256": "7e7e85fddd063aadd5f5c01605f802334b6644cb8aaddb3df962f5a59d040764",
+      "bytes": 1651,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev\\source.json"
+    },
+    {
+      "path": "build-20261211-clean-dev/week13_build_check.json",
+      "sha256": "746d5300714d9c6ef651a9d20ccaa34084f2eebe4c9e3e3c6bfc8e03e97d3f5a",
+      "bytes": 1008,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev\\week13_build_check.json"
+    },
+    {
+      "path": "build-20261211-clean-dev/week9_build_check.json",
+      "sha256": "71d66507c3a769b8af06fb0529df3056ec604c88afdcc7cb50957011fd8b8823",
+      "bytes": 14501,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev\\week9_build_check.json"
+    },
+    {
+      "path": "build-20261211-clean-dev-usb/source.json",
+      "sha256": "5bca362caf2cf443bca25566399337003c50e05e5c705fd7855da0ec74804395",
+      "bytes": 1659,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev-usb\\source.json"
+    },
+    {
+      "path": "build-20261211-clean-dev-usb/week13_build_check.json",
+      "sha256": "52c9d074c909b19435fc8044a3f7443f9454207a1c8013203a78e46cbe71a68f",
+      "bytes": 1016,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev-usb\\week13_build_check.json"
+    },
+    {
+      "path": "build-20261211-clean-dev-usb/week9_build_check.json",
+      "sha256": "901248bb75b3720d568f4b26b0216b233c4fb402b3bb7792904fd915bc0e1e5a",
+      "bytes": 14768,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev-usb\\week9_build_check.json"
+    },
+    {
+      "path": "compare-20261211.json",
+      "sha256": "1afa53281128f546604041c76dd582933d9215def823e9815fb56c4857b1030a",
+      "bytes": 10744,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\compare-20261211.json"
+    },
+    {
+      "path": "compare-D4-vs-D0a2-20261211.json",
+      "sha256": "333e11688e377b65f69ce67ff8404b874cf064eb984c299a07982777ee7ba4f9",
+      "bytes": 10767,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\compare-D4-vs-D0a2-20261211.json"
+    },
+    {
+      "path": "D0a-1444/analysis/cycles.csv",
+      "sha256": "db556c840816ed0e5142560919830112294785dbf6a20549adedd0c4e0e346ad",
+      "bytes": 116837,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a-1444\\analysis\\cycles.csv"
+    },
+    {
+      "path": "D0a-1444/analysis/summary.json",
+      "sha256": "0c292aee63950988bf4e16861854128994e2393b46c13fbfe4b9bf2d99d7d279",
+      "bytes": 5632,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a-1444\\analysis\\summary.json"
+    },
+    {
+      "path": "D0a-1444/check_session.json",
+      "sha256": "ad59d30e6905c7d4fe4dc654a17ef4928d804653e49b29a3c167890c38c4b62e",
+      "bytes": 2594,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a-1444\\check_session.json"
+    },
+    {
+      "path": "D0a-1444/energy_dev.json",
+      "sha256": "6afa0fe6266ab113b3031fe9b0f6f6024f095a2c56e099f629ad8b41cf438f7d",
+      "bytes": 33155,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a-1444\\energy_dev.json"
+    },
+    {
+      "path": "D0a-1444/ppk2/capture.json",
+      "sha256": "3404ce16044446b385e2c04c61d6f5734339a054d7f03e431c5e7ee1c200580f",
+      "bytes": 4148,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a-1444\\ppk2\\capture.json"
+    },
+    {
+      "path": "D0a-1444/session.json",
+      "sha256": "2ffab4ee0a59c4b88984621541c768c9ee67023dc1762d959817d7a1f0b36a3d",
+      "bytes": 3884,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a-1444\\session.json"
+    },
+    {
+      "path": "D0a2-1522/analysis/cycles.csv",
+      "sha256": "9251b7851dbf849b42225a82a4dd64ba52896199d913021d757a67bf94407c13",
+      "bytes": 116923,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a2-1522\\analysis\\cycles.csv"
+    },
+    {
+      "path": "D0a2-1522/analysis/summary.json",
+      "sha256": "c13532edb1b51af589bfebaccb5a4a077c17994aaee91ac9706490977f764a8d",
+      "bytes": 5646,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a2-1522\\analysis\\summary.json"
+    },
+    {
+      "path": "D0a2-1522/check_session.json",
+      "sha256": "0150e2f2b59639d6f9063878c29a495da0e07c93cffe8b8379db9e45e8eb4578",
+      "bytes": 2601,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a2-1522\\check_session.json"
+    },
+    {
+      "path": "D0a2-1522/energy_dev.json",
+      "sha256": "dd83f459bee3e5e00e5768ad160ddc36369b1c68929f20c45cc09499e2a45382",
+      "bytes": 33198,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a2-1522\\energy_dev.json"
+    },
+    {
+      "path": "D0a2-1522/ppk2/capture.json",
+      "sha256": "4db5a780a9fb20e76d68a00460f2db0ab29384aeecc82ca39efae606ce50b07f",
+      "bytes": 4133,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a2-1522\\ppk2\\capture.json"
+    },
+    {
+      "path": "D0a2-1522/session.json",
+      "sha256": "706972f9eafac88ee3196f67617205f20a06dd9b6fdd7c9f7ad417c85585764d",
+      "bytes": 3853,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D0a2-1522\\session.json"
+    },
+    {
+      "path": "D4-1500/analysis/cycles.csv",
+      "sha256": "c9dba153a3cdbfc057eb03d6979678eb35f4af0d606ba6e25696541fef20769d",
+      "bytes": 116933,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D4-1500\\analysis\\cycles.csv"
+    },
+    {
+      "path": "D4-1500/analysis/summary.json",
+      "sha256": "b2c2b79e432890cbe433dfe66ccba0b5822b08ef1711d8a90c84cf5fb7412948",
+      "bytes": 5493,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D4-1500\\analysis\\summary.json"
+    },
+    {
+      "path": "D4-1500/check_session.json",
+      "sha256": "809c60f639f7fc10a1040c696d2bbad2107b93a02e1f49a24e03246f17ec8cca",
+      "bytes": 2451,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D4-1500\\check_session.json"
+    },
+    {
+      "path": "D4-1500/energy_dev.json",
+      "sha256": "4118841304951e19c475b22aba8b4ad5fb7e9c29ac312a81910041021ea40bba",
+      "bytes": 33168,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D4-1500\\energy_dev.json"
+    },
+    {
+      "path": "D4-1500/ppk2/capture.json",
+      "sha256": "71e8aad63a0cc737f28664ee4442ff0d9f11f6fadf3763552fc2daae475a7041",
+      "bytes": 4128,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D4-1500\\ppk2\\capture.json"
+    },
+    {
+      "path": "D4-1500/session.json",
+      "sha256": "9d8033f0223443ae09914051f743b2ce541c837be3437ec2462ea527469cd8ca",
+      "bytes": 3954,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D4-1500\\session.json"
+    },
+    {
+      "path": "D4-1500/week13_session.json",
+      "sha256": "04619674f3fb58b6d910453dba8010cfa3d05c6e17ff1abada9f48532b9badb5",
+      "bytes": 3266,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\D4-1500\\week13_session.json"
+    },
+    {
+      "path": "dfu/dfu-20261211-143029-week13-dev-usb.json",
+      "sha256": "388efe486d35c1e0f42f38d0bc70441abf93b9408450fa385bf50892097d1006",
+      "bytes": 1468,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\dfu\\dfu-20261211-143029-week13-dev-usb.json"
+    },
+    {
+      "path": "dfu/dfu-20261211-143029-week13-dev-usb.log.txt",
+      "sha256": "3993ec98fefbe94c6d0dd31e3060c1c5fe9d7ec15cb3e2de292ea7e6ac02fea8",
+      "bytes": 23,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\dfu\\dfu-20261211-143029-week13-dev-usb.log"
+    },
+    {
+      "path": "dfu/dfu-20261211-143848-week9-dev.json",
+      "sha256": "2238cf6f3e437be17851818926a5f142d5aefe53099a0ed714db7cdb94a5b53a",
+      "bytes": 1300,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\dfu\\dfu-20261211-143848-week9-dev.json"
+    },
+    {
+      "path": "dfu/dfu-20261211-143848-week9-dev.log.txt",
+      "sha256": "3993ec98fefbe94c6d0dd31e3060c1c5fe9d7ec15cb3e2de292ea7e6ac02fea8",
+      "bytes": 23,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\dfu\\dfu-20261211-143848-week9-dev.log"
+    },
+    {
+      "path": "dfu/dfu-20261211-145903-week13-dev.json",
+      "sha256": "99d8ea0d31be53f6eb56d46e65759b6338a96cc3694058f1b2e7c0171d298ef9",
+      "bytes": 1440,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\dfu\\dfu-20261211-145903-week13-dev.json"
+    },
+    {
+      "path": "dfu/dfu-20261211-145903-week13-dev.log.txt",
+      "sha256": "3993ec98fefbe94c6d0dd31e3060c1c5fe9d7ec15cb3e2de292ea7e6ac02fea8",
+      "bytes": 23,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\dfu\\dfu-20261211-145903-week13-dev.log"
+    },
+    {
+      "path": "dfu/dfu-20261211-152038-week9-dev.json",
+      "sha256": "eaee4eaeb25b9e115301f4c153b1e83a7ccdc8ca5fa6ccec4d925146b4d8009b",
+      "bytes": 1300,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\dfu\\dfu-20261211-152038-week9-dev.json"
+    },
+    {
+      "path": "dfu/dfu-20261211-152038-week9-dev.log.txt",
+      "sha256": "3993ec98fefbe94c6d0dd31e3060c1c5fe9d7ec15cb3e2de292ea7e6ac02fea8",
+      "bytes": 23,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\dfu\\dfu-20261211-152038-week9-dev.log"
+    },
+    {
+      "path": "golden-a-20261211/golden.csv",
+      "sha256": "328fcf8efb3d1f01635e78e3903ff43553a29f2718eff708748c6934f9ab8e99",
+      "bytes": 28932,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\golden-a-20261211\\golden.csv"
+    },
+    {
+      "path": "golden-a-20261211/golden.json",
+      "sha256": "b19c54e3f58ff10a29658927c82cd4cfb3693415b70e6d15b4cfe590f272e40e",
+      "bytes": 2508,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\golden-a-20261211\\golden.json"
+    },
+    {
+      "path": "refs-a-20261211/manifest.json",
+      "sha256": "1578cb95eee426c3907f9cde86da352a8a1cadcba4817708a5f0e89d91c30d19",
+      "bytes": 2251,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\refs-a-20261211\\manifest.json"
+    },
+    {
+      "path": "refs-a-20261211/refs.csv",
+      "sha256": "54859b4aa5691c326b47398322d95c273c2e730a0530eaeca5763a1178f30134",
+      "bytes": 97339,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\refs-a-20261211\\refs.csv"
+    },
+    {
+      "path": "verify-a-1431/check_verify.json",
+      "sha256": "da9b09d500f832579b103852630fe3bd53f823b8436473c484444180bfb84195",
+      "bytes": 9846,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\verify-a-1431\\check_verify.json"
+    },
+    {
+      "path": "verify-a-1431/session.json",
+      "sha256": "d4bd7f82f2e75f162ef7d121dfb6c45a419acbd69ef29bee23f459b0874ac040",
+      "bytes": 1654,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\verify-a-1431\\session.json"
+    },
+    {
+      "path": "verify-a-1431/week13_verify.json",
+      "sha256": "affa7703e327889e40cb09d6777516461a1139481cb29ce75c438710c34950b4",
+      "bytes": 4007,
+      "source": "D:\\HUST\\ASI_week13\\lab-a\\verify-a-1431\\week13_verify.json"
+    }
+  ]
+}
