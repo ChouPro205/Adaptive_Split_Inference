@@ -1,0 +1,151 @@
+{
+  "type": "S10_INT8_PTQ_PLAN",
+  "version": "v1",
+  "status": "DRAFT_NOT_LOCKED: written 2026-12-17 by SV3 before any MITDB read for this task; open questions Q1-Q4 go to SV1 before the lock",
+  "task": "KA4 of the team schedule of 2026-12-17 (SV1, version 1, section 5.1): s10 INT8 package for CMSIS-NN on the nRF52840 dongle",
+  "source_of_task": {
+    "document": "Huong lam viec tuan 14-24 den khi nop bai tap chi, SV1, version 1, 2026-12-17, sections 3.2 (gate 2), 4.2 (KA4), 5.1, 5.2 item 3, 5.3 (b)",
+    "sha256": "f6a5ee15de0dd39d0c7aaa392754fb9f8a63b037e4daa09d39517955e172ab85",
+    "note": "internal document, not in the repository (rule 6.6); bound by hash only"
+  },
+  "scope": {
+    "model": "checkpoint A exactly (C5-seed20261101, epoch 4); the whole network, for action s10 only",
+    "no_training": true,
+    "no_architecture_change": true,
+    "datasets_read": ["DS1 train (calibration, golden)", "DS1 validation (quality report and gate)"],
+    "ds2_opened": false,
+    "ds2_note": "macro-F1 of s10 INT8 on DS2 is part (b) of the locked DS2 privacy round (section 5.3 of the schedule), not of this plan"
+  },
+  "bindings": {
+    "checkpoint_lock": {"path": "ml/provenance/m1-v4-checkpoint-lock-20261105/m1_baseline_v4_checkpoint_lock.json", "sha256": "6848b08dc1f4f55d7d66a4e36b719d55c92eabf37b0c6edbbfdd6b921047d0bc"},
+    "checkpoint": {"path": "ml/data/runs/mitdb-baseline-v4-20261103/C5-seed20261101/attempt-1/checkpoint-epoch-004.pt", "sha256": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c"},
+    "model_source": {"path": "ml/src/mitdb_baseline_model.py", "sha256": "520b615aa342b0a328b70de8ccffa141dbe13ad9b973bc4d2caf449a9d0afa14"},
+    "processed_manifest": {"path": "ml/manifests/mitdb-ds1ds2-m1-v3-r2/processed-manifest.json", "sha256": "7de30a1ca230286545c3637430c83141f8f0913b9abc3476858df0d87423cc0f"},
+    "arrays_directory": "ml/data/processed/mitdb-ds1ds2-m1-v3-r2",
+    "arrays": {
+      "train_X.npy": "de7be152afcd01ae453ddc1e42655c21bd05bc6e46c633893095cd9a342393b9",
+      "train_y.npy": "702ca2f0f1b6a7129b0b7ac6c7bba90f73e48b75e18a8247b24e068a2df191fe",
+      "train_metadata.csv": "da94f4bb273305c957798049e0f9a09799ae4c03f4bd467a8262fc0f9147737b",
+      "val_X.npy": "b4a38f6a428d335328eaf859107bf1c3cf6d3936d908d17aa87f2de7430734d1",
+      "val_y.npy": "414634166bf41859cb20ca55a07a5bebd70930cd2f6af5c4c53328fa343ad437",
+      "val_metadata.csv": "ed6218bf715617d96235347196e2bd87c6f34beb9adb2d2fe0f2a64b08626c94"
+    },
+    "forbidden_inputs": "any file whose name starts with test_ (test_main_*, test_aux22_*) and every output of the DS2 rounds; the script refuses them",
+    "scoring_code": {"path": "ml/scripts/evaluate_ds2_quality_v2.py", "sha256": "013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124", "functions": "rows_report, macro_f1_exact (imported, not copied)"},
+    "fp32_reference_run": {"path": "ml/provenance/ds2-quality-v2-dryrun-20261203/summary.json", "sha256": "869c12bfd8a492773de1b9ca070d4762448d11e36d199d57f7c17157d34ba789",
+      "fp32_A_validation_all_exact": "11488986689/20219195700", "fp32_A_validation_without_118_exact": "151012278145/277366711842"}
+  },
+  "network": {
+    "layers_in_order": [
+      "quantize input x [360] -> q_in [360,1]",
+      "conv1 1->16 k5 pad2 + ReLU [360,16]", "conv2 16->16 k5 pad2 + ReLU [360,16]", "maxpool k2 s2 [180,16]",
+      "conv3 16->32 + ReLU [180,32]", "conv4 32->32 + ReLU [180,32]", "maxpool [90,32]",
+      "conv5 32->48 + ReLU [90,48]", "conv6 48->48 + ReLU [90,48]", "maxpool [45,48]",
+      "conv7 48->64 + ReLU [45,64]", "conv8 64->64 + ReLU [45,64]", "maxpool [22,64] (floor, last sample dropped as in PyTorch)",
+      "fc1 1408->32 + ReLU [32]", "fc2 32->5 [5] INT8 logits", "label = argmax over the 5 INT8 logits, first index on ties"
+    ],
+    "dropout": "inference mode, ignored",
+    "parameters": 109653
+  },
+  "arithmetic": {
+    "standard": "TensorFlow Lite int8 reference kernels, which CMSIS-NN reproduces: arm_convolve_s8 (Conv1d as H = 1), arm_max_pool_s8, arm_fully_connected_s8",
+    "activations": "INT8 per tensor, asymmetric, zero point in [-128, 127]; scale and zero point by TFLite ChooseQuantizationParams with qmin = -128, qmax = 127 on a range that includes 0; after ReLU the range starts at 0, so the zero point is -128",
+    "maxpool": "same scale and zero point at input and output",
+    "conv_weights": "INT8 symmetric per output channel, values in [-127, 127], scale_w[c] = max|w[c]| / 127, zero point 0",
+    "fc_weights": "per output channel or per tensor: open question Q1; default per tensor if SV1 has not answered before the lock",
+    "bias": "INT32 per output channel, round(b[c] / (scale_in * scale_w[c])), round half away from zero, saturated to INT32",
+    "scales_storage": "every scale stored and used as float32; products and quotients for the multipliers computed in float64 from those float32 values",
+    "requantization": "M[c] = scale_in * scale_w[c] / scale_out in float64; (multiplier, shift) by TFLite QuantizeMultiplier (frexp, Q31 multiplier rounded half away from zero, 2^31 carried into the shift); acc -> MultiplyByQuantizedMultiplier (SaturatingRoundingDoublingHighMul then RoundingDivideByPOT, the TFLite double rounding), + output zero point, clamp to [act_min, act_max]",
+    "activation_clamp": "ReLU layers: [max(-128, zero_point_out), 127]; fc2: [-128, 127]",
+    "accumulator": "INT32: acc = bias + sum((q_in - zero_point_in) * w); worst case |acc| < 2^31 is checked by the script for every layer",
+    "input_quantization": "on the device from the float32 normalized beat: v = x * inv_scale_in (one float32 multiply, inv_scale_in = float32(1 / scale_in) stored in the header), q = clamp(roundf(v) + zero_point_in, -128, 127), roundf = round half away from zero; the function is compiled without -ffast-math. The golden also holds q_in, so the device can be checked from q_in onward",
+    "layouts": {
+      "activations": "NHWC with H = 1, i.e. [L][C] row-major (index l*C + c)",
+      "conv_weights": "OHWI, i.e. [C_out][1][K][C_in] (PyTorch [C_out][C_in][K] transposed)",
+      "fc1_weights": "[32][1408] with input index l*64 + c (NHWC flatten); PyTorch flatten is c*22 + l, so columns are permuted; the script checks that the FP32 model with the permuted matrix gives the same logits (max |diff| <= 1e-5)",
+      "fc2_weights": "[5][32]"
+    },
+    "cmsis_nn_build": "open question Q2: CMSIS-NN version of nRF Connect SDK v3.4.0 and its rounding option; the reference assumes CMSIS_NN_USE_SINGLE_ROUNDING is NOT defined"
+  },
+  "calibration": {
+    "set": "all 41,472 beats of DS1 train (train_X.npy), no sampling",
+    "statistic": "per-tensor minimum and maximum of the FP32 model on that set, for the input, each conv output after ReLU, the fc1 output after ReLU and the fc2 logits",
+    "computation": "CPU, float32, eval, torch.no_grad, one thread, deterministic algorithms, MKLDNN disabled, batch 256 in row order",
+    "validation_used": false,
+    "primary_method": "minmax",
+    "fallback": {
+      "when": "only if the primary package fails the quality gate below",
+      "method": "percentile: per-tensor range from the 0.01th and 99.99th percentiles (numpy method linear) of the same DS1 train values instead of min and max; weights unchanged",
+      "selection": "fallback is run once and becomes the delivered package only if it passes the gate; both results are reported; no other method is tried"
+    }
+  },
+  "golden": {
+    "count": 20,
+    "rule_default": "DS1 train rows sorted by numeric record_id, then numeric r_peak_sample; the first 5 beats of each class N, S, V, F",
+    "rule_alternative": "the 20 golden beats of package A (DS1 train, record 101, all class N); open question Q4",
+    "content_per_beat": "record_id, r_peak_sample, class; x as float32; q_in; the INT8 output of every layer in NHWC order; the 5 INT8 logits; the label",
+    "files": "s10_int8_golden20.npz and s10_int8_golden20.json (hex of every tensor and SHA-256 per array)"
+  },
+  "evaluation": {
+    "set": "DS1 validation, 9,523 beats, 4 records",
+    "paths": ["fp32_A (recomputed, must equal the exact fractions of the 03/12 dry run)", "int8_s10 (integer reference, label from INT8 logits)"],
+    "rows": "rows_report of the bound scoring code: validation_without_118 and validation_all (both reported)",
+    "metrics": "macro-F1 over N, S, V, F (fixed4, exact fraction), accuracy, Se and +P of S and V, confusion matrix, patient bootstrap interval as in the scoring code; label agreement INT8 vs FP32; max and mean |dequantized INT8 logit - FP32 logit|",
+    "gate": {
+      "rule": "macro_f1_NSVF_fixed4(int8_s10) >= 19/20 x macro_f1_NSVF_fixed4(fp32_A), exact fractions, row validation_all",
+      "why_this_row": "validation_all is the row of the checkpoint lock selection, of the I3 DS1 LUT rows (make_i3_ds1_rows.py) and of the ICISN paper",
+      "threshold_exact": "19/20 x 11488986689/20219195700",
+      "secondary": "the same comparison on validation_without_118 is reported, not used for the decision",
+      "meaning": "this is the DS1 half of gate 2 of the schedule; the device half (byte-exact on the dongle) and the DS2 utility filter are checked by SV1 and by the DS2 privacy round"
+    }
+  },
+  "checks_before_delivery": [
+    "C1 every input file has the bound SHA-256; no test_* file is opened",
+    "C2 FP32 macro-F1 of A on both rows equals the exact fractions of the dry run",
+    "C3 the NHWC-permuted FP32 model gives the PyTorch logits within 1e-5",
+    "C4 integer reference run twice: every golden tensor and every validation label identical",
+    "C5 the header parsed back equals the arrays used by the reference, byte for byte",
+    "C6 no INT32 accumulator overflow on DS1 train and validation",
+    "C7 tests pass in normal and -O mode; smoke on random data (no MITDB) before the lock",
+    "C8 optional, by 2026-12-31: the CMSIS-NN call chain compiled on the host (pure C, no DSP) reproduces every golden tensor byte for byte"
+  ],
+  "deliverables": {
+    "committed_under": "ml/results/s10-int8-v1/",
+    "files": [
+      "head_int8_parameters.h: C99, int8 weights in the layouts above, INT32 bias, per-channel multiplier and shift, zero points, clamps, inv_scale_in as float32 bits",
+      "s10_int8_ref.py: numpy-only integer reference, the standard for the device",
+      "s10_int8_golden20.npz, s10_int8_golden20.json",
+      "quality.json: section evaluation above, with the gate result",
+      "manifest.json and SHA256SUMS.txt: SHA-256 of every file, of the plan, the scripts, the checkpoint and the calibration ranges"
+    ],
+    "not_committed": "per-beat validation predictions and calibration statistics stay under ml/data/s10-int8-v1/ (git-ignored); their SHA-256 go into manifest.json",
+    "delivered_to": "SV1 (CH7: CMSIS-NN on the dongle)",
+    "delivered_even_if_gate_fails": "yes, for timing and energy of the break-even map; the gate result decides only whether s10 INT8 may enter G5"
+  },
+  "scripts": {
+    "build": "ml/scripts/build_s10_int8.py (build, check)",
+    "reference": "ml/scripts/s10_int8_ref.py (copied into the results directory)",
+    "tests": "ml/scripts/test_s10_int8.py",
+    "python": "ml/.venv (Python 3.11.9, torch 2.14.0+cu130, numpy as installed), always -B"
+  },
+  "authorization": {
+    "rule": "no MITDB read for this task before an authorization file of type S10_INT8_PTQ_AUTHORIZATION, supplied by the user, binds the locked plan, the build script, the reference, the tests and the checkpoint lock by SHA-256, and states allow_DS2 = false",
+    "lock_rule": "implementation details may be locked and pushed, then sent to SV1 the same day; a change to what the gate or the arithmetic means goes to SV1 before the lock (SV1 rule of 2026-11-19)",
+    "after_lock": "a change is a new plan version with its reason; results of the old version are still reported"
+  },
+  "effort_cap": "4 working days for SV3 (schedule section 5.1); past the cap, gate 2 rules apply",
+  "timeline": {
+    "2026-12-18": "plan sent to SV1 with Q1-Q4",
+    "2026-12-19..21": "code, tests, smoke on random data (alongside KA2)",
+    "2026-12-20": "plan locked after SV1's answers (defaults apply to unanswered questions)",
+    "2026-12-22": "authorization, then the single build run on DS1",
+    "2026-12-24": "package delivered to SV1 (deadline 2026-12-27)",
+    "2026-12-31": "optional host CMSIS-NN check (C8)"
+  },
+  "open_questions_for_SV1": {
+    "Q1": "FC layers per output channel or per tensor? It depends on whether the CMSIS-NN of NCS v3.4.0 offers a per-channel fully connected kernel. Default: per tensor",
+    "Q2": "Which CMSIS-NN version or commit is in NCS v3.4.0, and is CMSIS_NN_USE_SINGLE_ROUNDING left undefined? The reference implements the TFLite double rounding",
+    "Q3": "Does the dongle start from the float32 normalized beat (as the 50 stored beats) and quantize it as in arithmetic.input_quantization?",
+    "Q4": "Golden: 5 beats per class N, S, V, F from DS1 train (default, exercises all four labels), or the 20 package A beats already on the dongle (all class N)?"
+  }
+}
