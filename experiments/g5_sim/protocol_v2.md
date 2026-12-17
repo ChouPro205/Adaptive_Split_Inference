@@ -36,7 +36,7 @@ Các mục mở của bản nháp 1 đã được SV1 chốt ngày 01/12 (§19).
 | **Draft4:** báo cáo SV2 tuần 12 (H6, H7) | `dev/edge-sv2` `99f9f05` | như dòng H6 ở trên, đã commit |
 | **Draft5:** lượt DS2 chất lượng **đường CPU** (10/12): macro-F1 và CI95 của checkpoint A (FP32), của hai seed còn lại, của `int8_s0`…`int8_s9` và `s0c`, kết quả cổng của từng đường | `summary.json` của SV3, SHA-256 `5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78` | **SV1 và SV3 đã thấy**; xem đoạn dưới bảng |
 | **Draft5:** chạy thử đường DPU trên DS1 validation (SV2, 09/12; SV1 và SV3 kiểm) | `dev/edge-sv2`, `dev/ml-sv3` | mức khớp nhãn DPU–CPU trên DS1; không có số DS2 |
-| **Draft5:** lab A 11/12: E_dev của head gói A so với trọng số tuần 5, hai lượt đối chứng cùng ngày (D0a, D4, D0a2) | ngoài repo, vào báo cáo tuần 13 | dùng cho R4 và §17 |
+| **Draft5:** lab A 11/12: E_dev của head gói A so với trọng số tuần 5, hai lượt đối chứng cùng ngày (D0a, D4, D0a2) | `results/week13/device/lab-a` | dùng cho R4 và §17 |
 | **Draft5:** ước lượng năng lượng mỗi nhịp và điểm hòa vốn từ số tuần 9–12 (bài ICISN) | `results/week13/device/icisn-*` | phép tính trên số đã có, không có số đo mới |
 | **Draft5:** phép chiếu s10 INT8 (2–3 chu kỳ/MAC, cùng công suất với head FP32) | tính ngày 17/12, chưa đo | lý do thêm s10 INT8 ở §3.1 |
 
@@ -724,7 +724,7 @@ dùng số DS2. Chỉ số chính, N1, R1, cổng tiện ích, seed, kịch bả
 | D5-9 | Mã hóa lớp liên kết: hiệu bật trừ tắt đo ở lab C; hạn ghép đôi 05/01, quá hạn dùng số không mã hóa | lịch | §5.2 |
 | D5-10 | Độ nhạy thêm: gửi nhãn, δ_w, ô ước lượng, head INT8 ở điểm giữa, nguồn 3,7 V | — | §11 |
 | D5-11 | S12: dự đoán trước, đo sau ở lab C | — | §16 |
-| D5-12 | Luật gộp phiên, vai trò dongle B, lịch và nội dung lab C | lab A: cùng ngày lệch tới 9,7 % thô, ≤ 0,5 % lõi (s ≥ 2) | §17 |
+| D5-12 | Luật gộp phiên, vai trò dongle B, lịch và nội dung lab C | lab A: hai lượt cùng image cùng ngày lệch tới 9,7 % thô; lõi 1,2 % ở s2, ≤ 0,4 % ở s ≥ 3 | §17 |
 | D5-13 | Định nghĩa năng lượng khi kênh xấu | draft4 chỉ có thời gian | §5.2 |
 | D5-14 | Ngày khóa 13/12 → 22/12 | trễ lịch (bài hội nghị) | đầu tài liệu |
 

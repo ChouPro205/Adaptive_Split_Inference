@@ -222,7 +222,7 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 ## 8. File ví dụ `lut_example_week10.json`
 
 83 dòng sinh bằng `build_example_week10.py` từ các file đã commit. File chứa SHA-256 của protocol, nên mỗi lần sửa
-protocol phải sinh lại (draft4: SHA-256 bản chuẩn `24536b96c3b36282a5612a2617c056f85bb58989267332cd40b235f89a46179f`):
+protocol phải sinh lại (draft4: SHA-256 bản chuẩn `f26cc85b6bd320fd51c18eff682c2bbf12eb86b744dac14340022f4129e80570`):
 
 - Chu kỳ s0, s2, s10 ở `base` (2M, 15 ms, L 0, 251 B, 0 dBm), phiên B1 + B2 tuần 10, n = 100 chu kỳ mỗi s.
 - P_conn ở `base` (tuần 10) và k100 (H5); t_wait theo q và δ_w (A1 + A2).
