@@ -1,7 +1,7 @@
 {
   "type": "S10_INT8_PTQ_PLAN",
   "version": "v1",
-  "status": "DRAFT_NOT_LOCKED: written 2026-12-17 by SV3 before any MITDB read for this task (first draft 69296d8); updated 2026-12-18 with SV1's answers to Q1-Q4, the delivery rule and the implementation details of the build script (still no MITDB read); to be locked on 2026-12-20",
+  "status": "DRAFT_NOT_LOCKED: written 2026-12-17 by SV3 before any MITDB read for this task (first draft 69296d8); updated 2026-12-18 with SV1's answers to Q1-Q4, the delivery rule and the implementation details of the build script; updated 2026-12-19 with the C8 script and its smoke result (still no MITDB read); to be locked on 2026-12-20",
   "task": "KA4 of the team schedule of 2026-12-17 (SV1, version 1, section 5.1): s10 INT8 package for CMSIS-NN on the nRF52840 dongle",
   "source_of_task": {
     "document": "Huong lam viec tuan 14-24 den khi nop bai tap chi, SV1, version 1, 2026-12-17, sections 3.2 (gate 2), 4.2 (KA4), 5.1, 5.2 item 3, 5.3 (b)",
@@ -161,7 +161,7 @@
     "C5 the header parsed back equals the arrays used by the reference, byte for byte",
     "C6 static int32 bound for every layer over every possible int8 input (no overflow possible), plus run-time refusal in the reference",
     "C7 tests pass in normal and -O mode; smoke on random data (no MITDB) before the lock",
-    "C8 optional, by 2026-12-31: SV1's host harness (device/scripts/test_week14_cmsis_nn_host.py, 4b56fad) run with the real weights and the golden instead of random data reproduces every golden tensor byte for byte"
+    "C8 whole network through CMSIS-NN on the host: ml/scripts/check_s10_int8_cmsis_nn.py compiles SV1's shim (device/week14/host_test/cmsis_nn_shim.c, 4b56fad) with CMSIS-NN of NCS v3.4.0 (d20117c9e88cf9018d6fa06744dddac700c3e3a1, plain C path, gcc -O2) and a C input step (float32 multiply, roundf, clamp), chains all 15 layers and compares every layer of every beat with the reference: the 20 golden beats (bytes, per-layer SHA-256, q_in_hex), 500 random beats (seed 20261219) and 5 edge beats (zeros, both saturations, exact .5 input ties). Run on the built package before delivery; any differing byte blocks delivery. Done on the smoke package on 2026-12-19 (see implementation)"
   ],
   "deliverables": {
     "committed_under": "ml/results/s10-int8-v1/",
@@ -181,6 +181,7 @@
     "build": "ml/scripts/build_s10_int8.py (build, check)",
     "reference": "ml/scripts/s10_int8_ref.py (copied into the results directory)",
     "tests": "ml/scripts/test_s10_int8.py",
+    "cmsis_check": "ml/scripts/check_s10_int8_cmsis_nn.py (C8; needs gcc and the CMSIS-NN tree of NCS v3.4.0, which is not in the repository)",
     "python": "ml/.venv (Python 3.11.9, torch 2.14.0+cu130, numpy as installed), always -B"
   },
   "authorization": {
@@ -197,9 +198,9 @@
     "2026-12-18..20": "code, tests and smoke on random data done on 2026-12-18 (see implementation); KA2 due 2026-12-21 21:00",
     "2026-12-20": "plan locked; SHA-256 of plan, build script, reference and tests sent to SV1",
     "2026-12-22": "protocol v2 locked by SV1 (fallback 2026-12-24); S10_INT8_PTQ_AUTHORIZATION sent",
-    "2026-12-23": "the single build run on DS1 (after the authorization; later if the protocol uses its fallback date)",
-    "2026-12-24": "package delivered to SV1 (deadline 2026-12-27)",
-    "2026-12-31": "optional host CMSIS-NN check with the real weights (C8)"
+    "2026-12-19": "C8 script written and run on the smoke package: PASS",
+    "2026-12-23": "the single build run on DS1 (after the authorization; later if the protocol uses its fallback date), then C8 on the built package",
+    "2026-12-24": "package delivered to SV1 (deadline 2026-12-27)"
   },
   "answers_from_SV1": {
     "Q1": "fc1 and fc2 per output channel; NCS v3.4.0 CMSIS-NN has arm_fully_connected_per_channel_s8 with a Cortex-M4 DSP path",
@@ -212,6 +213,7 @@
     "reference": "ml/scripts/s10_int8_ref.py: numpy only, int64 arithmetic",
     "tests": "ml/scripts/test_s10_int8.py: 21 tests on random data against independent scalar oracles (rounding, QuantizeMultiplier, requantization, conv, fc, pool, input), header round trip, golden rule, exact tails, delivery rule, refusals; normal and -O",
     "smoke_2026-12-18": "random beats of the real sizes (41,472 calibration, 9,523 evaluation) with checkpoint A weights: minmax calibration 12 s, evaluation (FP32 + reference twice + scoring) 97 s, golden 0.2 s, check OK; percentile calibration on the same random beats 42 s. Smoke numbers choose nothing",
-    "sha256_at_lock": "the SHA-256 of the build script, the reference and the tests are sent to SV1 with the locked plan and bound by the authorization"
+    "c8_smoke_2026-12-19": "check_s10_int8_cmsis_nn.py on the smoke package (checkpoint A weights, random calibration): 525/525 beats equal on all 15 layers and the label (20 golden, 500 random, 5 edge with 472 exact input ties), normal and -O; gcc 15.2.0 (MSYS2 UCRT64). Negative control: the input step with half-to-even rounding (nearbyintf) fails on the tie beats. Smoke numbers choose nothing",
+    "sha256_at_lock": "the SHA-256 of the build script, the reference and the tests are sent to SV1 with the locked plan and bound by the authorization; the SHA-256 of the C8 script is sent with them"
   }
 }

@@ -1,0 +1,24 @@
+C8 of ml/configs/s10_int8_ptq_plan_v1.json on the smoke package, 2026-12-19 (SV3, KA4). No MITDB data was read.
+
+Package: ml/data/s10-int8-smoke-20261218/results (ignored by Git), written on 2026-12-18 by the smoke mode of
+  ml/scripts/build_s10_int8.py (its manifest records smoke seed 20261218, 41,472 calibration and 9,523 evaluation
+  random beats; checkpoint A weights; smoke numbers choose nothing).
+  SHA-256 of the three package files read by C8 are in c8_cmsis_nn_smoke.json ("package").
+
+CMSIS-NN source (not in the repository):
+  https://codeload.github.com/zephyrproject-rtos/cmsis-nn/tar.gz/d20117c9e88cf9018d6fa06744dddac700c3e3a1
+  tarball sha256 6f53ac5cb4136ceff57c1666c9d033fe701784377e41634d17b51ace24533e87
+  = the CMSIS-NN commit of NCS v3.4.0 named by SV1 (CMSIS_NN_USE_SINGLE_ROUNDING not defined).
+Shim: Git object 4b56fad:device/week14/host_test/cmsis_nn_shim.c (sha256 in the report).
+Compiler: gcc 15.2.0 (MSYS2 UCRT64), -O2 -w -static-libgcc -shared; Windows 11; Python 3.11.9 (ml/.venv).
+
+Commands (repository root), both exit 0, reports byte-identical:
+  python -B    ml/scripts/check_s10_int8_cmsis_nn.py --package ml/data/s10-int8-smoke-20261218/results --cmsis-nn <cmsis-nn tree> --out <report>
+  python -B -O ml/scripts/check_s10_int8_cmsis_nn.py --package ml/data/s10-int8-smoke-20261218/results --cmsis-nn <cmsis-nn tree> --out <report>
+Result: PASS. golden 20/20, random 500/500 (seed 20261219), edge 5/5 beats equal on all 15 layers and the label;
+  golden per-layer SHA-256 and q_in_hex equal the package json; 472 exact .5 tie values of the input step.
+
+Negative control (not saved): the input step compiled with nearbyintf (half to even) instead of roundf,
+  --random 1: edge 3/5, FAIL on the tie beats (q_in differs by 1 on 177 bytes of edge beat 3), exit 1, as expected.
+
+Tests after the plan update: python -B ml/scripts/test_s10_int8.py -> 21 tests OK; with -O -> 21 tests OK.

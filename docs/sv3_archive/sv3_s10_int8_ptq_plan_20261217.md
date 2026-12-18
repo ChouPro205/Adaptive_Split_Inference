@@ -1,4 +1,4 @@
-# Plan KA4: gói s10 INT8 cho CMSIS-NN (nháp 17/12, cập nhật 18/12/2026)
+# Plan KA4: gói s10 INT8 cho CMSIS-NN (nháp 17/12, cập nhật 18–19/12/2026)
 
 Người lập: SV3. Bản máy đọc là `ml/configs/s10_int8_ptq_plan_v1.json`; file này chỉ tóm tắt. Nếu hai file khác nhau thì file JSON là chuẩn.
 
@@ -64,7 +64,7 @@ Người lập: SV3. Bản máy đọc là `ml/configs/s10_int8_ptq_plan_v1.json
 - Đọc ngược header ra mảng thì trùng từng byte với mảng đã dùng.
 - Không có tràn INT32.
 - Test đạt ở chế độ thường và `-O`.
-- Tùy chọn, trước 31/12: chạy script host của SV1 với trọng số và golden thật thay cho dữ liệu ngẫu nhiên.
+- C8: cho cả mạng chạy qua CMSIS-NN trên máy host và so từng byte với bản tham chiếu (xem mục 9). Chạy trên gói thật trước khi giao; lệch một byte thì không giao.
 
 ## 7. Gói nào được giao (SV1, 18/12, mục 4)
 
@@ -95,6 +95,7 @@ Nếu protocol phải dùng ngày dự phòng 24/12 thì chạy sau đó, và v�
 | `ml/scripts/s10_int8_ref.py` | Bản tham chiếu, chỉ dùng numpy và số nguyên int64; đọc `s10_int8_params.npz` |
 | `ml/scripts/build_s10_int8.py` | Ba chế độ: `smoke` (nhịp ngẫu nhiên), `build` (cần file cho phép), `check` (kiểm lại gói, không đọc MITDB) |
 | `ml/scripts/test_s10_int8.py` | 21 test trên dữ liệu ngẫu nhiên, so với các hàm kiểm vô hướng viết độc lập |
+| `ml/scripts/check_s10_int8_cmsis_nn.py` | C8 (thêm 19/12): dịch shim của SV1 (`4b56fad`) cùng CMSIS-NN của NCS v3.4.0 (`d20117c9`, đường C thường) bằng gcc; nối đủ 15 lớp rồi so từng lớp, từng nhịp với bản tham chiếu. Cần gcc và mã nguồn CMSIS-NN (không có trong repo) |
 
 **Quy ước TFLite đã chốt khi cài đặt** (ghi đủ trong file JSON):
 - scale và zero point kích hoạt theo `GetAsymmetricQuantizationParams` (số học float32);
@@ -108,4 +109,7 @@ Nếu protocol phải dùng ngày dự phòng 24/12 thì chạy sau đó, và v�
 - Smoke trên nhịp ngẫu nhiên, đúng cỡ thật (41.472 nhịp hiệu chuẩn, 9.523 nhịp đánh giá), dùng trọng số checkpoint A:
   - hiệu chuẩn min/max 12 giây; đánh giá 97 giây; `check` đạt;
   - hiệu chuẩn percentile 42 giây.
+- C8 trên gói smoke (19/12): 525/525 nhịp trùng từng byte ở cả 15 lớp và nhãn, ở chế độ thường và `-O`.
+  - Gồm 20 nhịp golden (so cả SHA từng lớp và `q_in_hex`), 500 nhịp ngẫu nhiên, 5 nhịp biên (toàn 0, bão hòa hai phía, 472 giá trị đầu vào rơi đúng điểm .5).
+  - Phép thử âm: đổi bước đầu vào sang làm tròn về số chẵn (`nearbyintf`) thì trượt đúng ở nhịp có điểm .5.
 - Số smoke không dùng để chọn gì.
