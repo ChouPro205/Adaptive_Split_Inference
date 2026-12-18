@@ -1,7 +1,7 @@
 {
   "type": "S10_INT8_PTQ_PLAN",
   "version": "v1",
-  "status": "DRAFT_NOT_LOCKED: written 2026-12-17 by SV3 before any MITDB read for this task (first draft 69296d8); updated 2026-12-18 with SV1's answers to Q1-Q4, the delivery rule and the implementation details of the build script; updated 2026-12-19 with the C8 script and its smoke result (still no MITDB read); to be locked on 2026-12-20",
+  "status": "LOCKED 2026-12-19 by SV3, one day before the planned 2026-12-20. History: first draft 2026-12-17 (69296d8), written before any MITDB read for this task; updated 2026-12-18 with SV1's answers to Q1-Q4, the delivery rule and the implementation details of the build script; updated 2026-12-19 with the C8 script and its smoke result. No MITDB data was read for this task before the lock. Any change after the lock is a new version with its reason and old/new SHA-256, sent to SV1 (authorization.lock_rule)",
   "task": "KA4 of the team schedule of 2026-12-17 (SV1, version 1, section 5.1): s10 INT8 package for CMSIS-NN on the nRF52840 dongle",
   "source_of_task": {
     "document": "Huong lam viec tuan 14-24 den khi nop bai tap chi, SV1, version 1, 2026-12-17, sections 3.2 (gate 2), 4.2 (KA4), 5.1, 5.2 item 3, 5.3 (b)",
@@ -188,7 +188,14 @@
     "rule": "no MITDB read for this task before an authorization file of type S10_INT8_PTQ_AUTHORIZATION binds the locked plan, the build script, the reference, the tests, the checkpoint lock and the locked protocol G5 v2 by SHA-256, and states allow_DS2 = false",
     "issuer": "SV1 writes the protocol v2 SHA into the authorization after locking the protocol (2026-12-22) and sends it; the user supplies it to this worktree",
     "why_after_the_protocol_lock": "condition (2) of s10-int8 in protocol v2 section 3.1 uses this result; run after the lock, so section 0 of the protocol can state that the INT8 macro-F1 on DS1 validation was not seen (SV1 review of 2026-12-18, item 3)",
-    "plan_lock": "SV3 locks this plan on 2026-12-20 and sends SV1 the SHA-256 of the plan, the build script, the reference and the tests; SV1 writes the plan SHA into protocol v2 section 3.1",
+    "plan_lock": "SV3 locked this plan on 2026-12-19 (planned 2026-12-20) and sends SV1 the SHA-256 of the plan, the build script, the reference, the tests and the C8 script; SV1 writes the plan SHA into protocol v2 section 3.1",
+    "files_at_lock": {
+      "commit": "fe6792d (dev/ml-sv3): every file below is committed there and is unchanged by the lock commit",
+      "build_script": {"path": "ml/scripts/build_s10_int8.py", "sha256": "43654383d29d3af384636cfadae38861ce5ae1479baf614f9c0497e754574124"},
+      "reference": {"path": "ml/scripts/s10_int8_ref.py", "sha256": "663e848926ec3f4d2d7b813effebb6b2d877bc9e55cb39ff5e8f15b196ce41f2"},
+      "tests": {"path": "ml/scripts/test_s10_int8.py", "sha256": "65bacb052b994e79c3e1dcfb9ae811e4e8ecd76382d0309b9c0dd6623499dfde"},
+      "cmsis_check": {"path": "ml/scripts/check_s10_int8_cmsis_nn.py", "sha256": "0b63886aa270b1bcb82e61d79000a14e0bddfe83dfd49a35aa77d03176b6c644"}
+    },
     "lock_rule": "implementation details may be locked and pushed, then sent to SV1 the same day; a change to what the gate or the arithmetic means goes to SV1 before the lock (SV1 rule of 2026-11-19)",
     "after_lock": "a change is a new plan version with its reason; results of the old version are still reported"
   },
@@ -196,9 +203,8 @@
   "timeline": {
     "2026-12-18": "SV1 answers Q1-Q4; plan updated",
     "2026-12-18..20": "code, tests and smoke on random data done on 2026-12-18 (see implementation); KA2 due 2026-12-21 21:00",
-    "2026-12-20": "plan locked; SHA-256 of plan, build script, reference and tests sent to SV1",
     "2026-12-22": "protocol v2 locked by SV1 (fallback 2026-12-24); S10_INT8_PTQ_AUTHORIZATION sent",
-    "2026-12-19": "C8 script written and run on the smoke package: PASS",
+    "2026-12-19": "C8 script written and run on the smoke package: PASS; plan locked (planned 2026-12-20); SHA-256 of plan, build script, reference, tests and C8 script sent to SV1",
     "2026-12-23": "the single build run on DS1 (after the authorization; later if the protocol uses its fallback date), then C8 on the built package",
     "2026-12-24": "package delivered to SV1 (deadline 2026-12-27)"
   },

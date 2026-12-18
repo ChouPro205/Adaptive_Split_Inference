@@ -2,10 +2,13 @@
 
 Người lập: SV3. Bản máy đọc là `ml/configs/s10_int8_ptq_plan_v1.json`; file này chỉ tóm tắt. Nếu hai file khác nhau thì file JSON là chuẩn.
 
-**Trạng thái:** nháp, chưa khóa.
+**Trạng thái:** đã khóa ngày 19/12, sớm một ngày so với lịch 20/12.
 - Bản nháp đầu ở commit `69296d8`. Viết trước khi đọc bất kỳ dữ liệu MITDB nào cho việc này.
 - Ngày 18/12, SV1 trả lời Q1–Q4 và thêm hai điểm (mục 7, mục 8). Tin trả lời không đưa vào repo (luật 6.6); plan chỉ ghi SHA-256 của tin.
-- Khóa plan ngày 20/12.
+- Ngày 19/12 thêm C8 (mục 6, mục 9), rồi khóa.
+- Đến lúc khóa chưa đọc dữ liệu MITDB nào cho việc này.
+- Plan ghi SHA-256 của script build, bản tham chiếu, test và script C8 ở mục `authorization.files_at_lock`. Các file này nằm ở commit `fe6792d`.
+- Sửa sau khi khóa thì phải ra phiên bản mới, ghi lý do và SHA cũ/mới, rồi gửi SV1.
 
 ## 1. Việc gì
 
@@ -81,7 +84,7 @@ Nếu có chạy percentile thì `quality.json` giữ cả hai kết quả.
 Chạy sau khi khóa protocol G5 v2. Lý do: điều kiện (2) của s10-int8 trong §3.1 dùng chính kết quả lượt này, nên chạy sau thì §0 của protocol mới ghi được "chưa thấy".
 
 1. 18–20/12: viết code, test, smoke trên dữ liệu ngẫu nhiên (không đọc MITDB), xen với KA2.
-2. 20/12: khóa plan; gửi SV1 SHA của plan, script build, bản tham chiếu và test. SV1 ghi SHA plan vào §3.1.
+2. 19/12 (lịch ghi 20/12): khóa plan; gửi SV1 SHA của plan, script build, bản tham chiếu, test và script C8. SV1 ghi SHA plan vào §3.1.
 3. 22/12 tối: SV1 khóa protocol, rồi gửi file `S10_INT8_PTQ_AUTHORIZATION`. File này ghim SHA protocol v2, plan, script, bản tham chiếu, test và khóa checkpoint, với `allow_DS2 = false`.
 4. 23/12: chạy build một lần trên DS1.
 5. 24/12: giao gói.
