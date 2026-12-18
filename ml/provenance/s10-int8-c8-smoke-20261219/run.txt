@@ -22,3 +22,8 @@ Negative control (not saved): the input step compiled with nearbyintf (half to e
   --random 1: edge 3/5, FAIL on the tie beats (q_in differs by 1 on 177 bytes of edge beat 3), exit 1, as expected.
 
 Tests after the plan update: python -B ml/scripts/test_s10_int8.py -> 21 tests OK; with -O -> 21 tests OK.
+
+Correction, same day: the first version of check_s10_int8_cmsis_nn.py (13853b45...) wrote the report with CRLF on
+Windows, so the SHA256SUMS of commit 7cd12e9 (408244c0... for the CRLF bytes) did not match the LF file Git stores.
+The script now writes LF on every OS (0b63886a...). Rerun with it, normal and -O: PASS, and both reports are
+byte-identical to c8_cmsis_nn_smoke.json as stored here (LF, e43fe178...). SHA256SUMS.txt recomputed on the LF files.

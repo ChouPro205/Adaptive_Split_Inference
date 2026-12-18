@@ -382,8 +382,8 @@ def write(result, out, runs_path):
     out.mkdir(parents=True, exist_ok=True)
     result = clean(result)
     result['input'] = {'runs_sha256': hashlib.sha256(Path(runs_path).read_bytes()).hexdigest()}
-    (out/'g5_stats.json').write_text(json.dumps(result, indent=1, sort_keys=True, ensure_ascii=False) + '\n',
-                                     encoding='utf-8')
+    text = json.dumps(result, indent=1, sort_keys=True, ensure_ascii=False) + '\n'
+    (out/'g5_stats.json').write_bytes(text.encode('utf-8'))    # LF on every OS: same bytes on Windows and Linux
     with open(out/'comparisons.csv', 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['scenario', 's10_config', 'p', 'dpp', 'other', 'seeds', 'd_defined', 'd_mean', 'd_ci_low',
@@ -396,7 +396,7 @@ def write(result, out, runs_path):
     sums = []
     for name in ('g5_stats.json', 'comparisons.csv'):
         sums.append(f'{hashlib.sha256((out/name).read_bytes()).hexdigest()}  {name}\n')
-    (out/'SHA256SUMS.txt').write_text(''.join(sums), encoding='utf-8')
+    (out/'SHA256SUMS.txt').write_bytes(''.join(sums).encode('utf-8'))
 
 
 def main(argv=None):

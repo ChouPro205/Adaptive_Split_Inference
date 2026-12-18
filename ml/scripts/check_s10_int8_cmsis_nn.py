@@ -227,7 +227,7 @@ def main():
             s['beats_byte_equal'] == s['beats'] for s in report['sets'].values()) else 'FAIL'
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        args.out.write_bytes((json.dumps(report, indent=2, ensure_ascii=False) + '\n').encode('utf-8'))  # LF on every OS
     print(report['result'], json.dumps(failures[:3]))
     return 0 if report['result'] == 'PASS' else 1
 
