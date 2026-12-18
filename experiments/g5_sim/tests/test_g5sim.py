@@ -1,0 +1,236 @@
+"""Test của bộ mô phỏng G5 trên LUT GIẢ (protocol §16: S1–S5, S8, S10, S11 và kiểm phụ trợ).
+
+    python -B -m unittest discover -s experiments/g5_sim/tests -v
+"""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import math
+import sys
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+G5 = HERE.parent
+REPO = G5.parents[1]
+sys.path.insert(0, str(G5))
+
+from g5sim import lut, policies as P, rng, sim, traces  # noqa: E402
+from g5sim.edge import Edge  # noqa: E402
+from g5sim.predict import EdgeView  # noqa: E402
+
+FAKE = G5 / "fake" / "lut_fake_r0.json"
+
+
+def _w9():
+    spec = importlib.util.spec_from_file_location("week9_common", REPO / "device" / "scripts" / "week9_common.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["week9_common"] = mod                     # dataclass cần module đã đăng ký
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class Base(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.m = lut.load(FAKE)
+        cls.N = 1500
+        cls.beats = traces.synthetic_beats(7, cls.N)
+        H = cls.beats.t_ms[-1] + 10_000
+        cls.load = traces.lburst_load(7, H, cls.m.t_svc_nominal())
+        cls.chan = traces.static_channel()
+        cls.p = Fraction(1, 4)
+        ref = cls.simulate(P.StaticMix("s0-raw", "base", cls.p, "ref"))
+        cls.b0 = 1.0 * ref.energy_uJ                          # κ = 1 (§7.1)
+
+    @classmethod
+    def simulate(cls, pol, battery=math.inf, p=None, seed=7, chan=None, keep=False):
+        cfg = sim.Config(seed=seed, p=cls.p if p is None else p, battery_uJ=battery, keep_beats=keep)
+        return sim.Sim(cls.m, cls.beats, cls.load, chan or cls.chan, cfg, pol).run()
+
+
+class TestRng(unittest.TestCase):
+    def test_splitmix_matches_week9_common(self):
+        w9 = _w9()
+        s1 = s2 = 20261103
+        for _ in range(100):
+            s1, x1 = rng.splitmix64(s1)
+            s2, x2 = w9._splitmix64(s2)
+            self.assertEqual(x1, x2)
+
+    def test_shuffle_is_permutation_and_deterministic(self):
+        a = rng.Stream(5, "x").shuffle(list(range(50)))
+        b = rng.Stream(5, "x").shuffle(list(range(50)))
+        self.assertEqual(a, b)
+        self.assertEqual(sorted(a), list(range(50)))
+        self.assertNotEqual(a, rng.Stream(6, "x").shuffle(list(range(50))))
+
+
+class TestLut(unittest.TestCase):
+    def test_fake_lut_passes_i3_checker(self):
+        m = lut.load(FAKE)                                    # load() chạy bộ kiểm I3
+        self.assertEqual(m.lut_id, "fake-dev-r0")
+
+    def test_frame_curve_interpolates_and_extrapolates(self):
+        m = lut.load(FAKE)
+        lo, hi = m.M(436, "base"), m.M(1024, "base")
+        self.assertLess(lo, m.M(700, "base"))
+        self.assertLess(m.M(700, "base"), hi)
+        self.assertGreater(m.M(5824 + 68 + 192, "base"), m.M(4096, "base"))   # kéo dài đoạn cuối
+
+    def test_C_direct_equals_lut_at_nominal_frame(self):
+        m = lut.load(FAKE)
+        self.assertAlmostEqual(m.C("s2-int8", "base"), m.get("E_comm_uJ", "s2-int8", "base"))
+
+    def test_C_method2_uses_eps_a(self):
+        m = lut.load(FAKE)
+        a = "s2-int8"
+        eps = m.get("E_comm_uJ", a, "base") - m.M(m.actions[a].frame_B, "base")
+        self.assertAlmostEqual(m.C(a, "k100"), m.M(m.actions[a].frame_B, "k100") + eps)
+
+    def test_E_dev_interpolates_between_off_and_base(self):
+        m = lut.load(FAKE)
+        a = "s10-fp32"
+        e_off, e_on = m.E_dev(a, "off"), m.E_dev(a, "base")
+        self.assertTrue(e_off < m.E_dev(a, "k30") < e_on)
+
+
+class TestEdge(unittest.TestCase):
+    def test_fifo_against_brute_force(self):
+        load = traces.lburst_load(3, 60_000, 40.0, phi=0.5)
+        e = Edge(load, 40.0)
+        reqs = [(5_000.0 + 2_000.0 * i, f"s{i % 3}") for i in range(20)]
+        got = [e.submit(t, x, 30.0, 6.0) for t, x in reqs]
+        jobs = sorted([(a, s, "bg") for a, s in zip(load.arrival_ms, load.service_ms) if a <= reqs[-1][0]]
+                      + [(t, None, x) for t, x in reqs])
+        free, last, want = 0.0, "bg", []
+        for a, svc, x in jobs:
+            st = max(free, a)
+            if x == "bg":
+                free, last = st + svc, "bg"
+            else:
+                sw = 6.0 if last != x else 0.0
+                free, last = st + sw + 30.0, x
+                want.append((st, sw, free))
+        for g, w in zip(got, want):
+            for u, v in zip(g, w):
+                self.assertAlmostEqual(u, v, places=9)
+
+    def test_snapshot_counts_waiting_jobs(self):
+        load = traces.LoadTrace([0.0, 1.0, 2.0, 3.0], [100.0] * 4)
+        e = Edge(load, 100.0)
+        q, busy, _ = e.snapshot(50.0)
+        self.assertEqual((q, busy), (3, True))                # 1 job đang chạy, 3 job chờ
+        q, busy, _ = e.snapshot(450.0)
+        self.assertEqual((q, busy), (0, False))
+
+
+class TestS(Base):
+    def test_S1_zero_queues_is_argmin_T_on_F(self):
+        p0 = Fraction(0)
+        a = self.simulate(P.DPP(1.0, p0, fixed_radio="base", z_zero=True), p=p0, keep=True)
+        b = self.simulate(P.Neurosurgeon("base", p0, "T"), p=p0, keep=True)
+        self.assertEqual([x[1] for x in a.beats], [x[1] for x in b.beats])
+
+    def test_S2_tiny_V_is_argmin_E_on_F(self):
+        pol = P.DPP(1e-9, self.p, fixed_radio="base")
+        s = sim.Sim(self.m, self.beats, self.load, self.chan, sim.Config(seed=7, p=self.p), pol)
+        s.run()
+        pol.Eb = 1000.0
+        ctx = sim.Ctx(0, 0.0, 0.0, 0.0, "base", s._usable["base"], EdgeView(2.0, True, 40.0, 0.0), 800.0, 1.0,
+                      1e6, 1e6, 100, 500.0)
+        a, e, f_empty = pol._pick(ctx.allowed, "base", ctx, 5.0, 0.0, 0.0)
+        te = {x: s.pred.T_E(x, "base", 0.0, ctx.ev, 800.0, 1.0) for x in ctx.allowed}
+        want = min((x for x in ctx.allowed if te[x][0] <= 500.0), key=lambda x: te[x][1])
+        self.assertFalse(f_empty)
+        self.assertEqual(a, want)
+
+    def test_S3_energy_and_time_conservation(self):
+        for pol in (P.DPP(1.0, self.p), P.DeviceOnly(), P.Neurosurgeon("k30", self.p, "E")):
+            s = sim.Sim(self.m, self.beats, self.load, self.chan, sim.Config(seed=7, p=self.p, battery_uJ=self.b0), pol)
+            r = s.run()
+            self.assertLessEqual(abs((self.b0 - s.b) - r.energy_uJ) / r.energy_uJ, 1e-9)
+            self.assertLessEqual(abs(sum(r.time_ledger.values()) - r.t_end_ms) / r.t_end_ms, 1e-9, pol.name)
+
+    def test_S3_matches_protocol_formula_without_overlap(self):
+        """Một nhịp s0 ở base, edge rỗng: năng lượng cả nhịp = E_ctrl + E_dev + C + P_conn·(thời gian ngoài cửa sổ)."""
+        beats = traces.BeatTrace([1000.0])
+        load = traces.LoadTrace([], [])
+        r = sim.Sim(self.m, beats, load, self.chan, sim.Config(seed=1, p=Fraction(0)),
+                    P.StaticMix("s0-raw", "base", Fraction(0))).run()
+        m = self.m
+        t_win = m.t_ctrl() + m.t_dev("s0-raw")
+        T = m.t_tx("s0-raw", "base") + m.t_edge("s0-raw") + m.t_switch() + m.t_air("s0-raw", "base")
+        want = (m.E_ctrl() + m.E_dev("s0-raw", "base") + m.C("s0-raw", "base") + m.delta_w() * m.t_switch()
+                + m.P_base("base") * (r.t_end_ms - t_win))
+        self.assertAlmostEqual(r.t_end_ms, 1000.0 + t_win + T, places=6)
+        self.assertAlmostEqual(r.energy_uJ, want, places=6)
+
+    def test_S4_virtual_queue_bound(self):
+        pol = P.DPP(1.0, self.p)
+        r = self.simulate(pol, battery=self.b0)
+        sends = r.n_srv - r.n_local
+        self.assertLessEqual(sends / r.n_srv - (1 - float(self.p)), r.q_y_end / r.n_srv + 1e-12)
+
+    def test_S5_deterministic(self):
+        def digest(r):
+            d = json.dumps([r.n_ok, r.energy_uJ, r.action_counts, r.radio_beats, r.beats], sort_keys=True)
+            return hashlib.sha256(d.encode()).hexdigest()
+        a = self.simulate(P.DPP(1.0, self.p), battery=self.b0, keep=True)
+        b = self.simulate(P.DPP(1.0, self.p), battery=self.b0, keep=True)
+        self.assertEqual(digest(a), digest(b))
+
+    def test_S8_float32_matches_float64(self):
+        a = self.simulate(P.DPP(1.0, self.p), battery=self.b0, keep=True)
+        b = self.simulate(P.DPP(1.0, self.p, float32=True), battery=self.b0, keep=True)
+        same = sum(x[1] == y[1] for x, y in zip(a.beats, b.beats))
+        self.assertGreaterEqual(same / max(len(a.beats), 1), 0.999)
+
+    def test_S10_local_fraction(self):
+        for pol in (P.DPP(1.0, self.p), P.DeviceOnly(), P.StaticMix("s0-raw", "base", self.p),
+                    P.Neurosurgeon("base", self.p, "E"), P.Heuristic("s0-raw", "base", self.p)):
+            r = self.simulate(pol)
+            self.assertGreaterEqual(r.local_frac, float(self.p) - 0.005, pol.name)
+
+    def test_S11_generator_exact(self):
+        for r in (Fraction(0), Fraction(1, 10), Fraction(1, 4), Fraction(1, 3), Fraction(7, 20), Fraction(1)):
+            g = P.LocalGen(r)
+            k = 0
+            for n in range(1, 2001):
+                k += g.is_local(n - 1)
+                self.assertEqual(k, math.floor(n * r))
+
+    def test_r_grid(self):
+        self.assertEqual(P.r_grid(Fraction(1, 4))[:2], [Fraction(1, 4), Fraction(3, 10)])
+        self.assertEqual(P.r_grid(Fraction(1, 4))[-1], 1)
+        self.assertEqual(P.r_grid(Fraction(3, 10))[-1], 1)
+
+
+class TestBehaviour(Base):
+    def test_battery_death_stops_service(self):
+        r = self.simulate(P.DeviceOnly(), battery=self.b0 * 0.2)
+        self.assertIsNotNone(r.died_at_ms)
+        self.assertLess(r.n_srv, self.N)
+
+    def test_bad_channel_costs_more(self):
+        ge = traces.gilbert_elliott(7, self.beats.t_ms[-1] + 10_000)
+        a = self.simulate(P.StaticMix("s0-raw", "base", self.p))
+        b = self.simulate(P.StaticMix("s0-raw", "base", self.p), chan=ge)
+        self.assertGreater(b.energy_uJ, a.energy_uJ)
+
+    def test_phy_failure_counted(self):
+        pol = P.DPP(1.0, self.p)
+        s = sim.Sim(self.m, self.beats, self.load, self.chan, sim.Config(seed=7, p=self.p, p_fail=1.0), pol)
+        s.run()
+        s.radio = "m1"
+        s.conn_hist = [[0.0, None, "m1"]]
+        s._change_radio("base", s.t_acc)
+        self.assertEqual(s.radio, "m1")                       # PHY giữ như cũ
+        self.assertGreaterEqual(s.res.n_phy_fail, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
