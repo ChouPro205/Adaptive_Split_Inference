@@ -107,15 +107,18 @@ def run(args):
                 for m in lock["models"]) or
             lock["built_from"]["checkpoint_A_sha256"] != prepared["checkpoint_sha256"]):
         raise ValueError("Prepared checkpoint or board xmodels differ from model lock")
+    splits = args.splits or (list(range(10)) if args.part in ("all", "raw") else [])
     stream_hash = None
-    if args.part in ("all", "s0c"):
+    if not args.splits and args.part in ("all", "s0c"):
         stream_hash = VAL_STREAM_SHA if prepared["mode"] == "val" else args.s0c_sha256
         if not args.s0c_stream or not stream_hash:
             raise ValueError("S0c needs stream and expected SHA-256")
 
     args.output.mkdir()
     status = {"status": "FAIL", "started_utc": datetime.now(timezone.utc).isoformat(),
-              "command": sys.argv, "preparation": prepared, "part": args.part,
+              "command": sys.argv, "preparation": prepared, "part": "splits" if args.splits else args.part,
+              "splits": splits, "prepared_inventory_sha256": sha(args.prepared / "SHA256SUMS.txt"),
+              "backend_config_sha256": sha(config_path),
               "models": hashes, "xmodel_lock_sha256": sha(args.lock), "decoder_sha256": sha(CODEC) if stream_hash else None,
               "runner_sha256": sha(args.runner), "script_sha256": sha(__file__), "s0c_stream_sha256": stream_hash,
               "environment": environment(), "outputs": {}}
@@ -123,12 +126,11 @@ def run(args):
     try:
         worker = CacheBackend(args.runner, args.deploy, args.cpu_op_dir, config_path,
                               args.output / "worker.log", verify_models=check)
-        if args.part in ("all", "raw"):
-            for split in range(10):
-                print(f"Running s{split}", flush=True)
-                name = f"dpu_s{split}.csv"
-                results = raw_inputs(Receiver(worker), args.prepared, split, len(rows))
-                status["outputs"][name] = write_predictions(args.output / name, rows, results)
+        for split in splits:
+            print(f"Running s{split}", flush=True)
+            name = f"dpu_s{split}.csv"
+            results = raw_inputs(Receiver(worker), args.prepared, split, len(rows))
+            status["outputs"][name] = write_predictions(args.output / name, rows, results)
         if stream_hash:
             print("Running s0c", flush=True)
             name = "dpu_s0c.csv"
@@ -157,8 +159,14 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--part", choices=("all", "raw", "s0c"), default="all")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--part", choices=("all", "raw", "s0c"), default="all")
+    selection.add_argument("--splits", nargs="+", type=int, choices=range(10),
+                           help="Run only these raw splits in a new output directory")
     for name in ("prepared", "deploy", "runner", "cpu-op-dir", "lock", "output", "s0c-stream"):
         parser.add_argument("--" + name, required=name != "s0c-stream", type=lambda value: Path(value).resolve())
     parser.add_argument("--s0c-sha256")
-    run(parser.parse_args())
+    args = parser.parse_args()
+    if args.splits and len(set(args.splits)) != len(args.splits):
+        parser.error("--splits must not contain duplicates")
+    run(args)
