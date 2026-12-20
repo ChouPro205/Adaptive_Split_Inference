@@ -35,24 +35,28 @@ class Config:
     battery_uJ: float = math.inf
     gauge_step: float = 0.01            # fuel gauge lượng tử 1 % của b(0) (§7.1)
     keep_beats: bool = False
+    actions: tuple[str, ...] | None = None   # tập hành động của lượt (sau lọc tiện ích, một bản s10); None = mọi hành động
 
 
-@dataclass
 class Ctx:
-    """Những gì controller thấy lúc chọn hành động cho một nhịp."""
-    n: int                    # số nhịp đã phục vụ trước nhịp này (chỉ số G(r))
-    now: float
-    tau: float
-    t_wait_dev: float
-    radio: str                # trạng thái dùng để tính thời gian: id kết nối, `off` hoặc `connecting`
-    allowed: list[str]
-    ev: EdgeView
-    delta_bar: float
-    r_hat: float
-    b_hat: float
-    b0: float
-    n_rem: int
-    D: float
+    """Những gì controller thấy lúc chọn hành động cho một nhịp. q̂ (ev) chỉ tính khi chính sách đọc tới."""
+    __slots__ = ("n", "now", "tau", "t_wait_dev", "radio", "allowed", "_ev", "_ev_fn", "delta_bar", "r_hat",
+                 "b_hat", "b0", "n_rem", "D")
+
+    def __init__(self, n, now, tau, t_wait_dev, radio, allowed, ev, delta_bar, r_hat, b_hat, b0, n_rem, D):
+        self.n, self.now, self.tau, self.t_wait_dev, self.radio, self.allowed = n, now, tau, t_wait_dev, radio, allowed
+        self._ev, self._ev_fn = (ev, None) if isinstance(ev, EdgeView) else (None, ev)
+        self.delta_bar, self.r_hat, self.b_hat, self.b0, self.n_rem, self.D = delta_bar, r_hat, b_hat, b0, n_rem, D
+
+    @property
+    def ev(self) -> EdgeView:
+        if self._ev is None:
+            self._ev = self._ev_fn()
+        return self._ev
+
+    @ev.setter
+    def ev(self, value: EdgeView) -> None:
+        self._ev = value
 
 
 @dataclass
@@ -101,7 +105,12 @@ class Sim:
         self.pred = Predictor(model)
         self.edge = Edge(load, model.t_svc_nominal())
         self.connected = sorted(r for r, rad in model.radios.items() if rad.connected)
-        self.order = sorted(model.actions, key=lambda a: (model.actions[a].s, model.actions[a].frame_B))
+        acts = model.actions if cfg.actions is None else {a: model.actions[a] for a in cfg.actions}
+        s10 = [a for a in acts if acts[a].s == 10]
+        if len(s10) != 1:
+            raise ValueError(f"mỗi lượt đúng một bản s10 (§3.1), có {s10}")
+        self.order = sorted(acts, key=lambda a: (acts[a].s, acts[a].frame_B))
+        self._terms: dict = {}
         self._usable = {r: [a for a in self.order if model.usable(a, r)] for r in list(model.radios) + ["connecting"]
                         if r != "connecting"}
         self._usable["connecting"] = self._usable["off"]
@@ -276,8 +285,7 @@ class Sim:
             a, e_hat = pol.choose(ctx)
             act = m.actions[a]
             rad = "off" if self.radio in ("off", "connecting") else self.radio
-            t_win = self.pred.t_ctrl + m.t_dev(a) + m.t_enc(a)
-            e_win = self.pred.E_ctrl + m.E_dev(a, rad) + m.E_enc(a) - m.P_base(rad) * t_win
+            t_win, e_win, t_dev_a, t_edge_a = self._win_terms(a, rad)
             timeout = False
             if not act.sends_data:
                 t_done = now + t_win
@@ -291,7 +299,7 @@ class Sim:
                 if m.frame_out_of_range(B, self.radio):
                     res.n_frames_extrapolated += 1
                 t_req = t1 + m.t_tx(a, self.radio, B)
-                st, sw, t_res = self.edge.submit(t_req, str(act.s), m.t_edge(a), m.t_switch())
+                st, sw, t_res = self.edge.submit(t_req, str(act.s), t_edge_a, self.pred.t_switch)
                 t_done = t_res + m.t_air(a, self.radio)
                 waited_extra = (st - t_req) + sw
                 if t_done - t_req > cfg.timeout_ms:
@@ -334,8 +342,19 @@ class Sim:
         res.q_y_end = getattr(pol, "QY", 0.0)
         return res
 
+    def _win_terms(self, a: str, rad: str):
+        key = (a, rad)
+        v = self._terms.get(key)
+        if v is None:
+            m = self.m
+            t_win = self.pred.t_ctrl + m.t_dev(a) + m.t_enc(a)
+            e_win = self.pred.E_ctrl + m.E_dev(a, rad) + m.E_enc(a) - m.P_base(rad) * t_win
+            t_edge = m.t_edge(a) if m.actions[a].sends_data else 0.0
+            v = self._terms[key] = (t_win, e_win, m.t_dev(a), t_edge)
+        return v
+
     def _ctx(self, n, now, tau, delta_bar, r_hat, N) -> Ctx:
         b_hat = self.b if math.isinf(self.b0) else (
             math.floor(max(self.b, 0.0) / (self.cfg.gauge_step * self.b0)) * self.cfg.gauge_step * self.b0)
         return Ctx(self.res.n_srv, now, tau, now - tau, self.radio, self._usable[self.radio],
-                   self._edge_view(now), delta_bar, r_hat, b_hat, self.b0, N - n, self.cfg.D)
+                   lambda: self._edge_view(now), delta_bar, r_hat, b_hat, self.b0, N - n, self.cfg.D)
