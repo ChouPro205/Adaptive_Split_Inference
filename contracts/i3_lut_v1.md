@@ -1,8 +1,8 @@
 # I3 v1 — bảng tra cứu chung `lut.json` (NHÁP)
 
-Mã: `ASI-I3-LUT v1-draft4`. Người lập: SV1 (Lê Hải Châu); nháp 1 ngày 01/12/2026, nháp 2 ngày 03/12/2026 (sửa theo
+Mã: `ASI-I3-LUT v1-draft5`. Người lập: SV1 (Lê Hải Châu); nháp 1 ngày 01/12/2026, nháp 2 ngày 03/12/2026 (sửa theo
 review của SV3 và review bước đầu của SV2), nháp 3 tối 03/12/2026 (câu hỏi của SV3 trong tin 03/12), nháp 4 ngày
-17/12/2026 (theo protocol G5 v2 draft5; mục 11).
+17/12/2026 (theo protocol G5 v2 draft5; mục 11), nháp 5 ngày 20/12/2026 (góp ý của SV3 cho nháp 4).
 Trạng thái: **NHÁP**. SV2, SV3 góp ý trước 21:00 ngày 21/12/2026. Khóa thành `v1` cùng protocol G5 v2 ngày 22/12/2026, dự
 phòng 24/12.
 Bản này thay phần "OPEN" của [I3 input của SV3](I3_SV3_input.md) (giữ nguyên làm lịch sử).
@@ -112,7 +112,7 @@ Số đo thô nằm ngoài Git thì nguồn là file tổng hợp đã commit, c
 | `action_id` | có | chuỗi / null | null khi số không phụ thuộc hành động (P_conn, hệ số mô hình) |
 | `radio_id` | có | chuỗi / null | bắt buộc với số đo bàn; null với số ML |
 | `dataset` | có | `bench` / `DS1` / `DS1_val` / `DS2` | `bench` = đo trên bàn; `DS1` = phần test DS1 của protocol tấn công; `DS2` = 21 bản ghi, bỏ 202 (`test_main`) |
-| `path` | có | `bench` / `FP32` / `INT8_ref` / `INT8_full` / `DPU` / `codec_ref` | số đo bàn dùng `bench`; `INT8_ref` = head FP32, biên INT8 + scale FP16, tail FP32 trên CPU; `INT8_full` = cả mạng bằng số nguyên theo bản tham chiếu của `s10-int8`; `codec_ref` = bộ mã tham chiếu (byte khớp dongle). Dòng Π: path = tensor kẻ tấn công quan sát (r5): `INT8_ref` cho s0 `raw` (payload INT8 + scale), s1…s9 và logits s10; `FP32` cho S0c (x_c sau giải mã) |
+| `path` | có | `bench` / `FP32` / `INT8_ref` / `INT8_full` / `DPU` / `codec_ref` | số đo bàn dùng `bench`; `INT8_ref` = head FP32, biên INT8 + scale FP16, tail FP32 trên CPU; `INT8_full` = cả mạng bằng số nguyên theo bản tham chiếu của `s10-int8`; `codec_ref` = bộ mã tham chiếu (byte khớp dongle). Dòng Π: path = tensor kẻ tấn công quan sát (r5): `INT8_ref` cho s0 `raw` (payload INT8 + scale) và s1…s9; `FP32` cho S0c (x_c sau giải mã). s10 không có dòng Π (mục 7) |
 | `metric`, `unit` | có | chuỗi | theo từ vựng mục 5 |
 | `stat` | có | `mean` / `median` / `p95` / `max` / `point` / `estimate` / `fit_intercept` / `fit_slope` | |
 | `value` | có | số hữu hạn | số chính: thô gộp các phiên (R4) |
@@ -170,7 +170,7 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
   bảng của bài, không vào LUT.
 - `Pi` = Π_v3 ở k = 1 với kẻ tấn công mạnh nhất; `Pi_k10` = giá trị xấu nhất trên hai chế độ chọn nhịp, ba cách gộp
   và mọi biến thể (định nghĩa r5). Bảng theo từng chế độ để ở bảng của bài, trỏ qua `sources`.
-- Π có cho mọi hành động trong tập A (gồm s1–s9 qua lọc), không chỉ s0, S0c, s10, trong LUT của G5-final (DS2).
+- Π có cho mọi hành động trong tập A **có gửi dữ liệu** (gồm s1–s9 qua lọc), không chỉ s0 và S0c, trong LUT của G5-final (DS2).
   Dòng DS1 (G5-early) được thiếu Π của hành động mà r5 không đo (s1, s3, s6, s7), ghi ở `gaps.json` kèm file dòng;
   bốn hành động này vào plan lượt DS2 riêng tư (khóa 03/01, trước khi mở DS2). Controller không dùng Π
   (Y chỉ dùng `sends_data`).
@@ -184,7 +184,7 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 |---|---|
 | L1 | Đúng khóa gốc; `schema`, `energy_reference` đúng giá trị; `protocol` có `id` và SHA |
 | L2 | `status` hợp lệ; `CONFIRMED` cần đúng ba xác nhận SV1, SV2, SV3 |
-| L3 | Hành động nhất quán: s10 ⇔ `none` ⇔ không gửi; s10 tên `s10-` + `head`; s0 dùng raw/rice/s0c; s1–s9 dùng tensor_int8; `head` INT8 chỉ ở s10; `frame_B` = `payload_B` + 68 + 6·C, cả hai null khi và chỉ khi payload là rice/s0c; chỉ `rho0` |
+| L3 | Hành động nhất quán: s10 ⇔ `none` ⇔ không gửi; s10 tên `s10-` + `head`; s0 dùng raw/rice/s0c; s1–s9 dùng tensor_int8; `head` INT8 chỉ ở s10; `frame_B` = `payload_B` + 68 + 6·C, cả hai null khi và chỉ khi payload là rice/s0c (khi đó khung của từng nhịp = `payload_B` của nhịp + 74, vì C = 1; mục 7); chỉ `rho0` |
 | L4 | Trạng thái radio hợp lệ (interval bội 1,25, latency, độ dài gói); chỉ `off` không kết nối |
 | L5 | Nguồn: `kind` hợp lệ, đường dẫn tương đối, SHA 64 hex, commit |
 | L6 | `row_id` duy nhất; đủ trường bắt buộc, không trường lạ; khóa (action, radio, dataset, path, metric, stat, attack, model, frame_B) duy nhất |
@@ -192,7 +192,7 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 | L8 | `action_id`, `radio_id`, `source_id` trỏ tới mục có thật |
 | L9 | Số đo bàn: `bench`/`bench`, có `firmware_build`, có `radio_id`. Số ML: `DS*` và `FP32`/`INT8_ref`/`INT8_full`/`DPU`; macro_F1 dùng `INT8_full` khi và chỉ khi hành động là `s10-int8`. `payload_B`: `DS*`, `codec_ref`, có `action_id`, stat `mean`/`p95`/`max` |
 | L10 | Số ML có `checkpoint_sha256`; mọi dòng có `protocol_sha256` |
-| L11 | Π có `attack`; chỉ số khác không có |
+| L11 | Π có `attack`; chỉ số khác không có; hành động không gửi dữ liệu (s10) không có dòng Π |
 | L12 | `value` hữu hạn (không NaN/Inf); có CI thì `ci95_low ≤ value ≤ ci95_high`; không CI thì `note` ghi lý do; `point` không có CI |
 | L13 | `n ≥ 1`, `n_unit` hợp lệ; `n_patients`, `n_beats`, `n_draws` (nếu có) là số nguyên ≥ 1; `n_draws` có khi và chỉ khi `ci_method = percentile_draws`; chỉ số ML trong [0, 1]; `payload_B` ≥ 0 |
 | L14 | `session_means`, `session_range_pct`, `value_core` là số hữu hạn nếu có |
@@ -216,19 +216,22 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 - `rice` không mất: mô phỏng tra dòng của `raw` cho `macro_F1`, `Pi`, `Pi_k10` (không chép dòng).
 - Cỡ gói S0c: dòng `payload_B` (`mean`, `p95`, `max`) theo tập; mô phỏng G5-final lấy byte từng nhịp từ nguồn
   `per_beat`.
-- Π(s10) = 1 theo cấu tạo trong protocol (không gửi gì); dòng Π trên logits s10 chỉ để báo.
+- Với S0c và Rice (C = 1), **khung của nhịp = `payload_B` + 74** = thân + 2 B scale + 74. Mô phỏng và bộ kiểm chỉ dùng công thức này;
+  không cộng 74 vào độ dài thân.
+- LUT **không có dòng Π của s10** (cả `s10-fp32` lẫn `s10-int8`): s10 không gửi gì nên không có phép đo nào. `gaps.json` ghi
+  "Π = 1 theo cấu tạo, không gửi dữ liệu". Π của logits s10 là trường hợp giả định, chỉ ở bảng riêng tư của bài.
 - Trước mỗi lượt G5, SHA-256 của `lut.json` (L16) được ghi vào manifest lượt chạy.
 
 ## 8. File ví dụ `lut_example_week10.json`
 
-83 dòng sinh bằng `build_example_week10.py` từ các file đã commit. File chứa SHA-256 của protocol, nên mỗi lần sửa
-protocol phải sinh lại (draft4: SHA-256 bản chuẩn `e61c7ed44cc4afb400cd45b6037e062905b43a392c1c381fc6ba47c1a554477f`):
+82 dòng sinh bằng `build_example_week10.py` từ các file đã commit. File chứa SHA-256 của protocol, nên mỗi lần sửa
+protocol phải sinh lại (protocol draft7: SHA-256 bản chuẩn `d4f645a8d6a9664fae1388453937700d84ea7cbd879032cff3830b7a0397821b`):
 
 - Chu kỳ s0, s2, s10 ở `base` (2M, 15 ms, L 0, 251 B, 0 dBm), phiên B1 + B2 tuần 10, n = 100 chu kỳ mỗi s.
 - P_conn ở `base` (tuần 10) và k100 (H5); t_wait theo q và δ_w (A1 + A2).
 - E_comm của s0 `raw` và s2 ở `base` (đo) và ở k100 (ước lượng, để minh họa hai loại `stat`).
 - E_echo và cửa sổ D2 của ECHO-ACK ở `base`, k100 theo độ dài khung (H5).
-- macro-F1 của checkpoint A trên DS1 validation (FP32), Π DS1 của s0, S0c, logits s10 (attack v3 r5; n = 24 475 nhịp
+- macro-F1 của checkpoint A trên DS1 validation (FP32), Π DS1 của s0 và S0c (attack v3 r5; n = 24 475 nhịp
   test, CI bootstrap khối 10 nhịp).
 
 **Không dùng file này cho G5.** Lý do: firmware tuần 10 chạy head của checkpoint cũ (D1 tuần 13 thay bằng gói A);
@@ -261,3 +264,4 @@ Chạy lại: `python -B contracts/i3_ref/build_example_week10.py` rồi `python
 | v1-draft2 | 03/12/2026 | Theo review SV3 (mục E) và SV2 (mục 2–4): `sources.kind`; path `INT8_ref`, `codec_ref`; stat `max`; `ci_method` `percentile_draws`; luật n = đơn vị lấy mẫu lại, trường `n_patients`, `n_beats`; chỉ số `payload_B`, `t_q_ms`, `t_decode_ms`, `t_tail_ms`, `t_air_rt_ms` (bỏ `t_rx_ms`); định nghĩa macro_F1, DS2, Pi, Pi_k10; L17; ai sinh dòng DPU; câu SHA mục 4.3; file ví dụ: ba dòng Π n = 24 475 nhịp |
 | v1-draft3 | 03/12/2026 (tối) | Theo tin SV3 03/12 mục 4: path của dòng Π = tensor kẻ tấn công quan sát (file ví dụ: s0 `raw` và logits s10 đổi sang `INT8_ref`); trường `n_draws` (bắt buộc khi và chỉ khi `percentile_draws`, luật L13; Π_k10: n = 22 `block`, `n_draws` = 200); định nghĩa `payload_B` (thân + scale, chưa gồm đầu khung I1); Π DS1 được thiếu s1, s3, s6, s7 (`gaps.json`), đủ ở DS2. Test: 31 trường hợp sai bị từ chối |
 | v1-draft4 | 17/12/2026 | Theo protocol G5 v2 draft5: `E_comm_uJ`, `E_echo_uJ`, `t_tx_echo_ms`, `dP_wait_mW`, `dE_sec_uJ`, `dP_sec_mW`, `dP_status_mW`; bỏ `E_tx_full*`, `E_wait_uJ*` (cộng hai lần event cuối); hành động có `head`, `frame_B`; s10 thành `s10-fp32`, `s10-int8`; path `INT8_full`; bỏ payload `p3`; L18, L19; file ví dụ thêm H5 (base, k100). Test: 46 trường hợp sai bị từ chối |
+| v1-draft5 | 20/12/2026 | Theo góp ý SV3 cho draft4 (tin 18/12): s10 không có dòng Π (L11, `gaps.json`), bỏ nguồn và dòng Π logits s10 khỏi file ví dụ; câu "khung = `payload_B` + 74 với C = 1" vào L3 và mục 7. Test: 47 trường hợp sai bị từ chối |

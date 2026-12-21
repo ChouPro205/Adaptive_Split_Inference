@@ -1,4 +1,4 @@
-"""Test host cho contract I3 v1 (NHÁP v1-draft4): python -B contracts/i3_ref/test_i3_lut_v1.py"""
+"""Test host cho contract I3 v1 (NHÁP v1-draft5): python -B contracts/i3_ref/test_i3_lut_v1.py"""
 from __future__ import annotations
 
 import copy
@@ -106,6 +106,8 @@ def main() -> int:
     case("L19", "E_comm_uJ ở s10", lambda d: first(d, "E_comm_uJ").update(action_id="s10-fp32"))
     case("L19", "E_comm_uJ ở off", lambda d: first(d, "E_comm_uJ").update(radio_id="off"))
     case("L19", "E_comm_uJ stat median", lambda d: first(d, "E_comm_uJ").update(stat="median"))
+    # draft5
+    case("L11", "Π ở s10", lambda d: first(d, "Pi").update(action_id="s10-fp32"))
     for rule, label, d in cases:
         expect_fail(d, rule, label)
 

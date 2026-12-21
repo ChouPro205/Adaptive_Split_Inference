@@ -1,9 +1,10 @@
 # Protocol mô phỏng G5 — v2 (NHÁP, chưa khóa)
 
-Mã tài liệu: `ASI-G5-SIM-PROTOCOL v2-draft5`. Người lập: SV1 (Lê Hải Châu); nháp 1–2 ngày 01/12/2026, nháp 3 ngày
+Mã tài liệu: `ASI-G5-SIM-PROTOCOL v2-draft7`. Người lập: SV1 (Lê Hải Châu); nháp 1–2 ngày 01/12/2026, nháp 3 ngày
 03/12/2026 (sửa theo review của SV3 và review bước đầu của SV2, §20), nháp 4 tối 03/12/2026 (sau khi có số H5; R18 và
 ba điểm soát của SV3, §21), nháp 5 ngày 17/12/2026 (§22: khai số DS2 đã biết, sửa mô hình năng lượng, bỏ P3 và K4, thêm
-s10 INT8).
+s10 INT8), nháp 6 ngày 20/12/2026 (§23: góp ý của SV3 cho nháp 5; in số DS2 của cả hai đường), nháp 7 ngày 21/12/2026 (§24: chốt các chỗ
+chưa định nghĩa, góp ý của SV2; bản để khóa).
 Thẩm quyền: SV1 quyết theo ủy quyền của GVHD (05/11 và 25/11/2026).
 Trạng thái: **NHÁP**. SV2, SV3 góp ý bằng văn bản trước 21:00 ngày 21/12/2026. Khóa ngày 22/12/2026, dự phòng 24/12 (tạo
 bản `v2`, ghi SHA-256 vào báo cáo tuần 13), trước khi có LUT (I3 v1) và trước mọi lượt mô phỏng G5. Hạn khóa cũ 13/12 đã
@@ -39,19 +40,70 @@ Các mục mở của bản nháp 1 đã được SV1 chốt ngày 01/12 (§19).
 | **Draft5:** lab A 11/12: E_dev của head gói A so với trọng số tuần 5, hai lượt đối chứng cùng ngày (D0a, D4, D0a2) | `results/week13/device/lab-a` | dùng cho R4 và §17 |
 | **Draft5:** ước lượng năng lượng mỗi nhịp và điểm hòa vốn từ số tuần 9–12 (bài ICISN) | `results/week13/device/icisn-*` | phép tính trên số đã có, không có số đo mới |
 | **Draft5:** phép chiếu s10 INT8 (2–3 chu kỳ/MAC, cùng công suất với head FP32) | tính ngày 17/12, chưa đo | lý do thêm s10 INT8 ở §3.1 |
+| **Draft6:** toàn bộ `summary.json` của lượt DS2 đường CPU: ngoài macro-F1 còn accuracy, macro-F1 năm lớp, Se và +P của S và V, ma trận nhầm lẫn, cả hai dòng `test_main` và `test_aux22`, thống kê độ dài thân S0c trên DS2 | như dòng DS2 đường CPU | SV1 và SV3 từ 10/12 |
+| **Draft6:** file DS2 theo từng nhịp: `predictions.csv` (nhãn và logits của 14 đường) | SHA-256 `dc691039…` | SV3 từ 10/12; SV1 từ 19/12, dùng để chọn 100 nhịp của bài kiểm nhãn trên dongle (G2) ngày 20/12 |
+| **Draft6:** `s0c_stream.csv` (byte S0c từng nhịp, không có nhãn) | SHA-256 `0f81a125…` | SV3 từ 10/12; SV2 từ 16:36 ngày 10/12 (đầu vào của `dpu_s0c`) |
+| **Draft6:** mảng đầu vào DS2 `test_aux22_X.npy`, `test_aux22_metadata.csv` | file cho phép 10/12 | SV2 từ 07/12 |
+| **Draft6:** lượt DS2 chất lượng **đường DPU**: 11 file dự đoán, SHA-256 nộp đủ ngày 19/12 | hồ sơ của SV2 | SV2 có file từ lúc chạy; **SV1 đã thấy macro-F1 ngày 20/12, trước khi khóa** |
 
-**DS2 đã biết một phần khi khóa.** Từ 10/12, SV1 và SV3 biết kết quả DS2 của đường CPU. Không chỉ số, ngưỡng, cổng,
-baseline, kịch bản, dải quét hay seed nào của protocol này được đổi vì các số đó; mọi thay đổi của draft5 và căn cứ của nó
-ở §22. Luật lọc tiện ích (§3.1) và các tiêu chí N1, R1 (§14.3) có trong draft1–draft4, commit `bb3dada` và `a8cf420`,
-đã ở `main` từ 21:36 ngày 03/12/2026 (merge `6d14e18`, PR #54), trước lượt DS2 bảy ngày. Theo thứ tự đã ký ngày 10/12,
-SV2 chỉ nhận số đường CPU sau khi nộp SHA-256 của 11 file dự đoán đường DPU, nên bản này **không in con số nào của DS2**.
-Khi khóa, nếu SV2 đã nộp đủ thì SV1 in các số đó vào đây; chưa thì bản khóa chỉ giữ SHA ở trên. Nếu trước khi nộp SHA, SV2 đã nhận bất kỳ thông tin nào
-về kết quả đường CPU trên DS2 (tin nhắn, bản nháp bài), bản khóa ghi có hay không và thời điểm; lượt DPU khi đó không được gọi
-là mù. Script, xmodel, dữ liệu vào và lệnh chạy của lượt DPU đã khóa SHA từ 10/12 nên không đổi theo thông tin đó.
+**DS2 đã biết khi khóa.** Protocol này được khóa **sau khi** nhóm thấy số chất lượng DS2 của cả hai đường. Không chỉ số, ngưỡng,
+cổng, seed, baseline, kịch bản hay dải quét nào được đổi vì các số đó; mọi thay đổi và căn cứ ở §22 và §23. Luật lọc tiện
+ích (§3.1) và các tiêu chí N1, R1 (§14.3) có trong draft1–draft4, commit `bb3dada` và `a8cf420`, đã ở `main` từ 21:36 ngày
+03/12/2026 (merge `6d14e18`, PR #54), trước lượt DS2 đầu tiên bảy ngày.
 
-**Chưa thấy:** số DS2 của đường DPU; mọi số riêng tư trên DS2; trace tải và trace kênh của SV2; năng lượng và thời gian đo
-của s10 INT8 và của bộ mã Rice; chu kỳ suy luận thật ở trạng thái khác `base`; chi phí mã hóa lớp liên kết; chi phí
-controller trên dongle; mọi kết quả mô phỏng theo protocol này.
+Macro-F1 bốn lớp trên DS2 (`test_main`, 21 bản ghi, bỏ 202, 47.552 nhịp), CI95 bootstrap theo bệnh nhân (2000 lần). Ngưỡng
+19/20 × macro-F1(A, FP32) = 0,36694:
+
+| Hành động | Đường CPU | Cổng | Đường DPU | Cổng |
+|---|---|---|---|---|
+| s0 `raw` | 0,3864 [0,313; 0,460] | đạt | 0,3600 [0,284; 0,451] | **trượt** |
+| s1 | 0,3865 [0,313; 0,460] | đạt | 0,3649 [0,291; 0,451] | **trượt** |
+| s2 | 0,3861 [0,312; 0,460] | đạt | 0,3658 [0,291; 0,452] | **trượt** |
+| s3 | 0,3862 [0,313; 0,460] | đạt | 0,3669 [0,286; 0,452] | **trượt** |
+| s4 | 0,3863 [0,313; 0,460] | đạt | 0,3684 [0,288; 0,453] | đạt |
+| s5 | 0,3861 [0,313; 0,460] | đạt | 0,3679 [0,287; 0,452] | đạt |
+| s6 | 0,3862 [0,313; 0,460] | đạt | 0,3692 [0,288; 0,453] | đạt |
+| s7 | 0,3864 [0,313; 0,460] | đạt | 0,3751 [0,297; 0,456] | đạt |
+| s8 | 0,3862 [0,312; 0,460] | đạt | 0,3862 [0,312; 0,457] | đạt |
+| s9 | 0,3864 [0,313; 0,460] | đạt | 0,3854 [0,312; 0,457] | đạt |
+| s0 `s0c` | 0,3637 [0,291; 0,445] | **trượt** | 0,3549 [0,281; 0,445] | **trượt** |
+
+Checkpoint A (FP32): 0,3863 [0,313; 0,460]; hai seed huấn luyện còn lại: 0,4377 [0,367; 0,503] và 0,5121 [0,448; 0,551]. Seed A được chọn trên DS1
+validation và không chọn lại.
+
+Hệ quả theo đúng luật đã viết ở §3.1 (G5-final xét đường DPU): s1, s2, s3 và `s0c` ra khỏi tập hành động; s4…s9 ở lại; s0
+`raw` trượt nhưng vẫn giữ, bị đánh dấu ở mọi kết quả và nêu ở Limitations. Cùng tensor cắt INT8 mà tail FP32 trên CPU thì s0…s9 đều qua,
+nên phần tụt đến từ tail lượng tử trên DPU. Không sửa tail, không lượng tử lại và không chạy lại sau khi thấy số này.
+
+**Ai biết số DS2 đường CPU, từ khi nào.**
+- SV1 và SV3: từ 10/12. GVHD: muộn nhất 15/12, qua bản nháp bài hội nghị.
+- SV2: từ khoảng 15:58 ngày 11/12, qua một tin của SV3 có macro-F1 đường CPU. Tin này trái thứ tự đã ký ngày 10/12 (SV2 chỉ nhận số
+  đường CPU sau khi nộp đủ 11 SHA). SV2 khai (21/12): biết con số 0,386 từ 12/12, và biết `s0c` trượt cổng ở đường CPU từ 15/12,
+  qua tin của SV1.
+- Vì vậy **không gọi lượt DPU là mù**. Script chấm, xmodel, dữ liệu vào và ngưỡng đã khóa SHA từ 10/12, trước khi SV2 biết số nào; riêng
+  runner có thay đổi, xem dưới.
+
+**Lượt DPU đã chạy thế nào** (giờ Việt Nam, theo receipt của SV2):
+
+| Đường | Chạy | Runner | So với tin 15:58 ngày 11/12 |
+|---|---|---|---|
+| s0 | 11/12, 12:57–13:42 | `46001ae2…` | xong trước |
+| s1, s2 | 17/12, 14:43–17:00 | `46001ae2…` | sau |
+| s3…s9 | 19/12, 09:25–13:35 | `46001ae2…` | sau |
+| `s0c` | 19/12, 14:13–15:22 | `cb62055c…` (bản đã ký) | sau |
+
+Sai khác so với file cho phép ngày 10/12:
+1. s0…s9 chạy bằng runner `46001ae2…` thay cho `cb62055c…`. Bản này chỉ thêm tùy chọn chạy từng điểm cắt (`--splits`) và các trường của
+   receipt.
+2. Điều kiện dùng runner mới là chạy lại DS1 validation **trước** lượt DS2. Thực tế việc này làm **sau**, 15:23–16:57 ngày 19/12; 11/11
+   file trùng từng byte với lượt thử 09/12.
+3. Hai lượt bị ngắt rồi chạy lại từ đầu mà không báo trước: s0 được dừng chủ động ở 5.098 nhịp (12:56 ngày 11/12), s1 ngừng ở
+   43.977 nhịp (14:54 ngày 11/12) vì SV2 tắt board. Không coi là lỗi kỹ thuật. Kết quả chỉ được nhận nếu hai file dở trùng
+   từng byte với phần đầu của file cuối **[CHỜ SV2 gửi kết quả so]**.
+
+**Chưa thấy:** macro-F1 của `s10-int8` trên cả DS1 validation (chạy sau khi khóa) và DS2; mọi số riêng tư trên DS2; trace tải và
+trace kênh của SV2; năng lượng và thời gian đo của s10 INT8 và của bộ mã Rice; chu kỳ suy luận thật ở trạng thái khác `base`; chi phí
+mã hóa lớp liên kết; chi phí controller trên dongle; mọi kết quả mô phỏng theo protocol này trên số đo thật.
 
 ## 1. Thay đổi so với v1.1
 
@@ -97,7 +149,8 @@ kèm cột lõi và khoảng giữa phiên (R4, chốt 19/11).
 
 - s0 với m ∈ M = {`raw`, `rice`, `s0c`}. `rice` chỉ vào M nếu đến **hết 03/01/2027** bộ mã trên dongle khớp golden từng
   byte và có số đo E_enc, t_enc (hạn cũ của draft1–4: hết tuần 15, 27/12). `rice` không mất nên macro-F1 và Π của nó lấy
-  đúng dòng của `raw`. `s0c` chỉ vào M nếu qua cổng tiện ích ở dưới.
+  đúng dòng của `raw`; vì cùng dự đoán nên ngoại lệ "vẫn giữ" và đánh dấu của `raw` ở gạch đầu dòng sau áp cho cả `rice`
+  **[sau DS2]** (§24). Mọi kết quả chính báo thêm một bản không có `rice`. `s0c` chỉ vào M nếu qua cổng tiện ích ở dưới.
 - **s0 `raw` luôn có trong tập hành động** (là hành động gửi đầu vào chung của mọi phương pháp). Nếu nó trượt cổng
   tiện ích thì vẫn giữ, báo, đánh dấu mọi kết quả và ghi ở Limitations; không đổi tập hành động.
 - s1…s9 gửi tensor INT8 theo I1 v2 (payload nguyên, không nén).
@@ -117,12 +170,14 @@ kèm cột lõi và khoảng giữa phiên (R4, chốt 19/11).
 **Lọc tiện ích**, trước mọi lượt chạy. Ngưỡng F1_min = 19/20 × macro-F1(A, FP32) trên cùng tập, tính bằng
 `Fraction` (không dùng số đã làm tròn 0,5398). Mỗi hành động được chấm trên **đường dự đoán của chính nó** (§14.1).
 
-- G5-early: tập DS1 validation. Cấu hình `s10-fp32`; thêm `s10-int8` nếu đã có số đo. Thiếu đường DPU thì s1–s9 dùng
+- G5-early: tập DS1 validation, **dòng `validation_all`** (9.523 nhịp, 4 bệnh nhân) cho mọi hành động; ngưỡng =
+  19/20 × 11488986689/20219195700 ≈ 0,539811. `s10-int8` chấm theo plan của SV3 `ml/configs/s10_int8_ptq_plan_v1.json`
+  (SHA-256 `fe4a33f94357a160bd26b9e1ba715c0c9908e2ea75b0705c22270b4946d44480`), cùng dòng và cùng ngưỡng. Cấu hình `s10-fp32`; thêm `s10-int8` nếu đã có số đo. Thiếu đường DPU thì s1–s9 dùng
   `INT8_ref` (head FP32, biên INT8 + scale FP16, tail FP32 trên CPU), s0 `raw` dùng FP32; ghi rõ đường đã dùng.
 - G5-final: tập DS2 (21 bản ghi, bỏ 202), đường DPU từ lượt DS2 chất lượng theo file cho phép ngày 10/12; `s10-int8` lấy
   từ lượt DS2 riêng tư. Luật lọc giữ nguyên từ draft3 cho mọi hành động.
 
-Hành động trượt thì loại và ghi lý do (trừ s0 `raw`, xem trên). macro-F1 là macro-F1 bốn lớp N, S, V, F
+Hành động trượt thì loại và ghi lý do (trừ s0 `raw` và `rice`, xem trên). macro-F1 là macro-F1 bốn lớp N, S, V, F
 (số chính của M1 v4).
 
 ### 3.2 Trạng thái radio
@@ -136,7 +191,9 @@ không sửa plan. Thêm:
   có một chuỗi dài nhịp tại chỗ liên tiếp.
 - **Gom nhịp** (chỉ K5): đệm n nhịp rồi gửi một lượt ở s0 với payload m; n do controller chọn sao cho mọi nhịp
   trong lượt xong trước hạn D_r của chính nó. n ≤ 16 (trần payload 5.760 B của I1 v2 r1). Cả lượt là một request, một job ở
-  edge và một câu trả lời; thời gian phục vụ của lượt = t_switch + n·t_edge.
+  edge và một câu trả lời; thời gian phục vụ của lượt = t_switch + n·t_edge. Đây là **cận trên**: phần cố định của mỗi request bị tính n
+  lần. Hệ số chặn hồi quy của t_edge tuần 10 là 4,9 ms (theo độ dài khung) đến 7,7 ms (theo payload), nên phần dư là 73–115 ms
+  ở n = 16, bất lợi cho gom nhịp. Lab C đo được một lượt gom thật thì chỉ báo kèm, không thay công thức.
 
 Ở trạng thái có L > 0, latency **giữ nguyên trong lúc chờ kết quả** (biến thể ECHO-ACK thường của H5, không dùng biến thể
 tắt latency trong WAIT), nên công suất nền lúc chờ vẫn là P_conn(c).
@@ -149,8 +206,11 @@ PHY update) lấy số đo H5. Thiếu số đo thì dùng giá trị tạm khai
 Coded → 2M, 2M → 1M, 1M → Coded); central không gửi lệnh PHY nào (btsnoop KV260), nguyên nhân gốc chưa rõ. Mô phỏng:
 - Mỗi lần đổi ở biên epoch có đổi PHY 1M → 2M thất bại với xác suất p_fail = 2/11 (Wilson CI95 0,05–0,48), rút từ
   luồng ngẫu nhiên riêng của seed; các kiểu đổi PHY khác p_fail = 0. Quét p_fail ∈ {0; 2/11; 0,5}.
-- Thất bại: tham số kết nối mới vẫn được cấp, PHY giữ như cũ suốt epoch; thiết bị trả năng lượng và thời gian của
-  cửa sổ chờ 8 s (P_conn của trạng thái mới × 8 s, khối STATE bị từ chối ở H5) và thử lại ở biên epoch kế tiếp.
+- Controller xin đổi PHY **trước** và chỉ xin tham số kết nối sau khi PHY đã đổi. Quá 8 s không có PHY Update Complete thì
+  không xin tham số: thiết bị ở nguyên trạng thái cũ cả epoch và thử lại ở biên epoch kế tiếp, nên trạng thái luôn thuộc C.
+  Firmware H5 xin theo thứ tự ngược lại, nên p_fail = 2/11 là giả định cho thứ tự mới; đếm lại ở lab C.
+- Lần thất bại trả E_sw(c'), t_sw(c') như một lần đổi thành công (cận trên), rồi P_conn của trạng thái cũ. Hai lần thất bại ở H5 tốn
+  14,3 và 15,4 mJ trong 8 s; P_conn của trạng thái cũ (1M, 15 ms) × 8 s = 14,8 mJ.
 - Controller không biết trước lần nào thất bại; Oracle biết (cùng luồng ngẫu nhiên). Báo số lần đổi PHY và số lần
   thất bại của mỗi phương pháp.
 
@@ -194,7 +254,8 @@ không cần đồng bộ đồng hồ.
   `queue_length_jobs` − 1; `edge/server/week9/queue_sim.py` chỉ đếm job đang chờ và giữ job đang chạy ở `active_job`, nên
   số này khớp định nghĩa ở §2 (t_q đo = 1,4 … 8,4 lần t_svc khi q = 1 … 8).
 - t_switch,n: từ lúc bắt đầu phục vụ tới khi xmodel sẵn sàng, chỉ khi xmodel khác của job trước trên DPU; không đổi
-  thì bằng 0 (SV2).
+  thì bằng 0 (SV2). G5-early dùng 0,355 ms (tuần 10, 1.801 lượt, chỉ gồm các cặp split kề nhau); G5-final dùng số đo lại sau khi khóa edge,
+  có thêm cặp giữa xmodel của job nền và xmodel của thiết bị.
 - t_edge(s, m) = t_decode(m) + t_tail(s) (+ khoảng hở nhỏ, ghi trong I3): từ khi xmodel sẵn sàng tới khi có kết
   quả (t_result). Số đo của SV2 (H6, log KV260), đúng bản triển khai lúc đo.
 - t_air,rt(c) = t_D3 − (t_result − t_req_done)_KV260, ghép theo `request_id`; t_D3 là cửa sổ marker D3 trên dongle
@@ -238,6 +299,10 @@ E_nền = P_conn(c) × (thời gian còn kết nối nằm ngoài cửa sổ ctr
   P_conn·t_dev. Đo được ở `off` (tuần 9) và ở `base` (tuần 10). Trạng thái khác: nội suy tuyến tính giữa hai điểm đó theo
   P_conn(c) − P_off. Ô nào lab C đo trực tiếp thì dùng số đo. t_dev coi như không đổi theo c.
 - **Ở `off`**: nền là P_off (tuần 9, 25,4 µA × 5 V). Vào lại kết nối trả E_link, t_link.
+- **Đang kết nối lại:** thiết bị chỉ chọn được s10 và vẫn xử lý nhịp bình thường. Nền là E_link/t_link; mỗi nhịp s10 cộng E_ctrl +
+  E_dev(s10, `off`) − P_off·(t_ctrl + t_dev), để không tính nền hai lần. Bỏ qua việc CPU phải chia cho BLE và head. E_link, t_link của H5 đã
+  gồm phần đưa kết nối về `base`; đích c ≠ `base` thì trả thêm E_sw(c), t_sw(c), trong lúc đó vẫn chỉ chọn được s10. Không áp p_fail cho lần
+  kết nối lại (16/16 lần ở H5 thành công).
 - **Đổi trạng thái radio** (nguồn H5, `results/week12/device/summary`): E_sw(c → c'), t_sw = năng lượng và thời gian của op
   STATE vào c' (theo trạng thái đích; hai phiên). E_link, t_link = cửa sổ op RECONNECT (6,5 mJ; 6,1 s, gồm cả thời gian chờ
   của firmware sau khi kết nối lại; quét ×{0,5; 1}).
@@ -246,8 +311,8 @@ E_nền = P_conn(c) × (thời gian còn kết nối nằm ngoài cửa sổ ctr
   được thì G5-final dùng số không mã hóa, ghi rõ ở bài và ở Limitations.
 - Năng lượng nhận gói trạng thái mỗi 500 ms (ΔP_st(c)): cộng vào P_conn(c) của mọi phương pháp. Lab C đo ở `base` và k100; trạng
   thái khác lấy năng lượng mỗi gói của ô đo gần hơn về P_conn. Chưa có số đo (G5-early) thì bằng 0.
-- **Kênh xấu** (K2, trace thật; draft4 chưa định nghĩa phần năng lượng): gọi g ∈ (0; 1] là goodput của trace chia cho goodput
-  danh định ở cùng trạng thái. Khung B byte tính như B/g byte ở cả t_tx và M(·, c). g áp như nhau cho mọi trạng thái vì
+- **Kênh xấu** (K2, trace thật; draft4 chưa định nghĩa phần năng lượng): gọi g ∈ [0; 1] là goodput của từng ô 100 ms chia cho trung
+  bình cả trace đứng yên 1 m, lớn hơn 1 thì lấy 1. Trace đo ở `base`, thiết bị luôn có dữ liệu chờ gửi trong suốt trace. Khung B byte tính như B/g byte ở cả t_tx và M(·, c). g áp như nhau cho mọi trạng thái vì
   không có trace riêng theo PHY, nên mô phỏng **không** tính lợi thế tầm xa của Coded hay 1M; ghi ở Limitations. g = 0 là
   mất kết nối: khung gửi lại từ đầu sau khi kênh trở lại, quá 5 s thì tính là lỗi (§6).
 
@@ -290,8 +355,11 @@ Giữ khung v1.1 §5 (sự kiện rời rạc, đồng hồ ms float64), với c
 - q, cờ có job đang chạy và t_svc (trung bình 32 job nền xong gần nhất) được gửi kèm gói kết quả, chụp ngay trước khi đóng
   gói. Khi không có suy luận, edge gửi gói trạng thái mỗi 500 ms; KV260 là central nên gói này là lệnh ghi xuống thiết bị, không
   phải notify (I1 v2 r1 §4–5). q̂ là giá
-  trị gần nhất thiết bị **thực sự nhận được**, kèm tuổi (thời điểm nhận); mô phỏng tính cả độ trễ của gói trạng thái, tối đa (L+1)·k. Ở
-  `off` thiết bị không nhận gì; q̂ quá một epoch thì đánh dấu stale.
+  trị gần nhất thiết bị **thực sự nhận được**; tuổi tính từ lúc nhận. Độ trễ từ lúc edge tạo gói tới lúc thiết bị nhận phân bố
+  đều trong [0; (L+1)·k], rút độc lập cho từng gói từ luồng ngẫu nhiên riêng của seed; gói chưa tới mà mất kết nối thì bỏ. Ở
+  `off` và trong lúc đang kết nối lại (t_link) thiết bị không nhận gì: q̂ giữ giá trị cũ, tuổi vẫn tăng. q̂ chỉ bị đánh dấu
+  stale khi tuổi quá một epoch, nên riêng một lần kết nối lại (≈ 6,1 s, kể cả lần kết nối để gửi nhãn ở §11) chưa làm q̂
+  stale.
 - Hết pin (b ≤ 0) thì dừng phục vụ. Nhịp đến sau đó tính là không phục vụ.
 - Thời gian chờ phản hồi tối đa 5 s; quá hạn tính là lỗi, vẫn trừ năng lượng chờ.
 
@@ -348,7 +416,14 @@ cho mỗi nhịp n, trong trạng thái radio hiện tại c (cố định trong
 ```
 
 - Mọi hạng của hàm mục tiêu không thứ nguyên; V không thứ nguyên.
-- Ê(a) = E_n(a) của §5.2 cộng nền tới nhịp kế tiếp: P_conn(c)·max{Δ̄ − t_ctrl − t_dev(s) − t_enc(m), 0}.
+- **Dự báo**, dùng chung cho mọi phương pháp:
+  - T̂(a) = t_wait,dev + t_ctrl + t_dev(s) + t_enc(m) + t_tx(B(a)/r̂, c) + t̂_q + t_switch + t_edge(s, m) + t_air,rt(c), với
+    t̂_q = (q̂ + ½·1[edge đang chạy job])·t̂_svc. Số hạng ½ là phần còn lại trung bình của job đang chạy.
+  - T̂(s10) = t_wait,dev + t_ctrl + t_dev(10).
+  - Ê(a) = E_ctrl + E_dev(s, c) + E_enc(m) + C(a, c) tính với khung B(a)/r̂ + δ_w·(t̂_q + t_switch) + nền tới nhịp kế tiếp
+    P_conn(c)·max{Δ̄ − t_ctrl − t_dev(s) − t_enc(m), 0}. Ở `off`: thay P_conn bằng P_off.
+  - t_switch luôn được cộng ở dự báo. q̂ dùng nguyên giá trị nhận gần nhất, kể cả khi stale; chưa nhận gói nào thì q̂ = 0, edge rảnh,
+    t̂_svc lấy từ LUT. Payload có độ dài đổi theo nhịp dùng độ dài trung bình.
 - Nhánh F rỗng bỏ qua Q_Y; số nhịp rơi vào nhánh này được báo (§14).
 - Hòa: chọn s nông hơn, rồi payload nhỏ hơn (tất định).
 - Hai bản Python: float64 (phân tích) và float32 (cho port C, kiểm S8).
@@ -360,15 +435,19 @@ cho mỗi nhịp n, trong trạng thái radio hiện tại c (cố định trong
   c' = argmin_{c ∈ C} [Ē_epoch(c) + E_sw(c_cur → c')/W] trong các c mà dự báo tỉ lệ trễ hạn của epoch tới ≤ 5 %,
   với Ē_epoch(c) là năng lượng trung bình mỗi nhịp dự báo khi chạy §8.2 trong c, dùng q̂, r̂, Δ̄ hiện tại.
 - Vào `off` khi dự báo cả epoch tới chỉ gồm nhịp s10 (Q_Y lớn hoặc q̂ cao kéo dài) và
-  W·Δ̄·(P_conn(c) − P_off) > E_link; ra khỏi `off` ở biên epoch kế tiếp, hoặc sớm hơn khi Q_Y = 0 và q̂ cũ
-  (stale) quá một epoch. Luật này là định nghĩa; E_link, t_link, E_sw là đầu vào từ H5.
+  W·Δ̄·(P_conn(c) − P_off) > E_link. Đang ở `off`, tại biên epoch: nếu dự báo cả epoch tới vẫn chỉ gồm nhịp s10 thì ở lại
+  `off`, không xét lại ngưỡng E_link (ở lại không tốn chi phí chuyển); ngược lại thì kết nối lại về c'. Giữa hai biên epoch, ra
+  khỏi `off` sớm khi Q_Y = 0 và q̂ cũ (stale) quá một epoch.
+- Khi c_cur = `off`, chi phí chuyển trong công thức chọn c' là E_link, cộng E_sw(c') nếu c' ≠ `base`, đúng như hạch toán ở §5.2.
+- Các luật này là định nghĩa; E_link, t_link, E_sw là đầu vào từ H5.
 - K5: mỗi lượt gửi, controller chọn n và (giữ kết nối ở c, hoặc `off` rồi kết nối lại) bằng cùng hàm mục tiêu
   §8.2, tính trên năng lượng trung bình mỗi nhịp của cả lượt, với ràng buộc nhịp đầu tiên của lượt xong trước
   τ + D_r.
 
 ### 8.4 Tham số
 
-K = 100 nhịp, EMA 0,3 cho r̂ và Δ̄, D = 500 ms. V chọn theo §13.
+K = 100 nhịp, EMA 0,3 cho r̂ và Δ̄, D = 500 ms. V chọn theo §13. Giá trị đầu: r̂₀ = 1, Δ̄₀ = 800 ms (75 nhịp/phút), không lấy từ trace;
+Δ̄ cập nhật từ nhịp thứ hai. Mọi phương pháp dùng chung.
 
 ## 9. Trace
 
@@ -376,8 +455,8 @@ Mọi trace sinh bằng splitmix64 + Fisher–Yates của `week9_common`, seed g
 và tham số baseline) và trace eval không bao giờ trùng seed hay trùng bản ghi.
 
 - **Nhịp đến (A-ecg):** danh sách nhịp **sau bộ lọc nhịp của M1 v4** (protocol M1 v4 `7f9eb564…`), thời điểm =
-  `r_peak_sample`/360, các bản ghi nối theo hoán vị theo seed. Chỉ dùng thời điểm; N_arr định nghĩa giống nhau ở hai
-  lượt.
+  `r_peak_sample`/360, các bản ghi nối theo hoán vị theo seed. Bản ghi thứ j trong hoán vị được dời đi tổng độ dài của các bản ghi
+  đứng trước (mỗi bản ghi 650 000 mẫu / 360 Hz ≈ 30 phút 6 giây). Chỉ dùng thời điểm; N_arr định nghĩa giống nhau ở hai lượt.
   - G5-early: dev = 11 bản ghi DS1, eval = 11 bản ghi DS1 còn lại (chia theo seed 20261113, như v1.1).
   - G5-final: dev = 22 bản ghi DS1; eval = **đúng các dòng `test_main` trong `predictions.csv`** của lượt DS2 chất
     lượng (21 bản ghi, bỏ 202). Khóa ghép dự đoán với trace là (`record_id`, `r_peak_sample`), nên không có nhịp nào
@@ -409,7 +488,7 @@ hiện tượng này (draft4, SV3).
 |---|---|---|
 | **DPP (đề xuất)** | §8 | — |
 | Device-only | luôn s10, `off` giữa các nhịp | thỏa Y với mọi p |
-| Edge-only | nhịp tại chỗ theo G(p); còn lại s0 với payload có Ē nhỏ nhất trên dev trong M, ở trạng thái radio tĩnh tốt nhất của nó (chọn trên dev) | — |
+| Edge-only | nhịp tại chỗ theo G(p); còn lại s0. Payload m ∈ M và trạng thái radio c ∈ C chọn **cùng lúc** trên dev bằng tiêu chí của static-best | trường hợp riêng của static-best: s = s0, r = p |
 | **static-best** | vét cạn trên trace dev: một hành động gửi tĩnh (s, m) với s ∈ {s0 (mọi m ∈ M), s1…s9 qua lọc tiện ích}, một trạng thái c ∈ C (kể cả L), một r ∈ R_p; nhịp tại chỗ theo G(r), còn lại (s, m); ở K5 thêm cỡ gom n cố định và giữ kết nối/`off` cố định; tiêu chí N_ok lớn nhất, hòa thì Ē nhỏ hơn, rồi s nông hơn | baseline mạnh nhất có hindsight trên dev: tách tác dụng của thích nghi khỏi tác dụng của việc dùng điểm cắt giữa; không dùng thông tin lúc chạy |
 | Fixed budget | DPP với E_b = b(0)/N_rem(0) giữ nguyên (K = ∞) | chỉ báo (§19, quyết định 1) |
 | Neurosurgeon | nhịp tại chỗ theo G(p); còn lại argmin T̂ trên mọi hành động hợp lệ, ở trạng thái radio của static-best | tối thiểu độ trễ, không xét pin |
@@ -432,6 +511,9 @@ Không chạy battery-weighted của v1.1: với pin chỉ xả, chính sách t�
 | Bỏ kênh | r̂ ≡ danh định | chỉ báo |
 | p = 0 | bỏ Y | chỉ báo |
 
+V của hai điểm cắt, Z̃ ≡ 0, bỏ q, bỏ kênh và fixed budget (§10.2): mỗi biến thể **tự chọn V** trên 10 seed dev bằng đúng luật §13. Không V
+nào qua bước 1 thì dùng V của DPP và đánh dấu "không đạt ràng buộc trên dev".
+
 ## 11. Thông số chính và độ nhạy
 
 Bộ thông số chính P\*: A-ecg; tải theo kịch bản; kênh C-static (early) hoặc trace thật (final); p = 0,25;
@@ -444,12 +526,17 @@ dải quét, không ngưỡng, để người đọc thấy kết luận có ph�
 
 Độ nhạy (mỗi lần đổi một thông số, giữ P\*): p ∈ {0; 0,1; 0,25; 0,5; 0,75}; D ∈ {300, 400, 500, 700, 1000} ms;
 κ; φ ∈ {0; 0,1; 0,2; 0,35; 0,5}; D_r ∈ {5; 10; 30} s (K5); W ∈ {10, 50, 200}; K ∈ {10, 100, ∞}; E_dev ±15 % (R4);
-năng lượng theo trung bình phiên nhỏ nhất và lớn nhất; p_fail (§3.2); E_link ×{0,5; 1}; δ_w ×{0; 1; 2}; V (lưới §13, chỉ
-báo trên eval). Thêm ở draft5, đều chỉ báo:
+năng lượng theo trung bình phiên nhỏ nhất và lớn nhất; p_fail (§3.2); E_link ×{0,5; 1}; E_sw ×{0,5; 1; 2} (E_sw đo ở H5 phụ thuộc trạng thái
+xuất phát: k100 0,30 và 1,92 mJ, L9 2,84 và 0,37 mJ); δ_w ×{0; 1; 2}; V (lưới §13, chỉ
+báo trên eval). **Quét p thì chọn lại tham số:** ở mỗi p, V của DPP, static-best, edge-only, r_fill và V của các biến thể §10.3 được chọn lại trên dev, vì
+R_p và ràng buộc Y đổi theo p. Mọi độ nhạy khác và K3 giữ nguyên tham số đã chọn ở P\*, vì mục đích là kiểm độ bền.
+
+Thêm ở draft5, đều chỉ báo:
 - T_lab ∈ {∞ (chính); 3600; 600; 60} s: gửi nhãn của nhịp tại chỗ (§5.2).
 - C(a, c) của các ô **không** đo trực tiếp ×{0,9; 1; 1,1}.
 - Ở cấu hình `s10-int8`: E_dev và t_dev của s1…s9 nhân tỉ số INT8/FP32 đo ở s10, giả định head của điểm giữa cũng được lượng
-  tử. Báo có điểm giữa nào được static-best, DPP hay Oracle chọn không.
+  tử. Tỉ số lấy ở s10 là **phép chiếu** cho s1…s9, không đo theo từng điểm cắt; nó có thể lợi cho điểm cắt sớm, vì conv1 chỉ có
+  một kênh vào nên ít tận dụng SIMD. Báo có điểm giữa nào được static-best, DPP hay Oracle chọn không.
 - Nguồn 3,7 V: nếu khối C4 của lab C hợp lệ thì chạy lại P\* với tỉ số E(3,7 V)/E(5 V) đo theo từng pha.
 
 ## 12. Kịch bản (khai trước)
@@ -458,7 +545,7 @@ báo trên eval). Thêm ở draft5, đều chỉ báo:
 |---|---|---|---|
 | K1 | Tải bùng, tắc nghẽn | đợt ON làm q ≥ 8; φ = 0,2. Bộ sinh tải phải có tính chất "có ít nhất một nhịp s0 trễ hạn", **kiểm trên seed dev** (pilot của SV2 chỉ chạy seed dev); không dùng làm bộ lọc seed eval (§15: không bỏ seed). Bộ sinh chưa đạt thì chỉnh bộ sinh và khai lại tham số trước khi khóa trace | **chính** |
 | K2 | Kênh xấu dần | trace kênh xa dần/qua tường tới mất kết nối | phụ |
-| K3 | Lệch tải | chỉnh V, r_fill và static-best ở φ = 0,2, đánh giá ở φ ∈ {0,1; 0,35} | phụ, kiểm độ bền |
+| K3 | Lệch tải | chỉnh V, r_fill và static-best ở φ = 0,2, đánh giá ở φ ∈ {0,1; 0,35}, tính là hai kịch bản `K3-phi0.10` và `K3-phi0.35` | phụ, kiểm độ bền |
 | K5 | Holter | D_r = 10 s, có gom nhịp và `off`; RR thật MIT-BIH; trace lặp theo seed, H = ∞ (chạy tới khi hết pin), b(0) như §7.1 | phụ; dùng cho R1 |
 
 Mã K4 (thu năng lượng) đã bỏ (§7.2); không đánh số lại. Kịch bản không tắc nghẽn (φ = 0, C-static) vẫn chạy và báo
@@ -476,8 +563,8 @@ Mã K4 (thu năng lượng) đã bỏ (§7.2); không đánh số lại. Kịch 
   3. Không V nào qua bước 1 thì ghi lại và báo DPP không đạt ở kịch bản đó.
   4. V chọn được nằm ở mép lưới thì mở thêm 2 điểm (bước 0,5 theo log10) phía đó và chọn lại, vẫn chỉ trên dev,
      một lần.
-- static-best, edge-only (payload, trạng thái radio), heuristic (r_fill), biến thể "không hành động radio" chọn
-  trên cùng 10 seed dev.
+- static-best, edge-only (payload, trạng thái radio), heuristic (r_fill), biến thể "không hành động radio" và V của các biến thể khác ở
+  §10.3 chọn trên cùng 10 seed dev.
 - Ghi V và tham số baseline vào manifest rồi mới chạy eval. Không chọn lại sau khi đã chạy eval.
 
 ## 14. Chỉ số và tiêu chí G5 v2
@@ -536,13 +623,24 @@ Nhánh:
 ## 15. Thống kê
 
 Giữ v1.1 §14: mean ± CI95 Student-t (n = 30); d_X theo cặp, Wilcoxon signed-rank chính xác, Holm–Bonferroni; tỉ
-lệ dùng Wilson; Cliff's δ ghép cặp. Không bỏ seed. Seed lỗi do bug: sửa bug, chạy lại mọi seed của mọi phương
-pháp, giữ cả hai kết quả.
+lệ dùng Wilson; Cliff's δ **ghép cặp** (bản không ghép cặp chỉ để tham khảo). Không bỏ seed. Seed lỗi do bug: sửa bug, chạy lại
+mọi seed của mọi phương pháp, giữ cả hai kết quả.
+
+- Wilcoxon **hai phía** là số quyết định; một phía chỉ báo kèm.
+- Cặp có d = 0 bị bỏ khỏi Wilcoxon (cách gốc), báo số cặp bị bỏ; mean và CI95 vẫn tính trên đủ 30 seed. Mọi d = 0 thì p = 1.
 
 Họ so sánh của Holm:
-- Họ K1: DPP với mọi baseline (§10.2) và mọi ablation (§10.3) theo N_ok ở K1. N1 dùng p đã hiệu chỉnh trong họ này.
-- Họ R1: hai phép so DPP với "không hành động radio" ở K1 và ở K5.
-- Mỗi kịch bản còn lại, và toàn bộ cấu hình s10 không phải chính: mỗi cái một họ riêng (chỉ báo).
+- **Họ K1:** DPP với mọi baseline của §10.2 **trừ Oracle** và với các ablation của §10.3 theo N_ok, ở K1, cấu hình s10 chính, p = 0,25. N1
+  dùng p đã hiệu chỉnh trong họ này. Oracle là mốc tham khảo nên không vào họ nào; phép so với Oracle chỉ báo mean và CI95.
+  p = 0 là một giá trị của dải quét, không phải một phép so trong họ này.
+- **Họ R1:** hai phép so DPP với "không hành động radio" ở K1 và ở K5 (cấu hình chính, p = 0,25).
+- **Mỗi ô (kịch bản, p) còn lại của cấu hình chính** là một họ riêng, chỉ báo.
+- **Họ cấu hình phụ:** mọi phép so của cấu hình s10 không phải chính, ở mọi kịch bản và mọi p, kể cả hai phép so với "không hành động
+  radio", gộp thành **một** họ, chỉ báo.
+
+CSV theo seed ghi nhãn vai trò của phương pháp, không ghi tham số (V, r_fill, trạng thái radio nằm trong manifest): `DPP`,
+`static-best`, `no-radio`, `oracle`, `edge-only`, `device-only`, `neurosurgeon`, `neurosurgeon-e`, `heuristic`, `fixed-budget`,
+`two-cuts`, `no-Z`, `no-q`, `no-channel`.
 
 ## 16. Kiểm tra đúng đắn (phải đạt trước khi đọc kết quả)
 
@@ -559,7 +657,7 @@ Họ so sánh của Holm:
 | S9 | φ = 0, C-static, Δ = 0,8 s | ghi lựa chọn của mọi phương pháp; kỳ vọng ít khác biệt |
 | S10 | Tỉ lệ tại chỗ thực của DPP và mọi baseline ở mỗi p; Q_Y cuối lượt của DPP | tỉ lệ ≥ p − 0,005 (không đạt thì đánh dấu theo §4) |
 | S11 | Bộ sinh G(r) trên N nhịp | tỉ lệ tại chỗ = ⌊N·r⌋/N, đúng từng nhịp |
-| S12 | **Dự đoán trước, đo sau** (draft5): trước lab C, commit bảng E chu kỳ và T của mọi ô C2 tính bằng cách 2 của §5.2 (ε_c = 0) và cận trên §5.1; sau lab C so với số đo | báo sai số từng ô trong bài. Sai số E quá 10 % ở một ô thì các ô không đo cùng PHY quét C ×{0,8; 1; 1,2} thay cho ×{0,9; 1; 1,1} |
+| S12 | **Dự đoán trước, đo sau** (draft5): trước lab C, commit bảng E chu kỳ và T của mọi ô C2 tính bằng cách 2 của §5.2 (ε_c = 0) và cận trên §5.1; sau lab C so với số đo | báo sai số từng ô trong bài, **tách riêng** sai số của E_dev(s, c) nội suy và của C(a, c). E_dev lệch quá 10 % ở một ô thì E_dev của các ô không đo quét ×{0,8; 1; 1,2}. Sai số E cả chu kỳ quá 10 % ở một ô thì các ô không đo cùng PHY quét C ×{0,8; 1; 1,2} thay cho ×{0,9; 1; 1,1} |
 
 ## 17. Đầu vào
 
@@ -586,8 +684,7 @@ Mọi đầu vào vào mô phỏng qua `lut.json` (contract I3 v1) và manifest 
 buộc thì lượt đó chưa chạy; không thay bằng số đoán, trừ giá trị tạm đã khai ở §5.2.
 
 **Luật gộp phiên** (draft5, viết trước lab C). Giá trị của một ô là trung bình của các trung bình phiên, trên mọi phiên hợp
-lệ đo bằng **dongle A** (thiết bị của tuần 9–12), không chọn phiên. Phiên trên dongle B báo riêng như chênh lệch giữa hai
-thiết bị, không vào LUT. Cột lõi và khoảng giữa phiên đi kèm mỗi ô (R4). LUT của G5-final khóa ngày 10/01; số đo lại sau đó
+lệ, không chọn phiên. Nhóm chỉ có một dongle (thiết bị của tuần 9–13). Cột lõi và khoảng giữa phiên đi kèm mỗi ô (R4). LUT của G5-final khóa ngày 10/01; số đo lại sau đó
 chỉ để báo, trừ khi phát hiện lỗi đo, khi ấy làm theo luật sửa sau khóa (§18).
 
 ### 17.2 Lab C (04, 06 và 09/01/2027)
@@ -600,9 +697,8 @@ chỉ để báo, trừ khi phát hiện lỗi đo, khi ấy làm theo luật s�
 | C3 | Mã hóa bật và tắt: s0 `raw`, s2; ở `base` và k100 | ΔC_sec, ΔP_sec |
 | C4 | Nguồn 3,7 V thay 5 V: giữ kết nối, s0 `raw`, `s10-fp32`, `s10-int8`. Không cấp nguồn được thì bỏ khối | độ nhạy, §11 |
 
-04/01: C1, C2 trên dongle A. 06/01: C1, C2 trên dongle B; chưa có dongle B thì chạy lại trên dongle A ngày khác. 09/01:
-C1–C4 trên dongle A. Plan của lab C (thứ tự khối, số chu kỳ, luật hợp lệ) và bảng dự đoán của S12 được commit trước buổi
-04/01. Một ô thiếu phiên hợp lệ thứ hai trên dongle A thì dùng cách 2 của §5.2 và được ghi là ô ước lượng.
+04/01: C1, C2. 06/01: chạy lại C1, C2 trên cùng dongle. 09/01: C1–C4. Plan của lab C (thứ tự khối, số chu kỳ, luật hợp lệ) và bảng dự đoán của S12 được commit trước buổi
+04/01. Một ô thiếu phiên hợp lệ thứ hai thì dùng cách 2 của §5.2 và được ghi là ô ước lượng.
 
 ## 18. Khóa, tái lập, thay đổi
 
@@ -612,12 +708,14 @@ C1–C4 trên dongle A. Plan của lab C (thứ tự khối, số chu kỳ, lu�
   mô phỏng, V và tham số baseline đã chọn. Chạy eval một lần. Kết quả ở `results/g5_sim/<lượt>/` kèm manifest
   SHA-256 và dữ liệu theo seed (CSV).
 - Báo mọi phương pháp ở mọi kịch bản đã khai, kể cả kết quả bất lợi. Hạn chế bắt buộc nêu trong bài: một mô hình, một loại
-  MCU (một hoặc hai dongle), một edge; pin là bộ đếm năng lượng ảo trên số đo gross 5 V (không có pin thật, hiệu suất REG0 ở
+  MCU (một dongle, chưa đo độ lệch giữa các thiết bị), một edge; pin là bộ đếm năng lượng ảo trên số đo gross 5 V (không có pin thật, hiệu suất REG0 ở
   3,7 V khác); head của s1…s9 chỉ có bản FP32 khi cấu hình chính dùng `s10-int8`; ô năng lượng nào là ước lượng; chi phí
   gửi nhãn của nhịp tại chỗ chỉ ở độ nhạy; kênh xấu không có trace riêng theo PHY (§5.2); mã hóa lớp liên kết nếu không đo
   được; Y không che danh tính; Y chỉ đếm nội dung, không che kênh thời gian (edge biết thời điểm, tức RR, của các nhịp được
   gửi); với `rice`, độ dài khung đổi theo hình dạng nhịp nên người nghe lén vẫn đoán được phần nào dù lớp liên kết đã mã hóa;
-  Oracle là mốc Lagrange; nhóm đã biết số DS2 đường CPU khi khóa (§0).
+  Oracle là mốc Lagrange; thời gian phục vụ một lượt gom là cận trên (§3.2); E_dev ở trạng thái khác `base` và `off` là nội suy khi
+  chưa đo; s0 `raw` trên đường DPU thấp hơn ngưỡng tiện ích trên DS2, tức cách gửi rẻ nhất cũng có macro-F1 thấp nhất trong s0…s9; nhóm đã
+  biết số DS2 của cả đường CPU và đường DPU khi khóa, và lượt DPU không mù (§0).
 - Sửa sau khi khóa: tạo bản v2.x, ghi lý do, ngày, và sửa trước hay sau khi thấy số đo/kết quả
   (**[sau đo]**, **[sau mô phỏng]**). Sửa sau khi thấy kết quả mô phỏng thì báo cả hai kết quả.
 
@@ -740,6 +838,8 @@ payload, còn khung thật là 356 B và 436 B. Đính chính ghi ở báo cáo 
 
 ### 22.2 Câu hỏi cho người review (trả lời trước 21:00 ngày 21/12)
 
+SV3 đã trả lời cả bốn câu (tin 18/12, kết quả ở §23). SV2 đã trả lời cả năm câu (tin 21/12, kết quả ở §24).
+
 SV2:
 1. Trace kênh đo ở trạng thái radio nào, và "goodput danh định" của trạng thái đó là bao nhiêu (§5.2, kênh xấu)?
 2. t_switch: cấu hình edge khóa 03/01 có giữ sẵn mọi xmodel trong bộ nhớ không? Nếu có thì t_switch là bao nhiêu?
@@ -755,6 +855,55 @@ SV3:
 3. Holm: mỗi cấu hình s10 không phải chính là một họ riêng (§15) có ổn không?
 4. Dòng LUT của s10 đổi tên thành `s10-fp32`, `s10-int8` (I3 v1 draft4).
 
+## 23. Sửa ngày 20/12 (draft6)
+
+Nguồn: góp ý của SV3 cho draft5 (tin 18/12), kết quả kiểm lượt DPU của SV3 (tin 19/12), năm câu hỏi về module thống kê. Viết **sau khi SV1
+thấy số DS2 của đường DPU** (20/12). Không mục nào dưới đây dùng số DS2 để chọn; D6-1 chỉ in và khai chúng.
+
+### 23.1 Thay đổi
+
+| Mã | Sửa | Nguồn | Mục |
+|---|---|---|---|
+| D6-1 | Khai đủ số và file DS2 đã biết, ai giữ, từ khi nào; in macro-F1 hai đường; không gọi lượt DPU là mù; ba sai khác của lượt DPU; "chưa thấy" thêm `s10-int8` trên DS1 validation | SV3 Q1, P4, tin 19/12 | §0, §18 |
+| D6-2 | `validation_all` là dòng DS1 validation của lọc tiện ích cho mọi hành động; SHA plan INT8 | SV3 P1 | §3.1 |
+| D6-3 | Thời gian phục vụ lượt gom là cận trên; khai phần dư | SV3 P5; SV3 tính 115 ms theo payload, hồi quy theo khung cho 73 ms, nên ghi cả dải | §3.2, §18 |
+| D6-4 | Lúc kết nối lại không nhận gói trạng thái; q̂ giữ giá trị cũ, chỉ stale khi quá một epoch | SV3 P3 | §6 |
+| D6-5 | Tỉ số INT8/FP32 của s10 là phép chiếu cho s1…s9 | SV3 Q2 | §11 |
+| D6-6 | S12 tách sai số E_dev và C(a, c); luật quét E_dev | SV3 P2 | §16, §18 |
+| D6-7 | Holm: viết rõ thành viên từng họ; Oracle ngoài mọi họ; cấu hình s10 phụ là một họ | SV3 Q3, câu (c) về thống kê | §15 |
+| D6-8 | Wilcoxon hai phía, bỏ d = 0, Cliff's δ ghép cặp, nhãn vai trò, hai kịch bản K3 | SV3, câu (a), (b), (d), (e) | §12, §15 |
+
+Hướng đổi so với draft5: D6-7 làm họ K1 bớt một phép so (Oracle), nên hiệu chỉnh Holm cho N1 **lỏng hơn một chút**; lý do là DPP không thể "thắng"
+một mốc có hindsight. Draft5 chưa ghi Wilcoxon một hay hai phía; D6-8 chọn hai phía, bản chặt hơn. Các mục khác không đổi cách quyết N1, R1.
+
+### 23.2 Các chỗ draft6 để mở
+
+Chín mục draft6 để mở đã chốt ở §24, trừ kết quả so hai file dở của lượt DPU (§0).
+
+## 24. Sửa ngày 21/12 (draft7)
+
+SV1 chốt các chỗ chưa định nghĩa mà việc viết code mô phỏng làm lộ ra, và ghi câu trả lời của SV2. Viết sau khi nhóm đã thấy DS2 của cả hai đường;
+chưa có kết quả mô phỏng nào trên số đo thật (code mới chạy trên LUT giả). Chỉ D7-1 dùng số DS2. Cột "Hướng" cho biết sửa đổi làm DPP có lợi hay
+bất lợi so với cách hiểu còn lại.
+
+| Mã | Sửa | Căn cứ | Hướng | Mục |
+|---|---|---|---|---|
+| D7-1 | **[sau DS2]** Ngoại lệ "vẫn giữ" của s0 `raw` áp cho cả `rice`, kèm cùng đánh dấu; báo thêm kết quả không có `rice` | `rice` không mất nên trùng dự đoán với `raw` ở mọi nhịp; theo câu chữ cũ thì cách mã rẻ hơn của cùng một hành động bị loại | mọi phương pháp gửi s0 dùng chung M | §3.1 |
+| D7-2 | Viết công thức dự báo T̂, Ê | draft6 không ghi T̂ | trung tính, dùng chung | §8.2 |
+| D7-3 | Đổi PHY trước, tham số sau; thất bại thì giữ nguyên trạng thái cũ; trả E_sw như lần thành công | câu cũ cho tổ hợp (PHY cũ, tham số mới) không có trong C, và tính thiếu so với H5 (12,6 mJ so với 14,3 và 15,4 mJ đo) | bất lợi nhẹ | §3.2 |
+| D7-4 | Đang kết nối lại vẫn chạy s10; đích khác `base` trả thêm E_sw | op RECONNECT của H5 kết thúc ở `base` | bất lợi nhẹ | §5.2 |
+| D7-5 | Trễ gói trạng thái phân bố đều; tuổi tính từ lúc nhận | đồng hồ 500 ms của edge không đồng bộ với connection event; ở k 50 và 100 ms pha gần cố định trong một kết nối, chỉ mất tính độc lập | trung tính | §6 |
+| D7-6 | Mỗi ablation tự chọn V; quét p thì chọn lại mọi phương pháp | dùng V của DPP cho biến thể khác làm biến thể yếu đi | bất lợi | §10.3, §11, §13 |
+| D7-7 | edge-only chọn payload và radio cùng lúc theo tiêu chí của static-best | draft6 không nói chọn radio theo tiêu chí nào | bất lợi | §10.2 |
+| D7-8 | Bỏ phần dongle B; hạn chế "một dongle" | nhóm quyết không mua dongle thứ hai (18/12) | không | §17, §18 |
+| D7-9 | g = goodput ô 100 ms chia trung bình trace đứng yên 1 m, chặn trên 1; trace đo ở `base`, luôn có dữ liệu chờ | SV2 câu 1 | không | §5.2 |
+| D7-10 | t_switch tạm 0,355 ms cho G5-early | SV2 câu 2 | không | §5.1 |
+| D7-11 | Độ nhạy E_sw ×{0,5; 1; 2}, chỉ báo | E_sw ở H5 phụ thuộc trạng thái xuất phát | không | §11 |
+| D7-12 | §0: SV2 khai thời điểm biết số DS2 đường CPU; lý do s1 bị ngắt | SV2 câu 5 | không | §0 |
+| D7-13 | Thêm luật ở lại `off`; chi phí rời `off` = E_link, cộng E_sw(c') nếu c' ≠ `base` | draft6 chỉ có luật vào `off`, nên khi W·Δ̄·(P_conn − P_off) ≤ E_link thiết bị bật kết nối lại cho một epoch không gửi gì (với L9 và W = 50: Δ̄ dưới khoảng 735 ms); công thức chọn c' không khớp hạch toán §5.2 | luật ở lại: có thể lợi rất nhẹ; chi phí rời `off`: trung tính | §8.3 |
+| D7-14 | Giá trị đầu r̂₀ = 1, Δ̄₀ = 800 ms | draft6 không ghi; lấy từ trace thì Δ̄₀ phụ thuộc vị trí nhịp hợp lệ đầu tiên của bản ghi | trung tính, dùng chung | §8.4 |
+| D7-15 | Thời điểm nhịp khi nối bản ghi: dời theo tổng độ dài các bản ghi đứng trước | draft6 không ghi; cả 48 bản ghi MITDB dài 650 000 mẫu ở 360 Hz | trung tính, dùng chung trace | §9 |
+
 ### Lịch sử phiên bản
 
 | Bản | Ngày | Nội dung | Thấy số đo / kết quả? |
@@ -764,3 +913,5 @@ SV3:
 | v2-draft3 | 03/12/2026 | Sửa theo review SV3 và review bước đầu SV2 (§20) | như draft2, thêm số H6 của SV2 (tin 03/12) và bảng chi phí bản 2 của SV3; chưa thấy H5, DS2, kết quả mô phỏng |
 | v2-draft4 | 03/12/2026 (tối) | R18 (đổi PHY có thể thất bại), nguồn số H5 cho E_sw, E_link, E_tx,full (§3.2, §5.2); ba điểm soát của SV3 (§21) | như draft3, **thêm số H5** (`results/week12/device`); chưa thấy DS2, kết quả mô phỏng |
 | v2-draft5 | 17/12/2026 | Khai số DS2 đã biết; sửa công thức năng lượng (draft4 cộng hai lần event cuối); bỏ P3 và K4; thêm `s10-int8`; hạn Rice 03/01; luật gộp phiên và lab C; S12 (§22) | như draft4, **thêm số DS2 đường CPU (SV1, SV3)**, lab A, thử đường DPU trên DS1 val; chưa thấy DS2 đường DPU, riêng tư DS2, kết quả mô phỏng |
+| v2-draft6 | 20/12/2026 | Góp ý của SV3 cho draft5: khai và in số DS2 hai đường, `validation_all`, cận trên lượt gom, q̂ lúc kết nối lại, S12 tách hai sai số, họ Holm, quy ước Wilcoxon (§23) | như draft5, **thêm số DS2 đường DPU (SV1, 20/12)** và dự đoán từng nhịp đường CPU; chưa thấy riêng tư DS2, `s10-int8`, kết quả mô phỏng trên số đo thật |
+| v2-draft7 | 21/12/2026 | Chốt các chỗ chưa định nghĩa: `rice` theo `raw`, T̂, đổi PHY thất bại, lúc kết nối lại, trễ gói trạng thái, V của ablation, edge-only, một dongle, luật ở lại `off`, Δ̄₀, nối bản ghi; câu trả lời của SV2 (§24) | như draft6; chưa thấy riêng tư DS2, `s10-int8`, kết quả mô phỏng trên số đo thật |

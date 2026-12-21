@@ -36,8 +36,6 @@ SOURCES = {
     "sv3-w9-report": ("SV3", "docs/sv3_ml_week9_report.md", "macro-F1 validation của checkpoint A (C5, seed 20261101)"),
     "sv3-ds1-partb": ("SV3", "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json",
                       "Π_v3 theo nhịp, DS1, attack v3 r5 phần b"),
-    "sv3-ds1-s10": ("SV3", "ml/provenance/m1-attack-v3-abd-run-20261127/results/s10-rho0.json",
-                    "Π trên logits s10, DS1, attack v3 r5 phần a"),
 }
 CHECKPOINT_A = "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c"
 M1_V4_PROTOCOL = "7f9eb564176f1a14e521c91e464f4fb79eb77b792e6be69fd884374b8b471e18"
@@ -244,18 +242,11 @@ def build() -> dict:
             checkpoint_sha256=CHECKPOINT_A, protocol_sha256=attack_protocol, source_id="sv3-ds1-partb",
             note=("Π = 1 − Adv (bacc tái định danh), k = 1; DS1, 22 bệnh nhân đã có trong tập train của A; chỉ cảnh báo sớm. "
                   "n = số nhịp test (đơn vị lấy mẫu lại của CI, bootstrap khối 10 nhịp, 2000 lần).")))
-    s10 = jload(SOURCES["sv3-ds1-s10"][1])["B_naive"]
-    rows.append(row(
-        row_id="ds1-s10-int8_ref-pi_logits", action_id="s10-fp32", dataset="DS1", path="INT8_ref", metric="Pi", unit="1",
-        stat="estimate", value=s10["Pi"], ci95_low=s10["ci95"]["low"], ci95_high=s10["ci95"]["high"],
-        ci_method="bootstrap_block", n=n_test, n_unit="beat", n_patients=22, attack="attack-v3-r5 B_naive on s10 logits",
-        checkpoint_sha256=CHECKPOINT_A, protocol_sha256=attack_protocol, source_id="sv3-ds1-s10",
-        note="Π nếu logits s10 bị gửi đi. Ở G5, s10 không gửi gì nên protocol dùng Π(s10) = 1 theo cấu tạo."))
 
     return {
         "schema": lut.SCHEMA, "lut_id": "example-week10-draft", "status": "DRAFT",
         "created_utc": "2026-12-17T00:00:00Z", "energy_reference": "gross_5V_VBUS",
-        "protocol": {"id": "ASI-G5-SIM-PROTOCOL v2-draft5",
+        "protocol": {"id": "ASI-G5-SIM-PROTOCOL v2-draft7",
                      "sha256": lf_sha256("experiments/g5_sim/protocol_v2.md")},
         "confirmations": [], "actions": actions, "radio_states": radios, "sources": sources, "rows": rows,
     }

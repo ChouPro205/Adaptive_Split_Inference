@@ -1,4 +1,4 @@
-"""I3 v1: kiểm tra file lut.json (contract `contracts/i3_lut_v1.md`, bản NHÁP v1-draft4).
+"""I3 v1: kiểm tra file lut.json (contract `contracts/i3_lut_v1.md`, bản NHÁP v1-draft5).
 
 Chỉ dùng thư viện chuẩn. Cách dùng:
     python -B contracts/i3_ref/i3_lut_v1.py check <lut.json>
@@ -252,6 +252,8 @@ def check(doc: dict) -> list[str]:
             _need(bool(HEX64.match(str(row.get("checkpoint_sha256")))), "L10", f"{tag}: checkpoint_sha256 sai dạng", e)
         if group == "privacy":
             _need(isinstance(row.get("attack"), str) and len(row.get("attack", "")) > 0, "L11", f"{tag}: Π cần attack", e)
+            _need((actions.get(row.get("action_id")) or {}).get("sends_data") is not False, "L11",
+                  f"{tag}: s10 không gửi gì nên không có dòng Π (ghi ở gaps.json)", e)
         else:
             _need(row.get("attack") is None, "L11", f"{tag}: attack chỉ dành cho Π", e)
 

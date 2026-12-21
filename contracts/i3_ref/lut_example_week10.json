@@ -46,8 +46,8 @@
  "energy_reference": "gross_5V_VBUS",
  "lut_id": "example-week10-draft",
  "protocol": {
-  "id": "ASI-G5-SIM-PROTOCOL v2-draft5",
-  "sha256": "4152dbfecd6d373bbde8a8dafb2d4fb5ef92c01a6b5433ada7d545af90ce60ae"
+  "id": "ASI-G5-SIM-PROTOCOL v2-draft7",
+  "sha256": "1dc63468c0e014ad29924fd1c7cae644565e72ab53f8e296a6d8fa23f7b48102"
  },
  "radio_states": [
   {
@@ -2286,28 +2286,6 @@
    "stat": "estimate",
    "unit": "1",
    "value": 0.07540194478617968
-  },
-  {
-   "action_id": "s10-fp32",
-   "attack": "attack-v3-r5 B_naive on s10 logits",
-   "checkpoint_sha256": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c",
-   "ci95_high": 0.29749611385068464,
-   "ci95_low": 0.2786685293565261,
-   "ci_method": "bootstrap_block",
-   "dataset": "DS1",
-   "metric": "Pi",
-   "n": 24475,
-   "n_patients": 22,
-   "n_unit": "beat",
-   "note": "Π nếu logits s10 bị gửi đi. Ở G5, s10 không gửi gì nên protocol dùng Π(s10) = 1 theo cấu tạo.",
-   "path": "INT8_ref",
-   "protocol_sha256": "9235b795ec53b9d4c79e90cad4f1114c260e05b8070c67a62fc23be656ca82fb",
-   "radio_id": null,
-   "row_id": "ds1-s10-int8_ref-pi_logits",
-   "source_id": "sv3-ds1-s10",
-   "stat": "estimate",
-   "unit": "1",
-   "value": 0.2874598024612963
   }
  ],
  "schema": "asi-i3-lut/1",
@@ -2392,15 +2370,6 @@
    "path": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json",
    "sha256": "c3ffb3986c4c4aeb793bf8cee654c8b08416b62653f2cbf6a6820fe65e22c159",
    "source_id": "sv3-ds1-partb"
-  },
-  {
-   "commit": "7dba869",
-   "description": "Π trên logits s10, DS1, attack v3 r5 phần a",
-   "kind": "summary",
-   "owner": "SV3",
-   "path": "ml/provenance/m1-attack-v3-abd-run-20261127/results/s10-rho0.json",
-   "sha256": "c94de04f150db3ceead8ed86b4388e8f1e476660055040327d89b7b12225de03",
-   "source_id": "sv3-ds1-s10"
   }
  ],
  "status": "DRAFT"
