@@ -1,0 +1,41 @@
+Chào Kỳ Anh, mình đã đọc tin tổng hợp tuần 12 và kiểm trên dev/ml-sv3 (đầu nhánh hiện là f2e594c, gồm 34db4f9 và hai commit sau về hình đường R). Cảm ơn bạn, phần lớn đều ổn. Trả lời theo từng mục:
+
+1. ICISN: ok, bạn nhận K0–K5, trần 2 ngày công.
+
+2. K0 DCentNet bản 5 (130af13): ok, đổi pha "connection keeping" và ghi chú ICISN đúng ý mình.
+- Câu về P_conn: lab H5 bị dời (mình và Trung chưa chốt ngày). Hình 4 (P_conn theo interval, latency) chỉ vào bài nếu H5 xong và kiểm phiên PASS trước 09/12. Bạn giữ sẵn hai phiên bản của câu so sánh (có Hình 4 và không có), mình chốt ngày 09/12.
+
+3. Threat model bản 5: ok cả (a), (b), (c). Bỏ giả thuyết chưa kiểm là đúng.
+
+4. K2 bảng tensor: s10 ghi "0 B (không gửi)". Trong bài ICISN bạn bỏ luôn chú thích logits 15 B, vì ICISN không có phần riêng tư, thêm chú thích chỉ làm reviewer hỏi. Chú thích đó để dành cho bài tạp chí.
+
+5. File tiêu chí (2824885, 026543dc…): ok. Nếu bản 2 cần đổi tiêu chí (ví dụ thêm giả định cho Hannun, mục 7g), tạo file v2 và commit trước khi tính, như bản 1.
+
+6. Script DS2 chất lượng: ok. predictions.csv có dự đoán và logits từng nhịp theo đường, nên đủ cho G5-final (trả lời luôn câu 1 trong tin protocol G5 v2 của mình). Mình sẽ chạy dry-run trên CPU và RTX 3050 trong tuần này, chậm nhất 08/12, rồi gửi tin duyệt để bạn lập file cho phép chạy lượt 10/12.
+
+7. Bảng chi phí từng lớp bản 1: làm tốt, kiểm với C5 trong 4,2 % và bạn ghi rõ phần nào không độc lập. Có một vấn đề lớn và vài chỗ nhỏ, nhờ bạn sửa ở bản 2:
+
+(a) QUAN TRỌNG – đối chứng "gửi đầu vào" cho ảnh đang quá yếu. VWW và MobileNetV2 thắng vì phải gửi ảnh thô 27,6 kB. Không ai gửi ảnh thô qua BLE; reviewer sẽ đòi so với ảnh đã nén. Hướng dẫn 5.3b cũng yêu cầu thắng cả "S0 nén". Đề xuất cho bản 2:
+   - Đo cỡ nén trên một tập ảnh công khai cỡ 96 × 96 (khoảng 100 ảnh, ví dụ ảnh val của tập VWW/COCO), bằng PIL: PNG (không mất) và JPEG chất lượng 75 và 90. Ghi SHA tập ảnh và script.
+   - S0 nén = trung bình và p95 số byte đó. Năng lượng mã JPEG trên MCU lấy bằng 0 (có lợi cho đối chứng), ghi rõ trong hạn chế.
+   - Báo miền thắng so với cả ba: thô, PNG, JPEG. Chất lượng của mô hình trên ảnh JPEG ta không đo được, nên ghi "giả định độ chính xác không đổi".
+   - Nếu ảnh vẫn thắng sau khi nén thì đây là kết quả rất có giá trị cho câu hỏi trong tên bài. Nếu không còn thắng thì cũng phải báo như vậy.
+   KWS: đầu vào là MFCC 492 B, đã gọn; ghi rõ phần tính MFCC nằm trước s0 nên chung cho mọi điểm cắt.
+
+(b) Kiểm C5 độc lập hơn: với từng s, nội suy E_tx sau khi bỏ chính điểm đó (leave-one-out) rồi báo sai số. Phép kiểm hiện tại dùng E_tx của chính điểm cần kiểm.
+
+(c) Autoencoder FC: chốt luật scale trước khi tính bản 2. Mình đề xuất một scale mỗi kênh cho feature map của conv, một scale cho cả tensor với vector FC; cách còn lại để làm độ nhạy.
+
+(d) Gói trên 5,8 kB: giữ cờ ngoại suy, và đếm thêm bao nhiêu điểm thắng phụ thuộc vào ngoại suy.
+
+(e) Bảng kiểm C5: hàng s10 ghi 0 B. Script tính s10 không gửi là đúng, chỉ cột byte đang hiện 15.
+
+(f) Hạn chế: thêm câu "1,21 nJ/MAC đo trên conv FP32 của C5; depthwise conv có thể khác", vì MobileNet chủ yếu là depthwise.
+
+(g) CNN ECG: mình sẽ thử lấy PDF Kiranyaz 2016 (IEEE TBME), Acharya 2017 và Yildirim 2018 (Comput. Biol. Med.) qua thư viện trường, được thì gửi bạn trước 04/12. Hannun 2019 (Nat. Med.): bạn thử lại PMC. Nếu bài không nêu độ dài đầu vào cố định, dùng đúng một giả định mà file tiêu chí cho phép, ghi vào file tiêu chí v2 trước khi tính.
+
+8. Lịch:
+- Bản 2 (09/12) sẽ chưa có số H5 (Coded, P_conn theo interval/latency) vì lab dời. Bản 2 gồm các sửa ở mục 7 và CNN ECG nếu có PDF. Số H5 thêm ở bản 3, mình báo ngày khi chốt lab với Trung.
+- Lượt DS2 chất lượng 10/12: như bạn ghi, cần Trung khóa xmodel và tin duyệt của mình.
+
+Mình đã gửi bạn bản nháp protocol G5 v2 và I3 v1. Hạn góp ý vẫn 11/12.

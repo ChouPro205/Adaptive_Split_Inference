@@ -1,0 +1,210 @@
+diff --git a/ml/scripts/evaluate_ds2_quality.py b/ml/scripts/evaluate_ds2_quality_v2.py
+index 88ff744..21b6a16 100644
+--- a/ml/scripts/evaluate_ds2_quality.py
++++ b/ml/scripts/evaluate_ds2_quality_v2.py
+@@ -1,4 +1,15 @@
+-"""DS2 quality round (H12, 2026-12-10): one CPU pass over DS2 for every quality number the project reports.
++"""DS2 quality round (H12, 2026-12-10), version 2: one CPU pass over DS2 for every quality number the project reports.
++
++Version 2 (2026-12-03) keeps every path, metric, gate and guard of version 1 (evaluate_ds2_quality.py, sha256 9c06f1fb...,
++dry run of 2026-11-30) and adds what SV1 agreed on 2026-12-03 (G5 v2 review B1, I3 v1 question 1):
++- predictions.csv gets a last column s0c_body_B: the Rice body bytes of the beat on the s0c rows, empty on other paths;
++- summary.json gets s0c_payload: body bytes and body + FP16 scale bytes (mean, p95, max) for both rows;
++- s0c_stream.csv: per beat, the S0c v1 stream of the bound reference coder (Rice body and FP16 scale, little-endian)
++  and the SHA-256 of x_c, the 360 reconstructed samples as float32 little-endian (1440 bytes). Every beat is decoded
++  again with the reference and must equal the x_c fed to the s0c path bit for bit. SV2 decodes this stream with the
++  H6 decoder on the KV260 and checks every x_c against the hash before the DPU run;
++- the join key (record_id, r_peak_sample) of G5-final must be unique over the rows read, or the script stops.
++`dry-run` also checks the body bytes on DS1 validation against the S0c v1 check of 2026-11-25 (mean, p95, max).
+ 
+ Paths, all on CPU:
+ - fp32: the three locked C5 checkpoints (protocol v4 ds2_report rows), deployment checkpoint A first;
+@@ -22,6 +33,7 @@ import attack_m1_v3 as v3  # noqa: I001  (imports attack_m1_v2, which sets CUBLA
+ 
+ import argparse  # noqa: E402
+ import csv  # noqa: E402
++import hashlib  # noqa: E402
+ import io  # noqa: E402
+ import json  # noqa: E402
+ import re  # noqa: E402
+@@ -45,13 +57,18 @@ OTHER_DS2_OUTPUTS = [base.DS2_OUTPUT]  # The v4 FP32-only DS2 mode is replaced b
+ PACKAGE = 'ml/data/package-a/m1-v4-package-a-20261105-v1'
+ CODEC_PROBE = 'results/week11/device/analysis/compression-20261120/codec_results.json'
+ CODEC_PROBE_SHA = '65185afe4be3b0db73eee5b16510dba478fccbd9cfbc2e80bb48390729c0ea7b'
++S0C_DS1VAL_CHECK = 'ml/provenance/s0c-v1/s0c_v1_check_ds1val.json'
++S0C_DS1VAL_CHECK_SHA = 'a8d8121f0b5ef0fde8e5902b8df8d0f37f37e12fe809f06665e179ec316445dc'
+ AUTH_TYPE = 'M1_DS2_QUALITY_AUTHORIZATION'
+ GATE = Fraction(19, 20)
+ BOOT_RESAMPLES = 2000
+ BOOT_SEED = 20261210
+ SPLITS = range(10)
++FP16_SCALE_B = 2
+ FIELDS = ['path', 'seed', 'role', 'row_index', 'record_id', 'patient_id', 'r_peak_sample', 'original_symbol',
+-          'true_class', 'predicted_class', 'logit_N', 'logit_S', 'logit_V', 'logit_F', 'logit_Q']
++          'true_class', 'predicted_class', 'logit_N', 'logit_S', 'logit_V', 'logit_F', 'logit_Q', 's0c_body_B']
++STREAM_FIELDS = ['row_index', 'record_id', 'patient_id', 'r_peak_sample', 'body_B', 'body_hex', 'scale_fp16_le_hex', 'xc_sha256']
++XC_HASH_RULE = 'sha256 of x_c = decode()[1] of the S0c v1 reference, 360 float32 little-endian samples (1440 bytes)'
+ 
+ 
+ # ---------- metrics ----------
+@@ -141,10 +158,66 @@ def logits_s0c(model, x):
+     return logits_fp32(model, s0c_beats(x))
+ 
+ 
+-def prediction_rows(path, seed, role, logits, y, rows):
++def prediction_rows(path, seed, role, logits, y, rows, body_bytes=None):
++    """One row per beat; s0c_body_B holds the Rice body bytes on the s0c path and stays empty elsewhere."""
+     pred = logits.argmax(1)
++    need(body_bytes is None or len(body_bytes) == len(rows), 'One body size per beat')
+     return [[path, seed, role, i, r['record_id'], r['patient_id'], r['r_peak_sample'], r['original_symbol'], int(y[i]), int(pred[i]),
+-             *[repr(float(v)) for v in logits[i]]] for i, r in enumerate(rows)]
++             *[repr(float(v)) for v in logits[i]], '' if body_bytes is None else int(body_bytes[i])] for i, r in enumerate(rows)]
++
++
++# ---------- S0c stream for the edge (B1) ----------
++
++def require_unique_join_key(rows):
++    """G5-final joins every path, the S0c stream and SV2's DPU file on (record_id, r_peak_sample) (G5 v2 draft 3, B3)."""
++    keys = {(r['record_id'], r['r_peak_sample']) for r in rows}
++    need(len(keys) == len(rows), 'Join key (record_id, r_peak_sample) is not unique')
++    return True
++
++
++def xc_sha256(xc):
++    xc = np.asarray(xc)
++    need(xc.dtype == np.float32 and xc.shape == (360,), 'x_c must be float32 [360]')
++    return hashlib.sha256(xc.astype('<f4').tobytes()).hexdigest()
++
++
++def s0c_stream(x, rows, ref, xc):
++    """Per beat from the bound reference coder: encode, decode again, require the decoded x_c to equal the x_c of the s0c
++    path bit for bit, and keep the Rice body, the FP16 scale (little-endian) and the x_c hash."""
++    need(len(x) == len(rows) == len(xc), 'Stream needs one beat per row')
++    table, sizes = [], np.empty(len(x), dtype=np.int64)
++    for i, r in enumerate(rows):
++        body, scale, _ = ref.encode(x[i])
++        _, decoded = ref.decode(body, scale)
++        need(np.array_equal(np.asarray(decoded, np.float32).view(np.uint32), np.asarray(xc[i], np.float32).view(np.uint32)),
++             f'S0c stream: decoded x_c differs from the s0c path at row {i}')
++        sizes[i] = len(body)
++        table.append([i, r['record_id'], r['patient_id'], r['r_peak_sample'], len(body), body.hex(),
++                      np.asarray(scale, dtype='<f2').tobytes().hex(), xc_sha256(decoded)])
++    return table, sizes
++
++
++def payload_stats(sizes, rows, excluded, names):
++    """Body bytes and body + FP16 scale bytes per row; p95 is numpy.percentile(..., 95) with linear interpolation, as in
++    the S0c v1 check. The I1 envelope is not included."""
++    keep = np.array([r['record_id'] != excluded for r in rows])
++    out = {'rule': 'body = Rice body of S0c v1; with_scale = body + 2 B FP16 scale; I1 envelope not included; '
++                   'p95 = numpy.percentile(sizes, 95), linear'}
++    for name, mask in ((names[0], keep), (names[1], np.ones(len(rows), bool))):
++        s = sizes[mask]
++        body = {'mean': float(s.mean()), 'p95': float(np.percentile(s, 95)), 'max': int(s.max())}
++        out[name] = {'beats': int(mask.sum()), 'body_B': body,
++                     'body_plus_fp16_scale_B': {'mean': body['mean'] + FP16_SCALE_B, 'p95': body['p95'] + FP16_SCALE_B,
++                                                'max': body['max'] + FP16_SCALE_B}}
++    return out
++
++
++def csv_text(header, table):
++    out = io.StringIO(newline='')
++    w = csv.writer(out, lineterminator='\n')
++    w.writerow(header)
++    w.writerows(table)
++    return out.getvalue()
+ 
+ 
+ # ---------- one pass ----------
+@@ -153,15 +226,21 @@ def evaluate(split, excluded, names, output, check=None, package=PACKAGE):
+     base.configure('cpu')
+     lock, entries = base.checkpoints()
+     x, y, rows = base.read_split(split)
+-    s0c_check = v3.s0c_golden_check(v3.s0c_reference(), ROOT/package)
+-    s0c_all = v3.s0c_reference_check(x, v3.s0c_reference())
++    join_key_unique = require_unique_join_key(rows)
++    ref = v3.s0c_reference()
++    s0c_check = v3.s0c_golden_check(ref, ROOT/package)
++    s0c_all = v3.s0c_reference_check(x, ref)
++    xc = s0c_beats(x)
++    stream, body_bytes = s0c_stream(x, rows, ref, xc)
++    need(float(body_bytes.mean()) == s0c_all['rice_body_bytes']['mean'] and int(body_bytes.max()) == s0c_all['rice_body_bytes']['max'],
++         'S0c stream sizes differ from the reference check')
+     output.mkdir(parents=True)
+     paths, table = {}, []
+ 
+-    def add(name, entry, logits):
++    def add(name, entry, logits, sizes=None):
+         result = rows_report(y, logits.argmax(1), rows, excluded, names)
+         paths[name] = {'seed': entry['seed'], 'role': entry['role'], 'checkpoint_sha256': entry['sha256'], 'rows': result}
+-        table.extend(prediction_rows(name, entry['seed'], entry['role'], logits, y, rows))
++        table.extend(prediction_rows(name, entry['seed'], entry['role'], logits, y, rows, sizes))
+ 
+     for entry, config in entries:
+         model = pkg.load_model(entry, config)
+@@ -171,24 +250,31 @@ def evaluate(split, excluded, names, output, check=None, package=PACKAGE):
+     entry, model = deployment
+     for s in SPLITS:
+         add(f'int8_s{s}', entry, logits_int8(model, x, s))
+-    add('s0c', entry, logits_s0c(model, x))
++    add('s0c', entry, logits_fp32(model, xc), body_bytes)
+     if check is not None:
+         check(paths)
+-    out = io.StringIO(newline='')
+-    w = csv.writer(out, lineterminator='\n')
+-    w.writerow(FIELDS)
+-    w.writerows(table)
+-    text(output/'predictions.csv', out.getvalue())
++    text(output/'predictions.csv', csv_text(FIELDS, table))
++    text(output/'s0c_stream.csv', csv_text(STREAM_FIELDS, stream))
++    reference = v3.protocol()['source_bindings']['s0c_definition']['reference']
+     summary = {'split_read': split, 'rows': names, 'excluded_record_for_first_row': excluded,
+-               'checkpoint_lock_sha256': pkg.LOCK_SHA, 'script_sha256': sha(Path(__file__)),
++               'checkpoint_lock_sha256': pkg.LOCK_SHA, 'script_sha256': sha(Path(__file__)), 'script_version': 2,
+                'environment': {'device': 'cpu', 'torch': torch.__version__, 'python': sys.version.split()[0], 'threads': 1,
+                                'deterministic': True, 'batch_size': base.BATCH},
+                's0c_checks': {'golden': s0c_check, 'every_beat': s0c_all},
++               's0c_payload': payload_stats(body_bytes, rows, excluded, names),
++               's0c_stream': {'file': 's0c_stream.csv', 'columns': STREAM_FIELDS, 'beats': len(stream),
++                              'coder': {'path': reference['path'], 'sha256': reference['sha256']},
++                              'scale': 'FP16, 2 bytes little-endian (S0c v1 step 5)', 'xc_hash': XC_HASH_RULE,
++                              'decoded_equals_s0c_path_input': True,
++                              'join': 'row_index, or (record_id, r_peak_sample); same rows and order as predictions.csv per path',
++                              'join_key_unique': join_key_unique},
+                'paths': paths, 'gate': gate({p: v for p, v in paths.items() if not p.startswith('fp32_seed')}, row=names[0]),
+                'fp32_three_checkpoints': {n: paths[n]['rows'] for n in paths if n.startswith('fp32')},
+                'notes': ['The DPU path is run by SV2 in the same round and scored with `score` against this summary',
+-                         'Sample SD over the three FP32 checkpoints is descriptive; the interval is the patient bootstrap'],
+-               'files_sha256': {'predictions.csv': sha(output/'predictions.csv')}}
++                         'Sample SD over the three FP32 checkpoints is descriptive; the interval is the patient bootstrap',
++                         'The DPU s0c path runs on the x_c that the H6 decoder rebuilds from s0c_stream.csv; a beat whose '
++                         'x_c hash differs is reported as a decoder error and is not replaced by the reference x_c'],
++               'files_sha256': {'predictions.csv': sha(output/'predictions.csv'), 's0c_stream.csv': sha(output/'s0c_stream.csv')}}
+     write_json(output/'summary.json', summary)
+     return summary
+ 
+@@ -203,6 +289,8 @@ def dry_run(output, package=PACKAGE):
+     need(sha(ROOT/CODEC_PROBE) == CODEC_PROBE_SHA, 'Week 11 codec probe differs from the pinned file')
+     probe = read_json(ROOT/CODEC_PROBE)
+     need(probe['records'] == ['118', '119', '205', '223'], 'Codec probe was not run on the DS1 validation records')
++    need(sha(ROOT/S0C_DS1VAL_CHECK) == S0C_DS1VAL_CHECK_SHA, 'S0c v1 DS1 validation check differs from the pinned file')
++    s0c_v1 = read_json(ROOT/S0C_DS1VAL_CHECK)
+ 
+     def check(paths):
+         for name, p in paths.items():
+@@ -214,8 +302,13 @@ def dry_run(output, package=PACKAGE):
+              's0c differs from the codec probe s0_rice_46')
+ 
+     summary = evaluate('val', base.DRY_RUN_EXCLUDED, [f'validation_without_{base.DRY_RUN_EXCLUDED}', 'validation_all'], output, check, package)
+-    summary['dry_run'] = {'status': 'VALIDATION_REPRODUCED_FP32_3_CHECKPOINTS_AND_S0C', 'DS2_opened': False,
+-                          'codec_probe': {'path': CODEC_PROBE, 'sha256': CODEC_PROBE_SHA}}
++    body = summary['s0c_payload']['validation_all']
++    need(body['beats'] == s0c_v1['beats'] and body['body_B'] == {'mean': s0c_v1['body_B_mean'], 'p95': s0c_v1['body_B_p95'],
++                                                                 'max': s0c_v1['body_B_max']},
++         'S0c body bytes differ from the S0c v1 DS1 validation check')
++    summary['dry_run'] = {'status': 'VALIDATION_REPRODUCED_FP32_3_CHECKPOINTS_S0C_AND_S0C_BYTES', 'DS2_opened': False,
++                          'codec_probe': {'path': CODEC_PROBE, 'sha256': CODEC_PROBE_SHA},
++                          's0c_v1_ds1val_check': {'path': S0C_DS1VAL_CHECK, 'sha256': S0C_DS1VAL_CHECK_SHA}}
+     write_json(output/'summary.json', summary)
+     return summary['dry_run']
+ 

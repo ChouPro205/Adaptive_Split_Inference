@@ -1,0 +1,32 @@
+Chào Kỳ Anh, thầy bảo nhóm ưu tiên hoàn thành bài ICISN để nộp. Vì vậy từ nay đến 23/12 mình chỉ làm việc nào vào bài hoặc là điều kiện để có số trong bài. Các việc khác của tuần 13 dời sang sau 23/12. Dưới đây là những thứ mình cần từ bạn, theo hạn.
+
+1. CẦN TRƯỚC 09/12 (điều kiện của lượt DS2)
+- Mở PR dev/ml-sv3 → main. Trên origin nhánh đã tới 4a1f313. Script DS2 v2 cần nằm trên main trước lượt khóa.
+- Gửi mình số dry-run 03/12 của bạn: lệnh đã chạy, máy, bản Python/PyTorch, thư mục output và SHA-256 các file receipt. Mình dry-run lại evaluate_ds2_quality_v2.py (013b86eb…) trên CPU và RTX 3050 trước 08/12, rồi đối chiếu với số của bạn.
+- Xác nhận phần khóa xmodel của registry r3, hạn 09/12. Mình gửi bản nháp ngày 06/12: checkpoint A, manifest gói A, SHA head_parameters.h, 10 xmodel H7, S0c v1, I1 v2 không đổi. Bạn trả lời "đúng" hoặc "sửa thành …" cho từng dòng.
+
+2. LƯỢT DS2 CHẤT LƯỢNG 10/12
+- Chạy sau khi mình ký file cho phép M1_DS2_QUALITY_AUTHORIZATION (≤ 09/12). Trung lo đường DPU.
+- Chạy xong thì gửi mình receipt ngay, kèm SHA. Mình kiểm receipt (SHA, gate 19/20), không chạy lại.
+
+3. PHẦN VIẾT CỦA BẠN TRONG BÀI (như phân công v3)
+- K1 (12/12): mục 2 Related Work, file icisn_related_kyanh_<ddmm>.tex.
+- K2 (12/12): đoạn Model and data, file icisn_model_kyanh_<ddmm>.tex, kèm bảng hình dạng tensor ở 11 điểm cắt (C × L, số byte INT8 cộng scale FP16).
+- K3 (12/12): refs.bib kiểu splncs04, DOI đã kiểm trên trang nhà xuất bản, file icisn_refs_kyanh_<ddmm>.bib, biên dịch không lỗi.
+- K4 (15/12): 1–2 câu macro-F1 trên DS2, cả đường FP32 và DPU, kèm CI95 và đường dẫn receipt. Lượt DS2 trễ thì báo mình, bài dùng DS1 validation.
+- K5 (18/12, trước 21:00): đọc chéo bản v1 mình gửi tối 16/12, theo dạng "trang – dòng – vấn đề – đề xuất sửa".
+Mỗi câu có số thì thêm chú thích "% src: <đường dẫn file>". Mỗi câu so sánh với bài khác thì ghi trang hoặc mục của bài gốc. Số chưa có thì để \NUM. Thay đúng file trong sections/ của khung, không sửa main.tex.
+
+4. THÔNG TIN TÁC GIẢ
+Gửi mình tên đầy đủ, đơn vị (ghi như bạn muốn in) và email. CMT cần danh sách tác giả lúc nộp, dù bài nộp ở dạng ẩn danh.
+
+5. DỜI SANG SAU 23/12
+Những việc này không cần cho bài:
+- phép tính cổng K (trước hẹn tối 08/12);
+- bảng chi phí bản 3 và dòng LUT DS1 r1;
+- s0c_stream.csv gửi Trung;
+- danh sách ứng viên mô hình phụ;
+- review protocol G5 nháp 4 và I3 nháp 3.
+Rảnh thì bạn cứ làm tiếp, nhưng đừng để chúng chen trước mục 1–4. Mình xem lại từ 24/12.
+
+Có gì vướng thì báo mình sớm, nhất là lượt DS2 ngày 10/12. Cảm ơn bạn.

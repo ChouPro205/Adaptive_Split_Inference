@@ -1,0 +1,137 @@
+Chào Kỳ Anh, mình trả lời hai tin 01/12 của bạn: góp ý protocol G5 v2 và I3 v1, và bảng chi phí bản 2. Cảm ơn bạn gửi sớm, góp ý rất trúng.
+Tóm tắt: mình nhận gần hết. Chỗ nào bạn đưa lựa chọn thì mình chốt ở dưới. Mình sẽ sửa thành protocol v2-draft3 và I3 v1-draft2, push lên dev/device-sv1 trước 06/12 rồi báo commit. Bạn chỉ cần soát lại phần đã sửa trước 11/12.
+
+I. PROTOCOL G5 v2
+
+A1 Nhận.
+- §4 thay bằng đúng đoạn bạn đề xuất: dạng đếm, mỗi nhịp gửi có trọng số 1, Π không làm trọng số, Π báo riêng ở Section VI.
+- Bỏ câu "Π(a) = 0" và dạng (1/N)·Σ(1 − Π) ≤ ε. Dạng tổng quát ghi là ngoài phạm vi v2.
+- Bạn đổi T thành N_srv trong threat model là khớp.
+
+A2 Nhận, chọn (i): chuẩn hóa theo ngân sách.
+- Z̃ ← max{Z̃ + Ê_n/E_b − 1, 0}, không thứ nguyên.
+- Hàm mục tiêu: V·T̂/D + Z̃·Ê(a)/E_b + Q_Y·1[gửi], V không thứ nguyên.
+- Lưới V mới: 10^{−2; −1,5; …; 4}, 13 điểm. Khai trước: nếu V chọn trên dev rơi ở mép lưới thì mở thêm 2 điểm phía đó, vẫn chỉ dùng dev.
+- K4 giữ E_b như §8.1 (có ĥ). Định lý xin thầy sẽ viết theo dạng chuẩn hóa này.
+Mình đã tính lại ví dụ của bạn và thấy đúng: với dạng cũ, Z chỉ cần cỡ 100 µJ là Q_Y mất tác dụng trong suốt độ dài trace. Đây là lỗi thật của bản nháp, may là bắt được trước khi khóa.
+
+A3 Nhận nguyên câu bạn đề xuất cho §13. Q_Y cuối lượt thêm vào S4 và S10.
+
+A4 Nhận. ⌈1/p⌉ là lỗi, có từ TC3. Thay bằng một bộ sinh tất định dùng chung: nhịp n xử lý tại chỗ khi ⌊(n+1)·r⌋ > ⌊n·r⌋, với r là Fraction.
+- Chính sách tham chiếu cho b(0) và edge-only: r = p.
+- static-best: vét r ∈ {p, p + 0,05, …, 1} (thêm 1 nếu lưới chưa có).
+- Heuristic: thay rút ngẫu nhiên p_fill bằng r_fill ≥ p dùng cùng bộ sinh, chọn trên dev.
+
+A5 Nhận. b(0) tính một lần ở p = 0,25 cho mỗi trace và giữ nguyên khi quét p. κ quét riêng.
+A6 Nhận. §11 ghi rõ p = 0,25 lấy từ pilot 19/11. d_static-best báo kèm CI95 ở mọi p trong dải quét.
+A7 Nhận. Báo số nhịp rơi vào nhánh F rỗng.
+
+B1 Nhận. Thêm bảng "hành động → đường dự đoán" vào §14 và §17:
+- s0-raw, s1–s9: DPU. Ở G5-early, s1–s9 dùng INT8_ref khi chưa có DPU.
+- s0-s0c: DPU, chạy trên tensor mà bộ giải H6 của Trung dựng lại từ dòng bit S0c.
+- s10: FP32 (fp32_A), kèm tỉ lệ khớp nhãn giữa code C trên dongle và PyTorch, lấy từ golden test.
+Đầu vào S0c cho Trung, mình chốt đi đúng đường triển khai:
+- Script DS2 của bạn xuất dòng bit S0c của từng nhịp (bộ mã tham chiếu contracts/s0c_v1_ref), kèm SHA-256 của x_c từng nhịp.
+- Trung giải bằng bộ giải H6 trên KV260, kiểm từng nhịp khớp byte với x_c rồi mới chạy DPU.
+- Nhịp nào lệch thì báo là lỗi bộ giải, không thay bằng x_c.
+Mình đã nhắn Trung xác nhận lượt 10/12 có dpu_s0c. Phần xuất dòng bit này bạn làm cùng đợt sửa ở mục II câu 1.
+
+B2 Nhận. Ngưỡng là 19/20 × macro-F1_DS1val(A, FP32), tính bằng Fraction (bỏ 0,5398). Với s1–s9, dùng INT8_ref khi chưa có DPU.
+
+B3 Nhận.
+- Trace G5-final là đúng các dòng test_main trong predictions.csv (DS2 bỏ 202), thời điểm = r_peak_sample/360, khóa ghép (record_id, r_peak_sample).
+- G5-early cũng dùng danh sách nhịp sau bộ lọc M1 v4 trên DS1 (chỉ lấy thời điểm), để N_arr ở hai lượt định nghĩa giống nhau.
+Mình đã nhắn Trung giữ cột r_peak_sample và giữ cùng thứ tự dòng.
+
+B4 Nhận cả hai dòng:
+- Số chính: các nhịp có nhãn trả về, kể cả trễ hạn.
+- Dòng phụ: nhịp không có nhãn tính là sai (FN của lớp thật).
+
+B5 Nhận.
+- Đánh dấu (không đặt ngưỡng) khi macro-F1 thật < 19/20 × F1_DS2(A, FP32).
+- Thêm tỉ lệ gửi theo lớp thật N, S, V, F.
+- Ghi rõ đây là lý do G5-final phải ghép từng nhịp.
+
+B6 Chọn (ii).
+- Nếu cổng K mở và P3 đạt ngày 13/12: macro-F1 DS2 của (s1, p3) đo trong lượt DS2 riêng tư tuần 14 theo một phụ lục khóa trước khi mở DS2. Π của p3 nằm trong phụ lục r5, cũng khóa trước khi mở DS2. Không mở DS2 lần thứ ba.
+- K không mở thì p3 không vào đâu cả.
+Không chọn (i) vì nếu p3 chỉ có ở G5-early thì không đưa được vào kết quả của bài.
+
+C1 Nhận. static-best vét thêm s1…s9 đã qua lọc tiện ích: một điểm cắt tĩnh + một payload + một trạng thái radio + bộ sinh tại chỗ r.
+
+C2 Nhận. Thêm baseline Neurosurgeon-E:
+- Mỗi nhịp chọn argmin Ê(a) trên mọi s, m thỏa T̂ ≤ D.
+- Dùng trạng thái radio của static-best và bộ sinh tại chỗ r = p.
+- Đưa vào họ Holm và vào tập "baseline không hindsight mạnh nhất" ở câu abstract.
+Battery-weighted của v1.1 bỏ, có ghi lý do: pin chỉ xả nên chính sách tối ưu không phụ thuộc Z, và biến thể Z ≡ 0 đã đo đúng điều đó. Mình đồng ý: nếu DPP không hơn Neurosurgeon-E thì phải biết trước khi viết, và phải báo.
+
+C3 Nhận. Trạng thái cố định và V của biến thể "không hành động radio" chọn trên 10 seed dev bằng luật §13.
+
+C4 Nhận.
+- Ở K5, biến thể này giữ cỡ gom n và chế độ giữ/off cố định, chọn trên dev như static-best.
+- Họ Holm của R1 là {K1, K5}.
+- N1 thêm điều kiện p Wilcoxon–Holm < 0,05 trong họ K1, cùng với mean ≥ 10 % và cận dưới CI95 > 0.
+
+C5 Nhận cả bảy ý:
+- "Có nhịp s0 trễ hạn" ở K1 là tính chất của bộ sinh, kiểm trên seed dev, không lọc seed eval. Mình đã nhắn Trung chỉ pilot K1 trên seed dev.
+- Khi N_ok,X = 0 thì d_X không xác định: báo hiệu tuyệt đối ΔN_ok, không tính là đạt.
+- Oracle dùng cùng không gian hành động với DPP: trạng thái radio theo epoch, off, gom nhịp.
+- Edge-only "payload rẻ nhất" tính theo Ē trên dev.
+- Câu vì sao không có baseline DRL: bạn viết ở Related Work của bài tạp chí.
+- Nếu s0-raw đường DPU trượt cổng: vẫn giữ s0-raw (đây là hành động gửi đầu vào chung của mọi phương pháp), báo và ghi ở Limitations, không đổi tập hành động.
+- §17 thêm dòng "byte S0c theo nhịp | SV3 | DS1 val | DS2".
+
+C6 Nhận. §18 thêm giới hạn kênh thời gian: edge biết RR của các nhịp được gửi. Bạn thêm câu tương ứng vào threat model.
+
+D Nhận cả ba ý.
+- §19 ghi hướng đổi của từng tiêu chí so với TC3:
+  + N1 bỏ vế fixed budget: lỏng hơn.
+  + R1 thêm K5: thêm cơ hội đạt, bù bằng Holm.
+  + N1 thêm Wilcoxon–Holm; static-best vét đủ điểm cắt; thêm Neurosurgeon-E: chặt hơn.
+- Câu về K4 viết thành giả thuyết khai trước.
+- Thêm nửa câu về hiệu suất REG0 ở 3,7 V.
+
+II. I3 v1
+
+Câu 1. Đồng ý thêm cột s0c_body_B (ở các dòng path s0c) và p95 vào summary, cùng phần xuất dòng bit S0c ở B1. Bạn push sớm nhất có thể, chậm nhất 05/12. Mình dry-run đúng bản đó (hạn 08/12) rồi mới gửi tin duyệt lượt 10/12.
+
+Câu 2. Nhận.
+- LUT chỉ giữ Pi (k = 1, kẻ tấn công mạnh nhất) và Pi_k10 (giá trị xấu nhất theo r5).
+- Trường attack ghi kẻ thắng kèm chế độ và cách gộp. Bảng theo từng chế độ để ở part_d_tables.json, trỏ qua sources.
+- Luật chung cho mục 4.4: "n là số đơn vị lấy mẫu lại của CI".
+- Thêm ci_method percentile_draws và hai trường tùy chọn n_patients, n_beats.
+- Ba dòng Π trong file ví dụ sửa thành n = 24.475, n_unit beat. Cảm ơn bạn đã kiểm 4 dòng.
+
+Câu 3. Nhận hết:
+- Thêm metric payload_B (đơn vị B; stat mean, p95, max) theo từng tập; source trỏ tới tệp byte từng nhịp.
+- Thêm loại nguồn "dự đoán từng nhịp", và câu ở mục 7: macro-F1 của G5-final ghép theo (record_id, r_peak_sample), không lấy từ value.
+- path thêm giá trị INT8_ref.
+- Định nghĩa: macro_F1 là macro-F1 bốn lớp N, S, V, F; DS2 là 21 bản ghi, bỏ 202. Macro-F1 năm lớp và dòng đủ 22 bản ghi chỉ để ở bảng của bài.
+- Π có cho mọi hành động trong A, kể cả s1–s9 đã qua lọc.
+- s0-rice: mục 7 ghi tra dòng raw, không chép dòng.
+- Dòng macro-F1 đường DPU: Trung cấp tệp dự đoán, bạn chấm bằng score và sinh dòng, Trung xác nhận.
+- Mục 4.3 sửa thành "SHA-256 của nội dung file trong Git (LF), không phải blob ID".
+- Dòng DS1 trước 10/12: có. Bạn gửi giúp macro-F1 DS1 val cho s0-raw, S0c, int8_s1…s9, s10 và Π DS1 phần a, b, d, kèm script có SHA.
+
+III. BẢNG CHI PHÍ BẢN 2
+
+Mình đã chạy lại trên máy mình (worktree ở 126c242, Python 3.13.12, Windows):
+- 10 test đạt khi chạy từ ml/scripts. Với -I thì test không import được layer_cost_table_v1, vì -I bỏ thư mục chứa script khỏi sys.path. Bạn ghi lại lệnh chạy test cho đúng.
+- File tiêu chí v2 có SHA b55c07f1…, khớp. Commit tiêu chí (e64898b, 15:59) có trước commit kết quả (747bae8, 17:19) ngày 01/12.
+- Tuy nhiên `layer_cost_table_v2.py --check` TRƯỢT trên máy mình, cả chế độ thường lẫn -O.
+  + summary.json lệch ở chữ số cuối của 4 số float: E_wait_rest_intercept_uJ (17.23785261054458 so với 17.237852610544593), last_event_mean_uJ, và projected_E_cycle_uJ, error_pct của s9. SHA256SUMS lệch theo. Các file CSV khớp.
+  + Lệch này không ảnh hưởng kết luận, nhưng người khác không tái lập được đúng SHA.
+  + Bạn ghi phiên bản Python của bạn, rồi làm một trong hai: làm tròn float trong summary.json (ví dụ 12 chữ số có nghĩa như CSV), hoặc cho --check so số thực có dung sai. Sau đó tạo lại SHA256SUMS.
+
+Về nội dung:
+- I2 (BN của Hannun): đồng ý cách làm rõ trong v2, vì bạn quyết trước khi tính số và kết luận không đổi theo cách đọc nào. Ghi thêm một dòng trong lịch sử tiêu chí.
+- (a) JPEG: đồng ý. Câu "ảnh không thắng sau khi nén" phải kèm giả định. Mình đề nghị đổi giả định thành biên định lượng: với mỗi mô hình ảnh, chia mạng chỉ thắng nếu năng lượng mã JPEG trên MCU lớn hơn X. Ví dụ VWW cắt sau dw6, phần đầu INT8/4: X ≈ 2,60 − 1,98 = 0,62 mJ; MobileNetV2 khối 7 tính tương tự. Nếu tìm được số đo đã công bố cho việc mã JPEG 96 × 96 trên Cortex-M thì dẫn để so với X. Độ chính xác trên ảnh JPEG ghi là chưa đo.
+- (b) Kiểm bỏ-một-điểm ở s0 (+17,4 %): đồng ý cách giải thích. H5 chiều nay có E_tx,full theo cỡ gói ở nhiều trạng thái, nên bản 3 thêm được điểm trong khoảng 96–1.536 B.
+- Kết luận ở mục 3 của bạn: mình nhận đây là kết quả chính của bản đồ, và sẽ báo dù bất lợi. Ở 2M / 15 ms / L 0, với mọi mô hình trong bảng, gửi đầu vào (nén nếu có thể) hoặc chạy hết tại chỗ đều rẻ hơn chia mạng.
+  Bản 3 (sau H5) nhờ bạn thêm, cho mỗi mô hình, β hòa vốn (µJ/B, hoặc theo κ): mức β mà từ đó điểm cắt tốt nhất bắt đầu thắng việc gửi đầu vào đã nén và thắng việc chạy hết tại chỗ. Rồi đặt các trạng thái radio đo ở H5 (2M, 1M, Coded) lên trục đó. Như vậy câu trả lời cho câu hỏi ở tên bài không bị gắn với một trạng thái radio.
+- Hannun không thắng và không vừa flash, nên không vào danh sách mô hình phụ. Danh sách cho 13/12 đang trống. Nếu ba CNN ECG cũng trượt thì 13/12 mình chốt không có mô hình phụ.
+- PDF Kiranyaz 2016, Acharya 2017, Yildirim 2018: mình gửi trước 04/12. Hannun bạn đã có, mình không tìm nữa.
+
+Lịch: H5 làm chiều nay (03/12). Số lab mình bàn giao trong 24 giờ, cho bảng chi phí bản 3 và cổng K (09/12).
+
+Cảm ơn bạn!

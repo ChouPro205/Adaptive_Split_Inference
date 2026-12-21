@@ -1,0 +1,340 @@
+{
+  "schema": "week7-ppk2-link/1",
+  "status": "FAIL",
+  "checks": {
+    "lab_on_ac_power": true,
+    "capture_pass": true,
+    "idle_within_10pct_of_week2": true,
+    "no_data_loss": true,
+    "plan_not_refused": true,
+    "selftest_D0_D4": true,
+    "every_entry_found": true,
+    "base_block_valid": true,
+    "reconnect_block_valid": true,
+    "every_block_valid_or_refused": true,
+    "diff_below_3pct_valid_ops": true,
+    "unused_channels_low": true,
+    "idle_markers_low": true,
+    "post_window_at_least_20s": true,
+    "post_mean_at_idle": true,
+    "post_radio_off": true,
+    "kv260_one_echo_record_per_entry": false,
+    "kv260_granted_parameters_equal_plan": true,
+    "kv260_connections_1_plus_reconnects": true
+  },
+  "I_idle_uA": 24.671162521215425,
+  "post_session": {
+    "found": true,
+    "duration_s": 397.20573,
+    "mean_uA": 24.56937191137512,
+    "max_uA": 3827.96056813681,
+    "high_samples": {
+      "D0": 0,
+      "D1": 0,
+      "D2": 0,
+      "D3": 0,
+      "D4": 0
+    },
+    "events_above_3mA": [
+      {
+        "t_s": 1025.38817,
+        "duration_ms": 0.02,
+        "samples_above": 2,
+        "max_uA": 3827.96056813681
+      },
+      {
+        "t_s": 1025.72922,
+        "duration_ms": 0.01,
+        "samples_above": 1,
+        "max_uA": 3062.227078318751
+      }
+    ],
+    "radio_off": false,
+    "I_idle_uA": 24.671162521215425,
+    "deviation_from_idle_pct": 0.4125894341329528,
+    "radio_rule_w10": {
+      "pass": true,
+      "week9_rule": false,
+      "rtc_overflow_only": true,
+      "events_at_rtc_marks_s_from_on": {
+        "2": [
+          1024.8966,
+          1025.2377
+        ]
+      },
+      "events_elsewhere_s_from_on": [],
+      "rule": "week 9 rule OR all events <= 0.5 ms within +-3.0 s of k*512 s after DUT on, <= 2 per mark (amended 19/11/2026 after A1, see docstring)"
+    }
+  },
+  "diff_pct": {
+    "n": 1333,
+    "mean": 1.1877966615501573e-14,
+    "min": 0.0,
+    "max": 5.318214356872639e-14,
+    "std": 8.833395072792157e-15,
+    "ci95_half": 4.746303219721889e-16,
+    "ci95_low": 1.1403336293529384e-14,
+    "ci95_high": 1.2352596937473763e-14,
+    "ci95_rel_pct": 3.995888667954019
+  },
+  "refused_states": [],
+  "v_supply_mV": 5000.0,
+  "blocks": {
+    "0": {
+      "state_name": "base",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 1.5757403962269763,
+      "P_conn_drift_pct": 0.023886013051152656,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "1": {
+      "state_name": "L4",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 0.44917088548762296,
+      "P_conn_drift_pct": 0.6938883870362013,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "2": {
+      "state_name": "coded-k30-len27",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 2.113726500845945,
+      "P_conn_drift_pct": 0.568727432947228,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "3": {
+      "state_name": "L9",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 0.3050154347610315,
+      "P_conn_drift_pct": 2.074567217394519,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "4": {
+      "state_name": "k50",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 0.5651431157371118,
+      "P_conn_drift_pct": 0.38987444124108245,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "5": {
+      "state_name": "1M-k30",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 1.0142922078321872,
+      "P_conn_drift_pct": 0.19589104889635575,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "6": {
+      "state_name": "len27",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 1.574052931152508,
+      "P_conn_drift_pct": 0.039499674059723246,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "7": {
+      "state_name": "k30",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 0.8525240146361821,
+      "P_conn_drift_pct": 0.40717388798862725,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "8": {
+      "state_name": "tx-8",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 1.5657493851732573,
+      "P_conn_drift_pct": 0.26780532767456444,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "9": {
+      "state_name": "L2",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 0.6150628422379725,
+      "P_conn_drift_pct": 0.7223457357284939,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "10": {
+      "state_name": "1M",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 1.8297459344499538,
+      "P_conn_drift_pct": 0.045787533865070014,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "11": {
+      "state_name": "coded-k30",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 2.119624629544921,
+      "P_conn_drift_pct": 0.05560491450715374,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "12": {
+      "state_name": "k7.5",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 3.0201763044969834,
+      "P_conn_drift_pct": 0.145625617007089,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "13": {
+      "state_name": "k100",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 0.3851640561120003,
+      "P_conn_drift_pct": 1.010733730727585,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    },
+    "14": {
+      "state_name": "base",
+      "valid": true,
+      "refused": false,
+      "P_conn_gross_mW": 1.5702974142390809,
+      "P_conn_drift_pct": null,
+      "drift_alarm": false,
+      "op_error_pct": 0.0
+    }
+  },
+  "echo_match": {
+    "pass": false,
+    "lengths_equal_plan": true,
+    "modes_equal_plan": true,
+    "request_ids_consecutive": true,
+    "time_match": false,
+    "max_abs_offset_ms": 149.70876800082624,
+    "limit_ms": 30.0
+  },
+  "link_events": {
+    "pass": true,
+    "per_block": {
+      "0": {
+        "state_name": "base",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "1": {
+        "state_name": "L4",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "2": {
+        "state_name": "coded-k30-len27",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "3": {
+        "state_name": "L9",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "4": {
+        "state_name": "k50",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "5": {
+        "state_name": "1M-k30",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "6": {
+        "state_name": "len27",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "7": {
+        "state_name": "k30",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "8": {
+        "state_name": "tx-8",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "9": {
+        "state_name": "L2",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "10": {
+        "state_name": "1M",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "11": {
+        "state_name": "coded-k30",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "12": {
+        "state_name": "k7.5",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "13": {
+        "state_name": "k100",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      },
+      "14": {
+        "state_name": "base",
+        "conn_update": true,
+        "phy_update": true,
+        "data_len": true,
+        "pass": true
+      }
+    }
+  },
+  "clock_offset_ms": 5294633.5811439995,
+  "kv260_log": "D:\\HUST\\Trung\\0312\\h5\\h5_gui_chau\\h5_phien_0_lan_2\\service\\kv260_echo.jsonl"
+}

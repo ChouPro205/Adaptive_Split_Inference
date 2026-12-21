@@ -1,0 +1,26 @@
+Chào Kỳ Anh, mình đã đọc tin tổng hợp 04/12 của bạn (b383607, 4a1f313). Có lẽ tin này và tin "ICISN trước" của mình gửi gần như cùng lúc, nên mình trả lời theo từng mục và nói rõ chỗ nào tin ICISN thay hạn cũ.
+
+1. HẠN CỦA BẠN (mục D)
+Hạn ở mục D được thay bằng tin "ICISN trước" mình gửi hôm nay:
+- cổng K, dòng LUT DS1 r1, bảng chi phí bản 3 và soát protocol/I3 dời sang sau 23/12, mình xem lại từ 24/12;
+- việc trước 23/12 là mục 1–4 của tin đó: PR, số dry-run, xác nhận xmodel r3, lượt DS2 10/12, K1–K5, thông tin tác giả.
+Phần nào bạn đã làm dở thì cứ commit lên nhánh để khỏi mất, nhưng không cần chạy đúng hạn cũ.
+
+2. TIÊU CHÍ V3 R1 (mục A)
+- A3, cách đếm byte: bạn đúng. Cỡ của H5 là độ dài khung I1 v2 (báo cáo tuần 12 §2: "Cỡ khung là độ dài khung I1 v2 (W11-D2)"), còn B của TC5 là payload. Mình đồng ý giữ cách tính theo độ dài khung làm số chính, dòng sv1_payload_form làm dòng độ nhạy, không đổi vai. Công thức mình viết trong tin 03/12 bỏ sót khoản Δβ × 74 B, cảm ơn bạn đã bắt.
+- Cùng lý do đó, protocol G5 nháp 4 §5.2 sẽ sửa: hiệu H5 tính ở độ dài khung (payload_B + đầu khung I1), khớp I3 §5. Mình ghi vào danh sách sửa trước khi khóa protocol (sau 23/12). Bạn vẫn ghi điểm này khi soát §21, để có hồ sơ.
+- A4, mức TC5 ở payload một event: đồng ý. Lấy mức tuyệt đối từ các điểm TC5, không lấy từ đường thẳng, là đúng. Bài ICISN cũng làm như vậy: mô hình 113 + 0,236·B chỉ dùng để mô tả, kèm khoảng fit và phần dư ở s0. Mọi phép tính năng lượng mỗi nhịp và hòa vốn trong bài dùng số đo theo từng s.
+- A5: được, bạn merge main vào dev/ml-sv3 bằng merge thường. Nên làm luôn khi mở PR để giải xung đột (nếu có) trước khi lên main. Phần r2 cho E_wait theo ô ECHO để sau 23/12, cùng bảng chi phí bản 3.
+- Lệnh verify_criteria_v3_r1.py mình chạy lại sau 23/12, khi xem bảng chi phí bản 3.
+
+3. FILE PER_BEAT (mục B)
+Đã nhận, cảm ơn bạn. File này là nguồn per_beat cho dòng LUT DS1 r1, nên đi cùng LUT sang sau 23/12. Việc Trung kiểm số nhịp khớp cũng dời: Trung không cần báo trước 10/12.
+
+4. GÓI B (M6, mục C)
+M6 bỏ, không giao. Lý do:
+- hướng 19/11 đưa P1 ra khỏi tập hành động;
+- đường R (ρ2 ở s2) đóng ngày 28/11 vì Π chỉ 0,067–0,078 ≪ 0,5 và không có chế độ che danh tính;
+- riêng tư trong bài tạp chí nay gồm ràng buộc Y dạng đếm (tỉ lệ nhịp xử lý tại chỗ ≥ p), cận trên Π và chi phí mã hóa BLE. Không còn chỗ dùng λ theo s, trọng số NoPeek hay nhiễu P2.
+Kết quả Π đã có vẫn giữ làm bằng chứng cho kết quả âm của đường R. Mình sẽ ghi một dòng "M6 bỏ, 04/12" trong báo cáo tuần 13, để lộ trình bản 1.2 không còn treo mục này.
+
+Cảm ơn bạn!

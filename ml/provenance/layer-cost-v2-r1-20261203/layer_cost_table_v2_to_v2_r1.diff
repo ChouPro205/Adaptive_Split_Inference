@@ -1,0 +1,113 @@
+diff --git a/ml/scripts/layer_cost_table_v2.py b/ml/scripts/layer_cost_table_v2_r1.py
+index 454a7db..70d57a6 100644
+--- a/ml/scripts/layer_cost_table_v2.py
++++ b/ml/scripts/layer_cost_table_v2_r1.py
+@@ -1,14 +1,20 @@
+-"""Per-layer cost table, version 2 (break-even map; guidance weeks 11-24, 5.3b; criteria ml/configs/layer_cost_model_criteria_v2.json).
++"""Per-layer cost table, version 2 revision 1 (break-even map; guidance weeks 11-24, 5.3b; criteria ml/configs/layer_cost_model_criteria_v2.json).
+ 
+-A projection with bands, not a measurement. Version 1 (ml/scripts/layer_cost_table_v1.py, kept unchanged) plus SV1's
++Revision 1 (2026-12-03) changes only the arithmetic: every float sum uses math.fsum, which is correctly rounded, so the
++output no longer depends on the Python version. Python 3.12 changed sum() of floats to a compensated sum, and the
++version 2 check failed on Python 3.12 and 3.13 in the last digits of four numbers of summary.json. Models, constants,
++rules and inputs are those of version 2 (ml/scripts/layer_cost_table_v2.py, kept unchanged with its output in
++ml/results/layer-cost-v2/, made with Python 3.11.9). summary.json gains a "revision" entry.
++
++Version 2: a projection with bands, not a measurement. Version 1 (ml/scripts/layer_cost_table_v1.py, kept unchanged) plus SV1's
+ review of 2026-12-01, item 7: scale rule per channel for feature maps and per tensor for vectors (C1); compressed input
+ baselines, PNG and JPEG for the 96 x 96 image models and S0c for C5 (C2); a leave-one-out check of the C5 E_tx
+ interpolation (C3); the count of wins that depend on extrapolation (C4); device-only boundaries send 0 B (C5); the
+ depthwise limitation (C6); Hannun et al. 2019 with one stated input-length assumption (C7). Radio state as in version 1
+ (PHY 2M, 15 ms, latency 0, empty edge queue). Reads only tracked repository files; no MITDB, no DS2.
+ 
+-    python -I -B ml/scripts/layer_cost_table_v2.py --output ml/results/layer-cost-v2
+-    python -I -B ml/scripts/layer_cost_table_v2.py --output ml/results/layer-cost-v2 --check
++    python -I -B ml/scripts/layer_cost_table_v2_r1.py --output ml/results/layer-cost-v2-r1
++    python -I -B ml/scripts/layer_cost_table_v2_r1.py --output ml/results/layer-cost-v2-r1 --check
+ """
+ from __future__ import annotations
+ 
+@@ -27,6 +33,9 @@ WEEK10 = ('results/week10/device/analysis/table_iii_week10.csv', 'b43f94bc7002a5
+ TC5 = ('results/week11/device/tc5_etx-20261127/summary.json', '4953e5694d416ae6215164d6fe15029b9dff9037aaaf116c89e6f671044ddbec')
+ S0C_PROBE = ('results/week11/device/analysis/compression-20261120/codec_results.json', '65185afe4be3b0db73eee5b16510dba478fccbd9cfbc2e80bb48390729c0ea7b')
+ IMAGE_CODECS = ('ml/results/layer-cost-v2/image-codecs/image_codecs.json', '3181d62a46870b359d954bc91283e1567eb9f467edb7ef0dfdc2d987f51c5290')
++REVISION = {'id': 'r1', 'date': '2026-12-03', 'of': 'ml/scripts/layer_cost_table_v2.py',
++            'change': 'float sums use math.fsum (correctly rounded), so the output does not depend on the Python version; '
++                      'models, constants, rules and inputs unchanged'}
+ UPSTREAM = {  # SHA-256 of the bytes read; MLPerf Tiny on 2026-11-30 (version 1), awni/ecg at fc2d0e26 on 2026-12-01.
+     'mlcommons/tiny training/keyword_spotting/keras_model.py': '0e0a1309cd179b5c235beb31c63c168ac74196fa378de0ed8aba7197826c697d',
+     'mlcommons/tiny training/visual_wake_words/vww_model.py': '4d2889b23701c723536279cb77ea1c9ef92a437d61c1ea331028e2b0a1e3c652',
+@@ -56,7 +65,7 @@ LOW_SLOPE, HIGH_SLOPE = 0.026, 0.236
+ 
+ def need(ok, msg):
+     if not ok:
+-        raise SystemExit(f'layer cost table v2: {msg}')
++        raise SystemExit(f'layer cost table v2 r1: {msg}')
+ 
+ 
+ def pinned(path_sha):
+@@ -269,10 +278,10 @@ def boundaries(spec, rule):
+ def calibrate():
+     week10 = {int(r['split']): r for r in csv.DictReader(io.StringIO(pinned(WEEK10).read_text(encoding='utf-8')))}
+     tc5 = json.loads(pinned(TC5).read_text(encoding='utf-8'))['per_split']
+-    last_event = sum(tc5[s]['E_after_marker_uJ_mean'] for s in tc5)/len(tc5)
++    last_event = math.fsum(tc5[s]['E_after_marker_uJ_mean'] for s in tc5)/len(tc5)
+     pts = [(tc5[s]['bytes'], tc5[s]['n_ev_mean']) for s in tc5]
+-    mb, mn = sum(b for b, _ in pts)/len(pts), sum(e for _, e in pts)/len(pts)
+-    slope = sum((b - mb)*(e - mn) for b, e in pts)/sum((b - mb)**2 for b, _ in pts)
++    mb, mn = math.fsum(b for b, _ in pts)/len(pts), math.fsum(e for _, e in pts)/len(pts)
++    slope = math.fsum((b - mb)*(e - mn) for b, e in pts)/math.fsum((b - mb)**2 for b, _ in pts)
+     s0 = week10[0]
+     return {'week10': week10,
+             'burst_by_split': {int(s): (tc5[s]['bytes'], tc5[s]['E_burst_uJ_mean']) for s in tc5},
+@@ -284,7 +293,7 @@ def calibrate():
+             'E_wait_rest_intercept_uJ': E_WAIT_INTERCEPT - last_event, 'last_event_mean_uJ': last_event,
+             'e_quant_nJ_per_element': 1000*float(s0['E_dev_uJ_mean'])/360, 't_quant_us_per_element': 1000*float(s0['t_dev_ms_mean'])/360,
+             't_MAC_ns': 1e6*(float(week10[10]['t_dev_ms_mean']) - float(s0['t_dev_ms_mean']))/5258016,
+-            't_wait_minus_t_edge_ms': sum(float(week10[s]['t_wait_ms_mean']) - float(week10[s]['t_edge_ms_mean']) for s in range(10))/10}
++            't_wait_minus_t_edge_ms': math.fsum(float(week10[s]['t_wait_ms_mean']) - float(week10[s]['t_edge_ms_mean']) for s in range(10))/10}
+ 
+ 
+ def interp(points, b, low_slope, high_slope):
+@@ -436,6 +445,7 @@ def build():
+         models[name] = m
+     val = c5_validation([r for r in all_rows if r['model'] == 'C5'], cal)
+     summary = {'type': 'LAYER_COST_TABLE_V2', 'prepared_by': 'SV3', 'date': '2026-12-01', 'status': 'PROJECTION_WITH_BANDS_NOT_MEASUREMENT',
++               'revision': REVISION,
+                'criteria': {'path': CRITERIA[0], 'sha256': CRITERIA[1], 'id': criteria['id']},
+                'inputs': {WEEK10[0]: WEEK10[1], TC5[0]: TC5[1], S0C_PROBE[0]: S0C_PROBE[1], IMAGE_CODECS[0]: IMAGE_CODECS[1]},
+                'upstream_model_code_sha256': UPSTREAM, 'hannun_pdf_sha256_local': HANNUN_PDF_SHA,
+@@ -495,21 +505,27 @@ def markdown(summary):
+     return '\n'.join(lines) + '\n'
+ 
+ 
+-def main():
+-    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+-    p.add_argument('--output', type=Path, required=True)
+-    p.add_argument('--check', action='store_true')
+-    a = p.parse_args()
++def outputs():
++    """Rows, regions, summary and the bytes of every output file."""
+     rows, regions, summary = build()
+     files = {'layers.csv': to_csv(rows), 'regions.csv': to_csv(regions), 'summary.json': json.dumps(summary, indent=1) + '\n',
+              'table.md': markdown(summary)}
+     blobs = {k: v.encode('utf-8') for k, v in files.items()}
+     blobs['SHA256SUMS.txt'] = ''.join(f'{hashlib.sha256(b).hexdigest()} *{k}\n' for k, b in blobs.items()).encode('utf-8')
++    return rows, regions, summary, blobs
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    p.add_argument('--output', type=Path, required=True)
++    p.add_argument('--check', action='store_true')
++    a = p.parse_args()
++    rows, regions, summary, blobs = outputs()
+     out = ROOT/a.output if not a.output.is_absolute() else a.output
+     if a.check:
+         bad = [k for k, b in blobs.items() if not (out/k).is_file() or (out/k).read_bytes() != b]
+         need(not bad, f'differs from regenerated content: {", ".join(bad)}')
+-        print('layer cost table v2 check OK')
++        print(f'layer cost table v2 r1 check OK (Python {sys.version.split()[0]})')
+         return
+     out.mkdir(parents=True, exist_ok=True)
+     for k, b in blobs.items():

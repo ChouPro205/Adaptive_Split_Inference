@@ -1,0 +1,901 @@
+{
+ "type": "LAYER_COST_TABLE_V2",
+ "prepared_by": "SV3",
+ "date": "2026-12-01",
+ "status": "PROJECTION_WITH_BANDS_NOT_MEASUREMENT",
+ "revision": {
+  "id": "r1",
+  "date": "2026-12-03",
+  "of": "ml/scripts/layer_cost_table_v2.py",
+  "change": "float sums use math.fsum (correctly rounded), so the output does not depend on the Python version; models, constants, rules and inputs unchanged"
+ },
+ "criteria": {
+  "path": "ml/configs/layer_cost_model_criteria_v2.json",
+  "sha256": "b55c07f110f782c511a6c891d2de12931e361de20487a0dff4b451f13c72c0e5",
+  "id": "layer-cost-model-criteria-v2"
+ },
+ "inputs": {
+  "results/week10/device/analysis/table_iii_week10.csv": "b43f94bc7002a59fea9758d385602d8150c97697645f4e125d7862be9a128384",
+  "results/week11/device/tc5_etx-20261127/summary.json": "4953e5694d416ae6215164d6fe15029b9dff9037aaaf116c89e6f671044ddbec",
+  "results/week11/device/analysis/compression-20261120/codec_results.json": "65185afe4be3b0db73eee5b16510dba478fccbd9cfbc2e80bb48390729c0ea7b",
+  "ml/results/layer-cost-v2/image-codecs/image_codecs.json": "3181d62a46870b359d954bc91283e1567eb9f467edb7ef0dfdc2d987f51c5290"
+ },
+ "upstream_model_code_sha256": {
+  "mlcommons/tiny training/keyword_spotting/keras_model.py": "0e0a1309cd179b5c235beb31c63c168ac74196fa378de0ed8aba7197826c697d",
+  "mlcommons/tiny training/visual_wake_words/vww_model.py": "4d2889b23701c723536279cb77ea1c9ef92a437d61c1ea331028e2b0a1e3c652",
+  "mlcommons/tiny training/image_classification/keras_model.py": "52a7564de25828abba7aa4aa785f1355513ad86079bad1ef9f26167073791f45",
+  "mlcommons/tiny training/anomaly_detection/keras_model.py": "261eb19019522a0aed6bde1a9528165e0cb69395625b4073544a30878b8563a4",
+  "awni/ecg ecg/network.py": "22e5e0d607b4192f7d24c00de16804617528caf0a6b6a82fb2e0e6b4bca0f743",
+  "awni/ecg examples/irhythm/config.json": "2cc51899856bac5ea98fb634dbc11a3766e8a2e896b4f79ed199bf8543302d0d"
+ },
+ "hannun_pdf_sha256_local": "3e53051d29eb5f972f7157f74b857cfac142343ec54385aed10ea7c7ea55d1cd",
+ "radio_state": "PHY 2M, interval 15 ms, latency 0, q = 0 (week 10); lab H5 numbers move to version 3",
+ "constants": {
+  "E_MAC_nJ_fp32_radio_on": 1.21,
+  "INT8_factors": [
+   2,
+   4
+  ],
+  "P_conn_mW": 1.58,
+  "E_wait_slope_uJ_per_ms": 1.7,
+  "E_wait_intercept_uJ": 115.0,
+  "T_period_ms_default": 800.0,
+  "I1_header_B": 74,
+  "fragment_data_B": 236,
+  "t_edge_band_ms": [
+   7.4,
+   99.5
+  ],
+  "tc5_range_B": [
+   96,
+   5824
+  ]
+ },
+ "calibration": {
+  "burst_points": [
+   [
+    96,
+    127.06318237401707
+   ],
+   [
+    362,
+    133.8686821578396
+   ],
+   [
+    1536,
+    514.1143049044249
+   ],
+   [
+    2256,
+    673.0647357547922
+   ],
+   [
+    2912,
+    806.2476014249207
+   ],
+   [
+    2944,
+    805.7929454045977
+   ],
+   [
+    3008,
+    871.0799898020792
+   ],
+   [
+    4416,
+    1151.8866920543776
+   ],
+   [
+    5792,
+    1439.6146679131925
+   ],
+   [
+    5824,
+    1486.601325052692
+   ]
+  ],
+  "t_tx_points": [
+   [
+    96,
+    1.2145
+   ],
+   [
+    362,
+    1.3725
+   ],
+   [
+    1536,
+    25.4973
+   ],
+   [
+    2256,
+    25.4524
+   ],
+   [
+    2912,
+    34.5748
+   ],
+   [
+    2944,
+    32.2497
+   ],
+   [
+    3008,
+    36.5526
+   ],
+   [
+    4416,
+    54.2337
+   ],
+   [
+    5792,
+    66.9893
+   ],
+   [
+    5824,
+    71.4403
+   ]
+  ],
+  "burst_rule": "E_tx = TC5 burst energy interpolated linearly in payload bytes between the 10 measured split means; below 96 B and above 5824 B extended with 0.026 uJ/B (one event) and 0.236 uJ/B (OLS burst)",
+  "bytes_per_event": 1470.180377843315,
+  "E_wait_rest_intercept_uJ": 17.237852610544593,
+  "last_event_mean_uJ": 97.76214738945541,
+  "e_quant_nJ_per_element": 26.150166666666664,
+  "t_quant_us_per_element": 1.5174999999999998,
+  "t_MAC_ns": 72.79393976739516,
+  "t_wait_minus_t_edge_ms": 16.946158
+ },
+ "image_codecs": {
+  "images": 100,
+  "stats": {
+   "png": {
+    "mean_B": 18601.86,
+    "p95_B": 23439.2,
+    "min_B": 10363,
+    "max_B": 27482
+   },
+   "jpeg75": {
+    "mean_B": 2547.03,
+    "p95_B": 3443.3,
+    "min_B": 1054,
+    "max_B": 3615
+   },
+   "jpeg90": {
+    "mean_B": 3985.39,
+    "p95_B": 5283.849999999999,
+    "min_B": 1800,
+    "max_B": 5649
+   }
+  },
+  "headline_encoder": "jpeg75"
+ },
+ "s0c_probe": {
+  "body_B_mean": 36.437152157933426,
+  "body_B_p95": 41.0,
+  "scale_B": 2,
+  "records": "DS1 validation"
+ },
+ "notes": [
+  "Version 1 notes hold: E_tx is the TC5 burst interpolated per payload; the last data event inside the E_wait intercept is removed; t_tx above 5,824 B is one 15 ms event per TC5 bytes-per-event; per-inference energy adds P_conn over the rest of the period",
+  "Compressed baselines (PNG, JPEG, S0c) cost 0 energy and 0 time on the device and drop the input quantization term; the decoded-input accuracy is assumed unchanged; edge decoding is inside the t_edge band",
+  "The leave-one-out check removes only the TC5 burst point of the checked split; E_wait_rest (mean last event over all 10 splits), the quantization term (from s0) and t_MAC (from s0 and s10) still use the week 10 data of every split",
+  "1.21 nJ per MAC is measured on the FP32 1-D convolutions of C5; depthwise convolutions, which dominate MobileNet, may cost a different amount per MAC",
+  "Hannun et al.: normalization after each residual add is costed as 1 MAC per element (criteria v2, I2); element-wise adds are not counted for any model, as in version 1; one inference per 29.44 s input window"
+ ],
+ "models": {
+  "C5": {
+   "task": "ECG beat, 5 AAMI classes",
+   "source": "ml/src/mitdb_baseline_model.py",
+   "assumption": null,
+   "input_note": null,
+   "E3": null,
+   "byte_rule": "per_channel",
+   "period_ms": 800.0,
+   "splits": 11,
+   "total_macs": 5258016,
+   "weights_bytes_int8": 109653,
+   "input_bytes_sent": 362,
+   "min_bytes_sent_inner": 96,
+   "device_only_fits_ram_fp32": true,
+   "device_only_fits_flash_fp32": true,
+   "device_only_fits_flash_int8": true,
+   "headline_baseline": "s0c_mean",
+   "winning_splits_by_baseline": {
+    "raw": [],
+    "s0c_mean": [],
+    "s0c_p95": []
+   },
+   "winning_splits_headline_head_fits_ram_fp32": [],
+   "winning_splits_headline_head_fits_ram_int8": []
+  },
+  "MLPerfTiny-KWS-DSCNN": {
+   "task": "keyword spotting, 12 classes",
+   "source": "mlcommons/tiny training/keyword_spotting/keras_model.py",
+   "assumption": null,
+   "input_note": "MFCC extraction comes before s0 and is common to every split; it is not counted",
+   "E3": null,
+   "byte_rule": "main",
+   "period_ms": 800.0,
+   "splits": 12,
+   "total_macs": 2656768,
+   "weights_bytes_int8": 22604,
+   "input_bytes_sent": 492,
+   "min_bytes_sent_inner": 66,
+   "device_only_fits_ram_fp32": true,
+   "device_only_fits_flash_fp32": true,
+   "device_only_fits_flash_int8": true,
+   "headline_baseline": "raw",
+   "winning_splits_by_baseline": {
+    "raw": []
+   },
+   "winning_splits_headline_head_fits_ram_fp32": [],
+   "winning_splits_headline_head_fits_ram_int8": [],
+   "sensitivity_byte_rule": {
+    "per_channel": {
+     "raw": []
+    },
+    "per_tensor": {
+     "raw": []
+    }
+   }
+  },
+  "MLPerfTiny-VWW-MobileNetV1-0.25": {
+   "task": "visual wake words, 2 classes",
+   "source": "mlcommons/tiny training/visual_wake_words/vww_model.py",
+   "assumption": null,
+   "input_note": null,
+   "E3": null,
+   "byte_rule": "main",
+   "period_ms": 800.0,
+   "splits": 30,
+   "total_macs": 7489664,
+   "weights_bytes_int8": 210850,
+   "input_bytes_sent": 27654,
+   "min_bytes_sent_inner": 258,
+   "device_only_fits_ram_fp32": true,
+   "device_only_fits_flash_fp32": true,
+   "device_only_fits_flash_int8": true,
+   "headline_baseline": "jpeg75_mean",
+   "winning_splits_by_baseline": {
+    "raw": [
+     "1 (conv)",
+     "2 (dw1)",
+     "4 (dw2)",
+     "5 (pw2)",
+     "6 (dw3)",
+     "8 (dw4)",
+     "9 (pw4)",
+     "10 (dw5)",
+     "11 (pw5)",
+     "12 (dw6)",
+     "13 (pw6)",
+     "14 (dw7)",
+     "15 (pw7)",
+     "16 (dw8)",
+     "17 (pw8)",
+     "18 (dw9)"
+    ],
+    "png_mean": [
+     "4 (dw2)",
+     "8 (dw4)",
+     "9 (pw4)",
+     "10 (dw5)",
+     "12 (dw6)",
+     "13 (pw6)",
+     "14 (dw7)",
+     "15 (pw7)",
+     "16 (dw8)",
+     "17 (pw8)",
+     "18 (dw9)"
+    ],
+    "png_p95": [
+     "1 (conv)",
+     "4 (dw2)",
+     "8 (dw4)",
+     "9 (pw4)",
+     "10 (dw5)",
+     "12 (dw6)",
+     "13 (pw6)",
+     "14 (dw7)",
+     "15 (pw7)",
+     "16 (dw8)",
+     "17 (pw8)",
+     "18 (dw9)"
+    ],
+    "jpeg75_mean": [],
+    "jpeg75_p95": [],
+    "jpeg90_mean": [],
+    "jpeg90_p95": []
+   },
+   "winning_splits_headline_head_fits_ram_fp32": [],
+   "winning_splits_headline_head_fits_ram_int8": [],
+   "sensitivity_byte_rule": {
+    "per_channel": {
+     "jpeg75_mean": [],
+     "raw": [
+      "1 (conv)",
+      "2 (dw1)",
+      "4 (dw2)",
+      "5 (pw2)",
+      "6 (dw3)",
+      "8 (dw4)",
+      "9 (pw4)",
+      "10 (dw5)",
+      "11 (pw5)",
+      "12 (dw6)",
+      "13 (pw6)",
+      "14 (dw7)",
+      "15 (pw7)",
+      "16 (dw8)",
+      "17 (pw8)",
+      "18 (dw9)"
+     ]
+    },
+    "per_tensor": {
+     "jpeg75_mean": [],
+     "raw": [
+      "1 (conv)",
+      "2 (dw1)",
+      "4 (dw2)",
+      "5 (pw2)",
+      "6 (dw3)",
+      "8 (dw4)",
+      "9 (pw4)",
+      "10 (dw5)",
+      "11 (pw5)",
+      "12 (dw6)",
+      "13 (pw6)",
+      "14 (dw7)",
+      "15 (pw7)",
+      "16 (dw8)",
+      "17 (pw8)",
+      "18 (dw9)",
+      "24 (dw12)"
+     ]
+    }
+   }
+  },
+  "MLPerfTiny-IC-ResNet8": {
+   "task": "CIFAR-10, 10 classes",
+   "source": "mlcommons/tiny training/image_classification/keras_model.py",
+   "assumption": "conv_filters = 26 from the official train.py; the v1.0 paper describes 16",
+   "input_note": "No compressed baseline: no winning region against the raw input, and a cheaper baseline can only remove regions",
+   "E3": null,
+   "byte_rule": "main",
+   "period_ms": 800.0,
+   "splits": 7,
+   "total_macs": 32562192,
+   "weights_bytes_int8": 203746,
+   "input_bytes_sent": 3078,
+   "min_bytes_sent_inner": 106,
+   "device_only_fits_ram_fp32": false,
+   "device_only_fits_flash_fp32": true,
+   "device_only_fits_flash_int8": true,
+   "headline_baseline": "raw",
+   "winning_splits_by_baseline": {
+    "raw": []
+   },
+   "winning_splits_headline_head_fits_ram_fp32": [],
+   "winning_splits_headline_head_fits_ram_int8": [],
+   "sensitivity_byte_rule": {
+    "per_channel": {
+     "raw": []
+    },
+    "per_tensor": {
+     "raw": []
+    }
+   }
+  },
+  "MLPerfTiny-AD-FC-AE": {
+   "task": "anomaly detection (reconstruction)",
+   "source": "mlcommons/tiny training/anomaly_detection/keras_model.py",
+   "assumption": null,
+   "input_note": null,
+   "E3": null,
+   "byte_rule": "main",
+   "period_ms": 800.0,
+   "splits": 11,
+   "total_macs": 264192,
+   "weights_bytes_int8": 265864,
+   "input_bytes_sent": 642,
+   "min_bytes_sent_inner": 10,
+   "device_only_fits_ram_fp32": true,
+   "device_only_fits_flash_fp32": false,
+   "device_only_fits_flash_int8": true,
+   "headline_baseline": "raw",
+   "winning_splits_by_baseline": {
+    "raw": [
+     "1 (fc1)"
+    ]
+   },
+   "winning_splits_headline_head_fits_ram_fp32": [
+    "1 (fc1)"
+   ],
+   "winning_splits_headline_head_fits_ram_int8": [
+    "1 (fc1)"
+   ],
+   "sensitivity_byte_rule": {
+    "per_channel": {
+     "raw": [
+      "1 (fc1)",
+      "2 (fc2)",
+      "3 (fc3)",
+      "5 (fc5)"
+     ]
+    },
+    "per_tensor": {
+     "raw": [
+      "1 (fc1)"
+     ]
+    }
+   }
+  },
+  "MobileNetV2-0.35-96": {
+   "task": "ImageNet, 1000 classes",
+   "source": "Sandler et al., CVPR 2018, Table 2",
+   "assumption": null,
+   "input_note": null,
+   "E3": null,
+   "byte_rule": "main",
+   "period_ms": 800.0,
+   "splits": 22,
+   "total_macs": 11934128,
+   "weights_bytes_int8": 1670088,
+   "input_bytes_sent": 27654,
+   "min_bytes_sent_inner": 616,
+   "device_only_fits_ram_fp32": false,
+   "device_only_fits_flash_fp32": false,
+   "device_only_fits_flash_int8": false,
+   "headline_baseline": "jpeg75_mean",
+   "winning_splits_by_baseline": {
+    "raw": [
+     "2 (block1)",
+     "3 (block2)",
+     "4 (block3)",
+     "5 (block4)",
+     "6 (block5)",
+     "7 (block6)",
+     "8 (block7)",
+     "9 (block8)",
+     "10 (block9)",
+     "11 (block10)",
+     "12 (block11)",
+     "13 (block12)",
+     "14 (block13)",
+     "15 (block14)",
+     "16 (block15)",
+     "17 (block16)",
+     "18 (block17)",
+     "20 (avgpool)"
+    ],
+    "png_mean": [
+     "3 (block2)",
+     "4 (block3)",
+     "5 (block4)",
+     "6 (block5)",
+     "7 (block6)",
+     "8 (block7)",
+     "9 (block8)",
+     "10 (block9)",
+     "11 (block10)",
+     "12 (block11)",
+     "13 (block12)",
+     "14 (block13)",
+     "15 (block14)",
+     "16 (block15)",
+     "17 (block16)",
+     "18 (block17)"
+    ],
+    "png_p95": [
+     "3 (block2)",
+     "4 (block3)",
+     "5 (block4)",
+     "6 (block5)",
+     "7 (block6)",
+     "8 (block7)",
+     "9 (block8)",
+     "10 (block9)",
+     "11 (block10)",
+     "12 (block11)",
+     "13 (block12)",
+     "14 (block13)",
+     "15 (block14)",
+     "16 (block15)",
+     "17 (block16)",
+     "18 (block17)"
+    ],
+    "jpeg75_mean": [],
+    "jpeg75_p95": [],
+    "jpeg90_mean": [],
+    "jpeg90_p95": []
+   },
+   "winning_splits_headline_head_fits_ram_fp32": [],
+   "winning_splits_headline_head_fits_ram_int8": [],
+   "sensitivity_byte_rule": {
+    "per_channel": {
+     "jpeg75_mean": [],
+     "raw": [
+      "2 (block1)",
+      "3 (block2)",
+      "4 (block3)",
+      "5 (block4)",
+      "6 (block5)",
+      "7 (block6)",
+      "8 (block7)",
+      "9 (block8)",
+      "10 (block9)",
+      "11 (block10)",
+      "12 (block11)",
+      "13 (block12)",
+      "14 (block13)",
+      "15 (block14)",
+      "16 (block15)",
+      "17 (block16)",
+      "18 (block17)"
+     ]
+    },
+    "per_tensor": {
+     "jpeg75_mean": [],
+     "raw": [
+      "2 (block1)",
+      "3 (block2)",
+      "4 (block3)",
+      "5 (block4)",
+      "6 (block5)",
+      "7 (block6)",
+      "8 (block7)",
+      "9 (block8)",
+      "10 (block9)",
+      "11 (block10)",
+      "12 (block11)",
+      "13 (block12)",
+      "14 (block13)",
+      "15 (block14)",
+      "16 (block15)",
+      "17 (block16)",
+      "18 (block17)",
+      "20 (avgpool)"
+     ]
+    }
+   }
+  },
+  "Hannun2019-ECG-ResNet34": {
+   "task": "ECG rhythm, 12 classes, one output per 256 samples (200 Hz)",
+   "source": "Hannun et al., Nat. Med. 2019 (10.1038/s41591-018-0268-3) and awni/ecg",
+   "assumption": "input length 5,888 samples: 30 s records truncated to a multiple of 256 (23 output steps), criteria v2 C7",
+   "input_note": null,
+   "E3": "unverified: DPU support of Conv1D width 16 and the zero-padded shortcut to be confirmed by SV2",
+   "byte_rule": "main",
+   "period_ms": 29440.0,
+   "splits": 19,
+   "total_macs": 1595618560,
+   "weights_bytes_int8": 10464300,
+   "input_bytes_sent": 5890,
+   "min_bytes_sent_inner": 6400,
+   "device_only_fits_ram_fp32": false,
+   "device_only_fits_flash_fp32": false,
+   "device_only_fits_flash_int8": false,
+   "headline_baseline": "raw",
+   "winning_splits_by_baseline": {
+    "raw": []
+   },
+   "winning_splits_headline_head_fits_ram_fp32": [],
+   "winning_splits_headline_head_fits_ram_int8": [],
+   "sensitivity_byte_rule": {
+    "per_channel": {
+     "raw": []
+    },
+    "per_tensor": {
+     "raw": []
+    }
+   }
+  }
+ },
+ "extrapolation": {
+  "C5": {
+   "winning_combinations": 0,
+   "of_which_extrapolated_above": 0,
+   "of_which_extrapolated_below": 0,
+   "by_baseline": {
+    "raw": {
+     "payload_B": 362,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    },
+    "s0c_mean": {
+     "payload_B": 38.437152157933426,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    },
+    "s0c_p95": {
+     "payload_B": 43.0,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    }
+   }
+  },
+  "MLPerfTiny-KWS-DSCNN": {
+   "winning_combinations": 0,
+   "of_which_extrapolated_above": 0,
+   "of_which_extrapolated_below": 0,
+   "by_baseline": {
+    "raw": {
+     "payload_B": 492,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    }
+   }
+  },
+  "MLPerfTiny-VWW-MobileNetV1-0.25": {
+   "winning_combinations": 126,
+   "of_which_extrapolated_above": 126,
+   "of_which_extrapolated_below": 0,
+   "by_baseline": {
+    "raw": {
+     "payload_B": 27654,
+     "combinations": 56,
+     "extrapolated_above": 56,
+     "splits": 16,
+     "splits_only_with_extrapolation_above": 16
+    },
+    "png_mean": {
+     "payload_B": 18601.86,
+     "combinations": 30,
+     "extrapolated_above": 30,
+     "splits": 11,
+     "splits_only_with_extrapolation_above": 11
+    },
+    "png_p95": {
+     "payload_B": 23439.2,
+     "combinations": 40,
+     "extrapolated_above": 40,
+     "splits": 12,
+     "splits_only_with_extrapolation_above": 12
+    },
+    "jpeg75_mean": {
+     "payload_B": 2547.03,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    },
+    "jpeg75_p95": {
+     "payload_B": 3443.3,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    },
+    "jpeg90_mean": {
+     "payload_B": 3985.39,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    },
+    "jpeg90_p95": {
+     "payload_B": 5283.849999999999,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    }
+   }
+  },
+  "MLPerfTiny-IC-ResNet8": {
+   "winning_combinations": 0,
+   "of_which_extrapolated_above": 0,
+   "of_which_extrapolated_below": 0,
+   "by_baseline": {
+    "raw": {
+     "payload_B": 3078,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    }
+   }
+  },
+  "MLPerfTiny-AD-FC-AE": {
+   "winning_combinations": 2,
+   "of_which_extrapolated_above": 0,
+   "of_which_extrapolated_below": 0,
+   "by_baseline": {
+    "raw": {
+     "payload_B": 642,
+     "combinations": 2,
+     "extrapolated_above": 0,
+     "splits": 1,
+     "splits_only_with_extrapolation_above": 0
+    }
+   }
+  },
+  "MobileNetV2-0.35-96": {
+   "winning_combinations": 208,
+   "of_which_extrapolated_above": 208,
+   "of_which_extrapolated_below": 0,
+   "by_baseline": {
+    "raw": {
+     "payload_B": 27654,
+     "combinations": 84,
+     "extrapolated_above": 84,
+     "splits": 18,
+     "splits_only_with_extrapolation_above": 18
+    },
+    "png_mean": {
+     "payload_B": 18601.86,
+     "combinations": 54,
+     "extrapolated_above": 54,
+     "splits": 16,
+     "splits_only_with_extrapolation_above": 16
+    },
+    "png_p95": {
+     "payload_B": 23439.2,
+     "combinations": 70,
+     "extrapolated_above": 70,
+     "splits": 16,
+     "splits_only_with_extrapolation_above": 16
+    },
+    "jpeg75_mean": {
+     "payload_B": 2547.03,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    },
+    "jpeg75_p95": {
+     "payload_B": 3443.3,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    },
+    "jpeg90_mean": {
+     "payload_B": 3985.39,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    },
+    "jpeg90_p95": {
+     "payload_B": 5283.849999999999,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    }
+   }
+  },
+  "Hannun2019-ECG-ResNet34": {
+   "winning_combinations": 0,
+   "of_which_extrapolated_above": 0,
+   "of_which_extrapolated_below": 0,
+   "by_baseline": {
+    "raw": {
+     "payload_B": 5890,
+     "combinations": 0,
+     "extrapolated_above": 0,
+     "splits": 0,
+     "splits_only_with_extrapolation_above": 0
+    }
+   }
+  }
+ },
+ "not_included": {
+  "Kiranyaz et al., IEEE TBME 2016 (10.1109/TBME.2015.2468589)": "Full text not accessible on 2026-12-01; SV1 is trying the university library (before 2026-12-04); not read",
+  "Acharya et al., Comput. Biol. Med. 2017 (10.1016/j.compbiomed.2017.08.022)": "As above",
+  "Kachuee et al., IEEE ICHI 2018 (arXiv 1805.00794)": "Read on 2026-11-30: I1 fails, two items missing (fixed input length; \"13 weight layers\" does not match the described blocks)",
+  "Yildirim et al., Comput. Biol. Med. 2018 (10.1016/j.compbiomed.2018.09.009)": "As Kiranyaz et al."
+ },
+ "c5_validation": [
+  {
+   "split": 0,
+   "bytes": 362,
+   "measured_E_cycle_uJ": 299.49,
+   "projected_E_cycle_uJ": 286.8561933683842,
+   "error_pct": -4.218440225588772,
+   "projected_loo_E_cycle_uJ": 351.5476370519842,
+   "error_loo_pct": 17.38209524591279
+  },
+  {
+   "split": 1,
+   "bytes": 5792,
+   "measured_E_cycle_uJ": 1891.63,
+   "projected_E_cycle_uJ": 1840.211189123737,
+   "error_pct": -2.718227712410092,
+   "projected_loo_E_cycle_uJ": 1879.5906955132748,
+   "error_loo_pct": -0.6364513402052893
+  },
+  {
+   "split": 2,
+   "bytes": 2912,
+   "measured_E_cycle_uJ": 1705.93,
+   "projected_E_cycle_uJ": 1642.8011626354653,
+   "error_pct": -3.700552623175322,
+   "projected_loo_E_cycle_uJ": 1636.1731015151513,
+   "error_loo_pct": -4.089083285061448
+  },
+  {
+   "split": 3,
+   "bytes": 5824,
+   "measured_E_cycle_uJ": 3053.31,
+   "projected_E_cycle_uJ": 2987.894896263236,
+   "error_pct": -2.142432433547977,
+   "projected_loo_E_cycle_uJ": 2948.460239123737,
+   "error_loo_pct": -3.4339703756337463
+  },
+  {
+   "split": 4,
+   "bytes": 2944,
+   "measured_E_cycle_uJ": 3284.68,
+   "projected_E_cycle_uJ": 3295.181416615142,
+   "error_pct": 0.3197089705889847,
+   "projected_loo_E_cycle_uJ": 3317.246868761185,
+   "error_loo_pct": 0.991477670920306
+  },
+  {
+   "split": 5,
+   "bytes": 4416,
+   "measured_E_cycle_uJ": 4458.85,
+   "projected_E_cycle_uJ": 4525.680773264922,
+   "error_pct": 1.4988343017800967,
+   "projected_loo_E_cycle_uJ": 4532.4088507469805,
+   "error_loo_pct": 1.649726964284068
+  },
+  {
+   "split": 6,
+   "bytes": 2256,
+   "measured_E_cycle_uJ": 5133.68,
+   "projected_E_cycle_uJ": 5201.342676965337,
+   "error_pct": 1.318015087916206,
+   "projected_loo_E_cycle_uJ": 5195.252691968717,
+   "error_loo_pct": 1.1993870277990983
+  },
+  {
+   "split": 7,
+   "bytes": 3008,
+   "measured_E_cycle_uJ": 6253.66,
+   "projected_E_cycle_uJ": 6255.254941012624,
+   "error_pct": 0.02550412098873422,
+   "projected_loo_E_cycle_uJ": 6205.015450817306,
+   "error_loo_pct": -0.7778572737036149
+  },
+  {
+   "split": 8,
+   "bytes": 1536,
+   "measured_E_cycle_uJ": 7059.39,
+   "projected_E_cycle_uJ": 6937.9051907816365,
+   "error_pct": -1.720896695300356,
+   "projected_loo_E_cycle_uJ": 6891.881409071389,
+   "error_loo_pct": -2.3728479504406432
+  },
+  {
+   "split": 9,
+   "bytes": 96,
+   "measured_E_cycle_uJ": 6738.05,
+   "projected_E_cycle_uJ": 6548.488922917895,
+   "error_pct": -2.8132928233258125,
+   "projected_loo_E_cycle_uJ": 6548.378422701717,
+   "error_loo_pct": -2.8149327668729587
+  },
+  {
+   "split": 10,
+   "bytes": 0,
+   "measured_E_cycle_uJ": 6545.73,
+   "projected_E_cycle_uJ": 6362.19936,
+   "error_pct": -2.803822339143227,
+   "projected_loo_E_cycle_uJ": 6362.19936,
+   "error_loo_pct": -2.803822339143227
+  }
+ ],
+ "c5_validation_max_abs_error_pct": 4.218440225588772,
+ "c5_validation_loo_max_abs_error_pct": 17.38209524591279
+}

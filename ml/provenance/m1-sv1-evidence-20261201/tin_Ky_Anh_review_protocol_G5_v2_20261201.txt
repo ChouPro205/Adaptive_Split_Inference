@@ -1,0 +1,34 @@
+Kỳ Anh ơi, mình gửi hai bản nháp để bạn góp ý trước 11/12 (mình khóa 13/12):
+(1) protocol mô phỏng G5 v2, (2) contract I3 v1 cho lut.json (bảng số đo chung, gồm bảng bàn giao H14 của bạn).
+
+Cả hai nằm trên nhánh dev/device-sv1, commit 06c1ffd:
+- experiments/g5_sim/protocol_v2.md
+- contracts/i3_lut_v1.md (kèm contracts/i3_ref/: bộ kiểm, file ví dụ, test)
+
+(1) Protocol G5 v2. Phần liên quan tới bạn, nhờ đọc kỹ:
+- §3.1: lọc tiện ích. G5-early dùng DS1 val 0,5398; G5-final dùng cổng DS2 19/20 × F1_DS2(A) theo lượt 10/12.
+  S0c chỉ vào tập payload khi qua cổng DS2.
+- §4: ràng buộc Y. Mình viết dạng tổng quát ngân sách rò rỉ (1/N)·Σ(1 − Π(a)) ≤ ε, rồi rút về tỉ lệ tại chỗ ≥ p
+  vì R đã đóng 28/11 (mọi hành động gửi có Π = 0, s10 có Π = 1). Y không che danh tính.
+  Nhờ bạn kiểm cách viết này có khớp threat model bản 4 không.
+- §14: chỉ số tiện ích (macro-F1 kỳ vọng ở early, macro-F1 thật từ dự đoán DPU từng nhịp DS2 ở final).
+- §10, §12: danh sách baseline và kịch bản. Nhờ bạn xem có gì reviewer sẽ hỏi mà mình chưa khai.
+- §19: mình đổi so với biên bản TC3 trước khi có kết quả. K4 (thu năng lượng) thành kịch bản phụ, vì pin mặt trời
+  4 cm² trong nhà chỉ bù 0,2–11 % mức tiêu thụ. N1 chỉ so với static-best ở K1 (static-best được cho chọn cả tỉ lệ
+  tại chỗ). Fixed budget chỉ báo. Pin và thu năng lượng chỉ là mô phỏng. Phần Related Work về Lyapunov + thu năng
+  lượng (LODCO) vẫn trích, nhưng bài không nhận đóng góp ở mảng đó.
+
+(2) I3 v1 = dạng của bảng H14 (hướng dẫn 25/11 mục 5.3d). Mục 1 của contract có bảng ánh xạ từng cột bạn đã
+biết sang trường trong lut.json (hành động, s, ρ, tập, đường FP32/DPU, chỉ số, giá trị, đơn vị, n, CI95, tấn công,
+SHA checkpoint, SHA protocol). Chỉ số của bạn: macro_F1, Pi, Pi_k10. File ví dụ contracts/i3_ref/lut_example_week10.json
+có 4 dòng lấy từ receipt của bạn (macro-F1 của A trên DS1 val; Π DS1 của s0, S0c, logits s10) để bạn xem dạng và
+kiểm số. Bạn tự sinh dòng của mình bằng script có SHA, mình ghép vào.
+Kiểm một file: python -B contracts/i3_ref/i3_lut_v1.py check <file>.
+
+Câu hỏi cụ thể:
+1. Lượt DS2 có xuất được dự đoán từng nhịp theo hành động (s0 raw, S0c, s10) cho G5-final không?
+2. Π trong H14: cần thêm Π theo từng chế độ gộp (liên tiếp, rải rác) hay chỉ giá trị xấu nhất? n của Π nên là số
+   bệnh nhân (như file ví dụ, 22) hay số nhịp?
+3. Còn chỉ số nào bài cần mà từ vựng I3 (mục 5) chưa có?
+
+Góp ý bạn gửi dạng văn bản là được. Tuần 13 ba người cùng xác nhận LUT đầu tiên và registry r3. Cảm ơn bạn!

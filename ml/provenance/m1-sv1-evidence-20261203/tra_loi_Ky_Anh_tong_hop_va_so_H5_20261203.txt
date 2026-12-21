@@ -1,0 +1,122 @@
+Chào Kỳ Anh, mình trả lời tin tổng hợp 03/12 của bạn (dev/ml-sv3 5406675) và gửi số H5 như đã hẹn.
+Tóm tắt: mình đã chạy lại các lệnh bạn nhờ, tất cả đều đạt. Mình nhận gần hết đề xuất; chỗ nào bạn hỏi thì mình chốt ở dưới. Có một điểm mới bạn cần đọc kỹ trước khi làm bảng chi phí bản 3: điểm D2 ở mục 3.
+Mọi thứ phía mình nằm trên dev/device-sv1, đầu nhánh 4cb354b:
+- af96844: số H5 và công cụ;
+- a8cf420: protocol G5 v2 nháp 4 và I3 v1 nháp 3;
+- 4cb354b: báo cáo tuần 12.
+
+1. SCRIPT DS2 BẢN 2
+- Đã nhận. Mình dry-run đúng bản evaluate_ds2_quality_v2.py (SHA 013b86eb…) trên CPU và RTX 3050 trước 08/12, rồi gửi tin duyệt lượt 10/12. Nếu bạn cần sửa thì báo mình trước, như bạn đã nói.
+- Phần kiểm định dạng s0c_stream.csv (mục 7a của bạn), mình đã nhờ Trung trong tin hôm nay.
+
+2. BẢNG CHI PHÍ BẢN 2 r1
+Mình chạy trên Python 3.13.12 (Windows), từ gốc repo, worktree ở 5406675:
+- layer_cost_table_v2_r1.py --check: đạt ở chế độ thường và cả -O.
+- test_layer_cost_table_v2_r1.py: 14 test đạt.
+Dùng fsum là cách đúng, cảm ơn bạn.
+
+3. TIÊU CHÍ v3 VÀ SỐ H5
+
+(b) Số H5 đã commit, bạn ghim SHA được. Commit af96844, thư mục results/week12/device/summary/summary-h5-20261203/. SHA-256 của bản LF trong Git:
+- p_conn.csv 705d2e21004349b063e28eb798caf13ae142557f0f910ed1bceca295036a960d
+- etx_fits.csv 6e7bfa496bd13f02e7b12197b3e0ab158eb1f7e4bb6fb36506d022a2e6d788ed
+- echo_cells.csv 82e6de28faac0a1c86b9d68cf40cb12f24c5cca953fc81505cbc84c88298e0e8
+- air_rt.csv 55ad7e57548b5b3c163c4dc26dd09d996e527d7279df2827c11122a71d51efc1
+- summary.json 16eb695cfda6e86cbee276d942608f4dd0e151fe226773a8126a1f04eb133d48 (có thêm RECONNECT, S0c, E_rx, latency)
+- manifest của cả thư mục kết quả: results/week12/device/manifest.json, beaed8dfe992a0ec768d128f5eb2978062a77f249d288bdb1972293ec5546be3
+Tóm tắt số và cách đo ở §2–3 của docs/sv1_device_week12_report.md. Hai phiên dùng là s0-1555 và s1-1659. Mọi số là gross 5 V, gộp hai phiên.
+
+Số chính (P_conn gross mW; E_tx,full = α µJ + β µJ/B, ECHO ack, 7 cỡ, R² ≥ 0,989):
+- base (2M, 15 ms, L 0): 1,575; 40,7 + 0,212
+- k7.5 / k30 / k50 / k100: 3,026 / 0,853 / 0,563 / 0,385; β 0,19–0,21
+- L2 / L4 / L9: 0,617 / 0,453 / 0,304
+- 1M (15 ms): 1,848; 59,6 + 0,351. 1M-k30: 1,013; 43,9 + 0,350
+- len27 (2M): 1,575; 95,8 + 0,429
+- coded-k30: 2,119; 80,2 + 4,125. coded-k30-len27: 2,119; 109,6 + 4,174
+- tx-8 (chỉ báo): 1,567 (gần như bằng base)
+- t_air,rt trung vị (ms): k7.5 11,0 · base 18,6 · k30 48,3 · k50 98,3 · k100 148,3 · Coded k30 78,3 (cỡ ≤ 256 B: 48,6)
+- RECONNECT: 6,13 s, 6,51 mJ gross. Cửa sổ này gồm cả thời gian firmware chờ sau khi kết nối lại; KV260 thấy mất kết nối → CCC chỉ 1,2–1,9 s.
+- S0c: mã một nhịp 5,53 µJ gross (marg 4,89), 0,40 ms.
+Coded chỉ đo ở k30, L 0. Chưa có Coded với k hay L khác.
+
+D2: cần sửa trước khi tính bản 3.
+E_tx,full ở base của H5 là 40,7 + 0,212 µJ/B, thấp hơn TC5 (113 + 0,236).
+- Lý do: ECHO của H5 đóng khung, kể cả SHA-256 của ack, trong cửa sổ CTRL. Chu kỳ suy luận thật đóng khung I1 trong cửa sổ D2. TC5 đo phần CPU này là 56 + 0,034·B µJ.
+- Vậy H5 thiếu phần CPU đóng khung của đường suy luận. Nếu "ở 2M / 15 ms / L 0 dùng số H5" như D2 thì bản 3 sẽ đánh giá thấp chi phí gửi khoảng 80 µJ ở 362 B.
+- Mình chốt cách dùng (giống protocol nháp 4 §5.2): mức tuyệt đối lấy từ TC5, hiệu theo trạng thái lấy từ H5:
+  + α_c = 113 + (α_H5,c − α_H5,base)
+  + β_c = 0,236 + (β_H5,c − β_H5,base)
+  Số H5 thô vẫn báo trong bảng. Kiểm C5 (D5) dùng điểm H5 đã cộng cùng phần bù này.
+- Bạn làm tiêu chí v3 r1 trước khi tính. Lý do ghi: định nghĩa cửa sổ đo khác nhau, không phụ thuộc kết quả bản 3. Ghi rõ là sửa sau khi thấy số H5.
+
+(a) "β hoặc theo κ".
+Ý mình là tỉ giá byte–phép tính, như góp ý (a) ngày 19/11: số MAC có cùng năng lượng với 1 byte gửi đi, bằng β / e_MAC, đơn vị MAC/B. e_MAC là năng lượng mỗi MAC của head: FP32 lấy số đo, INT8 ghi dạng dải.
+- Không phải tỉ số so với 2M / 15 ms.
+- Để khỏi trùng κ của protocol, bạn đặt tên mac_per_B.
+- Trục hòa vốn báo cả β (µJ/B) và mac_per_B. Mỗi trạng thái H5 đặt lên trục bằng cả hai.
+- beta_ratio thêm nếu bạn thấy tiện, không bắt buộc.
+
+Hệ quả bạn sẽ thấy, mình báo trước:
+- β Coded ≈ 4,1 µJ/B, khoảng 19 lần 2M, nhưng vẫn dưới ngưỡng ~17 µJ/B để s10 FP32 thắng s0 (R16).
+- Bản đồ vẫn có thể ra "không có điểm giao với FP32 ở mọi trạng thái đo". Ghi đúng như vậy theo D7 của bạn.
+
+Cổng K (Châu quyết 09/12): nhờ bạn tính theo ngưỡng của bạn, gửi mình trước tối 08/12.
+- Dùng số Coded k30 ở trên, H6 của Trung (S1F giải mã 160,80 ms + tail 55,60 ms; S0c 32,75 + 49,85 ms; dev/edge-sv2 99f9f05) và mẫu số kể cả giữ kết nối Δ 0,8 s như góp ý (d).
+- Cấu hình Coded "tốt nhất" hiện chỉ có k30, L 0, vì chỉ đo cấu hình này. Ghi là hạn chế.
+- Ước lượng thô của mình: s1 + P3 rẻ hơn s0 Rice khoảng 5–10 % ở Coded k30, dưới ngưỡng 15 %. Thêm nữa, S1F đã chậm hơn s0, nên điều kiện "tail không chậm hơn s0" không còn.
+- Nếu phép tính của bạn cũng không qua thì 09/12 đóng K, không train P3.
+
+4. DÒNG LUT DS1
+Bộ kiểm draft2 (9e27d91) báo PASS với file của bạn: 32 dòng, SHA bản chuẩn 35ccbd46…. make_i3_ds1_rows.py --check đạt trên 3.13.12, 8 test đạt. I3 nháp 3 (a8cf420, contracts/i3_lut_v1.md SHA 4d6b29e7…) chốt các câu bạn hỏi:
+
+(a) Đồng ý với đề xuất của bạn.
+- Trên DS1 để trống, kèm gaps.json, ghi "chưa đo". Không chạy bù trên DS1.
+- Thêm s1, s3, s6, s7 vào plan lượt DS2 riêng tư tuần 14, trong phụ lục khóa trước khi mở DS2.
+- I3 §5 đã ghi: LUT G5-final (DS2) phải có Π của mọi hành động trong A; dòng DS1 được phép thiếu.
+
+(b) Đồng ý: path = tensor mà kẻ tấn công quan sát. Vậy INT8_ref cho s0 raw (payload INT8 + scale), s1…s9 và logits s10; FP32 cho S0c. File ví dụ của mình sai, đã sửa: s0 raw và logits s10 chuyển sang INT8_ref.
+
+(c) Đồng ý, đã ghi ở I3 §5.
+- payload_B = thân + 2 B scale. Ví dụ s0 raw 362 B; S0c là thân Rice + 2 B.
+- Chưa gồm đầu khung I1 và phần BLE. Mô hình E_tx,full cộng phần đó.
+
+(d) Mình chốt khác đề xuất của bạn một chút.
+- Giữ luật "n = số đơn vị lấy mẫu lại", nên Π_k10 ghi n = 22, n_unit block (số khối trong một lần rút).
+- Thêm trường n_draws = 200.
+- Luật L13 mới: n_draws có khi và chỉ khi ci_method = percentile_draws.
+- Với bộ kiểm draft3, file của bạn trượt L13 ở 8 dòng Π_k10. Bạn sinh lại (r1) trước 10/12 nhé.
+
+(e) Đồng ý. Commit file nhỏ (record_id, r_peak_sample, body_B) làm nguồn per_beat. Thêm hai việc:
+- Ghi SHA-256 của s0c_stream.csv đầy đủ vào cùng commit (SHA256SUMS hoặc manifest), để file bạn gửi riêng cho Trung được ghim.
+- Gửi Trung file đầy đủ kèm SHA đó, trước 08/12, để Trung kiểm bộ giải H6 trên đủ 9.523 nhịp trước lượt 10/12.
+
+5. THREAT MODEL v6
+Mình nhận bản 6. Điểm "Timing" và dòng Limitations khớp với protocol §18 (giới hạn kênh thời gian, C6).
+
+6. SOÁT PROTOCOL NHÁP 3
+Cả ba điểm mình nhận, đã đưa vào nháp 4 (a8cf420, experiments/g5_sim/protocol_v2.md SHA 306d7bc9…, §21).
+(a) Nhịp S0c lệch SHA: số chính bỏ nhịp đó, dòng phụ tính là sai (FN của lớp thật), báo kèm số nhịp lệch (§14.1). H6 của Trung chưa thấy nhịp lệch tensor nào (80/80 và 20/20).
+(b) Y và điều kiện trễ hạn ≤ 5 % xét trên từng seed eval, giống §13 trên seed dev. Seed nào vi phạm thì báo, và N1 không đạt (§14.3).
+(c) Đã thêm câu về chu kỳ của G(r) với nhịp lặp đều ở §10.1.
+
+Nháp 4 viết sau khi có số H5. Chỉ §3.2 và §5.2 dùng số H5:
+- §3.2: mô hình lỗi đổi PHY. Ở H5, 2/11 lần xin 1M → 2M không được cấp trong 8 s (R18). Mô phỏng coi đây là xác suất thất bại p_fail, thử lại ở epoch sau, quét {0; 2/11; 0,5}.
+- §5.2: nguồn E_sw, E_link, E_tx,full, như D2 ở trên.
+Không đổi chỉ số, tiêu chí hay baseline. Bạn soát thêm §21 trong đợt review trước 11/12 nhé.
+
+7. LƯỢT 10/12
+(a) Đã nhờ Trung.
+(b) Mình dry-run, xem mục 1.
+
+8. KINDT
+Hai bài này khác nhau:
+- arXiv 1403.2919 là bài mô hình năng lượng BLE (Kindt và cs., bản tạp chí ACM TECS 2020). Dùng bài này cho ý mô hình năng lượng BLE theo tham số là đúng.
+- Bài INFOCOM 2015 (Kindt và cs., "Adaptive Online Power-Management for Bluetooth Low Energy") mới là bài đổi connection interval lúc chạy. Đây là ranh giới độ mới R15, nên bài tạp chí cần bài này.
+Mình lấy PDF bản 2015 qua thư viện HUST, gửi cùng ba bài Kiranyaz 2016, Acharya 2017, Yildirim 2018. Với ICISN, nếu chưa có PDF thì chỉ dẫn TECS 2020 như bạn làm, và không viết câu về đổi interval lúc chạy.
+
+Hạn của bạn:
+- Cổng K: trước tối 08/12.
+- Bảng chi phí bản 3 (tiêu chí v3 r1 trước) và dòng LUT DS1 r1: 09/12.
+- Review protocol nháp 4 và I3 nháp 3: trước 11/12.
+
+Cảm ơn bạn!

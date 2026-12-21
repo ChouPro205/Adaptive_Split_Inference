@@ -1,0 +1,65 @@
+{
+ "schema_version": 1,
+ "id": "layer-cost-model-criteria-v2",
+ "supersedes": {"path": "ml/configs/layer_cost_model_criteria_v1.json", "sha256": "026543dc967092593ece2a6c8157ddf858b0271975058a269d11c2700cb23c18", "kept_unchanged": true},
+ "status": "Written and pushed before any number of version 2 of the per-layer cost table is computed, and before any number of the Hannun et al. model is computed. Version 1 numbers (ml/results/layer-cost-v1, 2026-11-30) were seen; the changes below follow SV1's review of version 1 (message of 2026-12-01, item 7) and do not depend on version 2 numbers.",
+ "prepared_by": "SV3",
+ "date": "2026-12-01",
+ "review_evidence": "SV1 message of 2026-12-01 (reply to the week 12 summary), item 7 (a)-(g); item 5: a criteria change is a new file committed before computing",
+ "purpose": "Same as version 1: select the models of the per-layer cost table (break-even map, version 2 due 2026-12-09) and of the shortlist of auxiliary models for the 2026-12-13 decision. The table is a projection with bands, not a measurement; it uses no MITDB data and needs no lock, but its script carries SHA-256.",
+ "inclusion_I2_v2": "Feed-forward network of convolution, depthwise convolution, pooling, normalization, activation, element-wise add, concatenation (including zero padding of channels) and fully connected layers, with a fixed input size. A normalization that can be folded into the preceding layer costs nothing; one that cannot is costed as a per-channel affine element-wise operation (1 MAC per element). Clarification of version 1 I2, see changes.C7_hannun.batch_norm_decision.",
+ "unchanged_from_v1": ["sources", "inclusion I1, I3, I4", "exclusion E1, E2, E3","not_exclusion_reasons", "quantities_per_split_boundary (except the byte rule below)", "energy_projection (except the additions below)", "auxiliary_model_shortlist"],
+ "changes": {
+  "C1_scale_rule": {
+   "item": "SV1 7(c)",
+   "main": "One FP16 scale per channel when every channel of the tensor holds at least two elements (convolution feature maps and model inputs with spatial or temporal extent); one FP16 scale for the whole tensor otherwise (fully connected vectors, globally pooled 1 x 1 x C maps).",
+   "exception_C5": "C5 keeps the measured bytes of registry v2 at s0-s9 (one scale per channel everywhere, s9 = 32 + 2 x 32 = 96 B), because they are the bytes the device sends in the week 10 measurement.",
+   "sensitivity": "Both version 1 rules are reported for every model except C5: one scale per channel everywhere, and one scale per tensor everywhere."
+  },
+  "C2_compressed_input_baselines": {
+   "item": "SV1 7(a); guidance 5.3b (a split must beat compressed S0 too)",
+   "image_models": "MLPerfTiny-VWW-MobileNetV1-0.25 and MobileNetV2-0.35-96 (input 96 x 96 x 3 uint8). Not applied to IC ResNet-8: it has no winning region against its raw input in version 1, and a cheaper baseline can only remove regions; stated in the report.",
+   "image_set": {
+    "index_file": {"repository": "mlcommons/tiny", "path": "benchmark/evaluation/datasets/vww01/y_labels.csv", "commit": "6dff252349fcdcca762fd1aa0d1c47319d37d6f3", "sha256": "3697ca57c48b23b21602ae9bdb32b1925407a1d41d79167cdfb365054cb9c33d", "content": "1000 rows '<12-digit COCO id>.bin,2,<label>', 500 person (label 1) then 500 non-person (label 0); the MLPerf Tiny VWW performance set"},
+    "selection": "The first 50 rows with label 1 and the first 50 rows with label 0, in file order. If an image cannot be downloaded, the next row with the same label replaces it, and the replacement is recorded.",
+    "source": "http://images.cocodataset.org/val2017/<id>.jpg (COCO val2017, the source named in the index README)",
+    "storage": "Downloaded once to a local folder outside Git; the repository keeps the id list and the SHA-256 of every downloaded file, not the images (COCO images carry their own Flickr licenses).",
+    "preprocessing": "Pillow: open, convert('RGB'), resize((96, 96)) with Pillow's default filter (bicubic), no crop, as in mlcommons/tiny training/visual_wake_words/convert_vww.py (load_img(...).resize((96, 96))). The resized uint8 array is the raw input (27,648 B + 3 FP16 scales = 27,654 B, as in version 1)."
+   },
+   "encoders": "Pillow 12.3.0 (project venv). PNG lossless with optimize=True. JPEG baseline (not progressive) at quality 75 and 90, optimize=True, Pillow default chroma subsampling, no EXIF or ICC data. Payload = length of the encoded file in bytes, no FP16 scale.",
+   "statistics": "Mean and 95th percentile (numpy, linear) of the payload over the 100 images, per encoder.",
+   "energy_and_time": "Encoding on the device costs 0 energy and 0 time, and the per-element quantization term of the raw input is dropped (both favour the baseline; stated as a limitation). Decoding on the edge is not added (inside the t_edge band). Transmission, waiting and connection keeping as for every other payload.",
+   "accuracy": "Not measured; the model is assumed to keep its accuracy on decoded JPEG images (stated as an assumption).",
+   "reported": "Winning regions against raw, PNG, JPEG 75 and JPEG 90, each at the mean and at the 95th percentile. Headline: a split 'beats compressed S0' when it beats the encoder with the smallest mean payload, at that mean.",
+   "C5": "Also compared with S0c v1, as version 1 intended: payload = Rice body + 2 B FP16 scale, mean 36.437 + 2 B and 95th percentile 41 + 2 B on DS1 validation (results/week11/device/analysis/compression-20261120/codec_results.json, SHA-256 65185afe4be3b0db73eee5b16510dba478fccbd9cfbc2e80bb48390729c0ea7b, method s0_rice_46); encoding energy and time 0 (not yet measured, lab H5), t_edge of C5 s0.",
+   "KWS": "No compressed baseline: the input is already 49 x 10 INT8 MFCC (490 B + 2 B scale). The report states that MFCC extraction comes before s0 and is common to every split, so it is not counted for any of them."
+  },
+  "C3_leave_one_out_check": {
+   "item": "SV1 7(b)",
+   "rule": "For every C5 split s = 0..9, E_tx is interpolated from the TC5 burst points with the point of s removed (outside the remaining range, the version 1 end slopes 0.026 and 0.236 uJ/B); the projected cycle energy is compared with the measured one. Reported per split with the maximum absolute error, next to the version 1 check, which uses the point of s itself."
+  },
+  "C4_extrapolation_count": {
+   "item": "SV1 7(d)",
+   "rule": "A winning combination (model, split, head precision, t_edge, input baseline) depends on extrapolation when the split payload or the payload of the baseline it beats is above 5,824 B (largest measured TC5 point). Reported: winning combinations and winning split points in total and among them those that depend on extrapolation; the CSV flag of version 1 is kept. Payloads below 96 B use the single-event slope and are counted separately."
+  },
+  "C5_device_only_bytes": {
+   "item": "SV1 7(e)",
+   "rule": "The last boundary of every model is device-only and sends 0 B (no send buffer in its RAM either); the C5 check table shows 0 B at s10."
+  },
+  "C6_limitation": {
+   "item": "SV1 7(f)",
+   "text": "1.21 nJ per MAC is measured on the FP32 1-D convolutions of C5; depthwise convolutions, which dominate MobileNet, may cost a different amount per MAC."
+  },
+  "C7_hannun": {
+   "item": "SV1 7(g)",
+   "status_on_2026-12-01": "Full text read (Nature Medicine 25, 65-69, 2019; local PDF SHA-256 3e53051d29eb5f972f7157f74b857cfac142343ec54385aed10ea7c7ea55d1cd) together with the official code cited in the paper (github awni/ecg, commit fc2d0e26ad4d46263f226e1da05e0ca09a38bacf: ecg/network.py, examples/irhythm/config.json).",
+   "architecture_from_paper_and_code": "Input 200 Hz single lead. Stem Conv1D 32 filters width 16 'same', BN, ReLU. 16 residual blocks of two Conv1D width 16 'same'; filters 32 x 2^floor(i/4); blocks with odd index subsample by 2 through the stride of their first convolution, shortcut MaxPooling1D(2); at i = 4, 8, 12 the shortcut is zero-padded to twice the channels (no weights); pre-activation BN, ReLU before every convolution except the first of block 0; final BN, ReLU; TimeDistributed Dense 12 per output step (one every 256 samples). Dropout is inactive at inference.",
+   "assumption_I1": "The only missing hyperparameter is the input length (the network accepts any multiple of 256 samples). Assumed: 5,888 samples, the 30 s records of the paper truncated to a multiple of 256 (23 output steps per record, as reported in the paper). This is the one assumption I1 allows.",
+   "batch_norm_decision": "In the pre-activation design the BN after each residual add (and the final BN) cannot be folded into the preceding layer, which the literal wording of I2 in version 1 does not cover. Decided on 2026-12-01 by SV3, after reading the paper and code and before computing any number of the model (option B): I2 is clarified so that a normalization that cannot be folded counts as a per-channel affine element-wise operation, costed at 1 MAC per element and no weights beyond its 2 parameters per channel, like the element-wise add. The model is therefore included. The alternative (option A, literal I2: the model fails I2 and is excluded) is stated in the report so SV1 can reverse it.",
+   "period": "One inference per input window of 5,888 samples (29.44 s), not per 800 ms beat.",
+   "split_points": "Input, after the stem, after each of the 16 block outputs (I3), and device-only.",
+   "E3": "Not screened yet: SV2 confirms whether the DPU of the KV260 compiles Conv1D width 16 and the zero-padded shortcut; until then the model is marked 'E3 unverified'."
+  },
+  "C8_not_changed": "Radio state stays PHY 2M, 15 ms, latency 0, empty queue: lab H5 numbers (Coded, P_conn per interval and latency) move to version 3 (SV1 message of 2026-12-01, item 8). Kiranyaz 2016, Acharya 2017 and Yildirim 2018 are read in the listed order if SV1 obtains the PDFs; each read is added to this file or to a version 3 before any number of that model is computed."
+ }
+}

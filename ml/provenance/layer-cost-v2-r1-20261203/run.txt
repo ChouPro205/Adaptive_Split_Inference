@@ -1,0 +1,20 @@
+basis: SV1 message 2026-12-03 (ml/provenance/m1-sv1-evidence-20261203/, sha256 064deca9aca345da5fe586d0e97b19b47b7bed8e5e22821db0d8ea84e18aab22): layer_cost_table_v2.py --check failed on Python 3.13.12 (Windows), normal and -O, in the last digits of four numbers of summary.json
+cause: Python 3.12 changed sum() of floats to a compensated sum. The version 2 output (ml/results/layer-cost-v2/, commit 747bae8) holds the left-to-right sums of Python 3.11.9; here layer_cost_table_v2.py --check passes on Python 3.11.9 and fails on Python 3.12.3
+change: ml/scripts/layer_cost_table_v2_r1.py sha256 eab09ebe35d019a507df27f626233a36766293d8901b4a5aaacc6ca8b3f17c69; the six float sums of calibrate() use math.fsum (correctly rounded, the same on every Python version); summary.json gains "revision"; the check message prints the Python version; main() split into outputs() for the tests. Models, constants, rules and pinned inputs unchanged. Diff: layer_cost_table_v2_to_v2_r1.diff
+tests: ml/scripts/test_layer_cost_table_v2_r1.py sha256 0789fd8277cfd8cad0fe80cd7b14b4dcc2557a589190ea08d65e0b3acfbb9fb5 (14 tests: the 10 version 2 tests run on r1, 4 new) pass in normal and -O mode on Python 3.11.9 (ml/.venv) and 3.12.3; the 10 version 2 tests still pass on 3.11.9. Diff: test_v2_to_v2_r1.diff. Run from ml/scripts: python -B test_layer_cost_table_v2_r1.py
+generate: python -I -B ml/scripts/layer_cost_table_v2_r1.py --output ml/results/layer-cost-v2-r1 (ml/.venv, Python 3.11.9, Windows), exit 0
+output ml/results/layer-cost-v2-r1/:
+  72ebc3a509a581065fe3fce9f846bcb67e0815d0dae464039075998b9d737a4e *layers.csv
+  1de6751c99417bd4b584f5c00956d025fac2c520163d1f65d0bc689f5bf225a9 *regions.csv
+  cac0577ba970db994a5998f4f820047944d586919c73be5483514b8f6db81959 *summary.json
+  c853902e08068f4be743027343017d60e1030706ad758fa538a8fc239649c742 *table.md
+  1190d846276cd1122e127cc17dbc0c14639b9040de0433dd01c310de4abc9de3 *SHA256SUMS.txt
+check: python -I -B ml/scripts/layer_cost_table_v2_r1.py --output ml/results/layer-cost-v2-r1 --check: exit 0 in normal and -O mode on Python 3.11.9 (ml/.venv), 3.11.9 (python.org), 3.12.3 (python.org) and 3.12.11 (MSYS2 UCRT64), Windows. Python 3.13 is not installed on this machine and was not run
+versus version 2: layers.csv, regions.csv and table.md are byte-identical; summary.json differs only by "revision" and four numbers (version 2 -> r1):
+  calibration.E_wait_rest_intercept_uJ: 17.23785261054458 -> 17.237852610544593
+  calibration.last_event_mean_uJ: 97.76214738945542 -> 97.76214738945541
+  c5_validation[s9].projected_E_cycle_uJ: 6548.488922917894 -> 6548.488922917895
+  c5_validation[s9].error_pct: -2.8132928233258263 -> -2.8132928233258125
+the r1 numbers equal what layer_cost_table_v2.py writes on Python 3.12.3; no rounded number of the report changes
+unchanged: ml/scripts/layer_cost_table_v2.py sha256 159610e54465393d49c158f513cdeefc2cd93396b709c4412c843738fed58d32 and ml/results/layer-cost-v2/ (its check still passes on Python 3.11.9); ml/scripts/layer_cost_table_v1.py sha256 6b1311486c91064fa0fa796ce005b3f3f5a29c62f1611a103e782623ec3a2c15 has the same float sums, its check passes on 3.11.9 and fails on 3.12.3; left unchanged because version 2 replaces it
+HEAD at run: 0074471 (dev/ml-sv3); new files not yet committed
