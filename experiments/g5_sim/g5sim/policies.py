@@ -215,6 +215,14 @@ class DPP(Policy):
             QY = max(QY + (f(1.0) if sent else f(0.0)) - f(1.0 - self.p), f(0.0))
         return tot / W, miss / W, all_local
 
+    def _switch_cost(self, cur: str, c: str) -> float:
+        """Năng lượng đưa radio từ `cur` về trạng thái kết nối c, đúng như `Sim._change_radio` trừ vào pin (§5.2)."""
+        if c == cur:
+            return 0.0
+        if cur == "off":
+            return self.m.E_link() + (0.0 if c == "base" else self.m.E_sw(c))
+        return self.m.E_sw(c)
+
     def epoch(self, ctx):
         self._refresh_budget(ctx)
         ctx = self._view(ctx)
@@ -227,12 +235,14 @@ class DPP(Policy):
             e_bar, miss, all_local = self._forecast(c, ctx)
             if math.isinf(e_bar):
                 continue
-            sw = 0.0 if c == cur else self.m.E_sw(c) / W
+            sw = self._switch_cost(cur, c) / W
             scored.append((miss > self.miss_cap, e_bar + sw if miss <= self.miss_cap else miss, c, all_local))
         if not scored:
             return None
         scored.sort(key=lambda x: (x[0], x[1], self.sim.connected.index(x[2])))
         _, _, best, all_local = scored[0]
+        if all_local and cur == "off":
+            return "off"                                   # ở lại không tốn gì, không xét lại ngưỡng E_link (§8.3)
         p_gap = self.m.P_base(best) - self.m.P_base("off")
         if all_local and W * ctx.delta_bar * p_gap > self.m.E_link():
             return "off"

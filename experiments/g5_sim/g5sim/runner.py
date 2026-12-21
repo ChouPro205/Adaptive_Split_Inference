@@ -28,6 +28,8 @@ Y_TOL = 0.005                            # §4
 LATE_CAP = 0.05                          # §13 bước 1
 NOK_TIE = 0.005                          # §13 bước 2: các V cách giá trị lớn nhất ≤ 0,5 %
 F1_RATIO = Fraction(19, 20)              # §3.1
+ABLATIONS = (("two-cuts", "two_cut"), ("no-Z", "z_zero"), ("no-q", "q_zero"), ("no-channel", "chan_nominal"),
+             ("fixed-budget", "fixed_budget"))      # nhãn vai trò (§15), cờ của DPP
 
 
 @dataclass(frozen=True)
@@ -278,15 +280,11 @@ def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS,
                           "top20": [{"spec": g.spec, "n_ok_mean": g.n_ok_mean, "e_mean": g.e_mean} for g in ranked]}
     sb_radio = sb.spec[2]
 
-    # edge-only: payload s0 có Ē nhỏ nhất trên dev, ở trạng thái radio tĩnh tốt nhất của payload đó; r = p
-    eo = {}
-    for a in (x for x in send if model.actions[x].s == 0):
-        cand = [g for g in sb_aggs.values() if g.spec[1] == a and Fraction(g.spec[3]) == scn.p]
-        if cand:
-            eo[a] = min(cand, key=lambda g: (-g.n_ok_sum, g.e_mean, connected.index(g.spec[2])))
-    eo_best = min(eo.values(), key=lambda g: (g.e_mean, model.actions[g.spec[1]].frame_B))
-    out["edge_only"] = {"spec": eo_best.spec, "per_payload": {a: {"radio": g.spec[2], "n_ok_mean": g.n_ok_mean,
-                                                                   "e_mean": g.e_mean} for a, g in eo.items()}}
+    # edge-only: s0, r = p; payload và trạng thái radio chọn cùng lúc bằng tiêu chí của static-best (§10.2)
+    eo_cand = [g for g in sb_aggs.values() if model.actions[g.spec[1]].s == 0 and Fraction(g.spec[3]) == scn.p]
+    eo_best = best_static(eo_cand, model, connected)
+    out["edge_only"] = {"spec": eo_best.spec, "n_ok_mean": eo_best.n_ok_mean, "e_mean": eo_best.e_mean,
+                        "n_candidates": len(eo_cand)}
     eo_action = eo_best.spec[1]
 
     # Neurosurgeon, Neurosurgeon-E: trạng thái radio của static-best
@@ -302,6 +300,17 @@ def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS,
     # DPP: chọn V (§13)
     log("DPP: chọn V")
     out["dpp"] = select_V(pool, scn, seeds, bat, actions, lambda V: ("dpp", V, ()), "dpp")
+
+    # ablation: mỗi biến thể tự chọn V bằng luật §13; không V nào qua bước 1 thì dùng V của DPP và đánh dấu (§10.3)
+    out["ablations"] = {}
+    for role, flag in ABLATIONS:
+        log(f"{role}: chọn V")
+        sel = select_V(pool, scn, seeds, bat, actions, lambda V, f=flag: ("dpp", V, ((f, True),)), role)
+        sel["meets_constraints_on_dev"] = sel["V"] is not None
+        if sel["V"] is None and out["dpp"]["V"] is not None:
+            sel["V"], sel["spec"] = out["dpp"]["V"], ("dpp", out["dpp"]["V"], ((flag, True),))
+            sel["reason"] += "; dùng V của DPP, đánh dấu không đạt ràng buộc trên dev"
+        out["ablations"][role] = sel
 
     # không hành động radio: (c, V) chọn bằng cùng luật cho chính biến thể (§10.3)
     log("không hành động radio: chọn (c, V)")

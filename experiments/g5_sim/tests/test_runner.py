@@ -99,6 +99,12 @@ class TestSelectDevSmall(unittest.TestCase):
         self.assertEqual(a["static_best"]["n_candidates"], 12 * 4 * len(runner.P.r_grid(Fraction(3, 4))))
         self.assertEqual(a["neurosurgeon"]["spec"][1], a["static_best"]["spec"][2])
         self.assertEqual(a["heuristic"]["spec"][1], a["edge_only"]["spec"][1])
+        self.assertEqual(m.actions[a["edge_only"]["spec"][1]].s, 0)
+        self.assertEqual(Fraction(a["edge_only"]["spec"][3]), scn.p)
+        self.assertLessEqual(a["edge_only"]["n_ok_mean"], a["static_best"]["n_ok_mean"])    # trường hợp riêng (§10.2)
+        self.assertEqual(set(a["ablations"]), {"two-cuts", "no-Z", "no-q", "no-channel", "fixed-budget"})
+        for sel in a["ablations"].values():
+            self.assertEqual(sel["meets_constraints_on_dev"], any(r["y_ok"] and r["late_ok"] for r in sel["table"]))
         for s, b0 in a["b0_uJ"].items():
             self.assertTrue(math.isfinite(b0) and b0 > 0)
 

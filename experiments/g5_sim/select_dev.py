@@ -33,6 +33,7 @@ def git_head() -> str:
 
 
 def main(argv=None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")                # console Windows mặc định cp1252
     ap = argparse.ArgumentParser()
     ap.add_argument("--lut", required=True)
     ap.add_argument("--dataset", default="DS1_val")

@@ -30,8 +30,8 @@ class Config:
     timeout_ms: float = 5000.0
     status_period_ms: float = 500.0
     ema: float = 0.3
+    delta0_ms: float = 800.0            # Δ̄₀: giá trị đầu của Δ̄, không lấy từ trace (§8.4)
     p_fail: float = 2 / 11              # đổi PHY 1M → 2M thất bại (§3.2, R18)
-    phy_fail_window_ms: float = 8000.0
     battery_uJ: float = math.inf
     gauge_step: float = 0.01            # fuel gauge lượng tử 1 % của b(0) (§7.1)
     keep_beats: bool = False
@@ -122,8 +122,6 @@ class Sim:
             return self.m.E_sw(arg) / self.m.t_sw(arg)
         if kind == "link":
             return self.m.E_link() / self.m.t_link()
-        if kind == "fail":
-            return self.m.P_base(arg)
         return self.m.P_base(key)
 
     def _accrue(self, t: float) -> None:
@@ -153,11 +151,11 @@ class Sim:
 
     # ------------------------------------------------------------------ trạng thái radio
     def _set_connected(self, radio: str, t: float) -> None:
+        """Mở một đoạn kết nối [bắt đầu, kết thúc, trạng thái]; đổi trạng thái khi còn kết nối thì hai đoạn liền nhau."""
         self.radio = radio
-        if not self.conn_hist or self.conn_hist[-1][1] is not None:
-            self.conn_hist.append([t, None, radio])
-        else:
-            self.conn_hist[-1][2] = radio
+        if self.conn_hist and self.conn_hist[-1][1] is None:
+            self.conn_hist[-1][1] = t
+        self.conn_hist.append([t, None, radio])
 
     def _change_radio(self, target: str, now: float) -> float:
         """Đổi trạng thái ở biên epoch; trả thời điểm thiết bị rảnh lại."""
@@ -175,9 +173,14 @@ class Sim:
             self.radio = "off"
             return now + t_sw
         if cur == "off":
+            # E_link, t_link của H5 đã gồm việc đưa kết nối về `base`; đích khác `base` trả thêm E_sw, t_sw (§5.2).
+            # Không áp p_fail cho lần kết nối lại. Trong cả khoảng này thiết bị chỉ chạy được s10.
             self.pkey = "link"
             self.link_done = now + self.m.t_link()
             self.link_target = target
+            if target != "base":
+                self._schedule(self.link_done, f"sw:{target}")
+                self.link_done += self.m.t_sw(target)
             self._schedule(self.link_done, target)
             self.radio = "connecting"
             return now
@@ -190,11 +193,10 @@ class Sim:
                 fail = hash_uniform(self.cfg.seed, "phy", self.res.n_phy_requests) < self.cfg.p_fail
         self.pkey = f"sw:{target}"
         if fail:
-            # PHY giữ như cũ cả epoch; trả cửa sổ chờ 8 s ở P_conn của trạng thái mới (§3.2). Xem ghi chú trong PR:
-            # tổ hợp (PHY cũ, tham số mới) không có trong C nên thời gian và năng lượng gửi lấy theo trạng thái cũ.
+            # PHY được xin trước tham số kết nối, nên thất bại thì cả trạng thái giữ như cũ tới hết epoch (§3.2).
+            # Trả E_sw, t_sw của trạng thái đích như một lần đổi thành công (cận trên).
             self.res.n_phy_fail += 1
-            self._schedule(now + t_sw, f"fail:{target}")
-            self._schedule(now + t_sw + self.cfg.phy_fail_window_ms, cur)
+            self._schedule(now + t_sw, cur)
             return now + t_sw
         self._schedule(now + t_sw, target)
         self._set_connected(target, now + t_sw)
@@ -202,43 +204,44 @@ class Sim:
 
     # ------------------------------------------------------------------ gói trạng thái (§6)
     def _edge_view(self, now: float) -> EdgeView:
+        """q̂ = gói thiết bị nhận gần nhất: gói kèm kết quả hoặc gói định kỳ. Tuổi tính từ lúc nhận (§6). Lúc `off` hoặc
+        đang kết nối lại không nhận gì nên giữ gói cũ, tuổi vẫn tăng."""
         best = None                                           # (recv, gen, snapshot)
         if self.res_status is not None and self.res_status[0] <= now:
             best = self.res_status
-        if self.radio not in ("off", "connecting") and self.conn_hist:
-            P = self.cfg.status_period_ms
-            j = int(now // P)
-            found = 0
-            for jj in range(j, max(j - 64, -1), -1):
-                gen = jj * P
-                iv = self._conn_interval(gen)
-                if iv is None:
-                    break
-                k = bisect.bisect_right(self.inf_req, gen) - 1
-                if k >= 0 and self.inf_res[k] >= gen:
-                    continue                                  # đang có suy luận: edge không gửi gói định kỳ
-                rad = self.m.radios[iv[2]]
-                recv = gen + hash_uniform(self.cfg.seed, "status", jj) * (rad.latency + 1) * rad.k_ms
-                if recv <= now:
-                    if best is None or recv > best[0]:
-                        best = (recv, gen, None)
-                    found += 1
-                    if found >= 3:
-                        break
+        periodic = self._last_periodic(now)
+        if periodic is not None and (best is None or periodic[0] > best[0]):
+            best = periodic
         if best is None:
             return EdgeView(0.0, False, self.m.t_svc_nominal(), now)
         recv, gen, snap = best
         if snap is None:
             snap = self.edge.snapshot(gen)
         q, busy, t_svc = snap
-        return EdgeView(float(q), busy, t_svc, now - gen)
+        return EdgeView(float(q), busy, t_svc, now - recv)
 
-    def _conn_interval(self, t: float):
-        for iv in reversed(self.conn_hist):
-            if iv[0] <= t and (iv[1] is None or t < iv[1]):
-                return iv
-            if iv[0] <= t:
-                return None
+    def _last_periodic(self, now: float):
+        """Gói định kỳ nhận gần nhất: (nhận, tạo, None). Độ trễ ~ U[0; (L+1)·k]; mất kết nối trước khi nhận thì bỏ gói."""
+        P = self.cfg.status_period_ms
+        cut = now                                             # thời điểm cuối còn kết nối của chuỗi đoạn liền nhau đang xét
+        for i in range(len(self.conn_hist) - 1, -1, -1):
+            start, end, radio = self.conn_hist[i]
+            if start > now:
+                continue
+            if end is not None and not (i + 1 < len(self.conn_hist) and self.conn_hist[i + 1][0] == end):
+                cut = min(end, now)
+            last = min(cut, end) if end is not None else cut
+            rad = self.m.radios[radio]
+            for jj in range(int(last // P), math.ceil(start / P) - 1, -1):
+                gen = jj * P
+                if end is not None and gen >= end:
+                    continue
+                k = bisect.bisect_right(self.inf_req, gen) - 1
+                if k >= 0 and self.inf_res[k] >= gen:
+                    continue                                  # đang có suy luận: edge không gửi gói định kỳ
+                recv = gen + hash_uniform(self.cfg.seed, "status", jj) * (rad.latency + 1) * rad.k_ms
+                if recv <= cut:
+                    return recv, gen, None                    # (L+1)·k < 500 ms nên thứ tự nhận trùng thứ tự gửi
         return None
 
     # ------------------------------------------------------------------ chạy
@@ -259,8 +262,10 @@ class Sim:
         self.pkey = pol.start_radio
         if self.radio != "off":
             self._set_connected(self.radio, 0.0)
+        if any((r.latency + 1) * r.k_ms >= cfg.status_period_ms for r in m.radios.values() if r.connected):
+            raise ValueError("trễ gói trạng thái có thể vượt chu kỳ gửi: _last_periodic không còn đúng")
         self.link_done = math.inf
-        dev_free, delta_bar, r_hat = 0.0, (taus[0] if N else 0.0), 1.0
+        dev_free, delta_bar, r_hat = 0.0, cfg.delta0_ms, 1.0
         pol.bind(self)
         res = self.res
         for n, tau in enumerate(taus):

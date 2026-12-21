@@ -1,6 +1,5 @@
 """Dự báo T̂(a) và Ê(a) từ LUT cho controller và baseline (protocol §8.2).
 
-Protocol nháp 5 chưa ghi công thức T̂; ở đây dùng (đề xuất đưa vào §8.2 khi khóa):
     T̂(a) = t_wait,dev + t_ctrl + t_dev(s) + t_enc(m) + t_tx(B/r̂, c) + t̂_q + t_switch + t_edge(s, m) + t_air,rt(c)
     t̂_q  = (q̂ + ½·1[edge bận]) · t̂_svc,    t_switch luôn cộng (job nền xen giữa hai request là trường hợp thường gặp)
     T̂(s10) = t_wait,dev + t_ctrl + t_dev(10)

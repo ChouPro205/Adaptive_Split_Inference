@@ -228,8 +228,106 @@ class TestBehaviour(Base):
         s.radio = "m1"
         s.conn_hist = [[0.0, None, "m1"]]
         s._change_radio("base", s.t_acc)
-        self.assertEqual(s.radio, "m1")                       # PHY giữ như cũ
+        self.assertEqual(s.radio, "m1")                       # giữ nguyên cả trạng thái cũ
         self.assertGreaterEqual(s.res.n_phy_fail, 1)
+        self.assertEqual([k for _, k in s.trans], ["m1"])      # trả E_sw rồi về P_conn của trạng thái cũ
+        self.assertEqual(s.pkey, "sw:base")
+
+    def _idle_sim(self, radio="base"):
+        s = sim.Sim(self.m, traces.BeatTrace([]), traces.LoadTrace([], []), self.chan, sim.Config(seed=3, p=self.p),
+                    P.StaticMix("s0-raw", radio, self.p))
+        s.run()
+        return s
+
+    def _epoch_at(self, cur, delta_bar, all_local=True, W=50):
+        """Gọi DPP.epoch ở trạng thái `cur` với dự báo ấn định trước: k100 rẻ nhất, toàn s10 hay không."""
+        pol = P.DPP(1.0, self.p)
+        s = sim.Sim(self.m, traces.BeatTrace([]), traces.LoadTrace([], []), self.chan,
+                    sim.Config(seed=3, p=self.p, W=W), pol)
+        s.run()
+        pol._forecast = lambda c, ctx: (1000.0 if c == "k100" else 9000.0, 0.0, all_local)
+        ctx = sim.Ctx(W, 0.0, 0.0, 0.0, cur, s._usable[cur], EdgeView(), delta_bar, 1.0, math.inf, math.inf, 100, 500.0)
+        return pol.epoch(ctx)
+
+    def test_off_is_kept_when_next_epoch_is_all_local(self):
+        gap = self.m.P_base("k100") - self.m.P_base("off")
+        thr = self.m.E_link() / (50 * gap)                      # Δ̄ hòa vốn của luật VÀO `off`
+        self.assertEqual(self._epoch_at("k100", 1.01 * thr), "off")
+        self.assertEqual(self._epoch_at("k100", 0.99 * thr), "k100")
+        for d in (0.5 * thr, 0.99 * thr, 1.01 * thr):           # đang `off` thì ở lại, không xét lại ngưỡng (§8.3)
+            self.assertEqual(self._epoch_at("off", d), "off")
+            self.assertEqual(self._epoch_at("off", d, all_local=False), "k100")
+
+    def test_forecast_switch_cost_matches_ledger(self):
+        pol = P.DPP(1.0, self.p)
+        pol.bind(self._idle_sim())
+        for cur, target in (("off", "base"), ("off", "k100"), ("off", "m1"), ("base", "k100"), ("k100", "base")):
+            s = self._idle_sim("base" if cur == "off" else cur)
+            if cur == "off":
+                s._change_radio("off", 0.0)
+            t0 = 60_000.0
+            s._accrue(t0)
+            e0 = sum(s.res.ledger.values())
+            free = s._change_radio(target, t0)
+            s._accrue(s.link_done if cur == "off" else free)
+            self.assertAlmostEqual(sum(s.res.ledger.values()) - e0, pol._switch_cost(cur, target), places=6,
+                                   msg=f"{cur} -> {target}")
+        self.assertEqual(pol._switch_cost("base", "base"), 0.0)
+
+    def test_delta_bar_starts_at_nominal(self):
+        seen = {}
+        for first in (150.0, 800.0, 3500.0):
+            class Spy(P.DeviceOnly):
+                def choose(self, ctx):
+                    seen.setdefault(first, []).append(ctx.delta_bar)
+                    return super().choose(ctx)
+            beats = traces.BeatTrace([first, first + 700.0, first + 1500.0])
+            sim.Sim(self.m, beats, traces.LoadTrace([], []), self.chan, sim.Config(seed=3, p=self.p), Spy()).run()
+        for v in seen.values():
+            self.assertEqual(v[0], 800.0)
+            self.assertAlmostEqual(v[1], 0.7 * 800.0 + 0.3 * 700.0)
+            self.assertEqual(v, seen[800.0])
+
+    def test_reconnect_pays_switch_when_target_is_not_base(self):
+        for target in ("base", "k100"):
+            s = self._idle_sim()
+            s._change_radio("off", 0.0)
+            t0 = 60_000.0
+            s._change_radio(target, t0)
+            extra = 0.0 if target == "base" else self.m.t_sw(target)
+            self.assertEqual(s.link_done, t0 + self.m.t_link() + extra)
+            e0 = sum(s.res.ledger.values())
+            s._accrue(s.link_done)
+            want = self.m.E_link() + (0.0 if target == "base" else self.m.E_sw(target))
+            self.assertAlmostEqual(sum(s.res.ledger.values()) - e0, want, places=6)
+            self.assertEqual(s._usable["connecting"], s._usable["off"])
+            self.assertEqual(s.res.n_phy_requests, 0)
+
+    def test_status_age_counts_from_reception_and_is_held_when_off(self):
+        s = self._idle_sim()
+        rad = self.m.radios["base"]
+        now = 10_400.0
+        recv, gen, _ = s._last_periodic(now)
+        self.assertEqual(gen, 10_000.0)
+        self.assertTrue(gen <= recv <= gen + (rad.latency + 1) * rad.k_ms)
+        self.assertEqual(s._edge_view(now).age_ms, now - recv)
+        s._change_radio("off", now)
+        self.assertEqual(s._last_periodic(25_000.0)[:2], (recv, gen))
+        self.assertEqual(s._edge_view(25_000.0).age_ms, 25_000.0 - recv)
+        s._set_connected("base", 30_100.0)                      # kết nối lại, gói mới đầu tiên tạo lúc 30 500
+        self.assertEqual(s._last_periodic(30_400.0)[1], gen)
+        self.assertEqual(s._last_periodic(30_900.0)[1], 30_500.0)
+
+    def test_status_packet_cut_by_disconnect_is_dropped(self):
+        s = self._idle_sim()
+        recv, gen, _ = s._last_periodic(10_400.0)
+        s._change_radio("off", (gen + recv) / 2)
+        self.assertEqual(s._last_periodic(20_000.0)[1], gen - 500.0)
+
+    def test_status_survives_radio_change_while_connected(self):
+        s = self._idle_sim()
+        s._change_radio("k100", 10_250.0)
+        self.assertEqual(s._last_periodic(10_300.0)[1], 10_000.0)
 
 
 if __name__ == "__main__":
