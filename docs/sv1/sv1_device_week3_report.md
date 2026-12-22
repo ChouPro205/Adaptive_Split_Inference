@@ -18,7 +18,7 @@ SV3 sở hữu checkpoint, graph, input/golden, header tham số và provenance 
 gói. SV1 kiểm gói, chuyển đoạn graph sang C, build/nạp dongle, thu và đối
 chiếu tensor. Giao diện Device–Edge, ONNX/tail và phần việc của SV2 là quyết
 định riêng, không được phép đo này xác nhận. Các gate chi tiết nằm trong
-[hợp đồng bàn giao](../contracts/sv3_sv1_week3_model_handoff.md).
+[hợp đồng bàn giao](../../contracts/sv3_sv1_week3_model_handoff.md).
 
 ## 2. Phần cứng, công cụ và nguồn
 
@@ -29,8 +29,8 @@ chiếu tensor. Giao diện Device–Edge, ONNX/tail và phần việc của SV2
   không cấp đồng thời hai nguồn.
 - Target `nrf52840dongle/nrf52840`, NCS v3.4.0, Zephyr v4.4.0, West với
   `--no-sysbuild`, GNU Arm 14.3.0 từ Zephyr SDK 1.0.1. Phiên bản công cụ ghi
-  trong [kiểm tra môi trường](../device/reports/environment_check.txt) và
-  [biên bản build](../device/reports/week3_build.md).
+  trong [kiểm tra môi trường](../../device/reports/environment_check.txt) và
+  [biên bản build](../../device/reports/week3_build.md).
 - Build tuần 3 dùng `device/overlay-week3.conf`, thư mục `device/build-week3`
   và ZIP DFU riêng. Hai build hồi quy Active/Idle của tuần 1–2 đều PASS. Không
   dùng `west flash`, erase/recover, MCUboot và không sửa SB1/SB2.
@@ -43,7 +43,7 @@ chiếu tensor. Giao diện Device–Edge, ONNX/tail và phần việc của SV2
 ## 3. Tiếp nhận dữ liệu và gói của SV3
 
 Snapshot MIT-BIH tuần 1 nằm ở `ml/data/raw/mitdb/` và
-`ml/data/processed/mitdb/`. [Bằng chứng kiểm dữ liệu tuần 1](../ml/docs/week1_verification.md)
+`ml/data/processed/mitdb/`. [Bằng chứng kiểm dữ liệu tuần 1](../../ml/docs/week1_verification.md)
 ghi đủ 48 record, 144 file `.hea/.dat/.atr`, `SHA256SUMS.txt` chính thức có
 SHA-256 `b61158a96d5f2ca80edfb354a9a66a6324836c390a84e1966dcee2b907d6be43`,
 SHA-256 cây file bắt buộc
@@ -58,7 +58,7 @@ thay thế cho nhau:
 | Text UTF-8 chuẩn hóa LF của repo | `f712c83d46d71ac6af75b7138668d8918eef87a4ddfeab8e8b5310ced2c44a3c` |
 | Byte thô trên máy Windows hiện tại | `63bc21fa51e0e78ae0e3fcbf5aaf60cf5999733f4c861ba916aa26d18dfe6597` |
 
-Chính sách hash nằm trong [quy trình dữ liệu](../ml/docs/week1_data_protocol.md)
+Chính sách hash nằm trong [quy trình dữ liệu](../../ml/docs/week1_data_protocol.md)
 và `ml/src/week1_common.py`.
 
 Gói nhận là `mitdb-week3-fp32-20260925-v2`, gồm 29 file, không có file ngoài
@@ -72,8 +72,8 @@ manifest:
 | Source commit của gói | `8e98a0e4851abc979feb5fd5b97ece612b02cfaa` |
 
 Các hash ZIP/manifest được đọc lại từ file khi lập báo cáo.
-[Release SV3](../ml/docs/week3_release.md) và
-[provenance v2](../ml/provenance/week3/mitdb-week3-fp32-20260925-v2.verification.json)
+[Release SV3](../../ml/docs/week3_release.md) và
+[provenance v2](../../ml/provenance/week3/mitdb-week3-fp32-20260925-v2.verification.json)
 ghi thêm lịch sử bản v1 đã bị thay thế. JSON provenance được tạo trước phép đo
 MCU, nên các trường `PENDING` trong đó là ảnh chụp lúc xuất gói, không phải
 trạng thái thiết bị hiện tại.
@@ -90,7 +90,7 @@ thức.) PR [#11](https://github.com/ChouPro205/Adaptive_Split_Inference/pull/11
 
 ## 4. Graph và cách đưa input vào firmware
 
-[Quyết định freeze/boundary](../ml/configs/week3_model_freeze.json) và
+[Quyết định freeze/boundary](../../ml/configs/week3_model_freeze.json) và
 `model/graph.json` của gói v2 khóa đoạn đầu: M0 `(1,1,360)` → M1/R1/M2/R2
 `(1,16,360)` → P2 `(1,16,180)`, layout NCL (mẫu–kênh–chiều dài), kiểu `<f4`
 (FP32 little-endian); hai lớp Conv kernel 5, padding 2, có bias; MaxPool1d
@@ -99,7 +99,7 @@ nên firmware không chuẩn hóa lại và không chuyển sang INT8. Trường
 `measurement_status` trong graph mô tả lúc xuất gói chưa có build/đo MCU; số đo
 sau đó nằm trong biên bản thiết bị, không sửa ngược vào gói.
 
-[`generate_week3_inputs.py`](../device/scripts/generate_week3_inputs.py) xác
+[`generate_week3_inputs.py`](../../device/scripts/generate_week3_inputs.py) xác
 thực manifest và inventory, rồi chuyển đúng 20 hàng `(20,1,360)` thành mảng
 `static const float week3_inputs[20][360]` viết bằng literal hexadecimal FP32,
 nên giữ nguyên từng bit. Mảng này được biên dịch vào image; firmware chọn
@@ -109,19 +109,19 @@ nên giữ nguyên từng bit. Mảng này được biên dịch vào image; fir
 Console chỉ in index; checker tra `samples.csv` đã xác thực để gắn ID, và JSON
 kết quả giữ cả hai.
 
-[`week3_head.c`](../device/src/week3_head.c) thực hiện Conv1/Conv2 bằng vòng
-lặp C FP32, ReLU và MaxPool1d; [`main_week3.c`](../device/src/main_week3.c)
+[`week3_head.c`](../../device/src/week3_head.c) thực hiện Conv1/Conv2 bằng vòng
+lặp C FP32, ReLU và MaxPool1d; [`main_week3.c`](../../device/src/main_week3.c)
 điều khiển USB CDC, marker, in bit FP32 và đo stack.
-[`CMakeLists.txt`](../device/CMakeLists.txt) lấy trực tiếp
+[`CMakeLists.txt`](../../device/CMakeLists.txt) lấy trực tiếp
 `firmware/head_parameters.h` của gói v2. Đây là kernel C của dự án, **không
-phải** CMSIS-NN, X-CUBE-AI hay ONNX runtime. [Đặc tả I1](../contracts/i1_device_edge_packet_v1.md)
+phải** CMSIS-NN, X-CUBE-AI hay ONNX runtime. [Đặc tả I1](../../contracts/i1_device_edge_packet_v1.md)
 vẫn ghi model artifact/ONNX/TFLite/CMSIS-NN cho triển khai là `DEFERRED`, và
 tài liệu trong repo không nhắc X-CUBE-AI. Nếu kế hoạch ngoài repo yêu cầu một
 thư viện cụ thể, cần xin thầy xác nhận trước khi đổi cách triển khai.
 
 ## 5. Kiểm trên host và build firmware
 
-[`verify_week3_host.py`](../device/scripts/verify_week3_host.py) biên dịch
+[`verify_week3_host.py`](../../device/scripts/verify_week3_host.py) biên dịch
 chính kernel C đó trên máy tính và so mẫu 0 với golden v2:
 
 | Mốc | Sai số tuyệt đối lớn nhất |
@@ -132,9 +132,9 @@ chính kernel C đó trên máy tính và so mẫu 0 với golden v2:
 | R2 | `9.5367431640625e-7` |
 | P2 | `4.76837158203125e-7` |
 
-Kết quả `HOST_SAMPLE0: PASS`, lưu trong [JSON host](../device/reports/week3_host_sample0.json).
+Kết quả `HOST_SAMPLE0: PASS`, lưu trong [JSON host](../../device/reports/week3_host_sample0.json).
 
-[`build_week3_head.ps1`](../device/scripts/build_week3_head.ps1) exit 0, tạo
+[`build_week3_head.ps1`](../../device/scripts/build_week3_head.ps1) exit 0, tạo
 HEX và ZIP DFU riêng. Theo linker Zephyr, image dùng **84.072 B Flash / 1020 KB**
 (8,05%) và **64.248 B RAM / 256 KB** (24,51%); `size` cho text 82.484 B, data
 1.584 B, bss 62.628 B. Hai buffer FP32 `16×360×4` chiếm tổng **46.080 B** RAM
@@ -145,7 +145,7 @@ tĩnh. Đây là kích thước image, khác với mức dùng stack đo lúc ch
 | ZIP DFU `device/artifacts/adaptive_split_week3_fp32_v2.zip` | **`1862c97ad223573c4492d0a3c0de2d46b225f4c4573f1ce71c67aa4d65103f02`** |
 | HEX | `ef5b03ae3b4e0fb7997a427e39e2313ece01cc712c8645acd10b98eaa25e0d24` |
 
-Chi tiết trong [biên bản build/đo](../device/reports/week3_build.md). Bổ sung
+Chi tiết trong [biên bản build/đo](../../device/reports/week3_build.md). Bổ sung
 ngày 15/10/2026: script build từ chối ghi đè `device/build-week3` và ZIP trên
 (trước đó script xóa ZIP cũ khi build lại); build lại phải dùng
 `-BuildDir`/`-DfuZipPath` mới.
@@ -153,7 +153,7 @@ ngày 15/10/2026: script build từ chối ghi đè `device/build-week3` và ZIP
 ## 6. Nạp DFU và xử lý lỗi USB CDC
 
 Ở lần nạp cuối, cổng bootloader được xác định lại là `nRF52 SDFU USB (COM6)`,
-VID:PID `1915:521F`; [`flash_week3_head.ps1`](../device/scripts/flash_week3_head.ps1)
+VID:PID `1915:521F`; [`flash_week3_head.ps1`](../../device/scripts/flash_week3_head.ps1)
 báo `Device programmed` và `DFU succeeded (exit code 0)`. Sau khi nạp, ứng dụng
 xuất hiện ở `USB Serial Device (COM7)`, VID:PID `2FE3:0004`, và in
 `READY WEEK3 mitdb-week3-fp32-20260925-v2 P2 1x16x180`. COM6/COM7 chỉ là cổng
@@ -180,43 +180,43 @@ Trước khi thu được dữ liệu, có hai lỗi USB CDC phải xử lý:
    hiện tại là giới hạn tốc độ in.
 
 Các lần thử, exit code và một lần probe báo sai do kỳ vọng CRLF quá chặt đều
-ghi trong [biên bản thiết bị](../device/reports/week3_build.md). Lỗi thuộc
+ghi trong [biên bản thiết bị](../../device/reports/week3_build.md). Lỗi thuộc
 đường USB CDC của firmware, không do gói của SV3.
 
 ## 7. Thu và kiểm bit tensor
 
-**Phiên lịch sử (28/09/2026).** [`collect_week3.ps1`](../device/scripts/collect_week3.ps1)
+**Phiên lịch sử (28/09/2026).** [`collect_week3.ps1`](../../device/scripts/collect_week3.ps1)
 gửi `TRACE 0` rồi `RUN 1` đến `RUN 19`, đọc liên tục đến từng `DONE`, exit 0 và
 in `Captured sample 0` đến `Captured sample 19`. Mẫu 0 có đủ M1/R1/M2/R2/P2;
 các mẫu còn lại chỉ có P2. Firmware in **mọi phần tử** dưới dạng tám chữ số hex
 của bit FP32, không làm tròn sang thập phân. P2 mỗi mẫu có 2.880 phần tử; mỗi
 tensor M1/R1/M2/R2 có 5.760 phần tử.
 
-[`check_week3_capture.py`](../device/scripts/check_week3_capture.py) xác thực
+[`check_week3_capture.py`](../../device/scripts/check_week3_capture.py) xác thực
 lại inventory v2, giải mã bit thành FP32, kiểm giá trị hữu hạn, số phần tử và
 shape, đủ tập tensor, 20 cặp `BEGIN`/`DONE` đúng thứ tự, 20 dòng stack và ánh
 xạ index/ID; sau đó so từng phần tử với golden cùng hàng. Capture lịch sử
 `device/artifacts/week3_capture.txt` dài **732.924 B**, SHA-256
 **`1e3825300731ac5804c605bb7c007457d8aeb5768e94dab9e16b6ca7503ee051`**; checker
-exit 0 và [JSON kết quả lịch sử](../device/reports/week3_mcu_validation.json)
+exit 0 và [JSON kết quả lịch sử](../../device/reports/week3_mcu_validation.json)
 lưu hash capture cùng từng phép so P2.
 
-`results/week3/device/` lưu bản sao [capture đã xác minh](../results/week3/device/logs/week3_capture_verified.txt),
-[JSON so sánh](../results/week3/device/week3_mcu_validation.json) và
-[biên bản build/đo](../results/week3/device/week3_build.md), trùng byte với bản gốc
+`results/week3/device/` lưu bản sao [capture đã xác minh](../../results/week3/device/logs/week3_capture_verified.txt),
+[JSON so sánh](../../results/week3/device/week3_mcu_validation.json) và
+[biên bản build/đo](../../results/week3/device/week3_build.md), trùng byte với bản gốc
 trong `device/`. Phiên thu COM7 ngày 29/09 chỉ lặp lại P2, không thuộc capture
 đã được checker xác nhận và không dùng làm căn cứ cho kết luận 20/20.
 
 **Phiên bổ sung 20 × 5 (30/09/2026).** Collector chạy `-FullTrace`, xác nhận
 banner trên COM7 rồi gửi `TRACE 0` đến `TRACE 19`, chỉ gửi mẫu tiếp theo sau khi
-nhận đúng `DONE` của mẫu trước. [Capture mới](../results/week3/device/logs/week3_capture_20x5.txt)
+nhận đúng `DONE` của mẫu trước. [Capture mới](../../results/week3/device/logs/week3_capture_20x5.txt)
 dài **4.702.276 B**, SHA-256
 **`72c7b6a2ba554f7e6d242a49e20065a4b56a3967108206a9a4d8845f1e795606`**.
 Checker chế độ `20x5` (Python của `ml/.venv`) kiểm 100/100 tensor theo thứ tự
 M1/R1/M2/R2/P2, 20 khung lệnh, 20 dòng stack, bit FP32, số phần tử/shape, giá
 trị hữu hạn và ánh xạ sang `samples.csv`. Kết quả ở
-[CSV sai số](../results/week3/device/week3_milestone_errors_20x5.csv) và
-[JSON kiểm chứng](../results/week3/device/week3_mcu_validation_20x5.json). Mọi phép
+[CSV sai số](../../results/week3/device/week3_milestone_errors_20x5.csv) và
+[JSON kiểm chứng](../../results/week3/device/week3_mcu_validation_20x5.json). Mọi phép
 trừ dùng float64 sau khi giải mã FP32. Phiên này không build hay nạp lại
 firmware.
 
@@ -264,7 +264,7 @@ RAM linker và không liên quan năng lượng.
 ### Phiên bổ sung: đủ 20 mẫu × 5 mốc
 
 Mỗi ô là `max(abs(MCU − PyTorch))` của đúng `sample_index` và mốc tương ứng,
-đơn vị **× 10⁻⁷**, làm tròn để dễ đọc; [CSV](../results/week3/device/week3_milestone_errors_20x5.csv)
+đơn vị **× 10⁻⁷**, làm tròn để dễ đọc; [CSV](../../results/week3/device/week3_milestone_errors_20x5.csv)
 giữ giá trị float64 đầy đủ. P2 đạt khi sai số thực của **từng mẫu** `< 1e-3`.
 
 | Index | `sample_id` | M1 | R1 | M2 | R2 | P2 | P2 đạt |
@@ -295,22 +295,22 @@ Giá trị max chính xác: M1/R1 `4.76837158203125e-7`, M2/R2 `9.5367431640625e
 P2 `7.152557373046875e-7`. Checker báo **100/100 tensor hợp lệ** và
 **P2 20/20 PASS**; mức dùng stack main lớn nhất vẫn là `544/4096 B`. Đây là
 phép thu tensor mới trên dongle; số Flash `84072 B` và RAM linker `64248 B`
-vẫn lấy từ [biên bản build trước đó](../results/week3/device/week3_build.md), không
+vẫn lấy từ [biên bản build trước đó](../../results/week3/device/week3_build.md), không
 phải số đo của một lần build lại ngày 30/09.
 
 ## 9. Revision và hiện vật bằng chứng
 
 - Merge commit PR #11: `ff7f621706558083b4da5e583cb20268fb6d947e`.
 - Firmware đã chạy trên thiết bị: `33a5288e475646c80f14a9cfcd2e797db64c5e41`;
-  commit bổ sung hash firmware vào [biên bản kỹ thuật](../device/reports/week3_build.md):
+  commit bổ sung hash firmware vào [biên bản kỹ thuật](../../device/reports/week3_build.md):
   `f1624f43fc68ef1472005b9edb2b5fc450cb1443`.
 - Trong Git: [lệnh build/DFU/capture](#13-phụ-lục-build-và-nạp-lại-firmware-tuần-3),
-  [JSON host mẫu 0](../device/reports/week3_host_sample0.json),
-  [JSON MCU 20 mẫu](../device/reports/week3_mcu_validation.json),
-  [firmware tuần 3](../device/src/main_week3.c) và [kernel C](../device/src/week3_head.c).
-- Phiên bổ sung 20 × 5: [capture USB CDC](../results/week3/device/logs/week3_capture_20x5.txt),
-  [CSV sai số](../results/week3/device/week3_milestone_errors_20x5.csv) và
-  [JSON xác minh](../results/week3/device/week3_mcu_validation_20x5.json).
+  [JSON host mẫu 0](../../device/reports/week3_host_sample0.json),
+  [JSON MCU 20 mẫu](../../device/reports/week3_mcu_validation.json),
+  [firmware tuần 3](../../device/src/main_week3.c) và [kernel C](../../device/src/week3_head.c).
+- Phiên bổ sung 20 × 5: [capture USB CDC](../../results/week3/device/logs/week3_capture_20x5.txt),
+  [CSV sai số](../../results/week3/device/week3_milestone_errors_20x5.csv) và
+  [JSON xác minh](../../results/week3/device/week3_mcu_validation_20x5.json).
 - Ngoài Git (không `git add -f`): `device/artifacts/adaptive_split_week3_fp32_v2.zip`,
   `device/artifacts/week3_capture.txt`, các log chẩn đoán, `device/build-week3/`,
   `device/generated/`, ZIP ML và dữ liệu MIT-BIH. Kiểm một file bằng
@@ -371,7 +371,7 @@ chưa có bằng chứng tích hợp Edge/ONNX hay chạy bằng CMSIS-NN/X-CUBE
 ## 12. Chuyển sang tuần 4
 
 P2 FP32 20/20, bảng sai số 20 × 5 và Flash/RAM của image là mốc tham chiếu cho
-tuần 4. Theo [audit mô hình](../ml/docs/week3_audit.md), profiling các điểm cắt
+tuần 4. Theo [audit mô hình](../../ml/docs/week3_audit.md), profiling các điểm cắt
 thuộc tuần 4 và chưa làm trong phép đo này. Trước khi dùng P2 cho truyền
 Device–Edge, các bên cần chốt profile giao diện I1/SV2; trạng thái hiện tại vẫn
 là `BLOCKED_ON_SV2_INTERFACE`.

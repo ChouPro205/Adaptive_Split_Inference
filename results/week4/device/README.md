@@ -1,11 +1,11 @@
 # SV1 tuần 4 — kiểm chứng MCU và timing R3
 
-[Báo cáo SV1/Châu tuần 4](../../../docs/sv1_device_week4_report.md) trình bày mục tiêu, triển khai, kết quả và giới hạn nghiệm thu.
+[Báo cáo SV1/Châu tuần 4](../../../docs/sv1/sv1_device_week4_report.md) trình bày mục tiêu, triển khai, kết quả và giới hạn nghiệm thu.
 
 Sau đồng bộ main có PR #18, source ML hiện tại là R4. Công cụ SV1 dùng
 anchor R4 kiểm checkout, source R3 lịch sử đã pin và payload R3/R4 trùng
 bytes; banner/manifest và provenance phép đo 02/10 vẫn là R3. Xem
-[hydrate và tái kiểm ngoại tuyến](../../../docs/sv1_device_week4_report.md#12-phụ-lục-hydrate-tái-kiểm-build-và-chạy-lại-firmware-tuần-4).
+[hydrate và tái kiểm ngoại tuyến](../../../docs/sv1/sv1_device_week4_report.md#12-phụ-lục-hydrate-tái-kiểm-build-và-chạy-lại-firmware-tuần-4).
 Report tái kiểm lưu ngoài repo tại `D:/HUST/SV3_week4_R4/sv1-integration`,
 không ghi đè JSON, capture, CSV hoặc hình chính thức trong thư mục này.
 

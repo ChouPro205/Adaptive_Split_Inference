@@ -27,7 +27,7 @@ trùng bit offline. Bằng chứng và số tính lại ở [results/week8/edge]
 
 Kết luận Device/link do SV1 review được ghi riêng trong
 [sv1_review.json](../results/week8/edge/sv1_review.json). Fetch cuối nhận PR [#39](https://github.com/ChouPro205/Adaptive_Split_Inference/pull/39)
-đã merge: [báo cáo Device](sv1_device_week8_report.md),
+đã merge: [báo cáo Device](sv1/sv1_device_week8_report.md),
 [49 file receipt có manifest](../results/week8/device/manifest.json) và delta r2
 đã được đồng bộ. Đã kiểm 49 SHA receipt và hash log Edge mà Device importer
 đã đọc khớp log G2 phía Edge. Đây là kiểm kết quả đã lưu, không chạy lại checker
@@ -139,7 +139,7 @@ Native timer `steady_clock` gồm input conversion/quantization, copy/sync,
 execute/wait và output conversion; không gồm model load, BLE, Python parser,
 unprotect hoặc pipe IPC. Edge timer là monotonic integer ms, kết thúc khi
 BlueZ nhận write submissions, không phải ACK radio/Device hoặc E2E latency.
-[Báo cáo SV1 §4](sv1_device_week8_report.md#4-thời-gian) giải thích DWT CYCCNT
+[Báo cáo SV1 §4](sv1/sv1_device_week8_report.md#4-thời-gian) giải thích DWT CYCCNT
 dừng khi CPU ngủ (WFI trong lúc chờ notify/response). Vì thế tx_us/wait_us chỉ
 đo thời gian CPU thức, không phải latency thực; wait_us khoảng 3 ms không mâu
 thuẫn với tail khoảng 45,7 ms. Timing TX/WAIT thực lấy từ PPK2 marker D2/D3.

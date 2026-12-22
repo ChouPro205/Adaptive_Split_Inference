@@ -13,22 +13,22 @@ Tiêu chí G2 W8-D8 so với KV260 offline vì tail chạy trên DPU INT8. So v�
 | Bộ mẫu (W8-D3) | 100 mẫu từ tập test tuần 5, `set_sha256 = 7cfecbb2…1639`, nhúng vào image dạng `week8_inputs.h` (100 × 360 FP32) |
 | Cấu hình chạy | s = 2, mỗi mẫu một cặp P1/P0, thứ tự trong cặp đảo luân phiên (W8-D1); key bench `key_id 65537` |
 | Peer G2 | KV260 (BlueZ central, service thường trú của SV2, tail DPU), cách dongle khoảng 50 cm |
-| Phiên lab | 23/10 (TC2 dirty, TC3), 26/10 (PPK2 TC6, G2 KV260), 27/10 (kiểm liên kết PHY/DLE, TC2 trên image sạch); raw ngoài Git tại `D:\HUST\ASI_week8\`, SHA-256 trong [manifest](../results/week8/device/manifest.json) |
+| Phiên lab | 23/10 (TC2 dirty, TC3), 26/10 (PPK2 TC6, G2 KV260), 27/10 (kiểm liên kết PHY/DLE, TC2 trên image sạch); raw ngoài Git tại `D:\HUST\ASI_week8\`, SHA-256 trong [manifest](../../results/week8/device/manifest.json) |
 | Công cụ | `generate_week8_samples.py`, `build_week8.ps1`, `check_week8_build.py`, `flash_week8.ps1`, `week8_lab.py`, `check_week8.py`, `week8_edge.py`, `week8_tail_worker.py`, `week8_ppk2.py`, `publish_week8_results.py` |
 
 ## 1. Kết quả theo tiêu chí
 
 | # | Tiêu chí | Kết quả | Bằng chứng |
 |---:|---|---|---|
-| 1 | Build sạch, bộ mẫu đúng | **PASS** cả hai image từ `5d070cb`, cây sạch; kiểm tĩnh 33/33 (`energy-usb`) và 34/34 (`energy`); `build_week8.ps1` kiểm manifest + SHA của 3 file bộ mẫu trước khi chép `week8_inputs.h` vào build; image giữ chuỗi `WEEK8_SET_SHA256=` | [build_check/](../results/week8/device/build_check/), [build_resources.csv](../results/week8/device/build_resources.csv) |
-| 2 | Head + lượng tử 100 mẫu khớp host | **PASS** 8/8 trên image sạch (27/10): 100 VQ có q/scale/ID trùng `samples.csv`, 200 VREQ (P0 + P1 key PUBLIC_TEST) trùng Python reference, set SHA trong banner và `VERIFY END`. Image dirty ngày 23/10 cũng 8/8 | [verify_tc2_clean.json](../results/week8/device/verify_tc2_clean.json), [verify_tc2_dirty_20261023.json](../results/week8/device/verify_tc2_dirty_20261023.json) |
-| 3 | G2 dự phòng: laptop chạy tail thật | **PASS** 18/18 (23/10): 200/200 chu kỳ OK, nhãn trên dongle = W8-D4 100/100 cho P1 và cho P0, logits dongle = edge = `reference_s2.npz` trùng bit, q/scale edge (P1 sau unprotect) = mẫu 200/200 | [tc3_laptop_tail_200.json](../results/week8/device/tc3_laptop_tail_200.json), [tc3_laptop_edge_summary.json](../results/week8/device/tc3_laptop_edge_summary.json) |
-| 4 | KV260 kết nối, thông số liên kết, P1 bit-exact | **PASS**. MTU 247; DLE 251/251 B; KV260 nối ở interval 45 ms (timeout 420 ms), dongle xin 15 ms → 15 ms, timeout 4 s; PHY mặc định **1M**, lên **2M** sau lệnh HCI LE Set PHY phía KV260 (§2). q và scale KV260 nhận được sau unprotect trùng mẫu 200/200 | [link_events.csv](../results/week8/device/link_events.csv), [link_phy_status_conn3.log.txt](../results/week8/device/link_phy_status_conn3.log.txt), [kv260_g2_pairs100.json](../results/week8/device/kv260_g2_pairs100.json) |
-| 5 | **G2** với KV260 | **PASS** 18/18 (26/10 15:19): 200/200 chu kỳ, 0 lỗi/timeout/invalid, 0 ghi Flash trong chu kỳ; nhãn trên dongle = KV260 offline 100/100 cho mỗi ρ, logits dongle = log KV260 = offline trùng bit; sequence P1 60647432…60647531 tăng ngặt trong block của lần boot. Trước đó ONE P0, ONE P1, 5 cặp đều PASS | [kv260_g2_pairs100.json](../results/week8/device/kv260_g2_pairs100.json), [cycles_kv260_g2_pairs100.csv](../results/week8/device/cycles_kv260_g2_pairs100.csv), `kv260_g2_one0P0/one0P1/pairs5.json` |
-| 6 | Image energy không quảng bá lại sau phiên | **PASS** 20/20 (26/10 13:28, image sạch): 58,7 s sau chu kỳ cuối dòng trung bình 24,96 µA so với I_idle 25,15 µA (lệch 0,74 %), max 35,5 µA, 0 mẫu > 3 mA, edge chỉ thấy 1 kết nối; 200/200 chu kỳ, edge nhãn 100/100 mỗi ρ | [ppk2_B5_session.json](../results/week8/device/ppk2_B5_session.json) |
-| 7 | Revision registry `runtime.nonce_persistence_reboot` | **CHỜ SV2**: đã soạn revision `mitdb-week5-i2-registry-v1-r2` (SV1 xác nhận); có hiệu lực khi Trung xác nhận cùng mã revision trong PR này (§5) | [sv1_sv2_week8_registry_revision_r2.json](../contracts/sv1_sv2_week8_registry_revision_r2.json) |
+| 1 | Build sạch, bộ mẫu đúng | **PASS** cả hai image từ `5d070cb`, cây sạch; kiểm tĩnh 33/33 (`energy-usb`) và 34/34 (`energy`); `build_week8.ps1` kiểm manifest + SHA của 3 file bộ mẫu trước khi chép `week8_inputs.h` vào build; image giữ chuỗi `WEEK8_SET_SHA256=` | [build_check/](../../results/week8/device/build_check/), [build_resources.csv](../../results/week8/device/build_resources.csv) |
+| 2 | Head + lượng tử 100 mẫu khớp host | **PASS** 8/8 trên image sạch (27/10): 100 VQ có q/scale/ID trùng `samples.csv`, 200 VREQ (P0 + P1 key PUBLIC_TEST) trùng Python reference, set SHA trong banner và `VERIFY END`. Image dirty ngày 23/10 cũng 8/8 | [verify_tc2_clean.json](../../results/week8/device/verify_tc2_clean.json), [verify_tc2_dirty_20261023.json](../../results/week8/device/verify_tc2_dirty_20261023.json) |
+| 3 | G2 dự phòng: laptop chạy tail thật | **PASS** 18/18 (23/10): 200/200 chu kỳ OK, nhãn trên dongle = W8-D4 100/100 cho P1 và cho P0, logits dongle = edge = `reference_s2.npz` trùng bit, q/scale edge (P1 sau unprotect) = mẫu 200/200 | [tc3_laptop_tail_200.json](../../results/week8/device/tc3_laptop_tail_200.json), [tc3_laptop_edge_summary.json](../../results/week8/device/tc3_laptop_edge_summary.json) |
+| 4 | KV260 kết nối, thông số liên kết, P1 bit-exact | **PASS**. MTU 247; DLE 251/251 B; KV260 nối ở interval 45 ms (timeout 420 ms), dongle xin 15 ms → 15 ms, timeout 4 s; PHY mặc định **1M**, lên **2M** sau lệnh HCI LE Set PHY phía KV260 (§2). q và scale KV260 nhận được sau unprotect trùng mẫu 200/200 | [link_events.csv](../../results/week8/device/link_events.csv), [link_phy_status_conn3.log.txt](../../results/week8/device/link_phy_status_conn3.log.txt), [kv260_g2_pairs100.json](../../results/week8/device/kv260_g2_pairs100.json) |
+| 5 | **G2** với KV260 | **PASS** 18/18 (26/10 15:19): 200/200 chu kỳ, 0 lỗi/timeout/invalid, 0 ghi Flash trong chu kỳ; nhãn trên dongle = KV260 offline 100/100 cho mỗi ρ, logits dongle = log KV260 = offline trùng bit; sequence P1 60647432…60647531 tăng ngặt trong block của lần boot. Trước đó ONE P0, ONE P1, 5 cặp đều PASS | [kv260_g2_pairs100.json](../../results/week8/device/kv260_g2_pairs100.json), [cycles_kv260_g2_pairs100.csv](../../results/week8/device/cycles_kv260_g2_pairs100.csv), `kv260_g2_one0P0/one0P1/pairs5.json` |
+| 6 | Image energy không quảng bá lại sau phiên | **PASS** 20/20 (26/10 13:28, image sạch): 58,7 s sau chu kỳ cuối dòng trung bình 24,96 µA so với I_idle 25,15 µA (lệch 0,74 %), max 35,5 µA, 0 mẫu > 3 mA, edge chỉ thấy 1 kết nối; 200/200 chu kỳ, edge nhãn 100/100 mỗi ρ | [ppk2_B5_session.json](../../results/week8/device/ppk2_B5_session.json) |
+| 7 | Revision registry `runtime.nonce_persistence_reboot` | **CHỜ SV2**: đã soạn revision `mitdb-week5-i2-registry-v1-r2` (SV1 xác nhận); có hiệu lực khi Trung xác nhận cùng mã revision trong PR này (§5) | [sv1_sv2_week8_registry_revision_r2.json](../../contracts/sv1_sv2_week8_registry_revision_r2.json) |
 | 8 | Chốt cấu hình bàn đo tuần 9 | **PASS**: peer KV260, interval 15 ms, MTU 247, DLE 251, PHY 2M (kèm điều kiện), image `5d070cbaddf0-week8-energy-fast-20261026T055457Z`, khoảng cách và ảnh (W8-D9…D12, phụ lục A.2) | phụ lục A.2, ảnh `photos/bench-kv260-20261026.png` (ngoài Git, SHA trong manifest) |
-| 9 | Hồ sơ | **PASS** báo cáo này, [results/week8/device](../results/week8/device/README.md) (49 file + manifest, 32 mục raw ngoài Git có SHA-256), test host PASS (§6) | [manifest.json](../results/week8/device/manifest.json) |
+| 9 | Hồ sơ | **PASS** báo cáo này, [results/week8/device](../../results/week8/device/README.md) (49 file + manifest, 32 mục raw ngoài Git có SHA-256), test host PASS (§6) | [manifest.json](../../results/week8/device/manifest.json) |
 
 ## 2. Liên kết BLE với KV260 (TC4, TC8)
 
@@ -79,9 +79,9 @@ Bộ mẫu dồn vào các lớp mô hình dễ sai (chọn theo dự đoán FP3
 tập test. Đã báo SV2/SV3/GV phần lệch lớp Q; không tune và không bỏ mẫu. Số đại diện cần KV260 chạy offline toàn
 tập 8544 (SV2, tùy chọn).
 
-Bộ mẫu ([samples.csv](../results/week8/device/samples/samples.csv)): đủ 16 mẫu S/F/Q thật + mọi mẫu FP32 đoán F (1)
+Bộ mẫu ([samples.csv](../../results/week8/device/samples/samples.csv)): đủ 16 mẫu S/F/Q thật + mọi mẫu FP32 đoán F (1)
 và Q (8) + 11 mẫu đoán S + 30 V + 34 N (rút ngẫu nhiên, seed 20261027). Nhãn tham chiếu N 55, S 11, V 25, F 1, Q 8.
-Loại 6 mẫu có nhãn FP32 ≠ INT8 ở s = 2 ([excluded.csv](../results/week8/device/samples/excluded.csv)); nhãn host cho
+Loại 6 mẫu có nhãn FP32 ≠ INT8 ở s = 2 ([excluded.csv](../../results/week8/device/samples/excluded.csv)); nhãn host cho
 6 mẫu này cũng khớp W8-D4. q đường C (head trên host bằng chính `head_fast.c`) trùng đường PyTorch 99/100; mẫu test
 85 khác q nhưng trùng scale và nhãn. Tham chiếu dùng đường C vì đó là cái dongle tính.
 
@@ -108,11 +108,11 @@ marker thì không. So sánh đó không chứng minh `E_tx`/`E_wait` phụ thu�
 
 ## 5. Registry: `runtime.nonce_persistence_reboot` (TC7, W8-D13)
 
-Revision mới [`mitdb-week5-i2-registry-v1-r2`](../contracts/sv1_sv2_week8_registry_revision_r2.json) là file delta
-trên [registry v2](../contracts/sv3_week5_approved_registry_v2.json) (SHA-256 `79392b6d…ed24`, không sửa). Nó chỉ đổi
+Revision mới [`mitdb-week5-i2-registry-v1-r2`](../../contracts/sv1_sv2_week8_registry_revision_r2.json) là file delta
+trên [registry v2](../../contracts/sv3_week5_approved_registry_v2.json) (SHA-256 `79392b6d…ed24`, không sửa). Nó chỉ đổi
 `runtime.nonce_persistence_reboot` thành `ACCEPTED`, phạm vi là bộ đếm nonce của dongle (sender 131073, key 65537).
 
-- Bằng chứng §8 mục 1–6 của [nonce provisioning](../contracts/i2_nonce_provisioning_v1.md) là hồ sơ tuần 6:
+- Bằng chứng §8 mục 1–6 của [nonce provisioning](../../contracts/i2_nonce_provisioning_v1.md) là hồ sơ tuần 6:
   110 reset mềm, 12 lần rút nguồn thật, hook lỗi ghi/thiếu record, 2 lần DFU giữ sentinel.
 - Phía edge, tuần 8 bổ sung: KV260 unprotect 116 request P1 qua 2 lần boot (106 ngày 26/10, 10 ngày 27/10),
   sequence luôn tăng và lần boot sau nằm trên block của lần boot trước.
@@ -131,7 +131,7 @@ MIT-BIH; hệ thống thật hoặc đánh giá bảo mật phải cấp key m�
    ≥ 1080 ms nên việc ghép 1:1 không mơ hồ. Sửa `week8_ppk2.match_cycles`: dùng mốc tốt hơn trong hai mốc (cuối TX ↔
    edge nhận xong; cuối WAIT ↔ edge gửi xong) < 30 ms, mọi lệch < ½ khoảng chu kỳ; ca âm (lệch 1 chu kỳ, thiếu
    request, đảo ρ, +60 ms) đều FAIL. Kiểm lại PASS 20/20; phiên chính thức trên image sạch PASS ngay lần gốc. Bản
-   FAIL giữ ở [ppk2_B5_attempt1_FAIL.json](../results/week8/device/ppk2_B5_attempt1_FAIL.json).
+   FAIL giữ ở [ppk2_B5_attempt1_FAIL.json](../../results/week8/device/ppk2_B5_attempt1_FAIL.json).
 2. **Thử nối KV260 lúc 16:38 ngày 26/10 hết 600 s, KV260 không nối, 0 request.** Bỏ, không tính; `cdc.log` giữ trong
    `raw_outside_git`. Lần boot đó tốn 1 block nonce.
 3. **Trace HCI.** btsnoop ngày 26/10 của SV2 không chứa sự kiện kết nối G2; ngày 27/10 SV2 không tìm thấy btsnoop.

@@ -22,12 +22,12 @@ Dongle PCA10059. Bốn việc cần làm được:
   đường dẫn này truyền lại được qua tham số khi dùng máy khác.
 
 Phiên bản công cụ được ghi trong
-[`device/reports/environment_check.txt`](../device/reports/environment_check.txt),
+[`device/reports/environment_check.txt`](../../device/reports/environment_check.txt),
 do script kiểm tra môi trường tạo ra.
 
 ## 3. Firmware đã viết
 
-Firmware Active ([`device/src/main.c`](../device/src/main.c)) gồm:
+Firmware Active ([`device/src/main.c`](../../device/src/main.c)) gồm:
 
 - LED xanh `led0` nhấp nháy với chu kỳ khoảng 1 giây (heartbeat);
 - console USB CDC ACM; UART0 vật lý bị tắt trong devicetree overlay để log
@@ -81,7 +81,7 @@ Kết quả `PASS` khi `(max − min) / trung bình < 1%`.
 ## 6. Kết quả
 
 Hồ sơ hoàn thành tuần 1
-([`WEEK1_CODE_COMPLETION.md`](../device/reports/WEEK1_CODE_COMPLETION.md))
+([`WEEK1_CODE_COMPLETION.md`](../../device/reports/WEEK1_CODE_COMPLETION.md))
 ghi build pristine exit code 0, không lỗi compiler/linker/devicetree/Kconfig:
 
 | Hạng mục | Kết quả ngày 2026-09-11 |
@@ -104,15 +104,15 @@ báo cáo không đưa ra số đo DWT thực tế.
 
 ## 7. File liên quan
 
-- [`device/src/main.c`](../device/src/main.c): firmware Active và benchmark.
-- [`device/prj.conf`](../device/prj.conf): GPIO, USB CDC và DWT.
-- [`device/app.overlay`](../device/app.overlay): chọn USB CDC làm console,
+- [`device/src/main.c`](../../device/src/main.c): firmware Active và benchmark.
+- [`device/prj.conf`](../../device/prj.conf): GPIO, USB CDC và DWT.
+- [`device/app.overlay`](../../device/app.overlay): chọn USB CDC làm console,
   tắt UART0.
-- [`device/scripts/build_week1_demo.ps1`](../device/scripts/build_week1_demo.ps1):
+- [`device/scripts/build_week1_demo.ps1`](../../device/scripts/build_week1_demo.ps1):
   build và đóng gói DFU.
-- [`device/scripts/flash_week1_demo.ps1`](../device/scripts/flash_week1_demo.ps1):
+- [`device/scripts/flash_week1_demo.ps1`](../../device/scripts/flash_week1_demo.ps1):
   nạp DFU với cổng được chỉ định rõ.
-- [`device/reports/WEEK1_CODE_COMPLETION.md`](../device/reports/WEEK1_CODE_COMPLETION.md):
+- [`device/reports/WEEK1_CODE_COMPLETION.md`](../../device/reports/WEEK1_CODE_COMPLETION.md):
   hồ sơ kỹ thuật chi tiết lúc hoàn thành tuần 1.
 
 ## 8. Hạn chế

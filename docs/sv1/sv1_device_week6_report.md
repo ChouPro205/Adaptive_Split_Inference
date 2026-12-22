@@ -9,7 +9,7 @@ scope **REAL_MCU + BLE radio**, ngày 19/10/2026 (Asia/Saigon). Peer BLE là lap
 | Source firmware | commit `afa88870379c03d50db61ad49ed34d39c0305aca`, cây sạch (`dirty=false`) |
 | Build | NCS 3.4.0, `nrf52840dongle/nrf52840`; `default` (ATT MTU 247) và `mtu23` (ép MTU 23) |
 | Công cụ lab/checker | commit `33cd6ab` (sửa `disconnect_mid`) và `04154b2` (checker sentinel); SHA-256 từng file trong `session.json` mỗi bước |
-| Phiên raw | `D:\HUST\ASI_week6\device-session-20261019` (ngoài Git); bằng chứng đã kiểm ở [results/week6/device](../results/week6/device/README.md) |
+| Phiên raw | `D:\HUST\ASI_week6\device-session-20261019` (ngoài Git); bằng chứng đã kiểm ở [results/week6/device](../../results/week6/device/README.md) |
 | DFU thật | 3 lần, bootloader `1915:521F` COM6, exit 0: `default` 05:34:23Z, `mtu23` 06:10:09Z, `default` 06:13:31Z (UTC) |
 | Nguồn | USB laptop (không phải phiên đo năng lượng PPK2) |
 
@@ -17,14 +17,14 @@ scope **REAL_MCU + BLE radio**, ngày 19/10/2026 (Asia/Saigon). Peer BLE là lap
 
 | # | Tiêu chí | Kết quả trên MCU | Bằng chứng |
 |---:|---|---|---|
-| 1 | P1 C khớp Python 50/50 vector SV3 | **PASS** 50/50 transformed bytes khớp gói `mitdb-week6-p1-50-20261016-v1` (manifest `d0914acb…1c36`); 50/50 request I1 v2 khớp `request.i1v2.bin`; 4 golden encoder + 15 vector response đúng | [selftest_default.json](../results/week6/device/selftest_default.json), [p1_vectors_50.csv](../results/week6/device/p1_vectors_50.csv) |
+| 1 | P1 C khớp Python 50/50 vector SV3 | **PASS** 50/50 transformed bytes khớp gói `mitdb-week6-p1-50-20261016-v1` (manifest `d0914acb…1c36`); 50/50 request I1 v2 khớp `request.i1v2.bin`; 4 golden encoder + 15 vector response đúng | [selftest_default.json](../../results/week6/device/selftest_default.json), [p1_vectors_50.csv](../../results/week6/device/p1_vectors_50.csv) |
 | 2 | Unprotect đúng byte, có `0x80` | **PASS** 50/50 byte-exact; 39/50 vector có `0x80` trong transformed bytes | như trên |
-| 3 | 1000 packet hợp lệ qua BLE loopback | **PASS** `planned = completed = 1000`, `crc_fail = byte_mismatch = failed = 0`, 0 retry, 0 timeout, 0 mất kết nối; peer nhận 1000/1000 frame CRC đúng (14 290 fragment mỗi chiều); 125,5 s | [loopback_official_1000_mtu247.json](../results/week6/device/loopback_official_1000_mtu247.json) |
-| 4 | Nhiều fragment, đủ cỡ biên ở MTU thương lượng và MTU 23 | **PASS** MTU 247: 113 (30), 153 (30), 6124 (50), 6380 (40 packet) trong 1000 packet. MTU 23 (bản `mtu23`): mỗi cỡ 10 packet, 40/40, 6380 B = 532 fragment mỗi chiều | như trên, [loopback_mtu23_4sizes_x10.json](../results/week6/device/loopback_mtu23_4sizes_x10.json) |
-| 5 | Đủ counter theo application packet | **PASS** 16 counter §11 + 13 counter reassembly, mẫu số `planned` | [loopback_counters.csv](../results/week6/device/loopback_counters.csv) |
-| 6 | Negative test chạy riêng | **PASS** 19/19 kịch bản, mỗi kịch bản một run 2 packet riêng, counter đúng từng giá trị kỳ vọng | [negative_19_summary.json](../results/week6/device/negative_19_summary.json) |
-| 7 | Nonce qua reboot/mất điện, lỗi ghi, DFU | **PASS** 110 reset mềm (79 lần rơi đúng lúc `nvs_write`) + 12 lần rút USB thật trong lúc ghi; 128 boot, 0 boot không READY, 58 659 sequence quan sát được không lặp/giảm; `FAILWRITE`/`READBACK` → FAULT chốt; 4 hook boot → FAULT, 0 lần ghi; 2 lần DFU (default→mtu23→default) giữ sentinel, `READY`, `reserved_through` không giảm, `key_check` không đổi | [nonce_combined.json](../results/week6/device/nonce_combined.json), [nonce_hooks.json](../results/week6/device/nonce_hooks.json), 2 file `sentinel_dfu_*.json` |
-| 8 | Build, tài nguyên, DWT, RTT | **PASS** xem §2 | [build_check/](../results/week6/device/build_check/), [stack_highwater.csv](../results/week6/device/stack_highwater.csv), [dwt_by_split.csv](../results/week6/device/dwt_by_split.csv), [loopback_rtt_by_size.csv](../results/week6/device/loopback_rtt_by_size.csv) |
+| 3 | 1000 packet hợp lệ qua BLE loopback | **PASS** `planned = completed = 1000`, `crc_fail = byte_mismatch = failed = 0`, 0 retry, 0 timeout, 0 mất kết nối; peer nhận 1000/1000 frame CRC đúng (14 290 fragment mỗi chiều); 125,5 s | [loopback_official_1000_mtu247.json](../../results/week6/device/loopback_official_1000_mtu247.json) |
+| 4 | Nhiều fragment, đủ cỡ biên ở MTU thương lượng và MTU 23 | **PASS** MTU 247: 113 (30), 153 (30), 6124 (50), 6380 (40 packet) trong 1000 packet. MTU 23 (bản `mtu23`): mỗi cỡ 10 packet, 40/40, 6380 B = 532 fragment mỗi chiều | như trên, [loopback_mtu23_4sizes_x10.json](../../results/week6/device/loopback_mtu23_4sizes_x10.json) |
+| 5 | Đủ counter theo application packet | **PASS** 16 counter §11 + 13 counter reassembly, mẫu số `planned` | [loopback_counters.csv](../../results/week6/device/loopback_counters.csv) |
+| 6 | Negative test chạy riêng | **PASS** 19/19 kịch bản, mỗi kịch bản một run 2 packet riêng, counter đúng từng giá trị kỳ vọng | [negative_19_summary.json](../../results/week6/device/negative_19_summary.json) |
+| 7 | Nonce qua reboot/mất điện, lỗi ghi, DFU | **PASS** 110 reset mềm (79 lần rơi đúng lúc `nvs_write`) + 12 lần rút USB thật trong lúc ghi; 128 boot, 0 boot không READY, 58 659 sequence quan sát được không lặp/giảm; `FAILWRITE`/`READBACK` → FAULT chốt; 4 hook boot → FAULT, 0 lần ghi; 2 lần DFU (default→mtu23→default) giữ sentinel, `READY`, `reserved_through` không giảm, `key_check` không đổi | [nonce_combined.json](../../results/week6/device/nonce_combined.json), [nonce_hooks.json](../../results/week6/device/nonce_hooks.json), 2 file `sentinel_dfu_*.json` |
+| 8 | Build, tài nguyên, DWT, RTT | **PASS** xem §2 | [build_check/](../../results/week6/device/build_check/), [stack_highwater.csv](../../results/week6/device/stack_highwater.csv), [dwt_by_split.csv](../../results/week6/device/dwt_by_split.csv), [loopback_rtt_by_size.csv](../../results/week6/device/loopback_rtt_by_size.csv) |
 
 Thứ tự đúng kế hoạch: packet I2/1 (153/6124/6380 B và các lượt lẻ của `MIX`) chỉ chạy sau khi tiêu chí 7 đạt
 (bước 5–7 rồi mới `I2 ARM`), với key bench `key_id=65537`, `sender_id=131073`, `key_check=4379e570eb84f891`.
@@ -46,7 +46,7 @@ dưới dạng `<key redacted>`.
 
 **DWT ở 64 MHz** (median, đo trên chính 50 vector, n = 4–5 mỗi split): ví dụ split lớn nhất s3 `[1,32,180]`
 quantize 8 839 µs, protect 2 765 µs, unprotect 2 370 µs, encode I1 v2 (gồm CRC) 8 979 µs; s10 tương ứng
-36 / 138 / 197 / 217 µs. Bảng đủ 11 split ở [dwt_by_split.csv](../results/week6/device/dwt_by_split.csv).
+36 / 138 / 197 / 217 µs. Bảng đủ 11 split ở [dwt_by_split.csv](../../results/week6/device/dwt_by_split.csv).
 Quantize đo bằng `week5/quantization.c` trên `z = q × scale` cùng shape (D5), không có head CNN trong firmware.
 
 **RTT loopback** (từ lúc Device bắt đầu gửi tới khi nhận đủ echo, gồm cả hai chiều radio và xử lý trên laptop;
@@ -94,7 +94,7 @@ Test host sau các sửa đổi: `test_week6_host.py` 27/27, `test_week6_sim.py`
   DPU) và SV3 (sai số luồng DPU) ở [phụ lục A.3](#a3-hạng-mục-còn-mở-của-sv2-và-sv3) chưa nằm trong báo cáo này.
 - Echo (`stream 0x02`) là chẩn đoán, không phải inference; không có kết quả phân loại qua BLE.
 - Tiêu chí 7 đạt, nhưng `runtime.nonce_persistence_reboot` trong registry vẫn `NOT_ACCEPTED`. Theo
-  [nonce §8](../contracts/i2_nonce_provisioning_v1.md), trạng thái này chỉ đổi bằng một **revision registry mới**.
+  [nonce §8](../../contracts/i2_nonce_provisioning_v1.md), trạng thái này chỉ đổi bằng một **revision registry mới**.
   Revision đó cần Châu và Trung xác nhận cùng `device_revision = edge_revision`, nên chưa làm trong phiên này.
 - Chưa đo năng lượng (PPK2 qua VBUS 5 V, tuần 7). Phiên này cấp nguồn từ USB laptop.
 - Hao mòn Flash do stress test: khoảng 58,7 nghìn lần ghi `NONCE_STATE`, nằm trong ước tính D1. Dải sequence
@@ -103,10 +103,10 @@ Test host sau các sửa đổi: `test_week6_host.py` 27/27, `test_week6_sim.py`
 ## Phụ lục A. Tiêu chí nghiệm thu và quyết định D1–D6
 
 Gộp từ kế hoạch tuần 6 `docs/week6_device_edge_plan.md` (lập 15/10/2026, đã xóa ngày 19/10/2026 sau khi
-hoàn tất). Thiết kế đã chốt nằm ở [I1 v2](../contracts/i1_device_edge_packet_v2.md),
-[I1 BLE binding v1](../contracts/i1_ble_binding_v1.md),
-[I2/1 nonce và provisioning v1](../contracts/i2_nonce_provisioning_v1.md) và
-[reference/vector](../contracts/i1v2_ref/vectors.json).
+hoàn tất). Thiết kế đã chốt nằm ở [I1 v2](../../contracts/i1_device_edge_packet_v2.md),
+[I1 BLE binding v1](../../contracts/i1_ble_binding_v1.md),
+[I2/1 nonce và provisioning v1](../../contracts/i2_nonce_provisioning_v1.md) và
+[reference/vector](../../contracts/i1v2_ref/vectors.json).
 
 ### A.1. Tám tiêu chí
 
@@ -118,7 +118,7 @@ hoàn tất). Thiết kế đã chốt nằm ở [I1 v2](../contracts/i1_device_
 | 4 | Có packet nhiều fragment và kích thước biên | Trong 1000 packet có 113 B (s10 thường), 153 B (s10 I2/1), 6124 B (s3 I2/1 lớn nhất registry), 6380 B (trần, profile test); mỗi cỡ chạy ở MTU thương lượng **và** ép MTU 23 |
 | 5 | Báo đủ `planned/sent/received/timeout/retry/duplicate/crc_fail/byte_mismatch/failed` | Theo application packet, mẫu số `planned`; không bỏ packet mất; không dùng số fragment thay số packet |
 | 6 | Negative test chạy **tách riêng** | Frame hỏng CRC, fragment thiếu/trùng/sai thứ tự, mất kết nối giữa transfer, timeout, retry; đúng hành vi binding §5–6 |
-| 7 | Reboot/mất điện cho nonce **trước** khi truyền I2/1 | [Nonce §8](../contracts/i2_nonce_provisioning_v1.md) mục 1–6: không sequence nào lặp/giảm qua ≥ 100 lần reset, kể cả ngắt nguồn lúc ghi; lỗi ghi → dừng; DFU giữ state |
+| 7 | Reboot/mất điện cho nonce **trước** khi truyền I2/1 | [Nonce §8](../../contracts/i2_nonce_provisioning_v1.md) mục 1–6: không sequence nào lặp/giảm qua ≥ 100 lần reset, kể cả ngắt nguồn lúc ghi; lỗi ghi → dừng; DFU giữ state |
 | 8 | Build và đo tài nguyên/latency trên MCU | Build NCS 3.4.0, ELF/map: Flash, RAM tĩnh, image kết thúc trước `0xDC000`; stack high-water lúc chạy; DWT quantize/protect/encode/transfer; RTT theo cỡ frame |
 
 Quy tắc chung: software loopback hay USB CDC không thay cho radio ở tiêu chí 3–4; echo (`stream 0x02`) là
@@ -155,7 +155,7 @@ Hai khóa an toàn: firmware từ chối `RUN` có I2/1 cho tới `I2 ARM` (ch�
 | Kỳ Anh (SV3) | Đánh giá sai số luồng DPU (cùng Trung) | Accuracy/sai số tail qua lượng tử DPU so với tail FP32 trên tập test chính thức, không đổi gate tuần 5 |
 
 Gói 50 vector P1 và xác nhận ngữ nghĩa response của SV3 đã bàn giao ngày 16/10/2026
-([week6_p1_delivery.md](../ml/docs/week6_p1_delivery.md)). Thứ tự còn lại: KV260 central + parser theo
+([week6_p1_delivery.md](../../ml/docs/week6_p1_delivery.md)). Thứ tự còn lại: KV260 central + parser theo
 vector, thay laptop bằng KV260 ở chế độ echo, rồi chế độ inference khi tail sẵn sàng.
 
 ## Phụ lục B. Firmware `device/week6/`
@@ -199,7 +199,7 @@ Lệnh USB CDC (một lệnh một dòng):
 
 Marker GPIO: P0.13 head (không dùng ở tuần 6), P0.15 protect và ghi Flash, P0.17 đang gửi BLE, P0.20 chờ
 response. Công cụ laptop dùng venv riêng `device/host/.venv` với gói ghim trong
-[`requirements-week6-ble.txt`](../device/scripts/requirements-week6-ble.txt) (`bleak==3.0.2`), không dùng `ml/.venv`.
+[`requirements-week6-ble.txt`](../../device/scripts/requirements-week6-ble.txt) (`bleak==3.0.2`), không dùng `ml/.venv`.
 
 Build và kiểm trên host (không cần dongle; cây làm việc phải sạch để `build_id` không có `-dirty`):
 

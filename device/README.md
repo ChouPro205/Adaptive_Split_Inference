@@ -22,14 +22,14 @@ Quy ước chung cho mọi chế độ:
 
 | Chế độ | Chọn bằng | Mã nguồn chính | Build | Hướng dẫn / kết quả |
 |---|---|---|---|---|
-| Active (tuần 1–2): LED heartbeat, benchmark DWT, tự kiểm marker | `prj.conf` (mặc định) | `src/main.c` | `scripts/build_week1_demo.ps1` | [báo cáo tuần 1](../docs/sv1_device_week1_report.md) (phụ lục 10: DFU và chạy demo) |
+| Active (tuần 1–2): LED heartbeat, benchmark DWT, tự kiểm marker | `prj.conf` (mặc định) | `src/main.c` | `scripts/build_week1_demo.ps1` | [báo cáo tuần 1](../docs/sv1/sv1_device_week1_report.md) (phụ lục 10: DFU và chạy demo) |
 | Idle (tuần 2): đo dòng nền bằng PPK2 | `overlay-idle.conf` làm `CONF_FILE` | `src/main_idle.c` | `scripts/build_week2_idle.ps1` | [kết quả tuần 2](../results/week2/device/README.md) |
-| Đầu FP32 đến P2 (tuần 3) | `overlay-week3.conf` | `src/main_week3.c`, `src/week3_head.c` | `scripts/build_week3_head.ps1` | [báo cáo tuần 3](../docs/sv1_device_week3_report.md) (phụ lục 13), [kết quả](../results/week3/device/) |
-| 11 điểm cắt FP32, gói R3 (tuần 4) | `overlay-week4.conf` | `src/main_week4.c`, `src/week4_head.c`, `src/week4_protocol.c` | `scripts/build_week4_head.ps1` | [báo cáo tuần 4](../docs/sv1_device_week4_report.md) (phụ lục 12), [kết quả](../results/week4/device/README.md) |
+| Đầu FP32 đến P2 (tuần 3) | `overlay-week3.conf` | `src/main_week3.c`, `src/week3_head.c` | `scripts/build_week3_head.ps1` | [báo cáo tuần 3](../docs/sv1/sv1_device_week3_report.md) (phụ lục 13), [kết quả](../results/week3/device/) |
+| 11 điểm cắt FP32, gói R3 (tuần 4) | `overlay-week4.conf` | `src/main_week4.c`, `src/week4_head.c`, `src/week4_protocol.c` | `scripts/build_week4_head.ps1` | [báo cáo tuần 4](../docs/sv1/sv1_device_week4_report.md) (phụ lục 12), [kết quả](../results/week4/device/README.md) |
 | Lượng tử hóa INT8 + scale FP16 (tuần 5) | ứng dụng riêng `week5/` | `week5/main.c`, `week5/quantization.c` (dùng lại kernel/giao thức tuần 4) | `scripts/build_week5_head.ps1` | [tái lập tuần 5](#tái-lập-tuần-5), [kết quả](../results/week5/device/README.md) |
-| BLE Device–Edge (tuần 6: 8 tiêu chí phía Device PASS trên dongle ngày 19/10/2026, peer laptop) | ứng dụng riêng `week6/`, biến thể `default`/`mtu23` | `week6/main.c` | `scripts/build_week6.ps1` | [báo cáo tuần 6](../docs/sv1_device_week6_report.md) (phụ lục B: firmware, C: quy trình lab), [kết quả](../results/week6/device/README.md) |
-| Đo năng lượng theo pha (tuần 7: 9 tiêu chí PASS, PPK2 ngày 22/10/2026): marker D0–D4, chu kỳ CTRL→HEAD→PROT→TX→WAIT, kernel FP32 tối ưu | ứng dụng riêng `week7/`, biến thể `bench`/`energy-usb`/`energy` × kernel `fast`/`week4` | `week7/main.c`, `week7/energy_cycle.c`, `week7/head_fast.c` | `scripts/build_week7.ps1` | [báo cáo tuần 7](../docs/sv1_device_week7_report.md) (phụ lục C: quy trình lab PPK2), [kết quả](../results/week7/device/README.md); công cụ `scripts/week7_ppk2.py`, `scripts/measure_energy.py`, `scripts/energy_phases.py` |
-| G2 end-to-end với KV260 (tuần 8: G2 PASS ngày 26/10/2026, 100 mẫu × P1/P0): bộ 100 mẫu nhúng vào image, chu kỳ theo cặp P1/P0, in logits + nhãn; không quảng bá lại sau phiên | ứng dụng riêng `week8/`, biến thể `energy-usb`/`energy` | `week8/main.c`, `week8/g2_cycle.c`, `week8/ble_link.c` | `scripts/build_week8.ps1 -Samples <bộ mẫu>` | [báo cáo tuần 8](../docs/sv1_device_week8_report.md) (phụ lục C: quy trình chạy lại), [kết quả](../results/week8/device/README.md); công cụ `scripts/week8_lab.py`, `scripts/week8_ppk2.py`, `scripts/week8_edge.py` |
+| BLE Device–Edge (tuần 6: 8 tiêu chí phía Device PASS trên dongle ngày 19/10/2026, peer laptop) | ứng dụng riêng `week6/`, biến thể `default`/`mtu23` | `week6/main.c` | `scripts/build_week6.ps1` | [báo cáo tuần 6](../docs/sv1/sv1_device_week6_report.md) (phụ lục B: firmware, C: quy trình lab), [kết quả](../results/week6/device/README.md) |
+| Đo năng lượng theo pha (tuần 7: 9 tiêu chí PASS, PPK2 ngày 22/10/2026): marker D0–D4, chu kỳ CTRL→HEAD→PROT→TX→WAIT, kernel FP32 tối ưu | ứng dụng riêng `week7/`, biến thể `bench`/`energy-usb`/`energy` × kernel `fast`/`week4` | `week7/main.c`, `week7/energy_cycle.c`, `week7/head_fast.c` | `scripts/build_week7.ps1` | [báo cáo tuần 7](../docs/sv1/sv1_device_week7_report.md) (phụ lục C: quy trình lab PPK2), [kết quả](../results/week7/device/README.md); công cụ `scripts/week7_ppk2.py`, `scripts/measure_energy.py`, `scripts/energy_phases.py` |
+| G2 end-to-end với KV260 (tuần 8: G2 PASS ngày 26/10/2026, 100 mẫu × P1/P0): bộ 100 mẫu nhúng vào image, chu kỳ theo cặp P1/P0, in logits + nhãn; không quảng bá lại sau phiên | ứng dụng riêng `week8/`, biến thể `energy-usb`/`energy` | `week8/main.c`, `week8/g2_cycle.c`, `week8/ble_link.c` | `scripts/build_week8.ps1 -Samples <bộ mẫu>` | [báo cáo tuần 8](../docs/sv1/sv1_device_week8_report.md) (phụ lục C: quy trình chạy lại), [kết quả](../results/week8/device/README.md); công cụ `scripts/week8_lab.py`, `scripts/week8_ppk2.py`, `scripts/week8_edge.py` |
 
 Bốn chế độ đầu dùng chung `CMakeLists.txt`/`Kconfig` của thư mục này; CMake
 chọn đúng một entry point theo Kconfig. Ứng dụng tuần 5 có `CMakeLists.txt`
@@ -130,7 +130,7 @@ script tuần 3–5 thì từ chối ghi đè image đã đo và yêu cầu thư
   [BLE binding](../contracts/i1_ble_binding_v1.md) và
   [nonce/provisioning](../contracts/i2_nonce_provisioning_v1.md); làm ứng dụng
   riêng `week6/`, image phải kết thúc trước `0xDC000` (vùng NVS). Tiêu chí và kết quả:
-  [báo cáo tuần 6](../docs/sv1_device_week6_report.md).
+  [báo cáo tuần 6](../docs/sv1/sv1_device_week6_report.md).
 
 ## Benchmark DWT của firmware Active
 
@@ -145,7 +145,7 @@ Phép đo này chỉ kiểm tra cơ chế đếm chu kỳ, không phải thời 
 Gộp từ `week5_prepare_guide.md` cũ (đã xóa ngày 19/10/2026). Không đưa vào báo cáo tuần 5 vì
 báo cáo đó được giữ nguyên từng byte (hash nằm trong hồ sơ nghiệm thu). Image đã nạp và nghiệm
 thu ngày 09/10/2026 (220/220 + 16/16): xem [kết quả](../results/week5/device/README.md) và
-[báo cáo](../docs/sv1_device_week5_report.md).
+[báo cáo](../docs/sv1/sv1_device_week5_report.md).
 
 Ứng dụng `week5/` dùng nguyên kernel FP32 tuần 4, tham số R3 và 20 input đã chuẩn hóa; chỉ
 activation ở điểm cắt được lượng tử: INT8 đối xứng theo mẫu/kênh trên L, scale FP16

@@ -16,21 +16,21 @@ Cách dùng số cho bài báo được chốt ở §3.3 (W9-D9…W9-D12).
 | Bộ mẫu, thứ tự | 50 mẫu đầu của bộ W8-D3 (`set_sha256 7cfecbb2…1639`); một phiên = 50 vòng × 11 s = 550 chu kỳ, mỗi vòng một hoán vị s (seed 20261103), `plan_sha256 5b1fcfe8…4a9f` nhúng vào image và tự kiểm lúc boot (W9-D3, W9-D4) |
 | Bàn đo | PPK2 Source Meter 5000 mV → breakout VBUS của dongle; marker D0 P0.13, D1 P0.15, D2 P0.17, D3 P0.20, D4 P0.22; 100 kS/s; nhiệt độ phòng 26,5 °C (29/10), 25–26 °C (09/11); KV260 cạnh PPK2 (ảnh trong manifest) |
 | Peer phần B | KV260, service G2 tuần 8 commit `948297f9`, model `68c5f86b…`, tail DPU, tự quét/nối, LE Set PHY 2M + Read PHY mỗi lần nối, không pair, không mã hóa, queue/MQTT tắt |
-| Phiên lab | 29/10 (B2 TC2, B4 ba phiên + hai phiên thử bộ ổn áp), 09/11 (B5 bốn phiên, PASS phiên 1 và 4); raw ngoài Git tại `D:\HUST\ASI_week9\`, `D:\HUST\Trung\0911\`, SHA-256 trong [manifest](../results/week9/device/manifest.json) |
+| Phiên lab | 29/10 (B2 TC2, B4 ba phiên + hai phiên thử bộ ổn áp), 09/11 (B5 bốn phiên, PASS phiên 1 và 4); raw ngoài Git tại `D:\HUST\ASI_week9\`, `D:\HUST\Trung\0911\`, SHA-256 trong [manifest](../../results/week9/device/manifest.json) |
 | Công cụ | `generate_week9_plan.py`, `generate_week9_refs.py`, `build_week9.ps1`, `check_week9_build.py`, `flash_week9.ps1`, `week9_lab.py`, `check_week9.py`, `week9_ppk2.py`, `week9_figures.py`, `publish_week9_results.py`; ppk2-api 0.9.2 |
 
 ## 1. Kết quả theo tiêu chí
 
 | # | Tiêu chí | Kết quả | Bằng chứng |
 |---:|---|---|---|
-| 1 | Build sạch, plan và bộ mẫu đúng | **PASS** bốn image từ cây sạch: `dev` 24/24, `dev-usb` 23/23, `dev-reg0-ldo` 26/26, `dev-reg1-ldo` 26/26 check tĩnh. Image `dev` không có BT/USB/printk/LED và không tham chiếu NVS nonce; kết thúc ở `0x95db4`, dưới vùng NVS `0xDC000` | [build_check/](../results/week9/device/build_check/), [build_resources.csv](../results/week9/device/build_resources.csv) |
-| 2 | VERIFY + DWT trên dongle | **PASS** 10/10: 550/550 cặp q/scale trùng tham chiếu host C; digest plan trên dongle = anchor; TDEV head so BENCH FAST tuần 7: s1 +0,079 %, s2…s10 ≤ 0,006 %, s0 +0,35 µs (qua nhờ sàn 0,5 µs). SESSION khô 550 chu kỳ đúng plan (6/6, cả gap 0 và gap 1000 ms) | [tc2_verify.json](../results/week9/device/tc2_verify.json), [tc2_session_dry_gap1000.json](../results/week9/device/tc2_session_dry_gap1000.json) |
+| 1 | Build sạch, plan và bộ mẫu đúng | **PASS** bốn image từ cây sạch: `dev` 24/24, `dev-usb` 23/23, `dev-reg0-ldo` 26/26, `dev-reg1-ldo` 26/26 check tĩnh. Image `dev` không có BT/USB/printk/LED và không tham chiếu NVS nonce; kết thúc ở `0x95db4`, dưới vùng NVS `0xDC000` | [build_check/](../../results/week9/device/build_check/), [build_resources.csv](../../results/week9/device/build_resources.csv) |
+| 2 | VERIFY + DWT trên dongle | **PASS** 10/10: 550/550 cặp q/scale trùng tham chiếu host C; digest plan trên dongle = anchor; TDEV head so BENCH FAST tuần 7: s1 +0,079 %, s2…s10 ≤ 0,006 %, s0 +0,35 µs (qua nhờ sàn 0,5 µs). SESSION khô 550 chu kỳ đúng plan (6/6, cả gap 0 và gap 1000 ms) | [tc2_verify.json](../../results/week9/device/tc2_verify.json), [tc2_session_dry_gap1000.json](../../results/week9/device/tc2_session_dry_gap1000.json) |
 | 3 | Bàn đo khóa | **PASS**: I_idle cửa sổ 29 s trong image = 24,90 / 24,83 / 24,82 µA (−2,0 / −2,3 / −2,3 % so 25,42 µA tuần 2); phần B 24,61 / 24,54 µA. Ảnh đầu/cuối, nhiệt độ đầu/cuối trong note từng phiên; tự kiểm D0–D4 PASS mọi phiên | `b4_s*_check_session_recheck.json`, `*_note-*.json` |
-| 4 | Phiên E_dev | **PASS** 17/17 cả ba phiên (bản recheck): 0 mất mẫu, đúng 550 chu kỳ hợp lệ, độ rộng HEAD từng chu kỳ khớp DWT của (n, s) theo plan, D1–D3 LOW, tổng pha so cả chu kỳ < 3 %, giữa chu kỳ không có radio. Bản gốc FAIL 1 check do ngắt tràn RTC (§6.1), giữ lại | [b4_s1_check_session_recheck.json](../results/week9/device/b4_s1_check_session_recheck.json), `b4_s*_check_session_FAIL_original.json` |
-| 5 | `energy_dev.json` | **PASS** mọi s, mọi phiên: CI95/mean ≤ 5,25 % (s0), ≤ 1,4 % khi s ≥ 1; t_dev marker so DWT ≤ 0,16 % | `b4_s*_energy_dev.json`, [table_iii_e_dev.csv](../results/week9/device/analysis/table_iii_e_dev.csv) |
-| 6 | Lặp lại cùng ngày | **PASS** (báo cáo): phiên 1 → 2 lệch +1,8…+5,3 % (s ≥ 1), s0 +13 %; phiên 2 → 3 ≤ 2,35 %. E lõi lệch ≤ 0,75 % (s ≥ 2) giữa ba phiên (§3) | [b4_compare_s1_s2.json](../results/week9/device/b4_compare_s1_s2.json), [b4_compare_s2_s3.json](../results/week9/device/b4_compare_s2_s3.json) |
-| 7 | Phần B KV260, s = 2 | **PASS** 19/19 ở phiên 1 và phiên 4: 200 chu kỳ hợp lệ theo cặp W8-D1, log KV260 200/200 OK, nhãn = KV260 offline 100/100 mỗi ρ, PHY 2M, một kết nối, ghép chu kỳ hai mốc, sau phiên về idle và tắt radio | [b5_kv260_p1_check_kv260.json](../results/week9/device/b5_kv260_p1_check_kv260.json), [b5_kv260_p4_check_kv260.json](../results/week9/device/b5_kv260_p4_check_kv260.json) |
-| 8 | Hồ sơ | **PASS** báo cáo này, [results/week9/device](../results/week9/device/README.md) (139 file + manifest, 52 mục raw ngoài Git có SHA-256), test host PASS (§6.5). TC7 tuần 8 (revision registry r2) đã đóng 27/10: Trung xác nhận, ghi ở [registry r2](../contracts/sv1_sv2_week8_registry_revision_r2.json) | [manifest.json](../results/week9/device/manifest.json) |
+| 4 | Phiên E_dev | **PASS** 17/17 cả ba phiên (bản recheck): 0 mất mẫu, đúng 550 chu kỳ hợp lệ, độ rộng HEAD từng chu kỳ khớp DWT của (n, s) theo plan, D1–D3 LOW, tổng pha so cả chu kỳ < 3 %, giữa chu kỳ không có radio. Bản gốc FAIL 1 check do ngắt tràn RTC (§6.1), giữ lại | [b4_s1_check_session_recheck.json](../../results/week9/device/b4_s1_check_session_recheck.json), `b4_s*_check_session_FAIL_original.json` |
+| 5 | `energy_dev.json` | **PASS** mọi s, mọi phiên: CI95/mean ≤ 5,25 % (s0), ≤ 1,4 % khi s ≥ 1; t_dev marker so DWT ≤ 0,16 % | `b4_s*_energy_dev.json`, [table_iii_e_dev.csv](../../results/week9/device/analysis/table_iii_e_dev.csv) |
+| 6 | Lặp lại cùng ngày | **PASS** (báo cáo): phiên 1 → 2 lệch +1,8…+5,3 % (s ≥ 1), s0 +13 %; phiên 2 → 3 ≤ 2,35 %. E lõi lệch ≤ 0,75 % (s ≥ 2) giữa ba phiên (§3) | [b4_compare_s1_s2.json](../../results/week9/device/b4_compare_s1_s2.json), [b4_compare_s2_s3.json](../../results/week9/device/b4_compare_s2_s3.json) |
+| 7 | Phần B KV260, s = 2 | **PASS** 19/19 ở phiên 1 và phiên 4: 200 chu kỳ hợp lệ theo cặp W8-D1, log KV260 200/200 OK, nhãn = KV260 offline 100/100 mỗi ρ, PHY 2M, một kết nối, ghép chu kỳ hai mốc, sau phiên về idle và tắt radio | [b5_kv260_p1_check_kv260.json](../../results/week9/device/b5_kv260_p1_check_kv260.json), [b5_kv260_p4_check_kv260.json](../../results/week9/device/b5_kv260_p4_check_kv260.json) |
+| 8 | Hồ sơ | **PASS** báo cáo này, [results/week9/device](../../results/week9/device/README.md) (139 file + manifest, 52 mục raw ngoài Git có SHA-256), test host PASS (§6.5). TC7 tuần 8 (revision registry r2) đã đóng 27/10: Trung xác nhận, ghi ở [registry r2](../../contracts/sv1_sv2_week8_registry_revision_r2.json) | [manifest.json](../../results/week9/device/manifest.json) |
 
 ## 2. E_dev(s) cho mọi s (cột E_dev của Bảng III)
 
@@ -58,14 +58,14 @@ Nhận xét:
   gần như bằng nhau (head chỉ thêm lớp rất nhỏ sau s8) nên s9, s10 không rẻ hơn s8 về tính toán. Chúng chỉ khác ở
   payload (96 B, 15 B so với 1536 B).
 - Ở s0 (0,55 ms) và s1 (11,7 ms), phần lượng tử chiếm 99 % và 70 % thời gian HEAD
-  ([fig_quant_share](../results/week9/device/figures/fig_quant_share.png)). Chi phí lượng tử 5792 giá trị ở s1 lớn hơn
+  ([fig_quant_share](../../results/week9/device/figures/fig_quant_share.png)). Chi phí lượng tử 5792 giá trị ở s1 lớn hơn
   cả head; tối ưu lượng tử sẽ có lợi nhất cho các điểm cắt nông.
-- Thời gian marker lệch DWT ≤ 0,16 % mọi s ([fig_t_dev_marker_vs_dwt](../results/week9/device/figures/fig_t_dev_marker_vs_dwt.png)),
+- Thời gian marker lệch DWT ≤ 0,16 % mọi s ([fig_t_dev_marker_vs_dwt](../../results/week9/device/figures/fig_t_dev_marker_vs_dwt.png)),
   nên `t_dev` trong mô hình lấy theo DWT là đủ chính xác.
-- Hình: [E_dev(s) + payload](../results/week9/device/figures/fig_e_dev_vs_split.png) (bản nháp cho Hình 4 / Bảng III),
-  [một chu kỳ ở s0, s2, s10](../results/week9/device/figures/fig_cycle_waveforms.png),
-  [toàn phiên](../results/week9/device/figures/fig_session_overview.png),
-  [histogram idle so tuần 2](../results/week9/device/figures/fig_idle_histogram.png).
+- Hình: [E_dev(s) + payload](../../results/week9/device/figures/fig_e_dev_vs_split.png) (bản nháp cho Hình 4 / Bảng III),
+  [một chu kỳ ở s0, s2, s10](../../results/week9/device/figures/fig_cycle_waveforms.png),
+  [toàn phiên](../../results/week9/device/figures/fig_session_overview.png),
+  [histogram idle so tuần 2](../../results/week9/device/figures/fig_idle_histogram.png).
 
 ## 3. Dòng hai mức do bộ ổn áp REG0
 
@@ -75,7 +75,7 @@ Dòng HEAD theo từng khối 1 ms nhảy giữa hai mức khoảng 2,6 mA và 4
 nên đây không phải đổi range của PPK2. Mức thấp không đổi giữa các phiên (2640 / 2645 µA). Chỉ **tỉ lệ khối ở mức cao**
 thay đổi: tăng dần trong phiên và giữa các phiên (s2: 14,9 → 22,4 → 26,4 % qua ba phiên B4; B5: 24 % → 28 % → 40 % ở
 phiên 1 → 2 → 4). Tỉ lệ này giải thích R² = 0,89–0,99 phương sai `E_dev` trong từng s
-([fig_reg0_two_level](../results/week9/device/figures/fig_reg0_two_level.png), phải).
+([fig_reg0_two_level](../../results/week9/device/figures/fig_reg0_two_level.png), phải).
 
 ### 3.2. Thí nghiệm bộ ổn áp (29/10)
 
@@ -129,7 +129,7 @@ Năng lượng mỗi chu kỳ (µJ, gross 5 V; gộp = 200 chu kỳ của phiên
 Thời gian (phiên 1, P1 / P0): t_dev 37,77 ms, t_prot 1,36 ms, t_tx 28,2 / 28,9 ms, t_wait 88,2 / 88,0 ms (tail DPU
 + gửi kết quả), t_cycle 155,7 / 154,9 ms. Hiệu theo cặp P1 − P0 (CI95): E_prot +21,1 ± 0,9 µJ (phiên 1),
 +24,3 ± 0,9 µJ (phiên 4); E_cycle +28,3 ± 4,8 và +34,6 ± 14,1 µJ; E_dev −3,5 ± 4,7 và +2,7 ± 13,1 µJ (không khác 0).
-Hình: [fig_kv260_phases](../results/week9/device/figures/fig_kv260_phases.png).
+Hình: [fig_kv260_phases](../../results/week9/device/figures/fig_kv260_phases.png).
 
 Phần radio (E_tx, E_wait) lặp lại trong 1,3 %. Phần tính (E_dev, E_prot) lệch nhiều vì REG0 (§3), nhưng E lõi của ba
 phiên (kể cả phiên 2) khớp trong 0,75 % (E_dev) và 3,4 % (E_prot).

@@ -20,7 +20,7 @@ chứng trên thiết bị. Truyền Device–Edge và KV260 thuộc giai đoạ
 
 Kết quả chính: **220/220 tensor PASS, chuỗi đổi mẫu/split 16/16 PASS,
 1.100/1.100 số đo thời gian hợp lệ**, và P2 của 20 mẫu khớp từng bit với MCU
-tuần 3. Kết luận dựa trên [capture và hồ sơ kiểm chứng](../results/week4/device/README.md),
+tuần 3. Kết luận dựa trên [capture và hồ sơ kiểm chứng](../../results/week4/device/README.md),
 không suy từ việc build thành công hay thấy banner `READY`.
 
 ## 2. Thiết bị, nguồn và môi trường
@@ -31,8 +31,8 @@ không suy từ việc build thành công hay thấy banner `READY`.
   bằng PPK2**; cấu hình Source Meter 5,0 V của tuần 2 không áp dụng cho phép đo này.
 - Máy phát triển Windows 11, PowerShell; NCS v3.4.0, Zephyr v4.4.0, target
   `nrf52840dongle/nrf52840`, West với `--no-sysbuild`, GNU Arm GCC 14.3.0 từ
-  Zephyr SDK 1.0.1. [Biên bản môi trường](../device/reports/environment_check.txt)
-  ghi cấu hình nền; [provenance tuần 4](../results/week4/device/week4_mcu_validation.json)
+  Zephyr SDK 1.0.1. [Biên bản môi trường](../../device/reports/environment_check.txt)
+  ghi cấu hình nền; [provenance tuần 4](../../results/week4/device/week4_mcu_validation.json)
   ghi phiên bản NCS/Zephyr/ARM GCC của kết quả này.
 - Kiểm chứng và phân tích dùng `ml/.venv` (Python 3.11.9, NumPy 2.4.6, hình
   vẽ bằng Matplotlib 3.11.2). Host C dùng GCC 13.2.0 (MSYS2 UCRT64). Collector
@@ -50,8 +50,8 @@ không đo lại.
 ## 3. Đầu vào R3 và xác thực bàn giao
 
 Nguồn bàn giao là [Release R3 `sv3-week4-r3-20261001`](https://github.com/ChouPro205/Adaptive_Split_Inference/releases/tag/sv3-week4-r3-20261001),
-theo [hướng dẫn nhận gói R3](../ml/docs/sv3_sv1_week4_handoff_r3.md) và
-[tổng kết phát hành](../ml/docs/week4_r3_completion.md). Gói gồm graph 25 phép
+theo [hướng dẫn nhận gói R3](../../ml/docs/sv3_sv1_week4_handoff_r3.md) và
+[tổng kết phát hành](../../ml/docs/week4_r3_completion.md). Gói gồm graph 25 phép
 toán, 20 mảng tham số với 109.653 phần tử FP32, header C99, 20 đầu vào,
 11 golden và các ONNX tail trong gói all-split bất biến v1
 `mitdb-week3-sv2-fp32-20261001-v1`.
@@ -87,7 +87,7 @@ ACK trong hồ sơ máy nhận là `DRAFT_NOT_SENT`. Báo cáo này ghi kết qu
 đã kiểm trên máy nhận và dongle, không coi ACK là đã gửi và không sửa
 manifest/receipt bất biến để cập nhật trạng thái ngược về quá khứ.
 
-[`load_handoff()`](../device/scripts/generate_week4_inputs.py) kiểm hai manifest
+[`load_handoff()`](../../device/scripts/generate_week4_inputs.py) kiểm hai manifest
 anchor, inventory SHA/size, source ML theo chính sách UTF-8 LF, graph, tham số,
 shape/layout và thứ tự ID trước khi firmware/checker dùng gói. Input là
 `(20,1,360)`, FP32 little-endian (`<f4`), **đã chuẩn hóa**, nên firmware không
@@ -97,7 +97,7 @@ chuẩn hóa lại. `sample_index=0..19` ánh xạ đúng các dòng `samples.cs
 ## 4. 11 điểm cắt và ý nghĩa đầu ra
 
 Mapping lấy từ manifest all-split đã xác thực, đối chiếu với
-[graph R3](../ml/results/week4-r3/model_graph.json) và
+[graph R3](../../ml/results/week4-r3/model_graph.json) và
 [phụ lục 12.4](#12-phụ-lục-hydrate-tái-kiểm-build-và-chạy-lại-firmware-tuần-4). Shape là kích thước tensor của
 **một mẫu**; NCL là thứ tự mẫu–kênh–chiều dài, NC là mẫu–đặc trưng. Mọi tensor
 theo C order (phần tử của chiều cuối nằm liên tiếp).
@@ -124,7 +124,7 @@ chạy toàn bộ graph và trả *logits*: 5 điểm số trước softmax theo
 
 ## 5. Mở rộng firmware FP32 và quản lý buffer
 
-[`week4_head.c`](../device/src/week4_head.c) tổng quát hóa kernel C tuần 3:
+[`week4_head.c`](../../device/src/week4_head.c) tổng quát hóa kernel C tuần 3:
 Conv1d kernel 5, padding 2, stride 1, cộng tích FP32 theo thứ tự kênh ra → vị
 trí → kênh vào → kernel rồi mới cộng bias; ReLU đưa giá trị âm về 0; MaxPool1d
 lấy max từng cặp (kernel/stride 2); Linear cộng tích rồi cộng bias. Flatten giữ
@@ -135,9 +135,9 @@ FP32 (không gộp nhân–cộng).
 
 API thực tế là `week4_run_head(split, input, result)`: chọn số phép toán ứng
 với `s`, luôn chạy từ input gốc đến endpoint, trả con trỏ đầu ra và shape.
-[`main_week4.c`](../device/src/main_week4.c) chọn input theo `sample_index`;
+[`main_week4.c`](../../device/src/main_week4.c) chọn input theo `sample_index`;
 lệnh `RUN n s` chạy mẫu 0–19 tại split 0–10, `BENCH n s` đo thời gian head
-tương ứng. [Parser](../device/src/week4_protocol.c) từ chối lệnh/đối số không
+tương ứng. [Parser](../../device/src/week4_protocol.c) từ chối lệnh/đối số không
 hợp lệ. Đổi split không tái sử dụng activation của lệnh trước.
 
 Weights lấy từ `firmware/head_parameters.h` của R3: 20 mảng `static const`,
@@ -148,9 +148,9 @@ Conv/Pool/Linear; ReLU tính tại chỗ. Tổng activation RAM **46.080 B**. Đ
 chỉ hợp lệ đến lần gọi head kế tiếp; `s=0` trả lại con trỏ input. API dùng
 workspace chung nên chỉ một luồng gọi tại một thời điểm.
 
-[`overlay-week4.conf`](../device/overlay-week4.conf),
-[`CMakeLists.txt`](../device/CMakeLists.txt) và
-[script build riêng](../device/scripts/build_week4_head.ps1) chọn
+[`overlay-week4.conf`](../../device/overlay-week4.conf),
+[`CMakeLists.txt`](../../device/CMakeLists.txt) và
+[script build riêng](../../device/scripts/build_week4_head.ps1) chọn
 `CONFIG_APP_WEEK4_HEAD=y`, thư mục `device/build-week4` và ZIP DFU tuần 4.
 Một build hồi quy tuần 3 ở thư mục riêng kiểm phần CMake/Kconfig dùng chung;
 kernel, image đã nghiệm thu và bằng chứng tuần 3 giữ nguyên.
@@ -163,17 +163,17 @@ kernel, image đã nghiệm thu và bằng chứng tuần 3 giữ nguyên.
 | Build/linker/DFU | Build tuần 4 và build hồi quy tuần 3 exit 0; đối chiếu ELF/HEX, phân vùng và ZIP; DFU exit 0 | Xác nhận tạo và nạp đúng image; chưa chứng minh đầu ra số học |
 | MCU trên dongle | Capture đủ 220 RUN chính thức, 16 RUN đổi mẫu/split và 11 BENCH; checker PASS | Xác nhận tensor thật và thời gian của image trên PCA10059 |
 
-Host dùng [`verify_week4_host.py`](../device/scripts/verify_week4_host.py); hồ sơ
+Host dùng [`verify_week4_host.py`](../../device/scripts/verify_week4_host.py); hồ sơ
 chuẩn bị ở `D:/HUST/SV3_week4_R3/firmware-build/` gồm
 `week4_host_validation.json`, `preparation_summary.json`, log build và báo cáo
 bộ nhớ. Các trường MCU `PENDING` trong hồ sơ chuẩn bị là trạng thái **trước
-DFU**, không phủ định [JSON MCU sau phép đo](../results/week4/device/week4_mcu_validation.json).
+DFU**, không phủ định [JSON MCU sau phép đo](../../results/week4/device/week4_mcu_validation.json).
 Khi lập báo cáo chỉ đọc hồ sơ này và chạy checker capture ngoại tuyến.
 
 ## 7. Kết quả số học trên MCU: 20 mẫu × 11 split
 
 Firmware in mỗi phần tử dưới dạng 8 chữ số hex của bit FP32, không làm tròn
-thập phân. [`check_week4_capture.py`](../device/scripts/check_week4_capture.py)
+thập phân. [`check_week4_capture.py`](../../device/scripts/check_week4_capture.py)
 xác thực gói, banner R3, sample ID, thứ tự lệnh, shape/layout, số phần tử, giá
 trị hữu hạn và khung `BEGIN/END/DONE`; sau đó giải mã FP32, đổi sang float64
 để tính `max(abs(MCU − golden))`. Mỗi ca phải `<1e-3`; bằng đúng `1e-3` cũng
@@ -182,7 +182,7 @@ không đạt.
 **220/220 ca chính thức PASS.** Sai số lớn nhất là **`1.430511474609375e-05`**,
 tại `sample_index=6`, `sample_id=MIT-BIH:105:1741:MLII`, **`s=9`** (shape
 `1×32`). Bảng dưới lấy max trên 20 mẫu của từng split từ
-[CSV đầy đủ 20×11](../results/week4/device/week4_errors_20x11.csv), làm tròn để dễ
+[CSV đầy đủ 20×11](../../results/week4/device/week4_errors_20x11.csv), làm tròn để dễ
 đọc; CSV giữ giá trị đầy đủ. Sai số là chênh lệch giá trị tensor, không có đơn vị.
 
 | `s` | Sai số tuyệt đối lớn nhất trên 20 mẫu | Số ca PASS (`<1e-3`) |
@@ -209,8 +209,8 @@ firmware và workspace; mỗi cặp là `(sample_index, s)`:
 
 Mọi ca `s=0` giữ nguyên bit input. **20/20 đầu ra P2 (`s=2`) khớp từng bit với
 capture MCU tuần 3** đã nghiệm thu (sai số giữa hai lần chạy MCU bằng 0). Mốc
-đối chiếu là [capture 20×5 tuần 3](../results/week3/device/logs/week3_capture_20x5.txt)
-và [JSON tuần 3](../results/week3/device/week3_mcu_validation_20x5.json), capture SHA-256
+đối chiếu là [capture 20×5 tuần 3](../../results/week3/device/logs/week3_capture_20x5.txt)
+và [JSON tuần 3](../../results/week3/device/week3_mcu_validation_20x5.json), capture SHA-256
 `72c7b6a2ba554f7e6d242a49e20065a4b56a3967108206a9a4d8845f1e795606`. Sai số P2
 so với **golden PyTorch** vẫn khác 0 như bảng trên: đó là hai phép đối chiếu
 với hai tham chiếu khác nhau.
@@ -236,8 +236,8 @@ của Zephyr không dùng để đổi DWT cycles sang thời gian.
 *Mean* là trung bình; *std* là độ lệch chuẩn mẫu (mẫu số `n−1`, `ddof=1`);
 *p95* là phân vị 95%, nội suy tuyến tính kiểu NumPy với vị trí `h=(n−1)×0,95`.
 Bảng tính bằng **ms**, làm tròn 9 chữ số thập phân;
-[CSV 1.100 lượt](../results/week4/device/week4_timing_1100.csv) lưu cycles và thời gian
-từng lượt, [CSV tổng hợp](../results/week4/device/week4_timing_summary.csv) lưu đủ
+[CSV 1.100 lượt](../../results/week4/device/week4_timing_1100.csv) lưu cycles và thời gian
+từng lượt, [CSV tổng hợp](../../results/week4/device/week4_timing_summary.csv) lưu đủ
 mean/std/p95/min/max.
 
 | `s` | Số lượt đo | Mean (ms) | Std (ms) | P95 (ms) |
@@ -254,7 +254,7 @@ mean/std/p95/min/max.
 | 9 | 100 | 2409.012078125 | 0.000000000 | 2409.012078125 |
 | 10 | 100 | 2409.063171875 | 0.000000000 | 2409.063171875 |
 
-![Thời gian head FP32 trên nRF52840 theo 11 splits](../results/week4/device/figures/week4_t_dev.png)
+![Thời gian head FP32 trên nRF52840 theo 11 splits](../../results/week4/device/figures/week4_t_dev.png)
 
 *Hình 1. Trục ngang là split `s=0..10`; trục dọc là thời gian head trên thiết bị
 (ms). Đường xanh là mean ± std mẫu, đường cam là p95. Điều kiện: mẫu 0 cố định,
@@ -288,7 +288,7 @@ Ghi chú bổ sung ngày 15/10/2026 về cách dùng số liệu này:
 ## 9. Flash, RAM và stack main
 
 Flash lưu chương trình và tham số; RAM là bộ nhớ làm việc.
-[Footprint](../results/week4/device/week4_footprint.json) ghi vùng linker thực tế:
+[Footprint](../../results/week4/device/week4_footprint.json) ghi vùng linker thực tế:
 
 | Vùng bộ nhớ | Đã dùng (B) | Giới hạn (B) | Còn lại theo linker (B) |
 | --- | ---: | ---: | ---: |
@@ -316,13 +316,13 @@ nhỏ nhất khi chạy.
 
 | Bằng chứng trong Git | Nội dung |
 | --- | --- |
-| [README kết quả tuần 4](../results/week4/device/README.md) | Điều kiện đo, công cụ và truy nguồn |
-| [Capture USB CDC](../results/week4/device/logs/week4_capture.txt) | 5.772.678 B; 220 RUN + 16 RUN đổi thứ tự + 11 BENCH = 247 tensor |
-| [JSON kiểm chứng MCU](../results/week4/device/week4_mcu_validation.json) | 247 ca, 11 batch/1.100 cycles, 247 quan sát stack và provenance |
-| [CSV sai số 20×11](../results/week4/device/week4_errors_20x11.csv) | 220 ca chính thức: ID/shape/layout/sai số/PASS |
-| [CSV timing gốc](../results/week4/device/week4_timing_1100.csv) và [tổng hợp](../results/week4/device/week4_timing_summary.csv) | 1.100 lượt và thống kê 11 split |
-| [Footprint JSON](../results/week4/device/week4_footprint.json) | Linker, symbol ELF, bộ nhớ tĩnh và stack main đo được |
-| [Hình timing](../results/week4/device/figures/week4_t_dev.png) | Hình 1, vẽ trực tiếp từ dữ liệu đã nghiệm thu |
+| [README kết quả tuần 4](../../results/week4/device/README.md) | Điều kiện đo, công cụ và truy nguồn |
+| [Capture USB CDC](../../results/week4/device/logs/week4_capture.txt) | 5.772.678 B; 220 RUN + 16 RUN đổi thứ tự + 11 BENCH = 247 tensor |
+| [JSON kiểm chứng MCU](../../results/week4/device/week4_mcu_validation.json) | 247 ca, 11 batch/1.100 cycles, 247 quan sát stack và provenance |
+| [CSV sai số 20×11](../../results/week4/device/week4_errors_20x11.csv) | 220 ca chính thức: ID/shape/layout/sai số/PASS |
+| [CSV timing gốc](../../results/week4/device/week4_timing_1100.csv) và [tổng hợp](../../results/week4/device/week4_timing_summary.csv) | 1.100 lượt và thống kê 11 split |
+| [Footprint JSON](../../results/week4/device/week4_footprint.json) | Linker, symbol ELF, bộ nhớ tĩnh và stack main đo được |
+| [Hình timing](../../results/week4/device/figures/week4_t_dev.png) | Hình 1, vẽ trực tiếp từ dữ liệu đã nghiệm thu |
 
 Các hash dưới đây đọc từ provenance và được đối chiếu lại với file gốc khi lập
 báo cáo. Hash artifact/firmware/capture tính trên **byte thô**; source ML được
@@ -481,7 +481,7 @@ Gộp từ hướng dẫn `device/week4_fp32_guide.md` cũ (đã xóa ngày 19/1
 Target dùng graph/tham số R3 đã xác thực trong `ml/results/week4-r3` và gói all-split bất biến
 `mitdb-week3-sv2-fp32-20261001-v1`; Kconfig riêng `CONFIG_APP_WEEK4_HEAD` và `main_week4.c`
 giữ nguyên entry point và bằng chứng tuần 3. Lấy hai release theo receipt/bundle tin cậy của
-[R3](../ml/docs/sv3_sv1_week4_handoff_r3.md) và [R4](../ml/docs/sv3_sv1_week4_handoff_r4.md); giữ
+[R3](../../ml/docs/sv3_sv1_week4_handoff_r3.md) và [R4](../../ml/docs/sv3_sv1_week4_handoff_r4.md); giữ
 commit source lịch sử trong Git local (clone nông có thể cần bundle R3 đã xác thực). Hydrate từng ZIP
 bằng API chính thức (hydrate từ chối byte khác trước khi ghi bất kỳ file nào):
 
@@ -503,7 +503,7 @@ Sau PR #22 (`e6d3e8cc40323227d0f15a4bb4091957f2498744`), SV1 chấp nhận đủ
 `add8503d58c6f707a35b4502bf98aff91109c1cd`; mỗi đường dẫn gắn cả hash R4 gốc và hash PR22, và ba
 file phải cập nhật cùng nhau (ghi riêng trong `verified_current_source_updates`). Device và ML dùng
 chung chính sách xác thực `tools/week4_handoff_auth.py`; entry point ML hiện hành là
-`ml/scripts/verify_week4_current.py` ([lệnh kiểm](../ml/docs/week4_current_verification.md)).
+`ml/scripts/verify_week4_current.py` ([lệnh kiểm](../../ml/docs/week4_current_verification.md)).
 
 ### 12.2. Tái kiểm ngoại tuyến trên checkout đã tích hợp
 

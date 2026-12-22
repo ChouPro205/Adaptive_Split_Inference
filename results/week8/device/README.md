@@ -5,7 +5,7 @@ Ba ngày lab: 23/10/2026 (TC2 image dirty, TC3 laptop chạy tail thật), 26/10
 100 mẫu W8-D3 (`set_sha256 7cfecbb2…1639`), mỗi mẫu một cặp P1/P0. **G2 PASS với KV260**: 200/200 chu kỳ, nhãn trên
 dongle khớp KV260 offline 100/100 mỗi ρ, logits trùng bit. 8/9 tiêu chí PASS; TC7 (revision registry) chờ SV2 xác nhận.
 
-- [Báo cáo cho thầy](../../../docs/sv1_device_week8_report.md)
+- [Báo cáo cho thầy](../../../docs/sv1/sv1_device_week8_report.md)
 - TC1: [build_check/](build_check/), [tài nguyên](build_resources.csv); [DFU receipt](dfu/)
 - TC2: [VERIFY image sạch](verify_tc2_clean.json), [VERIFY image dirty 23/10](verify_tc2_dirty_20261023.json);
   bộ mẫu [samples/](samples/) (`samples.csv`, `excluded.csv`, `manifest.json`)

@@ -24,7 +24,7 @@ của build SV1 mới còn chờ; không coi merge hoặc upload là nghiệm th
 - [Audit R2/R3](../week4_review2_audit.md) và [completion R3](../week4_r3_completion.md)
 - [Audit inventory R4](../week4_inventory_order_fix.md) và [completion R4](../week4_r4_completion.md)
 - [Handoff R4 cho SV1/SV2](../sv3_sv1_week4_handoff_r4.md)
-- [Báo cáo SV1 tuần 4 và provenance phép đo R3](../../../docs/sv1_device_week4_report.md)
+- [Báo cáo SV1 tuần 4 và provenance phép đo R3](../../../docs/sv1/sv1_device_week4_report.md)
 
 Audit/receipt/release lịch sử giữ trạng thái tại thời điểm phát hành;
 hai báo cáo tiến độ mới ghi riêng trạng thái hiện tại và giới hạn evidence.

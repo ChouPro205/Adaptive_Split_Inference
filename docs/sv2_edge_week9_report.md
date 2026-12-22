@@ -163,7 +163,7 @@ hash requests trùng chính log mà importer Device đã dùng.
 
 [b5_review.json](../results/week9/edge/b5_review.json) giữ hash nguồn, PHY gate,
 checker và kết luận riêng từng lượt. Đã kiểm 139 file theo manifest Device.
-Theo [báo cáo Device tuần 9](sv1_device_week9_report.md), p1/p4 PASS 19/19
+Theo [báo cáo Device tuần 9](sv1/sv1_device_week9_report.md), p1/p4 PASS 19/19
 check; p2 FAIL do mất 48 mẫu PPK2, p3 hỏng do laptop chạy pin. Giữ các lượt
 lỗi; không suy 200 OK phía Edge thành PASS năng lượng. Link 2M/2M, interval
 15 ms, latency 0, timeout 4 s là kết luận lịch sử từ hồ sơ Device/btmon.

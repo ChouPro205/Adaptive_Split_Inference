@@ -77,7 +77,7 @@ marker D0), 50 chu kỳ mỗi phiên trong cùng phiên: **74,70 µJ** gộp (CI
 Luật W10-D2, khai trước khi đo: đạt khi trung bình phiên **lớn nhất** của E_prot(P1, s) nhỏ hơn trung bình phiên
 **nhỏ nhất** của E_conv,min, ở mọi s 0–9. Kết quả: **ĐẠT mọi s**; tỉ lệ theo luật này lớn nhất ở s3 = 0,64, rồi
 s1 = 0,60, s5 = 0,54; các s còn lại ≤ 0,44. So với lớp ngay trước điểm cắt (E_dev(s) − E_dev(s − 1) của tuần 9), P1
-bằng 0,25 lần ở s1 và ≤ 0,09 lần khi s ≥ 2. Hình: [fig_e_prot_vs_conv](../results/week10/device/figures/fig_e_prot_vs_conv.png).
+bằng 0,25 lần ở s1 và ≤ 0,09 lần khi s ≥ 2. Hình: [fig_e_prot_vs_conv](../../results/week10/device/figures/fig_e_prot_vs_conv.png).
 
 Nhận xét:
 
@@ -159,8 +159,8 @@ Hàng đợi dài (λ 30) / rỗng (λ 0) = **3,21 ×** E_wait. Hai phiên khớ
 lệch 2,0 %. E_wait hầu như chỉ là năng lượng giữ kết nối nên không bị hiện tượng REG0 hai mức (P_conn lặp lại
 trong 0,7 % giữa A1, A2, B1, B2 và tuần 9).
 
-Hình: [fig_twait_vs_q](../results/week10/device/figures/fig_twait_vs_q.png),
-[fig_ewait_vs_twait](../results/week10/device/figures/fig_ewait_vs_twait.png).
+Hình: [fig_twait_vs_q](../../results/week10/device/figures/fig_twait_vs_q.png),
+[fig_ewait_vs_twait](../../results/week10/device/figures/fig_ewait_vs_twait.png).
 
 ## 4. Chu kỳ mọi s lúc radio bật (TC7, W10-D4, W10-D5)
 
@@ -188,12 +188,12 @@ E_prot ρ0 = 0. Cột Acc thuộc SV3.
 **E_tx theo payload** (10 điểm s0–s9): E_tx = 4,44 + **0,240 µJ/B** × B (CI95 độ dốc 0,227–0,252; R² 0,996) → tuyến
 tính, không cần cảnh báo (ngưỡng R² 0,95). Điểm lệch xa nhất là s0 (−62 µJ so với đường thẳng): 362 B vừa một
 connection event nên rẻ hơn hồi quy. Thời gian truyền ≈ 11,6 µs/B. Hình:
-[fig_etx_vs_payload](../results/week10/device/figures/fig_etx_vs_payload.png).
+[fig_etx_vs_payload](../../results/week10/device/figures/fig_etx_vs_payload.png).
 
 **W10-D5 (công thức E_dev,on):** E lõi radio bật so với E lõi radio tắt tuần 9 + 0,7 mW × t_dev lệch −1,03 … +0,52 %
 ở mọi s ≥ 2 → **ĐẠT** (ngưỡng 2 %). Hằng số 0,7 mW lấy từ s2 tuần 9 nên s2 không phải điểm kiểm độc lập; 8 điểm s3…s10
 là kiểm thật. s0 (−13 %) và s1 (+14 %) ngoài luật: chu kỳ ngắn, E lõi ngoại suy kém chính xác, và s1 lệch lõi giữa
-hai phiên tới 21 %. Hình: [fig_dev_on_vs_off](../results/week10/device/figures/fig_dev_on_vs_off.png).
+hai phiên tới 21 %. Hình: [fig_dev_on_vs_off](../../results/week10/device/figures/fig_dev_on_vs_off.png).
 
 **Số thô radio bật cao hơn radio tắt 25–31 % ở s ≥ 2**, trong khi phần lõi chỉ cao hơn 4–6 % (đúng bằng 0,7 mW ×
 t_dev). Phần chênh còn lại nằm ở tỉ lệ thời gian REG0 chạy mức cao: khi radio bật, tỉ lệ này tăng. So với phiên B5
@@ -203,7 +203,7 @@ lõi 512,4 so với 510 µJ (+0,5 %). Theo từng chu kỳ, E_dev s2 dao động
 **Thứ tự năng lượng và thời gian theo s.** Gửi thô (s0) rẻ và nhanh nhất ở mọi trạng thái hàng đợi đo được. Mọi
 s1…s8 tốn hơn và chậm hơn s0 vì tensor không lần nào nhỏ hơn đầu vào trước s9; s9 gần như bằng s10 cộng thêm phần
 gửi và chờ. Riêng phần tính head s1 đã tốn thêm 185 µJ so với s0, nhiều hơn toàn bộ E_tx của s0 (29,5 µJ). Hình:
-[fig_cycle_by_split_radio_on](../results/week10/device/figures/fig_cycle_by_split_radio_on.png).
+[fig_cycle_by_split_radio_on](../../results/week10/device/figures/fig_cycle_by_split_radio_on.png).
 
 ## 5. Hồ sơ đã khóa trước khi có số đo
 
