@@ -1,19 +1,20 @@
-# Protocol mô phỏng G5 — v2 (NHÁP, chưa khóa)
+# Protocol mô phỏng G5 — v2 (ĐÃ KHÓA 22/12/2026)
 
-Mã tài liệu: `ASI-G5-SIM-PROTOCOL v2-draft7`. Người lập: SV1 (Lê Hải Châu); nháp 1–2 ngày 01/12/2026, nháp 3 ngày
+Mã tài liệu: `ASI-G5-SIM-PROTOCOL v2`. Người lập: SV1 (Lê Hải Châu); nháp 1–2 ngày 01/12/2026, nháp 3 ngày
 03/12/2026 (sửa theo review của SV3 và review bước đầu của SV2, §20), nháp 4 tối 03/12/2026 (sau khi có số H5; R18 và
 ba điểm soát của SV3, §21), nháp 5 ngày 17/12/2026 (§22: khai số DS2 đã biết, sửa mô hình năng lượng, bỏ P3 và K4, thêm
 s10 INT8), nháp 6 ngày 20/12/2026 (§23: góp ý của SV3 cho nháp 5; in số DS2 của cả hai đường), nháp 7 ngày 21/12/2026 (§24: chốt các chỗ
-chưa định nghĩa, góp ý của SV2; bản để khóa).
+chưa định nghĩa, góp ý của SV2). Bản `v2` = nháp 7 + sửa §0 (kết quả so hai
+file dở, dòng G2, dẫn §24); không đổi định nghĩa, tiêu chí hay tham số nào.
 Thẩm quyền: SV1 quyết theo ủy quyền của GVHD (05/11 và 25/11/2026).
-Trạng thái: **NHÁP**. SV2, SV3 góp ý bằng văn bản trước 21:00 ngày 21/12/2026. Khóa ngày 22/12/2026, dự phòng 24/12 (tạo
-bản `v2`, ghi SHA-256 vào báo cáo tuần 13), trước khi có LUT (I3 v1) và trước mọi lượt mô phỏng G5. Hạn khóa cũ 13/12 đã
+Trạng thái: **ĐÃ KHÓA** ngày 22/12/2026, trước khi có LUT (I3 v1) và trước mọi lượt mô phỏng G5 trên số đo thật; SHA-256 ghi ở báo cáo
+tuần 13. SV2, SV3 đã góp ý bằng văn bản đến 21/12. Sửa sau khi khóa theo §18. Hạn khóa cũ 13/12 đã
 trễ; §0 ghi rõ trong thời gian đó nhóm đã thấy thêm số nào.
 
 Bản này **thay** protocol v1.1 (`protocol_v1.md`, giữ nguyên làm lịch sử). Lý do: hướng xử lý chốt ngày
 19–20/11 và biên bản TC3 ngày 27/11 đổi tập hành động, ràng buộc riêng tư, chỉ số và tiêu chí. Mục nào
 của v1.1 còn dùng thì được chép lại ở đây; v2 không dẫn chiếu ngược sang v1.1 để định nghĩa.
-Các mục mở của bản nháp 1 đã được SV1 chốt ngày 01/12 (§19). Review của SV2, SV3 vẫn có thể đổi trước khi khóa.
+Các mục mở của bản nháp 1 đã được SV1 chốt ngày 01/12 (§19).
 
 **Pin chỉ là mô phỏng.** Nhóm không dùng pin thật. Dongle luôn được cấp 5 V qua VBUS (W9-D9). Pin là bộ đếm năng lượng
 ảo, trừ theo năng lượng gross 5 V đo bằng PPK2. Bài phải ghi rõ điều này.
@@ -45,9 +46,11 @@ Các mục mở của bản nháp 1 đã được SV1 chốt ngày 01/12 (§19).
 | **Draft6:** `s0c_stream.csv` (byte S0c từng nhịp, không có nhãn) | SHA-256 `0f81a125…` | SV3 từ 10/12; SV2 từ 16:36 ngày 10/12 (đầu vào của `dpu_s0c`) |
 | **Draft6:** mảng đầu vào DS2 `test_aux22_X.npy`, `test_aux22_metadata.csv` | file cho phép 10/12 | SV2 từ 07/12 |
 | **Draft6:** lượt DS2 chất lượng **đường DPU**: 11 file dự đoán, SHA-256 nộp đủ ngày 19/12 | hồ sơ của SV2 | SV2 có file từ lúc chạy; **SV1 đã thấy macro-F1 ngày 20/12, trước khi khóa** |
+| **Bản khóa:** G2 ngày 22/12, 100 nhịp DS2 qua BLE thật: lượt chạy thử 10 vòng đầu, nhãn trùng DPU offline 100/100 | log của SV1, SV2, ngoài repo | chỉ kiểm khớp nhãn, không có macro-F1 hay năng lượng mới; lượt đủ 1100 chu kỳ đang chạy lúc khóa, chưa có kết quả |
 
 **DS2 đã biết khi khóa.** Protocol này được khóa **sau khi** nhóm thấy số chất lượng DS2 của cả hai đường. Không chỉ số, ngưỡng,
-cổng, seed, baseline, kịch bản hay dải quét nào được đổi vì các số đó; mọi thay đổi và căn cứ ở §22 và §23. Luật lọc tiện
+cổng, seed, baseline, kịch bản hay dải quét nào được đổi vì các số đó; mọi thay đổi và căn cứ ở §22, §23 và §24. Riêng D7-1 (§24, giữ `rice` cùng với s0 `raw`) có dùng số DS2 và
+được đánh dấu **[sau DS2]**. Luật lọc tiện
 ích (§3.1) và các tiêu chí N1, R1 (§14.3) có trong draft1–draft4, commit `bb3dada` và `a8cf420`, đã ở `main` từ 21:36 ngày
 03/12/2026 (merge `6d14e18`, PR #54), trước lượt DS2 đầu tiên bảy ngày.
 
@@ -99,7 +102,8 @@ Sai khác so với file cho phép ngày 10/12:
    file trùng từng byte với lượt thử 09/12.
 3. Hai lượt bị ngắt rồi chạy lại từ đầu mà không báo trước: s0 được dừng chủ động ở 5.098 nhịp (12:56 ngày 11/12), s1 ngừng ở
    43.977 nhịp (14:54 ngày 11/12) vì SV2 tắt board. Không coi là lỗi kỹ thuật. Kết quả chỉ được nhận nếu hai file dở trùng
-   từng byte với phần đầu của file cuối **[CHỜ SV2 gửi kết quả so]**.
+   từng byte với phần đầu của file cuối. **Đã so ngày 22/12: trùng cả hai.** SV2 gửi số byte và SHA-256 của file dở; SV1 tính trên phần
+   đầu cùng độ dài của file cuối: s0 269.345 byte `cb85646f56ac4332…`, s1 2.359.758 byte `e1c4ccec0fb8d3a3…`.
 
 **Chưa thấy:** macro-F1 của `s10-int8` trên cả DS1 validation (chạy sau khi khóa) và DS2; mọi số riêng tư trên DS2; trace tải và
 trace kênh của SV2; năng lượng và thời gian đo của s10 INT8 và của bộ mã Rice; chu kỳ suy luận thật ở trạng thái khác `base`; chi phí
@@ -915,3 +919,4 @@ bất lợi so với cách hiểu còn lại.
 | v2-draft5 | 17/12/2026 | Khai số DS2 đã biết; sửa công thức năng lượng (draft4 cộng hai lần event cuối); bỏ P3 và K4; thêm `s10-int8`; hạn Rice 03/01; luật gộp phiên và lab C; S12 (§22) | như draft4, **thêm số DS2 đường CPU (SV1, SV3)**, lab A, thử đường DPU trên DS1 val; chưa thấy DS2 đường DPU, riêng tư DS2, kết quả mô phỏng |
 | v2-draft6 | 20/12/2026 | Góp ý của SV3 cho draft5: khai và in số DS2 hai đường, `validation_all`, cận trên lượt gom, q̂ lúc kết nối lại, S12 tách hai sai số, họ Holm, quy ước Wilcoxon (§23) | như draft5, **thêm số DS2 đường DPU (SV1, 20/12)** và dự đoán từng nhịp đường CPU; chưa thấy riêng tư DS2, `s10-int8`, kết quả mô phỏng trên số đo thật |
 | v2-draft7 | 21/12/2026 | Chốt các chỗ chưa định nghĩa: `rice` theo `raw`, T̂, đổi PHY thất bại, lúc kết nối lại, trễ gói trạng thái, V của ablation, edge-only, một dongle, luật ở lại `off`, Δ̄₀, nối bản ghi; câu trả lời của SV2 (§24) | như draft6; chưa thấy riêng tư DS2, `s10-int8`, kết quả mô phỏng trên số đo thật |
+| **v2** | 22/12/2026 | **Bản khóa.** Nháp 7 + §0: kết quả so hai file DS2 dở (trùng), dòng G2 chạy thử, dẫn thêm §24 và D7-1; đổi mã và trạng thái. Không đổi định nghĩa, tiêu chí hay tham số | như draft7, thêm G2 chạy thử (chỉ khớp nhãn); chưa thấy riêng tư DS2, `s10-int8`, kết quả mô phỏng trên số đo thật |

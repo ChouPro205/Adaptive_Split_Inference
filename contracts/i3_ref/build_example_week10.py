@@ -1,4 +1,4 @@
-"""Sinh lut_example_week10.json: file ví dụ cho contract I3 v1 (NHÁP), lấy số từ các file đã commit.
+"""Sinh lut_example_week10.json: file ví dụ cho contract I3 v1, lấy số từ các file đã commit.
 
 Không phải LUT cho G5. Số tuần 10 dùng firmware có head của checkpoint cũ; từ H5 chỉ lấy hai trạng thái
 (base, k100) để minh họa; LUT thật được dựng sau khi khóa protocol G5 v2. Chạy từ gốc repo:
@@ -246,7 +246,7 @@ def build() -> dict:
     return {
         "schema": lut.SCHEMA, "lut_id": "example-week10-draft", "status": "DRAFT",
         "created_utc": "2026-12-17T00:00:00Z", "energy_reference": "gross_5V_VBUS",
-        "protocol": {"id": "ASI-G5-SIM-PROTOCOL v2-draft7",
+        "protocol": {"id": "ASI-G5-SIM-PROTOCOL v2",
                      "sha256": lf_sha256("experiments/g5_sim/protocol_v2.md")},
         "confirmations": [], "actions": actions, "radio_states": radios, "sources": sources, "rows": rows,
     }

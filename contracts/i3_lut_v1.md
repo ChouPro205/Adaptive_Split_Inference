@@ -1,10 +1,10 @@
-# I3 v1 — bảng tra cứu chung `lut.json` (NHÁP)
+# I3 v1 — bảng tra cứu chung `lut.json` (ĐÃ KHÓA 22/12/2026)
 
-Mã: `ASI-I3-LUT v1-draft5`. Người lập: SV1 (Lê Hải Châu); nháp 1 ngày 01/12/2026, nháp 2 ngày 03/12/2026 (sửa theo
+Mã: `ASI-I3-LUT v1`. Người lập: SV1 (Lê Hải Châu); nháp 1 ngày 01/12/2026, nháp 2 ngày 03/12/2026 (sửa theo
 review của SV3 và review bước đầu của SV2), nháp 3 tối 03/12/2026 (câu hỏi của SV3 trong tin 03/12), nháp 4 ngày
 17/12/2026 (theo protocol G5 v2 draft5; mục 11), nháp 5 ngày 20/12/2026 (góp ý của SV3 cho nháp 4).
-Trạng thái: **NHÁP**. SV2, SV3 góp ý trước 21:00 ngày 21/12/2026. Khóa thành `v1` cùng protocol G5 v2 ngày 22/12/2026, dự
-phòng 24/12.
+Trạng thái: **ĐÃ KHÓA** cùng protocol G5 v2 ngày 22/12/2026. Nội dung như nháp 5; chỉ đổi mã, trạng thái và file ví dụ (mục 8). Sửa
+sau khi khóa theo mục 9.
 Bản này thay phần "OPEN" của [I3 input của SV3](I3_SV3_input.md) (giữ nguyên làm lịch sử).
 
 Tài liệu đi kèm: [`i3_ref/i3_lut_v1.py`](i3_ref/i3_lut_v1.py) (bộ kiểm, chỉ dùng thư viện chuẩn),
@@ -225,7 +225,7 @@ Tên chỉ số mang đơn vị ở đuôi (quy ước đơn vị trong tên c�
 ## 8. File ví dụ `lut_example_week10.json`
 
 82 dòng sinh bằng `build_example_week10.py` từ các file đã commit. File chứa SHA-256 của protocol, nên mỗi lần sửa
-protocol phải sinh lại (protocol draft7: SHA-256 bản chuẩn `d4f645a8d6a9664fae1388453937700d84ea7cbd879032cff3830b7a0397821b`):
+protocol phải sinh lại (protocol `v2`: SHA-256 bản chuẩn `7ca0c71f942fbe732eb9656cf69e8a1c3dae194edd83bf71dd68bb5c0c17dad1`):
 
 - Chu kỳ s0, s2, s10 ở `base` (2M, 15 ms, L 0, 251 B, 0 dBm), phiên B1 + B2 tuần 10, n = 100 chu kỳ mỗi s.
 - P_conn ở `base` (tuần 10) và k100 (H5); t_wait theo q và δ_w (A1 + A2).
@@ -265,3 +265,4 @@ Chạy lại: `python -B contracts/i3_ref/build_example_week10.py` rồi `python
 | v1-draft3 | 03/12/2026 (tối) | Theo tin SV3 03/12 mục 4: path của dòng Π = tensor kẻ tấn công quan sát (file ví dụ: s0 `raw` và logits s10 đổi sang `INT8_ref`); trường `n_draws` (bắt buộc khi và chỉ khi `percentile_draws`, luật L13; Π_k10: n = 22 `block`, `n_draws` = 200); định nghĩa `payload_B` (thân + scale, chưa gồm đầu khung I1); Π DS1 được thiếu s1, s3, s6, s7 (`gaps.json`), đủ ở DS2. Test: 31 trường hợp sai bị từ chối |
 | v1-draft4 | 17/12/2026 | Theo protocol G5 v2 draft5: `E_comm_uJ`, `E_echo_uJ`, `t_tx_echo_ms`, `dP_wait_mW`, `dE_sec_uJ`, `dP_sec_mW`, `dP_status_mW`; bỏ `E_tx_full*`, `E_wait_uJ*` (cộng hai lần event cuối); hành động có `head`, `frame_B`; s10 thành `s10-fp32`, `s10-int8`; path `INT8_full`; bỏ payload `p3`; L18, L19; file ví dụ thêm H5 (base, k100). Test: 46 trường hợp sai bị từ chối |
 | v1-draft5 | 20/12/2026 | Theo góp ý SV3 cho draft4 (tin 18/12): s10 không có dòng Π (L11, `gaps.json`), bỏ nguồn và dòng Π logits s10 khỏi file ví dụ; câu "khung = `payload_B` + 74 với C = 1" vào L3 và mục 7. Test: 47 trường hợp sai bị từ chối |
+| **v1** | 22/12/2026 | **Bản khóa.** Nội dung như draft5; file ví dụ sinh lại theo protocol G5 `v2` |

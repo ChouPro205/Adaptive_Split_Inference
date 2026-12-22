@@ -1,4 +1,4 @@
-"""Test host cho contract I3 v1 (NHÁP v1-draft5): python -B contracts/i3_ref/test_i3_lut_v1.py"""
+"""Test host cho contract I3 v1: python -B contracts/i3_ref/test_i3_lut_v1.py"""
 from __future__ import annotations
 
 import copy

@@ -1,4 +1,4 @@
-"""I3 v1: kiểm tra file lut.json (contract `contracts/i3_lut_v1.md`, bản NHÁP v1-draft5).
+"""I3 v1: kiểm tra file lut.json (contract `contracts/i3_lut_v1.md`, bản khóa `v1`).
 
 Chỉ dùng thư viện chuẩn. Cách dùng:
     python -B contracts/i3_ref/i3_lut_v1.py check <lut.json>
