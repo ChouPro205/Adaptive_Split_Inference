@@ -1,0 +1,240 @@
+{
+  "schema": "week10-kv260-import/1",
+  "source_log": "D:\\HUST\\ASI_week13\\lab-b\\from-trung-g2-1452-20261222\\capture\\requests.jsonl",
+  "source_log_sha256": "5a4f708bce7896152d98c5d097f9089b23f928f47404198af80752e03af16c54",
+  "edge_reference": {
+    "D:\\HUST\\ASI_week13\\lab-b\\g2-edge-reference-20261220.jsonl": "0f093d3926613cf389832abe702ef1c337c8964b05ae4ae18bd4f29559fed826"
+  },
+  "queue_dir": null,
+  "queue_match": null,
+  "imported_utc": "2026-12-22T08:18:41.526584+00:00",
+  "counters": {
+    "response_sent": 1000,
+    "unknown_sample": 0,
+    "not_ok": 0,
+    "no_split": 0
+  },
+  "result": {
+    "checks": {
+      "one_request_per_edge_cycle": true,
+      "requests_in_plan_order": true,
+      "all_rho0": true,
+      "all_ok": true,
+      "every_request_has_split": true,
+      "every_request_known_sample": true,
+      "dongle_logits_equal_kv260_log": true,
+      "g2_labels_equal_dpu_offline_ge_99_9_pct_s0_s9": true
+    },
+    "per_s": {
+      "0": {
+        "n": 100,
+        "label_equal_offline": 100,
+        "logits_equal_offline": 100
+      },
+      "1": {
+        "n": 100,
+        "label_equal_offline": 100,
+        "logits_equal_offline": 100
+      },
+      "2": {
+        "n": 100,
+        "label_equal_offline": 100,
+        "logits_equal_offline": 99
+      },
+      "3": {
+        "n": 100,
+        "label_equal_offline": 100,
+        "logits_equal_offline": 100
+      },
+      "4": {
+        "n": 100,
+        "label_equal_offline": 100,
+        "logits_equal_offline": 98
+      },
+      "5": {
+        "n": 100,
+        "label_equal_offline": 100,
+        "logits_equal_offline": 100
+      },
+      "6": {
+        "n": 100,
+        "label_equal_offline": 100,
+        "logits_equal_offline": 99
+      },
+      "7": {
+        "n": 100,
+        "label_equal_offline": 100,
+        "logits_equal_offline": 100
+      },
+      "8": {
+        "n": 100,
+        "label_equal_offline": 100,
+        "logits_equal_offline": 100
+      },
+      "9": {
+        "n": 100,
+        "label_equal_offline": 100,
+        "logits_equal_offline": 100
+      }
+    },
+    "logit_mismatches": [
+      {
+        "cycle": 65,
+        "split": 2,
+        "sample": 5
+      },
+      {
+        "cycle": 306,
+        "split": 6,
+        "sample": 27
+      },
+      {
+        "cycle": 792,
+        "split": 4,
+        "sample": 72
+      },
+      {
+        "cycle": 916,
+        "split": 4,
+        "sample": 83
+      }
+    ],
+    "t_edge_ms_by_s": {
+      "0": {
+        "n": 100,
+        "mean": 57.19666028996464,
+        "min": 56.975903999991715,
+        "max": 57.637142000254244,
+        "std": 0.13323359827049405,
+        "ci95_half": 0.026436436420916993,
+        "ci95_low": 57.170223853543725,
+        "ci95_high": 57.223096726385556,
+        "ci95_rel_pct": 0.0462202448305454
+      },
+      "1": {
+        "n": 100,
+        "mean": 99.68353724000045,
+        "min": 98.74246599990875,
+        "max": 100.2254139999859,
+        "std": 0.21457926074066003,
+        "ci95_half": 0.04257718066205009,
+        "ci95_low": 99.6409600593384,
+        "ci95_high": 99.7261144206625,
+        "ci95_rel_pct": 0.042712349341637285
+      },
+      "2": {
+        "n": 100,
+        "mean": 72.2985404699808,
+        "min": 71.75884999986738,
+        "max": 72.89602999994531,
+        "std": 0.16806943375339092,
+        "ci95_half": 0.03334862194970097,
+        "ci95_low": 72.2651918480311,
+        "ci95_high": 72.33188909193049,
+        "ci95_rel_pct": 0.04612627271991433
+      },
+      "3": {
+        "n": 100,
+        "mean": 91.20258552002255,
+        "min": 90.28505699988455,
+        "max": 92.1197580001317,
+        "std": 0.2255049733074531,
+        "ci95_half": 0.044745079070369245,
+        "ci95_low": 91.15784044095219,
+        "ci95_high": 91.24733059909292,
+        "ci95_rel_pct": 0.04906119581505279
+      },
+      "4": {
+        "n": 100,
+        "mean": 60.67056638999842,
+        "min": 60.1521400003694,
+        "max": 61.95781800011173,
+        "std": 0.19208518405280103,
+        "ci95_half": 0.03811386783461661,
+        "ci95_low": 60.6324525221638,
+        "ci95_high": 60.70868025783304,
+        "ci95_rel_pct": 0.06282101866268336
+      },
+      "5": {
+        "n": 100,
+        "mean": 66.81476965999697,
+        "min": 66.08424300001934,
+        "max": 67.60283900005743,
+        "std": 0.24050278449146975,
+        "ci95_half": 0.047720970189171076,
+        "ci95_low": 66.7670486898078,
+        "ci95_high": 66.86249063018614,
+        "ci95_rel_pct": 0.07142278635698471
+      },
+      "6": {
+        "n": 100,
+        "mean": 40.96616719000041,
+        "min": 40.51354099996388,
+        "max": 41.66550499992445,
+        "std": 0.14482110065361375,
+        "ci95_half": 0.028735648286430417,
+        "ci95_low": 40.937431541713984,
+        "ci95_high": 40.99490283828684,
+        "ci95_rel_pct": 0.07014482988646449
+      },
+      "7": {
+        "n": 100,
+        "mean": 41.44544579998124,
+        "min": 41.00670199980959,
+        "max": 42.0437800004147,
+        "std": 0.13575917851227012,
+        "ci95_half": 0.026937566333749375,
+        "ci95_low": 41.41850823364749,
+        "ci95_high": 41.47238336631499,
+        "ci95_rel_pct": 0.06499523847264677
+      },
+      "8": {
+        "n": 100,
+        "mean": 19.677407849999145,
+        "min": 19.448983000125736,
+        "max": 19.97582899965346,
+        "std": 0.09847058056567375,
+        "ci95_half": 0.01953869951909665,
+        "ci95_low": 19.65786915048005,
+        "ci95_high": 19.69694654951824,
+        "ci95_rel_pct": 0.09929508839802545
+      },
+      "9": {
+        "n": 100,
+        "mean": 7.311474690013565,
+        "min": 7.151546000037342,
+        "max": 7.915866000112146,
+        "std": 0.12085264978790733,
+        "ci95_half": 0.023979787635330315,
+        "ci95_low": 7.287494902378235,
+        "ci95_high": 7.335454477648895,
+        "ci95_rel_pct": 0.32797470622558944
+      }
+    },
+    "g2": {
+      "criterion": "W13-D3: labels from the DPU logits = offline DPU labels in >= 99.9 % of s0..s9 cycles pooled",
+      "full_plan": true,
+      "expected": 1000,
+      "labels_equal": 1000,
+      "labels_equal_pct": 100.0,
+      "logits_bit_equal": 996,
+      "labels_different": [],
+      "every_label_equal": true,
+      "every_logit_bit_equal": false
+    }
+  },
+  "tool_sha256": {
+    "week10_lab.py": "bfab6c228ebaa2aae3461ecc7133e15dd967d68d4764cb06a3335f5ace6327ff",
+    "week10_ble.py": "2c568795606cb512bfc34bfcb5b56f43e9b77b01c1b3121ea6e3da2fb81a4682",
+    "week10_prot.py": "afd6ed53fa0181cf165a273c910f03bf29c9ceb601b294daa8c9295b208ad5a9",
+    "week10_common.py": "c1c3d5827b8974bf66d8b001e08cb1fbc4b97d64a8f9ba708b53a9a40d469feb",
+    "check_week10.py": "d3f1468e2e29c12a25d7b5a287f979605d100014ebc6c843ff442d82bfb8e0f9",
+    "week10_analysis.py": "dc4c2857727d45385b10c92980c26bac9184f8fe1989319fcb25d5772ff34866",
+    "week9_common.py": "2fc7f7a785992d159bb5711b761f654f301219c0dc506e2364528858b5480a5e",
+    "week8_common.py": "60d242188875815842e157aa475ea21ab796937fd519b587f28ba607bb83af91",
+    "week8_lab.py": "28babd070a9f5dd317f88eb2f90d176c452cfc9f1f21e67d273779a50dd059f2",
+    "week7_common.py": "6bfcd29830ac089c74eaa53f09f9ebdc9e2ec58764a76154a9594786b8033c5b",
+    "week6_lab.py": "52f79e40bd575626eaeb8bdbc0a6ecc66cd24d5cf2abea66c08f1a302ff46c2a",
+    "week6_common.py": "a15377a7cd05f73f6b17a2ce0210193da28e499af67ba8bd17e2faa64f7b312a"
+  }
+}

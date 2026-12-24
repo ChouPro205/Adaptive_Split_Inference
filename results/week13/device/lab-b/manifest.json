@@ -1,0 +1,306 @@
+{
+  "schema": "week13-lab-b-manifest/1",
+  "created_utc": "2026-12-24T04:39:53.207379+00:00",
+  "lab_date": "2026-12-22",
+  "g2": "g2-1452",
+  "g2_dry": "g2-thu-1443",
+  "d0b_sessions": [
+    "D0b-1525"
+  ],
+  "d0b_W9_D11": {
+    "D0b-1525": false
+  },
+  "check_reports": [
+    {
+      "file": "g2-1452/week13_g2_session.json",
+      "status": "PASS"
+    },
+    {
+      "file": "g2-1452/check_session-20261222T081633218610Z.json",
+      "status": "FAIL",
+      "note": "console check written before the KV260 log was imported; the later report of the run decides"
+    },
+    {
+      "file": "g2-1452/check_session-20261222T081841528582Z.json",
+      "status": "PASS"
+    },
+    {
+      "file": "g2-thu-1443/week13_g2_session.json",
+      "status": "PASS"
+    },
+    {
+      "file": "g2-thu-1443/check_session-20261222T074642320457Z.json",
+      "status": "FAIL",
+      "note": "console check written before the KV260 log was imported; the later report of the run decides"
+    },
+    {
+      "file": "g2-thu-1443/check_session-20261222T075046276682Z.json",
+      "status": "PASS"
+    },
+    {
+      "file": "verify-g2-20261220/week13_g2_verify.json",
+      "status": "PASS"
+    },
+    {
+      "file": "builds/g2-clean-ble-usb/week10_build_check.json",
+      "status": "PASS"
+    },
+    {
+      "file": "builds/g2-clean-ble-usb/week13_build_check.json",
+      "status": "PASS"
+    },
+    {
+      "file": "D0b-1525/check_session.json",
+      "status": "PASS"
+    },
+    {
+      "file": "D0b-1525/check_alls.json",
+      "status": "PASS"
+    }
+  ],
+  "raw_outside_git": [
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-b\\D0b-1525\\ppk2\\raw.bin",
+      "sha256": "b99815251457450b55ca7ab43a553ef0634006b8809e45a5b5877ebed33255b0",
+      "bytes": 384288768,
+      "note": "PPK2 raw capture"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-b\\g2-1452\\cdc.log",
+      "sha256": "419cc8089bb35aa55faac215a1d0b1621e997d9b07625ef55c2b677782a414aa",
+      "bytes": 327876,
+      "note": "G2 console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-b\\g2-thu-1443\\cdc.log",
+      "sha256": "337ab6619e6553b3ac0f5f19e848a72c4cb788dc0af27b2bb565fe1058491bdc",
+      "bytes": 42708,
+      "note": "G2 console log"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-b\\ds2-samples-20261220\\samples.csv",
+      "sha256": "8700863aac24776d8881892d3b0c9c6e92c46dbe965bac805ae23799c4bfa129",
+      "bytes": 9465,
+      "note": "DS2 beats, labels or logits: never in Git"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-b\\ds2-samples-20261220\\summary.json",
+      "sha256": "feae2c9dddab5708e94e0869c0b0efcac7dca0ec749555c49fdafbc9053e400c",
+      "bytes": 2210,
+      "note": "DS2 beats, labels or logits: never in Git"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-b\\g2-inputs-20261220\\manifest.json",
+      "sha256": "a45700bbabb1469fc09acf53e98a1edabefea806409c40b7febb187d3bf61a88",
+      "bytes": 3584,
+      "note": "DS2 beats, labels or logits: never in Git"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-b\\g2-inputs-20261220\\set.csv",
+      "sha256": "30129186830fc890a6d17dea8f51e07b35dc81523e0391bbdd38afc2e5ffb13e",
+      "bytes": 5338,
+      "note": "DS2 beats, labels or logits: never in Git"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-b\\g2-inputs-20261220\\ble_plan.csv",
+      "sha256": "cf9f7e786f58d16f214810882252eb0978ab82b29170ac9975d7f9eb0f00d242",
+      "bytes": 19715,
+      "note": "DS2 beats, labels or logits: never in Git"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-b\\g2-edge-reference-20261220.jsonl",
+      "sha256": "0f093d3926613cf389832abe702ef1c337c8964b05ae4ae18bd4f29559fed826",
+      "bytes": 114893,
+      "note": "DS2 beats, labels or logits: never in Git"
+    },
+    {
+      "path": "D:\\HUST\\ASI_week13\\lab-b\\build-20261220-g2-clean-ble-usb\\adaptive_split_week13_ble-usb.zip",
+      "sha256": "5c576217ea1c76f7b62b573a5458d99c34ce0a859911bd64db5d919702c7531f",
+      "bytes": 751137,
+      "note": "DFU package"
+    }
+  ],
+  "eol_note": "files[].sha256/bytes are of the LF bytes stored in Git (text files hashed with CRLF -> LF)",
+  "files": [
+    {
+      "path": "builds/g2-clean-ble-usb/source.json",
+      "sha256": "142211e162d6a35eca5c7a7d8648483f34cfc2ae101b1793c12cc9e1173a1a50",
+      "bytes": 1641,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\build-20261220-g2-clean-ble-usb\\source.json"
+    },
+    {
+      "path": "builds/g2-clean-ble-usb/week10_build_check.json",
+      "sha256": "5f2c5f681736e707bb6fcb02fcc7c40f5da8c1c99963bd1c048e6a5a4bdd9aa3",
+      "bytes": 23804,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\build-20261220-g2-clean-ble-usb\\week10_build_check.json"
+    },
+    {
+      "path": "builds/g2-clean-ble-usb/week13_build_check.json",
+      "sha256": "33349f30676b88a652a00e6b4d122c8412f2a4ea39c91d0f11c175568293f569",
+      "bytes": 1023,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\build-20261220-g2-clean-ble-usb\\week13_build_check.json"
+    },
+    {
+      "path": "D0b-1525/alls_rows.csv",
+      "sha256": "e75851b1a03a3210ac635124d39fe4a6761d2edb2145920e634a44129f28206f",
+      "bytes": 104788,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\D0b-1525\\alls_rows.csv"
+    },
+    {
+      "path": "D0b-1525/analysis/summary.json",
+      "sha256": "0cd78a66b58fa7f50f1ebb17bc59264d53681b6f8dd47c85825340a7033a9176",
+      "bytes": 3855,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\D0b-1525\\analysis\\summary.json"
+    },
+    {
+      "path": "D0b-1525/check_alls.json",
+      "sha256": "4d5a9e063351c102223e75f3f7281b08b9c09a3898ac289661fe878781ee1dd8",
+      "bytes": 7764,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\D0b-1525\\check_alls.json"
+    },
+    {
+      "path": "D0b-1525/check_session.json",
+      "sha256": "5b46aeaf57fd8da88dd113f65de2faf554d1886e4da7524861f8031ce4d1d63e",
+      "bytes": 2380,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\D0b-1525\\check_session.json"
+    },
+    {
+      "path": "D0b-1525/edge/summary.json",
+      "sha256": "5aaacad317d99f855b1a713974a16bba08406dd18663b679da8e1dd7cad91371",
+      "bytes": 3089,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\D0b-1525\\edge\\summary.json"
+    },
+    {
+      "path": "D0b-1525/energy_alls.json",
+      "sha256": "2a217f4c847efa35de490d5d891beede8832608c1f5e995d4c80ec9750ecb0f1",
+      "bytes": 51986,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\D0b-1525\\energy_alls.json"
+    },
+    {
+      "path": "D0b-1525/ppk2/capture.json",
+      "sha256": "125dcf551b7623b06a8cafbc1d11251e41b7000136480e7599556254169d536e",
+      "bytes": 4135,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\D0b-1525\\ppk2\\capture.json"
+    },
+    {
+      "path": "D0b-1525/session.json",
+      "sha256": "361b8c6b5723faae4bbc4b6aa0fc301d404708f7f1f9c28126ffc332f4341015",
+      "bytes": 4719,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\D0b-1525\\session.json"
+    },
+    {
+      "path": "d0b-compare-20261222/d0b_compare.csv",
+      "sha256": "0e3f983a19e67e87f94b71cde7f96b34902d7d3f2bb7ddc1e7c3ed7182c469b8",
+      "bytes": 5243,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\d0b-compare-20261222\\d0b_compare.csv"
+    },
+    {
+      "path": "d0b-compare-20261222/d0b_compare.json",
+      "sha256": "4d899da52c79323d7117ce61eeda09c5c0fb503d418fd243ddedfaf5aac9fd0d",
+      "bytes": 16501,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\d0b-compare-20261222\\d0b_compare.json"
+    },
+    {
+      "path": "dfu/dfu-20261220-212627-week13-ble-usb.json",
+      "sha256": "727d0729ab4f1eee1549da513e68fb6a1bf276541f0581c96a20d14a7dae2c3a",
+      "bytes": 1480,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\dfu\\dfu-20261220-212627-week13-ble-usb.json"
+    },
+    {
+      "path": "dfu/dfu-20261220-212627-week13-ble-usb.log.txt",
+      "sha256": "3993ec98fefbe94c6d0dd31e3060c1c5fe9d7ec15cb3e2de292ea7e6ac02fea8",
+      "bytes": 23,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\dfu\\dfu-20261220-212627-week13-ble-usb.log"
+    },
+    {
+      "path": "dfu/dfu-20261222-152012-week10-ble.json",
+      "sha256": "3420713c9570856e1195d73c66228f19d9cd046ab5c56445111a1f16ec22b3f5",
+      "bytes": 1307,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\dfu\\dfu-20261222-152012-week10-ble.json"
+    },
+    {
+      "path": "dfu/dfu-20261222-152012-week10-ble.log.txt",
+      "sha256": "3993ec98fefbe94c6d0dd31e3060c1c5fe9d7ec15cb3e2de292ea7e6ac02fea8",
+      "bytes": 23,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\dfu\\dfu-20261222-152012-week10-ble.log"
+    },
+    {
+      "path": "g2-1452/check_session-20261222T081633218610Z.json",
+      "sha256": "98287f0506283174636fb5b68630d38e1fb55117ce3a7914e01725c7ab32a301",
+      "bytes": 7090,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\g2-1452\\check_session-20261222T081633218610Z.json"
+    },
+    {
+      "path": "g2-1452/check_session-20261222T081841528582Z.json",
+      "sha256": "8746d122ccf56fd6527ad9dfea7145f0b4bd095e19e25252207ee55b796c0812",
+      "bytes": 12518,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\g2-1452\\check_session-20261222T081841528582Z.json"
+    },
+    {
+      "path": "g2-1452/edge/summary.json",
+      "sha256": "72e10518be0b62eaefe394994d40143730cc182aeec8f71664d33572bcf533c2",
+      "bytes": 7398,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\g2-1452\\edge\\summary.json"
+    },
+    {
+      "path": "g2-1452/session.json",
+      "sha256": "3953f041e8a52258c50cc0b995d79874b95452ffbd62929baff73a6b7afa8f53",
+      "bytes": 2007,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\g2-1452\\session.json"
+    },
+    {
+      "path": "g2-1452/week13_g2_session.json",
+      "sha256": "4c7b05fbc6e5e387563a01b75f35dcce3274f3e18257ee03b7d5a4d9acfde5bf",
+      "bytes": 2612,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\g2-1452\\week13_g2_session.json"
+    },
+    {
+      "path": "g2-thu-1443/check_session-20261222T074642320457Z.json",
+      "sha256": "7c01c5919862cb3d163c97f60fc84e2dfc0f1504ac1a8d643f3f0b01d9b458e2",
+      "bytes": 6990,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\g2-thu-1443\\check_session-20261222T074642320457Z.json"
+    },
+    {
+      "path": "g2-thu-1443/check_session-20261222T075046276682Z.json",
+      "sha256": "e97aba276aae0d8b49e4f979e66fe72f857b5254f7909984ef1d12d60b9195c1",
+      "bytes": 12374,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\g2-thu-1443\\check_session-20261222T075046276682Z.json"
+    },
+    {
+      "path": "g2-thu-1443/edge/summary.json",
+      "sha256": "25b11b14789eedddb4da7cb3dff40fe184b7fbe47fd5603bdfd31355fd5763b0",
+      "bytes": 7112,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\g2-thu-1443\\edge\\summary.json"
+    },
+    {
+      "path": "g2-thu-1443/session.json",
+      "sha256": "83cdacf51768719c8fe7ad9b4b0a74611bde5328becc3bb926951cabeee5fe3c",
+      "bytes": 2036,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\g2-thu-1443\\session.json"
+    },
+    {
+      "path": "g2-thu-1443/week13_g2_session.json",
+      "sha256": "e649633f6c68a927c2cb6e5d9e7ef97fc45b24ac7488b1e90a90bac146902d3c",
+      "bytes": 2614,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\g2-thu-1443\\week13_g2_session.json"
+    },
+    {
+      "path": "kv260/from-trung-D0b-1525-20261222/SHA256SUMS.txt",
+      "sha256": "95077a0f9f1eb808a096d3bf9bb5180869429acdcf30da858b9205111610866b",
+      "bytes": 1357,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\from-trung-D0b-1525-20261222\\SHA256SUMS"
+    },
+    {
+      "path": "kv260/from-trung-g2-1452-20261222/SHA256SUMS.txt",
+      "sha256": "c2c8ac3e3a566b227a9e681712b2df2a0001a7dc8fca8f5fe45c7073c336a9f8",
+      "bytes": 1357,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\from-trung-g2-1452-20261222\\SHA256SUMS"
+    },
+    {
+      "path": "verify-g2-20261220/week13_g2_verify.json",
+      "sha256": "a16855e7c1aecb5af3f12f62a2d759f0391267bf783a71e0a5b093fa3ccd3181",
+      "bytes": 2621,
+      "source": "D:\\HUST\\ASI_week13\\lab-b\\verify-g2-20261220\\week13_g2_verify.json"
+    }
+  ]
+}
