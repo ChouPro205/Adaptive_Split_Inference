@@ -1,0 +1,84 @@
+{
+  "schema": "week7-ppk2-session/1",
+  "status": "PASS",
+  "checks": {
+    "lab_on_ac_power": true,
+    "capture_pass": true,
+    "idle_within_10pct_of_week2": true,
+    "selftest_D0_D4": true,
+    "unused_channels_low": true,
+    "no_data_loss": true,
+    "cycle_count_550": true,
+    "trace_order_equals_plan": true,
+    "all_cycles_valid": true,
+    "idle_markers_low": true,
+    "diff_below_3pct_all": true,
+    "post_window_at_least_20s": true,
+    "post_mean_at_idle": true,
+    "post_radio_off": true
+  },
+  "I_idle_uA": 23.988677940236386,
+  "post_session": {
+    "found": true,
+    "duration_s": 180.62477,
+    "mean_uA": 23.968101948529338,
+    "max_uA": 35.197821050224405,
+    "high_samples": {
+      "D0": 0,
+      "D1": 0,
+      "D2": 0,
+      "D3": 0,
+      "D4": 0
+    },
+    "events_above_3mA": [],
+    "radio_off": true,
+    "I_idle_uA": 23.988677940236386,
+    "deviation_from_idle_pct": 0.08577376276554109,
+    "radio_rule_w10": {
+      "pass": true,
+      "week9_rule": true,
+      "rtc_overflow_only": true,
+      "events_at_rtc_marks_s_from_on": {},
+      "events_elsewhere_s_from_on": [],
+      "rule": "week 9 rule OR all events <= 0.5 ms within +-3.0 s of k*512 s after DUT on, <= 2 per mark (amended 19/11/2026 after A1, see docstring)"
+    }
+  },
+  "diff_pct": {
+    "n": 550,
+    "mean": 0.08409843735731362,
+    "min": 0.0,
+    "max": 0.7182067065459231,
+    "std": 0.12454300148895318,
+    "ci95_half": 0.010431447363395402,
+    "ci95_low": 0.07366698999391821,
+    "ci95_high": 0.09452988472070903,
+    "ci95_rel_pct": 12.403853973022999
+  },
+  "P_conn": {
+    "gaps": 549,
+    "P_conn_gross_mW": {
+      "n": 549,
+      "mean": 1.584427061642756,
+      "min": 1.5386604853998698,
+      "max": 1.6206520774853688,
+      "std": 0.014249236983484211,
+      "ci95_half": 0.001194575974326802,
+      "ci95_low": 1.5832324856684292,
+      "ci95_high": 1.5856216376170829,
+      "ci95_rel_pct": 0.07539482272464149
+    },
+    "P_conn_net_mW": {
+      "n": 549,
+      "mean": 1.4644836719415741,
+      "min": 1.4187170956986874,
+      "max": 1.5007086877841869,
+      "std": 0.01424923698348421,
+      "ci95_half": 0.0011945759743268018,
+      "ci95_low": 1.4632890959672473,
+      "ci95_high": 1.465678247915901,
+      "ci95_rel_pct": 0.08156977078092405
+    }
+  },
+  "v_supply_mV": 5000.0,
+  "kv260_log": "PENDING: week10_ppk2.py import-alls"
+}

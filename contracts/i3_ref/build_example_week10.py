@@ -1,7 +1,7 @@
-"""Sinh lut_example_week10.json: file ví dụ cho contract I3 v1 (NHÁP), lấy số từ các file đã commit.
+"""Sinh lut_example_week10.json: file ví dụ cho contract I3 v1, lấy số từ các file đã commit.
 
-Không phải LUT cho G5. Số tuần 10 dùng firmware có head của checkpoint cũ và chưa có H5; LUT thật
-được dựng sau D1/D4 tuần 13 và H5. Chạy từ gốc repo:
+Không phải LUT cho G5. Số tuần 10 dùng firmware có head của checkpoint cũ; từ H5 chỉ lấy hai trạng thái
+(base, k100) để minh họa; LUT thật được dựng sau khi khóa protocol G5 v2. Chạy từ gốc repo:
     python -B contracts/i3_ref/build_example_week10.py
 """
 from __future__ import annotations
@@ -18,7 +18,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import i3_lut_v1 as lut  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "lut_example_week10.json"
-T_975_DF8 = 2.306004135204166  # Student t, 0,975, df = 8 (fit 10 điểm, 2 tham số)
 
 SOURCES = {
     "sv1-w10-alls": ("SV1", "results/week10/device/summaries/summary-alls-20261119-1614/alls_summary.json",
@@ -30,13 +29,13 @@ SOURCES = {
     "sv1-w10-analysis": ("SV1", "results/week10/device/analysis/week10_analysis.json",
                          "Hồi quy E_wait theo t_wait và t_wait theo q (W10-D3), phiên A1 + A2"),
     "sv1-w10-table": ("SV1", "results/week10/device/analysis/table_iii_week10.csv", "Byte payload danh nghĩa theo s"),
-    "sv1-w11-tc5": ("SV1", "results/week11/device/tc5_etx-20261127/summary.json",
-                    "E_tx,full theo connection event (TC5 tuần 11), tính lại trên B1 + B2"),
+    "sv1-w12-h5": ("SV1", "results/week12/device/summary/summary-h5-20261203/summary.json",
+                   "H5: P_conn, ECHO-ACK theo trạng thái radio và độ dài khung, t_air,rt; hai phiên 03/12"),
+    "sv1-w12-h5-s0": ("SV1", "results/week12/device/sessions/s0-1555/session.json",
+                      "Phiên H5 s0-1555: build firmware và SHA plan"),
     "sv3-w9-report": ("SV3", "docs/sv3_ml_week9_report.md", "macro-F1 validation của checkpoint A (C5, seed 20261101)"),
     "sv3-ds1-partb": ("SV3", "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json",
                       "Π_v3 theo nhịp, DS1, attack v3 r5 phần b"),
-    "sv3-ds1-s10": ("SV3", "ml/provenance/m1-attack-v3-abd-run-20261127/results/s10-rho0.json",
-                    "Π trên logits s10, DS1, attack v3 r5 phần a"),
 }
 CHECKPOINT_A = "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c"
 M1_V4_PROTOCOL = "7f9eb564176f1a14e521c91e464f4fb79eb77b792e6be69fd884374b8b471e18"
@@ -84,15 +83,19 @@ def build() -> dict:
             rec = dict(zip(head, line.strip().split(",")))
             payload[int(rec["split"])] = int(rec["bytes_payload"])
 
-    actions = [
-        {"action_id": "s0-raw", "s": 0, "payload": "raw", "rho": "rho0", "sends_data": True, "payload_B": payload[0]},
-        {"action_id": "s0-s0c", "s": 0, "payload": "s0c", "rho": "rho0", "sends_data": True, "payload_B": None},
-        {"action_id": "s2-int8", "s": 2, "payload": "tensor_int8", "rho": "rho0", "sends_data": True,
-         "payload_B": payload[2]},
-        {"action_id": "s10", "s": 10, "payload": "none", "rho": "rho0", "sends_data": False, "payload_B": 0},
-    ]
+    def action(aid: str, split: int, kind: str, channels: int, head: str = "fp32") -> dict:
+        per_beat = kind in lut.PER_BEAT_PAYLOADS
+        pb = None if per_beat else payload[split] if kind != "none" else 0
+        fb = None if per_beat else pb + lut.FRAME_FIXED_B + lut.FRAME_PER_CHANNEL_B * channels if kind != "none" else 0
+        return {"action_id": aid, "s": split, "payload": kind, "head": head, "rho": "rho0", "sends_data": kind != "none",
+                "payload_B": pb, "frame_B": fb}
+
+    actions = [action("s0-raw", 0, "raw", 1), action("s0-s0c", 0, "s0c", 1), action("s2-int8", 2, "tensor_int8", 16),
+               action("s10-fp32", 10, "none", 0)]
     radios = [
         {"radio_id": "base", "connected": True, "phy": "2M", "conn_interval_ms": 15.0, "periph_latency": 0,
+         "data_len_B": 251, "tx_power_dBm": 0.0},
+        {"radio_id": "k100", "connected": True, "phy": "2M", "conn_interval_ms": 100.0, "periph_latency": 0,
          "data_len_B": 251, "tx_power_dBm": 0.0},
         {"radio_id": "off", "connected": False},
     ]
@@ -102,7 +105,7 @@ def build() -> dict:
     metric_map = [("E_dev_uJ", "E_dev_uJ"), ("t_dev_ms", "t_dev_ms"), ("E_tx_uJ", "E_tx_D2_uJ"),
                   ("t_tx_ms", "t_tx_D2_ms"), ("E_wait_uJ", "E_wait_D3_uJ"), ("t_wait_ms", "t_wait_D3_ms"),
                   ("E_cycle_uJ", "E_cycle_uJ"), ("t_cycle_ms", "t_cycle_ms"), ("t_edge_ms", "t_edge_ms")]
-    for s, aid in ((0, "s0-raw"), (2, "s2-int8"), (10, "s10")):
+    for s, aid in ((0, "s0-raw"), (2, "s2-int8"), (10, "s10-fp32")):
         rec = per_s[str(s)]
         for key, metric in metric_map:
             st = rec.get(key)
@@ -111,8 +114,8 @@ def build() -> dict:
             core = rec["E_dev_core"]["mean"] if metric == "E_dev_uJ" and isinstance(rec.get("E_dev_core"), dict) else None
             note = None
             if metric in ("E_tx_D2_uJ", "E_wait_D3_uJ"):
-                note = ("Cửa sổ marker tuần 10. Event cuối (~98 µJ) rơi vào WAIT (TC5 tuần 11); G5 dùng E_tx_full + "
-                        "E_wait theo trạng thái, không cộng hai dòng này với E_tx_full.")
+                note = ("Cửa sổ marker tuần 10, chỉ dùng để phát lại chu kỳ (S6). Mô phỏng dùng E_comm_uJ, không cộng "
+                        "dòng này với E_comm_uJ.")
             if metric == "t_edge_ms":
                 note = "Từ log KV260 của SV2, ghép theo request trong phiên B1/B2; tail tuần 10."
             rows.append(row(
@@ -132,16 +135,77 @@ def build() -> dict:
         firmware_build=fw_alls, source_id="sv1-w10-alls",
         note="Hai phiên, mỗi phiên một trung bình cửa sổ IDLE; n = 2 nên không báo CI95, báo khoảng phiên."))
 
-    ana = jload(SOURCES["sv1-w10-analysis"][1])["w10_d3_ewait"]
-    line = ana["E_wait_line"]
-    for stat, metric, key, ci_key in (("fit_intercept", "E_wait_uJ", "intercept", "intercept_ci95"),
-                                      ("fit_slope", "E_wait_uJ_per_ms", "slope", "slope_ci95")):
+    h5 = jload(SOURCES["sv1-w12-h5"][1])
+    h5_s0 = jload(SOURCES["sv1-w12-h5-s0"][1])["image"]
+    fw_h5, plan_h5 = h5_s0["build_id"], h5_s0["plan_sha256"]
+    h5_note = "Gộp hai phiên s0-1555, s1-1659; firmware_build là của s0-1555 (hai image khác nhau ở số phiên của plan)."
+
+    # C(a, base) = E_tx,D2 + E_wait,D3 - P_conn.(t_tx + t_wait), theo từng phiên (protocol §5.2, cách 1)
+    comm = {}
+    for s, aid in ((0, "s0-raw"), (2, "s2-int8")):
+        rec = per_s[str(s)]
+        means = {}
+        for sess, p in pconn.items():
+            g = {k: rec[k]["session_means"][sess] for k in ("E_tx_uJ", "E_wait_uJ", "t_tx_ms", "t_wait_ms")}
+            means[sess] = g["E_tx_uJ"] + g["E_wait_uJ"] - p * (g["t_tx_ms"] + g["t_wait_ms"])
+        comm[aid] = sum(means.values()) / len(means)
         rows.append(row(
-            row_id=f"w10-base-ewait-line-{stat}".replace("_", "-"), radio_id="base", dataset="bench", path="bench",
-            metric=metric, unit=lut.METRICS[metric][0], stat=stat, value=line[key], ci95_low=line[ci_key][0],
-            ci95_high=line[ci_key][1], ci_method="fit_ols", n=line["n"], n_unit="cycle", model_id="w10-ewait-line",
-            regressor="t_wait_ms", protocol_sha256=plan_ewait, firmware_build=fw_ewait, source_id="sv1-w10-analysis",
-            note=f"E_wait = a + b·t_wait, R² {line['r2']:.4f}; chu kỳ s2 P1/P0 có tải nền (A1, A2)."))
+            row_id=f"w10-{aid}-base-e_comm_uj", action_id=aid, radio_id="base", dataset="bench", path="bench",
+            metric="E_comm_uJ", unit="uJ", stat="mean", value=comm[aid], n=len(means), n_unit="session",
+            session_means=means, session_range_pct=100.0 * (max(means.values()) - min(means.values())) / comm[aid],
+            protocol_sha256=plan_alls, firmware_build=fw_alls, source_id="sv1-w10-alls",
+            note="Đo trực tiếp, hàng đợi trống, phiên B1 + B2; n = 2 phiên nên không báo CI95, báo khoảng phiên."))
+
+    echo: dict[str, dict[int, float]] = {"base": {}, "k100": {}}
+    for rid in echo:
+        state = h5["P_conn"][rid]["state"]
+        for cell in h5["echo_cells"].values():
+            if cell["state"] != state or cell["flags"] != 1 or not cell["usable"]:
+                continue
+            for key, metric in (("E_op_marg_uJ", "E_echo_uJ"), ("t_tx_ms", "t_tx_echo_ms")):
+                st, nbytes = cell[key], cell["B"]
+                if metric == "E_echo_uJ":
+                    echo[rid][nbytes] = st["mean"]
+                rows.append(row(
+                    row_id=f"w12-{rid}-{metric}-{nbytes}b".lower(), radio_id=rid, dataset="bench", path="bench",
+                    metric=metric, unit=lut.METRICS[metric][0], stat="mean", value=st["mean"], frame_B=nbytes,
+                    ci95_low=st["ci95_low"], ci95_high=st["ci95_high"], ci_method="t", n=st["n"], n_unit="cycle",
+                    session_means=st["session_means"], session_range_pct=st.get("session_range_pct"),
+                    protocol_sha256=plan_h5, firmware_build=fw_h5, source_id="sv1-w12-h5", note=h5_note))
+    st = h5["P_conn"]["k100"]["P_conn_gross_mW"]
+    rows.append(row(
+        row_id="w12-k100-p_conn_mw", radio_id="k100", dataset="bench", path="bench", metric="P_conn_mW", unit="mW",
+        stat="mean", value=st["mean"], ci95_low=st["ci95_low"], ci95_high=st["ci95_high"], ci_method="t", n=st["n"],
+        n_unit="window", session_means=st["session_means"], session_range_pct=st["session_range_pct"],
+        protocol_sha256=plan_h5, firmware_build=fw_h5, source_id="sv1-w12-h5", note=h5_note))
+
+    def m_echo(rid: str, nbytes: int) -> float:
+        xs = sorted(echo[rid])
+        hi = next((x for x in xs if x >= nbytes), xs[-1])
+        lo = xs[max(xs.index(hi) - 1, 0)] if hi != nbytes else hi
+        if lo == hi:
+            return echo[rid][hi]
+        return echo[rid][lo] + (echo[rid][hi] - echo[rid][lo]) * (nbytes - lo) / (hi - lo)
+
+    for a in actions:
+        if a["action_id"] not in comm:
+            continue
+        value = m_echo("k100", a["frame_B"]) + comm[a["action_id"]] - m_echo("base", a["frame_B"])
+        rows.append(row(
+            row_id=f"est-{a['action_id']}-k100-e_comm_uj", action_id=a["action_id"], radio_id="k100", dataset="bench",
+            path="bench", metric="E_comm_uJ", unit="uJ", stat="estimate", value=value, n=2, n_unit="session",
+            protocol_sha256=plan_h5, firmware_build=fw_h5, source_id="sv1-w12-h5",
+            note="Ước lượng, không đo: M(B, k100) + C(a, base) - M(B, base) (protocol G5 v2 §5.2, cách 2, ε_c = 0)."))
+
+    ana = jload(SOURCES["sv1-w10-analysis"][1])["w10_d3_ewait"]
+    line, p_load = ana["E_wait_line"], ana["P_conn_gross_mW_sessions"]
+    rows.append(row(
+        row_id="w10-base-dp_wait_mw", radio_id="base", dataset="bench", path="bench", metric="dP_wait_mW", unit="mW",
+        stat="estimate", value=line["slope"] - p_load, ci95_low=line["slope_ci95"][0] - p_load,
+        ci95_high=line["slope_ci95"][1] - p_load, ci_method="fit_ols", n=line["n"], n_unit="cycle",
+        protocol_sha256=plan_ewait, firmware_build=fw_ewait, source_id="sv1-w10-analysis",
+        note=f"Độ dốc E_wait theo t_wait (s2, A1 + A2, R² {line['r2']:.4f}) trừ P_conn cùng phiên {p_load:.4f} mW; "
+             "CI95 chỉ của độ dốc."))
     tq = ana["t_wait_vs_q"]
     rows.append(row(
         row_id="w10-base-twait-q-fit-intercept", radio_id="base", dataset="bench", path="bench", metric="t_wait_ms",
@@ -155,23 +219,12 @@ def build() -> dict:
         protocol_sha256=plan_ewait, firmware_build=fw_ewait, source_id="sv1-w10-analysis",
         note=f"R² {tq['r2']:.4f}; số job nền chờ lúc request đến."))
 
-    fit = jload(SOURCES["sv1-w11-tc5"][1])["fits"]["means_Eburst_vs_B"]
-    for stat, metric, key in (("fit_intercept", "E_tx_full_uJ", "const"), ("fit_slope", "E_tx_full_uJ_per_B", "B")):
-        c = fit["coef"][key]
-        half = T_975_DF8 * c["se"]
-        rows.append(row(
-            row_id=f"w11-base-etx-full-{stat}".replace("_", "-"), radio_id="base", dataset="bench", path="bench",
-            metric=metric, unit=lut.METRICS[metric][0], stat=stat, value=c["value"], ci95_low=c["value"] - half,
-            ci95_high=c["value"] + half, ci_method="fit_ols", n=fit["n"], n_unit="fit_point", model_id="w11-etx-full",
-            regressor="payload_B", protocol_sha256=plan_alls, firmware_build=fw_alls, source_id="sv1-w11-tc5",
-            note=f"Fit trên 10 trung bình theo s (s0–s9), R² {fit['r2']:.4f}; CI95 = ±t(0,975; 8)·se. Luật W11-D10."))
-
     w9 = (ROOT / SOURCES["sv3-w9-report"][1]).read_text(encoding="utf-8")
     m = re.search(r"macro-F1 validation \*\*(0,\d+)\*\*", w9)
     if not m:
         raise SystemExit("không tìm thấy macro-F1 của checkpoint A trong báo cáo SV3 tuần 9")
     rows.append(row(
-        row_id="ds1val-s10-fp32-macro_f1", action_id="s10", dataset="DS1_val", path="FP32", metric="macro_F1",
+        row_id="ds1val-s10-fp32-macro_f1", action_id="s10-fp32", dataset="DS1_val", path="FP32", metric="macro_F1",
         unit="1", stat="point", value=float(m.group(1).replace(",", ".")), n=9523, n_unit="beat", n_patients=4,
         checkpoint_sha256=CHECKPOINT_A, protocol_sha256=M1_V4_PROTOCOL, source_id="sv3-w9-report",
         note="Toàn mô hình (s10 = mọi s khi không nén); 9.523 nhịp DS1 validation, 4 bệnh nhân; nguồn chỉ có số điểm."))
@@ -189,24 +242,18 @@ def build() -> dict:
             checkpoint_sha256=CHECKPOINT_A, protocol_sha256=attack_protocol, source_id="sv3-ds1-partb",
             note=("Π = 1 − Adv (bacc tái định danh), k = 1; DS1, 22 bệnh nhân đã có trong tập train của A; chỉ cảnh báo sớm. "
                   "n = số nhịp test (đơn vị lấy mẫu lại của CI, bootstrap khối 10 nhịp, 2000 lần).")))
-    s10 = jload(SOURCES["sv3-ds1-s10"][1])["B_naive"]
-    rows.append(row(
-        row_id="ds1-s10-int8_ref-pi_logits", action_id="s10", dataset="DS1", path="INT8_ref", metric="Pi", unit="1",
-        stat="estimate", value=s10["Pi"], ci95_low=s10["ci95"]["low"], ci95_high=s10["ci95"]["high"],
-        ci_method="bootstrap_block", n=n_test, n_unit="beat", n_patients=22, attack="attack-v3-r5 B_naive on s10 logits",
-        checkpoint_sha256=CHECKPOINT_A, protocol_sha256=attack_protocol, source_id="sv3-ds1-s10",
-        note="Π nếu logits s10 bị gửi đi. Ở G5, s10 không gửi gì nên protocol dùng Π(s10) = 1 theo cấu tạo."))
 
     return {
         "schema": lut.SCHEMA, "lut_id": "example-week10-draft", "status": "DRAFT",
-        "created_utc": "2026-12-01T00:00:00Z", "energy_reference": "gross_5V_VBUS",
-        "protocol": {"id": "ASI-G5-SIM-PROTOCOL v2-draft3",
+        "created_utc": "2026-12-17T00:00:00Z", "energy_reference": "gross_5V_VBUS",
+        "protocol": {"id": "ASI-G5-SIM-PROTOCOL v2",
                      "sha256": lf_sha256("experiments/g5_sim/protocol_v2.md")},
         "confirmations": [], "actions": actions, "radio_states": radios, "sources": sources, "rows": rows,
     }
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     doc = build()
     errors = lut.check(doc)
     if errors:

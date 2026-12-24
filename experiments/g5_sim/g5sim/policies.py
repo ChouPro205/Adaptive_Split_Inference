@@ -1,0 +1,255 @@
+"""Controller DPP v2 (protocol §8) và các baseline của §10.2, ablation của §10.3.
+
+Mỗi chính sách có: `name`, `start_radio`, `adaptive_radio`, `bind(sim)`, `choose(ctx) -> (action, Ê)`,
+`update(ctx, action, sent, Ê)`; chính sách đổi radio có thêm `epoch(ctx)` và `early_exit(ctx)`.
+Hòa: chọn s nông hơn rồi khung nhỏ hơn (thứ tự `sim.order`), so sánh chặt nên phần tử đầu thắng.
+"""
+from __future__ import annotations
+
+import math
+from fractions import Fraction
+
+import numpy as np
+
+from .predict import EdgeView
+from .sim import Ctx
+
+
+class LocalGen:
+    """Bộ sinh nhịp tại chỗ tất định G(r) của §10.1: nhịp thứ n là tại chỗ khi ⌊(n+1)·r⌋ > ⌊n·r⌋."""
+
+    def __init__(self, r: Fraction):
+        self.r = Fraction(r)
+
+    def is_local(self, n: int) -> bool:
+        return math.floor((n + 1) * self.r) > math.floor(n * self.r)
+
+
+def r_grid(p: Fraction) -> list[Fraction]:
+    """R_p = {p, p + 0,05, …} ∩ [p, 1] ∪ {1}."""
+    out, r = [], Fraction(p)
+    while r <= 1:
+        out.append(r)
+        r += Fraction(1, 20)
+    if out[-1] != 1:
+        out.append(Fraction(1))
+    return out
+
+
+class Policy:
+    name = "policy"
+    start_radio = "base"
+    adaptive_radio = False
+
+    def bind(self, sim) -> None:
+        self.sim, self.pred, self.m, self.cfg = sim, sim.pred, sim.m, sim.cfg
+
+    def TE(self, ctx: Ctx, a: str, radio: str | None = None, ev: EdgeView | None = None, t_wait: float | None = None):
+        return self.pred.T_E(a, radio or ctx.radio, ctx.t_wait_dev if t_wait is None else t_wait,
+                             ctx.ev if ev is None else ev, ctx.delta_bar, ctx.r_hat)
+
+    def local_action(self, ctx: Ctx) -> str:
+        return next(a for a in ctx.allowed if not self.m.actions[a].sends_data)
+
+    def update(self, ctx, a, sent, e_hat) -> None:
+        pass
+
+
+class DeviceOnly(Policy):
+    """Luôn s10, radio `off` cả lượt (§10.2)."""
+    name = "device-only"
+    start_radio = "off"
+
+    def choose(self, ctx):
+        a = self.local_action(ctx)
+        return a, self.TE(ctx, a)[1]
+
+
+class StaticMix(Policy):
+    """Nhịp tại chỗ theo G(r), còn lại một hành động gửi cố định, ở một trạng thái radio cố định. Dùng cho edge-only
+    (r = p, s0) và cho từng ứng viên của static-best."""
+
+    def __init__(self, action: str, radio: str, r: Fraction, name: str | None = None):
+        self.action, self.start_radio, self.gen = action, radio, LocalGen(r)
+        self.name = name or f"static[{action}|{radio}|r={r}]"
+
+    def choose(self, ctx):
+        a = self.local_action(ctx) if (self.gen.is_local(ctx.n) or self.action not in ctx.allowed) else self.action
+        return a, self.TE(ctx, a)[1]
+
+
+class Neurosurgeon(Policy):
+    """Nhịp tại chỗ theo G(p); còn lại argmin T̂ (mode 'T') hoặc argmin Ê thỏa T̂ ≤ D (mode 'E', Neurosurgeon-E)."""
+
+    def __init__(self, radio: str, p: Fraction, mode: str = "T"):
+        self.start_radio, self.gen, self.mode = radio, LocalGen(p), mode
+        self.name = "neurosurgeon" if mode == "T" else "neurosurgeon-e"
+
+    def choose(self, ctx):
+        if self.gen.is_local(ctx.n):
+            a = self.local_action(ctx)
+            return a, self.TE(ctx, a)[1]
+        te = {a: self.TE(ctx, a) for a in ctx.allowed}
+        if self.mode == "T":
+            a = min(ctx.allowed, key=lambda x: te[x][0])
+        else:
+            feas = [x for x in ctx.allowed if te[x][0] <= ctx.D]
+            a = min(feas, key=lambda x: te[x][1]) if feas else min(ctx.allowed, key=lambda x: te[x][0])
+        return a, te[a][1]
+
+
+class Heuristic(Policy):
+    """Deadline-greedy: s10 khi s0 dự báo trễ hạn; ngoài ra G(r_fill); còn lại s0 với payload của edge-only."""
+
+    def __init__(self, send_action: str, radio: str, r_fill: Fraction):
+        self.action, self.start_radio, self.gen = send_action, radio, LocalGen(r_fill)
+        self.name = f"heuristic[r_fill={r_fill}]"
+
+    def choose(self, ctx):
+        t_send, e_send = self.TE(ctx, self.action)
+        if t_send > ctx.D or self.gen.is_local(ctx.n):
+            a = self.local_action(ctx)
+            return a, self.TE(ctx, a)[1]
+        return self.action, e_send
+
+
+class DPP(Policy):
+    """Controller DPP v2 (§8). Tùy chọn cho ablation: fixed_radio (không hành động radio), two_cut, z_zero,
+    q_zero (q̂ ≡ 0), chan_nominal (r̂ ≡ 1), fixed_budget (K = ∞), float32 (bản cho port C, kiểm S8)."""
+    adaptive_radio = True
+
+    def __init__(self, V: float, p: Fraction, fixed_radio: str | None = None, two_cut: bool = False,
+                 z_zero: bool = False, q_zero: bool = False, chan_nominal: bool = False, fixed_budget: bool = False,
+                 float32: bool = False, name: str | None = None, miss_cap: float = 0.05):
+        self.V, self.p = V, float(p)
+        self.fixed_radio = fixed_radio
+        self.adaptive_radio = fixed_radio is None
+        self.start_radio = fixed_radio or "base"
+        self.two_cut, self.z_zero, self.q_zero, self.chan_nominal = two_cut, z_zero, q_zero, chan_nominal
+        self.fixed_budget, self.miss_cap = fixed_budget, miss_cap
+        self.f = np.float32 if float32 else float
+        self.name = name or f"dpp[V={V:g}]"
+
+    def bind(self, sim):
+        super().bind(sim)
+        f = self.f
+        self.Z, self.QY = f(0.0), f(0.0)
+        self.Eb = math.inf
+        self.last_conn = self.start_radio if self.start_radio != "off" else "base"
+        self.decisions: list[str] = []
+
+    # -------------------------------------------------------------- §8.1
+    def _refresh_budget(self, ctx: Ctx) -> None:
+        K = self.cfg.K
+        if self.fixed_budget:
+            if ctx.n == 0:
+                self.Eb = ctx.b0 / max(ctx.n_rem, 1)
+        elif K is not None and ctx.n % K == 0:
+            self.Eb = ctx.b_hat / max(ctx.n_rem, 1)
+
+    def _view(self, ctx: Ctx) -> Ctx:
+        if self.q_zero:
+            ctx.ev = EdgeView(0.0, False, ctx.ev.t_svc, ctx.ev.age_ms)
+        if self.chan_nominal:
+            ctx.r_hat = 1.0
+        return ctx
+
+    def _candidates(self, allowed: list[str]) -> list[str]:
+        if self.two_cut:
+            return [a for a in allowed if self.m.actions[a].s in (0, 10)]
+        return allowed
+
+    # -------------------------------------------------------------- §8.2
+    def _pick(self, allowed, radio, ctx, Z, QY, t_wait):
+        f = self.f
+        D, V = f(ctx.D), f(self.V)
+        inv_eb = f(0.0) if (self.z_zero or math.isinf(self.Eb) or self.Eb <= 0) else f(1.0 / self.Eb)
+        te = [(a, *self.pred.T_E(a, radio, t_wait, ctx.ev, ctx.delta_bar, ctx.r_hat)) for a in allowed]
+        feas = [x for x in te if x[1] <= ctx.D]
+        if not feas:                                       # F rỗng: argmin T̂, bỏ qua Q_Y (§8.2)
+            a, T, E = min(te, key=lambda x: x[1])
+            return a, E, True
+        Zt = f(0.0) if self.z_zero else Z
+        best = best_obj = None
+        for a, T, E in feas:
+            sends = f(1.0) if self.m.actions[a].sends_data else f(0.0)
+            obj = V * f(T) / D + Zt * f(E) * inv_eb + QY * sends
+            if best is None or obj < best_obj:
+                best, best_obj, best_e = a, obj, E
+        return best, best_e, False
+
+    def choose(self, ctx):
+        self._refresh_budget(ctx)
+        ctx = self._view(ctx)
+        a, e, f_empty = self._pick(self._candidates(ctx.allowed), ctx.radio, ctx, self.Z, self.QY, ctx.t_wait_dev)
+        if f_empty:
+            self.sim.res.n_f_empty += 1
+        return a, e
+
+    def update(self, ctx, a, sent, e_hat):
+        f = self.f
+        if not (self.z_zero or math.isinf(self.Eb) or self.Eb <= 0):
+            self.Z = max(self.Z + f(e_hat) / f(self.Eb) - f(1.0), f(0.0))
+        self.QY = max(self.QY + (f(1.0) if sent else f(0.0)) - f(1.0 - self.p), f(0.0))
+        self.decisions.append(a)
+
+    # -------------------------------------------------------------- §8.3
+    def _forecast(self, radio: str, ctx: Ctx) -> tuple[float, float, bool]:
+        """Chạy thử §8.2 trong W nhịp ở trạng thái radio với q̂, r̂, Δ̄ hiện tại: (Ē, tỉ lệ trễ hạn, toàn s10)."""
+        allowed = self._candidates(self.sim._usable[radio])
+        if not any(self.m.actions[a].sends_data for a in allowed):
+            return math.inf, 1.0, True
+        f = self.f
+        Z, QY = self.Z, self.QY
+        tot, miss, all_local = 0.0, 0, True
+        W = self.cfg.W
+        for _ in range(W):
+            a, e, f_empty = self._pick(allowed, radio, ctx, Z, QY, 0.0)
+            T, _ = self.pred.T_E(a, radio, 0.0, ctx.ev, ctx.delta_bar, ctx.r_hat)
+            tot += e
+            miss += (f_empty or T > ctx.D)
+            sent = self.m.actions[a].sends_data
+            all_local &= not sent
+            if not (self.z_zero or math.isinf(self.Eb) or self.Eb <= 0):
+                Z = max(Z + f(e) / f(self.Eb) - f(1.0), f(0.0))
+            QY = max(QY + (f(1.0) if sent else f(0.0)) - f(1.0 - self.p), f(0.0))
+        return tot / W, miss / W, all_local
+
+    def _switch_cost(self, cur: str, c: str) -> float:
+        """Năng lượng đưa radio từ `cur` về trạng thái kết nối c, đúng như `Sim._change_radio` trừ vào pin (§5.2)."""
+        if c == cur:
+            return 0.0
+        if cur == "off":
+            return self.m.E_link() + (0.0 if c == "base" else self.m.E_sw(c))
+        return self.m.E_sw(c)
+
+    def epoch(self, ctx):
+        self._refresh_budget(ctx)
+        ctx = self._view(ctx)
+        cur = ctx.radio
+        if cur == "connecting":
+            return None
+        W = self.cfg.W
+        scored = []
+        for c in self.sim.connected:
+            e_bar, miss, all_local = self._forecast(c, ctx)
+            if math.isinf(e_bar):
+                continue
+            sw = self._switch_cost(cur, c) / W
+            scored.append((miss > self.miss_cap, e_bar + sw if miss <= self.miss_cap else miss, c, all_local))
+        if not scored:
+            return None
+        scored.sort(key=lambda x: (x[0], x[1], self.sim.connected.index(x[2])))
+        _, _, best, all_local = scored[0]
+        if all_local and cur == "off":
+            return "off"                                   # ở lại không tốn gì, không xét lại ngưỡng E_link (§8.3)
+        p_gap = self.m.P_base(best) - self.m.P_base("off")
+        if all_local and W * ctx.delta_bar * p_gap > self.m.E_link():
+            return "off"
+        self.last_conn = best
+        return best
+
+    def early_exit(self, ctx):
+        if float(self.QY) == 0.0 and ctx.ev.age_ms > self.cfg.W * ctx.delta_bar:
+            return self.last_conn
+        return None

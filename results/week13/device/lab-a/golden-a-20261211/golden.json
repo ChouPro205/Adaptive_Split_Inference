@@ -1,0 +1,100 @@
+{
+  "schema": "week13-golden/1",
+  "status": "PASS",
+  "created_utc": "2026-12-11T07:27:46.775828+00:00",
+  "scope": "HOST_C_ONLY; the dongle is tied to this C path by VERIFY ALL (week13_lab.py verify)",
+  "package_a": "D:\\HUST\\Adaptive_Split_Inference\\ml\\data\\package-a\\m1-v4-package-a-20261105-v1",
+  "package_manifest_sha256": "f005b3ea4e2440186bce4218c537b12f3b54fe734631c56a90c2378748aedf2f",
+  "head_parameters_sha256": "552bc7eb3960ce84e17d30ce20f9c82f40468130457828892ae5c0fbeb78833e",
+  "tolerance": 0.001,
+  "checks": {
+    "all_440_cases_shape_finite_below_1e-3": true,
+    "fast_equals_week4_bitwise_220": true,
+    "s10_argmax_equals_reference_20": true,
+    "z_s10_equals_reference_logits_file": true
+  },
+  "max_abs_error_by_split_fast": {
+    "0": 0.0,
+    "1": 4.76837158203125e-07,
+    "2": 7.152557373046875e-07,
+    "3": 7.152557373046875e-07,
+    "4": 2.384185791015625e-06,
+    "5": 2.86102294921875e-06,
+    "6": 5.7220458984375e-06,
+    "7": 9.5367431640625e-06,
+    "8": 1.52587890625e-05,
+    "9": 2.09808349609375e-05,
+    "10": 2.86102294921875e-06
+  },
+  "argmax_c": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "argmax_reference": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "outputs_sha256": {
+    "golden.csv": "328fcf8efb3d1f01635e78e3903ff43553a29f2718eff708748c6934f9ab8e99",
+    "week4_inputs.h": "1286b87cf391f861da1898e15bf5d2a519b08c81ef98f383970a75c0f22a4977"
+  },
+  "sources_sha256": {
+    "device/week7/host_test/head_shim.c": "e1d7844a13c44f5f537ff3369d0dda464d97da15b8e30535f918b01db0ef9d3a",
+    "device/week7/head_fast.c": "2784ac89a27f9c06d97d11e27cca8e87d25c1e82b01fc71530be1540b9ae8c71",
+    "device/src/week4_head.c": "92e501bf8ab424e66d0e096d0f1e1950a890d7ce5c29f830fe1f40ca3d4885f5",
+    "device/generated/week4_graph.h": "b91b5cd664cae32f03e49b91669bb337fbea950c575d2b0a0da8959818d37b6c"
+  },
+  "tool_sha256": {
+    "week13_golden.py": "1069be118278be85d72b152b2be4bf5aa82dedc988c30eeabeadd7deddf8e2c7",
+    "week13_common.py": "98612615d9d0bda7cc130f5668434d96361d90818f915684e5e17480c10731ef"
+  },
+  "compiler": "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+  "cflags": [
+    "-std=c11",
+    "-O2",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-shared",
+    "-fPIC",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unknown-pragmas"
+  ]
+}

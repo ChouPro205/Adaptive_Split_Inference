@@ -1,0 +1,178 @@
+{
+  "schema": "week13-icisn-keepalive/1",
+  "created_utc": "2026-12-14T15:14:31.884344+00:00",
+  "energy": "gross at the 5 V VBUS input; FP32 head, 2M PHY, s0 (raw offloading); estimate, not a measurement of the inference cycle in the H5 states",
+  "tool": {
+    "path": "device/scripts/week13_icisn_keepalive.py",
+    "sha256": "28b373726e8cd1c649a746aa178e542002f51d5bf4020f3ecd7bc0cf5bce539c"
+  },
+  "locked_tools": {
+    "week13_icisn_energy.py": {
+      "sha256": "593ce4a238ed7a42a62bffba21c7e2bb78aa8b56033aca739b9871c2e9d07c7a",
+      "recomputed_values_matching_committed_csv": {
+        "per_beat_values": 432,
+        "breakeven_values": 100
+      }
+    },
+    "week13_icisn_whatif.py": {
+      "sha256": "4056f8dfb8aeb75f14432dad5dedcd9d73122d8067253cad79c46a2a9fa904d8"
+    }
+  },
+  "inputs": {
+    "git_ref": "HEAD",
+    "commit": "48210aa095f2a93ca19d22f6698bc1d6f05d80f4",
+    "files": {
+      "table_w10": {
+        "path": "results/week10/device/analysis/table_iii_week10.csv",
+        "sha256": "b43f94bc7002a59fea9758d385602d8150c97697645f4e125d7862be9a128384",
+        "bytes": 3065
+      },
+      "analysis_w10": {
+        "path": "results/week10/device/analysis/week10_analysis.json",
+        "sha256": "b992114d0f024da6f2a4b61a0fb15a24a34c3b3645dc4cb3cbe702c681497728",
+        "bytes": 19664
+      },
+      "table_w9": {
+        "path": "results/week9/device/analysis/table_iii_e_dev.csv",
+        "sha256": "e6ef12d7f334927e3e82dc1196544fa8809cee5a0683686d0f3839820cb500ad",
+        "bytes": 2554
+      },
+      "analysis_w9": {
+        "path": "results/week9/device/analysis/week9_analysis.json",
+        "sha256": "36e56ebb8de95e5193128fefe70f948f2be715d1c83a8009acd9dd55950729d6",
+        "bytes": 182595
+      },
+      "tc5": {
+        "path": "results/week11/device/tc5_etx-20261127/summary.json",
+        "sha256": "4953e5694d416ae6215164d6fe15029b9dff9037aaaf116c89e6f671044ddbec",
+        "bytes": 15373
+      },
+      "h5_pconn": {
+        "path": "results/week12/device/summary/summary-h5-20261203/p_conn.csv",
+        "sha256": "705d2e21004349b063e28eb798caf13ae142557f0f910ed1bceca295036a960d",
+        "bytes": 1552
+      },
+      "alls_B1": {
+        "path": "results/week10/device/sessions/alls_B1-20261119-1537/energy_alls.json",
+        "sha256": "cb3babff98835d5981acc60029f79688db2043b05de406dd2ee5f5a9e20c33e6",
+        "bytes": 51794
+      },
+      "alls_B2": {
+        "path": "results/week10/device/sessions/alls_B2-20261119-1557/energy_alls.json",
+        "sha256": "1d6f0423bfc213660bcd8ae827cb66d31c15af8ac389dfc19184b053c018b5d7",
+        "bytes": 51752
+      },
+      "locked_summary": {
+        "path": "results/week13/device/icisn-energy-20261204/summary.json",
+        "sha256": "bc9eb5d2486b72a9c3bf9af1187ef6fa5b6f120f3c9b725b851474c2f2f65550",
+        "bytes": 4779
+      },
+      "locked_per_beat": {
+        "path": "results/week13/device/icisn-energy-20261204/per_beat.csv",
+        "sha256": "7721eeaba445ec8a8275ccd7aa9cdf8e608506095049f6f8d9cc165ec7452155",
+        "bytes": 3976
+      },
+      "locked_breakeven": {
+        "path": "results/week13/device/icisn-energy-20261204/breakeven.csv",
+        "sha256": "48beda92e81fdc12289ad7098740dea47b3c54865660eaf6d6b0c6c54b0b55bc",
+        "bytes": 1003
+      },
+      "h5_echo": {
+        "path": "results/week12/device/summary/summary-h5-20261203/echo_cells.csv",
+        "sha256": "82e6de28faac0a1c86b9d68cf40cb12f24c5cca953fc81505cbc84c88298e0e8",
+        "bytes": 179008
+      },
+      "whatif_summary": {
+        "path": "results/week13/device/icisn-whatif-20261208/summary.json",
+        "sha256": "17c646c5422dd9b232ceb1cc96cf714d7085634f4db784ea0373b9e144139f63",
+        "bytes": 8702
+      }
+    }
+  },
+  "model": {
+    "E_beat_s0": "E_ctrl + E_dev + C_comm + P_conn * (Delta - t_ctrl - t_dev)",
+    "C_comm_state": "C_comm(week 10) + [E_op_marg(state) - E_op_marg(base)], H5 ECHO-ACK, B = 436",
+    "assumptions": [
+      "E_ctrl, E_dev, t_ctrl, t_dev of s0 unchanged by the connection state",
+      "the longer edge time of inference (about 57 ms vs 2 ms for ECHO) adds little energy above P_conn",
+      "same connection events as the ECHO: headline only for k100 (latency 0, interval 100 ms > t_edge(s0) 57.4 ms); latency states listed, not used",
+      "radio-off head factor as in week13_icisn_whatif.py (same power main case)"
+    ]
+  },
+  "s0_terms_week10": {
+    "E_ctrl_uJ": 5.712439999999987,
+    "E_dev_uJ": 9.41406,
+    "t_ctrl_ms": 0.24489999999998702,
+    "t_dev_ms": 0.5463,
+    "C_comm_uJ": 154.33919538195843,
+    "P_conn_mW": 1.5772355818249273,
+    "frame_B": 436,
+    "E_beat_uJ_by_delta_s": {
+      "1.0": 1745.4533684145458,
+      "0.8": 1430.0062520495605,
+      "0.6": 1114.559135684575
+    }
+  },
+  "headline": {
+    "delta_s": 0.8,
+    "s0_week10": {
+      "E_beat_s0_uJ": 1430.0062520495605,
+      "C_comm_uJ": 154.33919538195843,
+      "head_factor_radio_off": 3.9015742540576257
+    },
+    "echo_base_vs_inference": {
+      "E_op_marg_base_uJ": 149.9558466272386,
+      "C_comm_week10_uJ": 154.33919538195843,
+      "gap_uJ": 4.383348754719833,
+      "gap_pct": 2.8400749037675928
+    },
+    "paper_states": {
+      "k100": {
+        "same_events_check": {
+          "interval_ms": 100.0,
+          "latency": 0,
+          "t_edge_s0_ms": 57.3689
+        },
+        "variant_used": "echo_ack",
+        "P_conn_mW": 0.3848766463280443,
+        "dC_comm_vs_base_uJ": 11.578695346596874,
+        "dC_comm_ci95_half_uJ": 16.27585172221952,
+        "E_beat_s0_uJ": 488.641193388416,
+        "E_beat_s0_range_uJ": [
+          472.3653416661965,
+          504.9170451106355
+        ],
+        "E_beat_s0_direct_uJ": 484.2578446336962,
+        "E_beat_ratio_15ms_over_state": 2.9264954968969694,
+        "keepalive_share_pct": 62.94942113391473,
+        "factor_same_power": 13.337350612803515,
+        "factor_range_by_duration": [
+          12.010024006290529,
+          13.45790680829906
+        ],
+        "factor_E_head_pm15pct": [
+          11.336748020882988,
+          15.337953204724043
+        ],
+        "factor_range_by_dC_ci95": [
+          12.80204385834693,
+          13.919377749206815
+        ],
+        "factor_direct_same_power": 13.489256189183845
+      }
+    },
+    "not_used": {
+      "states": [
+        "L2",
+        "L4",
+        "L9",
+        "k30",
+        "k50"
+      ],
+      "reason": "peripheral latency (wake-up pattern while waiting for the logits differs from the ECHO) or an interval not longer than the s0 edge time; rows kept in states.csv for reference only"
+    }
+  },
+  "outputs_sha256": {
+    "states.csv": "e65175bb75d261ac6d0b0a69109cfb31415eb98c4459c065f20ff1e5ffdfd478"
+  }
+}

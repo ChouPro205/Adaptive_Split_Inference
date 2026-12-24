@@ -64,24 +64,24 @@ Raw CSV/PPK2 và build artifact được Git ignore. Summary và hình minh ch�
   là luồng hiện hành cho testbed ASI/MIT-BIH; runtime transport/provisioning còn mở.
 - [Kiểm tra checkout hiện tại trước tuần 5](ml/docs/week4_current_verification.md):
   entrypoint ML dùng chung policy xác thực với device, tách rõ snapshot lịch sử.
-- [Báo cáo SV1/Device Week 4: 11 splits FP32](docs/sv1_device_week4_report.md)
+- [Báo cáo SV1/Device Week 4: 11 splits FP32](docs/sv1/sv1_device_week4_report.md)
 - [Bằng chứng MCU Week 4](results/week4/device/README.md) và
-  [hydrate/tái kiểm sau tích hợp R4](docs/sv1_device_week4_report.md#12-phụ-lục-hydrate-tái-kiểm-build-và-chạy-lại-firmware-tuần-4): source ML
+  [hydrate/tái kiểm sau tích hợp R4](docs/sv1/sv1_device_week4_report.md#12-phụ-lục-hydrate-tái-kiểm-build-và-chạy-lại-firmware-tuần-4): source ML
   có fix R4, phép đo chính thức giữ provenance R3 ngày 02/10/2026.
-- [Báo cáo SV1/Device Week 1](docs/sv1_device_week1_report.md)
-- [Báo cáo SV1/Device Week 2](docs/sv1_device_week2_report.md)
-- [Báo cáo SV1/Device Week 3](docs/sv1_device_week3_report.md)
-- [Báo cáo SV1/Device Week 5](docs/sv1_device_week5_report.md) và
+- [Báo cáo SV1/Device Week 1](docs/sv1/sv1_device_week1_report.md)
+- [Báo cáo SV1/Device Week 2](docs/sv1/sv1_device_week2_report.md)
+- [Báo cáo SV1/Device Week 3](docs/sv1/sv1_device_week3_report.md)
+- [Báo cáo SV1/Device Week 5](docs/sv1/sv1_device_week5_report.md) và
   [kết quả MCU Week 5](results/week5/device/README.md)
-- [Báo cáo SV1/Device Week 6: BLE Device–laptop, P1 C và nonce](docs/sv1_device_week6_report.md) và
+- [Báo cáo SV1/Device Week 6: BLE Device–laptop, P1 C và nonce](docs/sv1/sv1_device_week6_report.md) và
   [kết quả Dongle Week 6](results/week6/device/README.md)
-- [Báo cáo SV1/Device Week 7: marker D0–D4, PPK2, năng lượng từng pha](docs/sv1_device_week7_report.md) và
+- [Báo cáo SV1/Device Week 7: marker D0–D4, PPK2, năng lượng từng pha](docs/sv1/sv1_device_week7_report.md) và
   [kết quả Week 7](results/week7/device/README.md)
-- [Báo cáo SV1/Device Week 8: G2 Dongle → BLE → KV260](docs/sv1_device_week8_report.md) và
+- [Báo cáo SV1/Device Week 8: G2 Dongle → BLE → KV260](docs/sv1/sv1_device_week8_report.md) và
   [kết quả Week 8](results/week8/device/README.md)
 - [Kết quả đo Week 2](results/week2/device/README.md)
 - [Đặc tả Device–Edge hiện hành (I1 v2, BLE binding, nonce)](contracts/README.md)
-  và [tiêu chí tuần 6](docs/sv1_device_week6_report.md#phụ-lục-a-tiêu-chí-nghiệm-thu-và-quyết-định-d1d6)
+  và [tiêu chí tuần 6](docs/sv1/sv1_device_week6_report.md#phụ-lục-a-tiêu-chí-nghiệm-thu-và-quyết-định-d1d6)
 - [Mục lục tài liệu](docs/README.md)
 
 - [SV2/Edge tuần 7: packet I1 v2 từ file đến KV260](docs/sv2_edge_week7_report.md),

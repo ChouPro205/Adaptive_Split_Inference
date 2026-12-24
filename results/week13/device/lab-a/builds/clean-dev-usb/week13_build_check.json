@@ -1,0 +1,23 @@
+{
+  "schema": "week13-build-check/1",
+  "status": "PASS",
+  "scope": "STATIC_BUILD_ONLY; numerics on the dongle = week13_lab.py verify (VERIFY ALL vs package A refs)",
+  "checks": {
+    "week9_build_check_pass": true,
+    "head_fast_depends_on_a_header": true,
+    "only_one_header_used": true,
+    "header_is_generated_copy": true,
+    "header_sha256_is_package_a": true,
+    "r3_header_not_used": true,
+    "r3_dir_not_on_head_fast_include_path": true
+  },
+  "header_sha256_expected": "552bc7eb3960ce84e17d30ce20f9c82f40468130457828892ae5c0fbeb78833e",
+  "headers_used": {
+    "D:/HUST/ASI_week13/lab-a/build-20261211-clean-dev-usb/generated/head_parameters.h": "552bc7eb3960ce84e17d30ce20f9c82f40468130457828892ae5c0fbeb78833e"
+  },
+  "objects_using_header": [
+    "CMakeFiles/app.dir/D_/HUST/Adaptive_Split_Inference/device/week7/head_fast.c.obj"
+  ],
+  "build_id": "8c5bbcfe2b80-week13-dev-usb-hdrA552bc7eb-20261211T072527Z",
+  "bin_sha256": "6bff9d1352e800914d9b6daaa4b2cb1817b0b0a8242e169bd0ef555da72907fd"
+}

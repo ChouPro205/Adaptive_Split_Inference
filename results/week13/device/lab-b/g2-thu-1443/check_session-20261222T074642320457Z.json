@@ -1,0 +1,293 @@
+{
+  "schema": "week10-check-session/1",
+  "status": "FAIL",
+  "checks": {
+    "banner_variant_ble_usb": true,
+    "banner_set_sha256": true,
+    "banner_plan_sha256": true,
+    "device_plan_digest_equal": true,
+    "host_plan_digest_equal": true,
+    "banner_rounds_cycles": true,
+    "session_begin_end": true,
+    "one_cycle_line_per_plan_cycle_in_order": true,
+    "every_cycle_ok_plan_s_n_bytes_len_label": true,
+    "kv260_log_imported": false
+  },
+  "details": {
+    "cycles": 110,
+    "first": 0,
+    "count": 110,
+    "kv260_log": "PENDING: week10_lab.py import-kv260",
+    "dwt_by_s_debug_only": {
+      "0": {
+        "head": {
+          "n": 10,
+          "mean_ms": 0.5512,
+          "min_ms": 0.543,
+          "max_ms": 0.572
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 1.4145999999999999,
+          "min_ms": 1.238,
+          "max_ms": 1.436
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 2.7041,
+          "min_ms": 2.561,
+          "max_ms": 3.373
+        },
+        "fragments": [
+          2
+        ]
+      },
+      "1": {
+        "head": {
+          "n": 10,
+          "mean_ms": 12.0696,
+          "min_ms": 12.033,
+          "max_ms": 12.142
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 21.0291,
+          "min_ms": 20.788,
+          "max_ms": 21.708
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 3.5261000000000005,
+          "min_ms": 3.295,
+          "max_ms": 3.914
+        },
+        "fragments": [
+          26
+        ]
+      },
+      "2": {
+        "head": {
+          "n": 10,
+          "mean_ms": 37.9061,
+          "min_ms": 37.644,
+          "max_ms": 37.954
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 10.9095,
+          "min_ms": 10.842,
+          "max_ms": 11.209
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 2.9617,
+          "min_ms": 2.951,
+          "max_ms": 3.032
+        },
+        "fragments": [
+          14
+        ]
+      },
+      "3": {
+        "head": {
+          "n": 10,
+          "mean_ms": 72.6074,
+          "min_ms": 72.599,
+          "max_ms": 72.615
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 21.150299999999998,
+          "min_ms": 20.985,
+          "max_ms": 21.556
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 3.2465,
+          "min_ms": 3.201,
+          "max_ms": 3.618
+        },
+        "fragments": [
+          26
+        ]
+      },
+      "4": {
+        "head": {
+          "n": 10,
+          "mean_ms": 128.7642,
+          "min_ms": 128.509,
+          "max_ms": 128.807
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 11.118,
+          "min_ms": 10.968,
+          "max_ms": 11.616
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 2.7544,
+          "min_ms": 2.698,
+          "max_ms": 2.983
+        },
+        "fragments": [
+          14
+        ]
+      },
+      "5": {
+        "head": {
+          "n": 10,
+          "mean_ms": 180.2701,
+          "min_ms": 180.163,
+          "max_ms": 180.294
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 17.229400000000002,
+          "min_ms": 16.883,
+          "max_ms": 17.805
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 2.7417000000000002,
+          "min_ms": 2.698,
+          "max_ms": 2.953
+        },
+        "fragments": [
+          21
+        ]
+      },
+      "6": {
+        "head": {
+          "n": 10,
+          "mean_ms": 251.233,
+          "min_ms": 251.176,
+          "max_ms": 251.249
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 9.2249,
+          "min_ms": 9.146,
+          "max_ms": 9.453
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 2.4302,
+          "min_ms": 2.276,
+          "max_ms": 2.448
+        },
+        "fragments": [
+          12
+        ]
+      },
+      "7": {
+        "head": {
+          "n": 10,
+          "mean_ms": 308.3168,
+          "min_ms": 308.263,
+          "max_ms": 308.335
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 11.9697,
+          "min_ms": 11.808,
+          "max_ms": 12.332
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 2.4463999999999997,
+          "min_ms": 2.439,
+          "max_ms": 2.448
+        },
+        "fragments": [
+          15
+        ]
+      },
+      "8": {
+        "head": {
+          "n": 10,
+          "mean_ms": 380.8711,
+          "min_ms": 380.803,
+          "max_ms": 380.902
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 6.6437,
+          "min_ms": 6.62,
+          "max_ms": 6.775
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 2.1338999999999997,
+          "min_ms": 2.022,
+          "max_ms": 2.473
+        },
+        "fragments": [
+          9
+        ]
+      },
+      "9": {
+        "head": {
+          "n": 10,
+          "mean_ms": 384.9521,
+          "min_ms": 384.882,
+          "max_ms": 384.972
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 1.1245,
+          "min_ms": 1.123,
+          "max_ms": 1.125
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 1.5058,
+          "min_ms": 1.472,
+          "max_ms": 1.725
+        },
+        "fragments": [
+          2
+        ]
+      },
+      "10": {
+        "head": {
+          "n": 10,
+          "mean_ms": 384.8085,
+          "min_ms": 384.742,
+          "max_ms": 384.851
+        },
+        "tx": {
+          "n": 10,
+          "mean_ms": 0.0,
+          "min_ms": 0.0,
+          "max_ms": 0.0
+        },
+        "wait": {
+          "n": 10,
+          "mean_ms": 0.0,
+          "min_ms": 0.0,
+          "max_ms": 0.0
+        },
+        "fragments": [
+          0
+        ]
+      }
+    }
+  },
+  "scope": "dongle on laptop USB power: correctness evidence and DWT debug times, never energy numbers",
+  "tools_sha256": {
+    "check_week10.py": "d3f1468e2e29c12a25d7b5a287f979605d100014ebc6c843ff442d82bfb8e0f9",
+    "week10_ble.py": "2c568795606cb512bfc34bfcb5b56f43e9b77b01c1b3121ea6e3da2fb81a4682",
+    "week10_prot.py": "afd6ed53fa0181cf165a273c910f03bf29c9ceb601b294daa8c9295b208ad5a9",
+    "week10_common.py": "c1c3d5827b8974bf66d8b001e08cb1fbc4b97d64a8f9ba708b53a9a40d469feb",
+    "week10_lab.py": "bfab6c228ebaa2aae3461ecc7133e15dd967d68d4764cb06a3335f5ace6327ff"
+  },
+  "shim_sources_sha256": {
+    "device/week10/host_test/ble_shim.c": "5a555da8e5b41679e93dd49e3874283679a489d40d7f59a2332b200cb6068c1d",
+    "device/week10/ble_plan_bytes.h": "196b554fd7effff11d46e73584de002bc54bc519e70fd1af914eb4c1251cf090",
+    "device/week8/g2_plan.h": "14ad11a4dfc32f8b018c37a10f6ca3022346aacf3123081caa2fb63c74977395",
+    "device/week7/head_fast.c": "2784ac89a27f9c06d97d11e27cca8e87d25c1e82b01fc71530be1540b9ae8c71",
+    "device/week5/quantization.c": "08b2131b29eacb2a1822b97dca2f30fdd138f942fac16e1f202251213572f529",
+    "device/week6/sha256.c": "21382adde20e28f3d19b923c681c8848450358ada740c674474ab204ea1e5532"
+  }
+}

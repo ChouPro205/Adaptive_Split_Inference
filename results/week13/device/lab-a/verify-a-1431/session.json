@@ -1,0 +1,34 @@
+{
+  "schema": "week9-lab-session/1",
+  "kind": "verify",
+  "command": [
+    "device\\scripts\\week13_lab.py",
+    "verify",
+    "--out",
+    "D:\\HUST\\ASI_week13\\lab-a\\verify-a-1431",
+    "--samples",
+    "D:\\HUST\\ASI_week8\\samples-20261023-c",
+    "--refs",
+    "D:\\HUST\\ASI_week13\\lab-a\\refs-a-20261211",
+    "--image",
+    "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev-usb",
+    "--week9-verify",
+    "D:\\HUST\\ASI_week9\\verify-20261029-1223"
+  ],
+  "started_utc": "2026-12-11T07:31:13.160580+00:00",
+  "tool_sha256": {
+    "week9_lab.py": "0004001f619b3c49031cfe441a627509e155ddd5db5e5c90a50434b3c1b6659a",
+    "week9_common.py": "2fc7f7a785992d159bb5711b761f654f301219c0dc506e2364528858b5480a5e",
+    "check_week9.py": "59bb7121868a9c2aeaed34123ab393d3e2b156e4bc410dad634cd1072a09b55f",
+    "test_week9_host.py": "9658b20b2555d887fea16e9c83a24d48c88337fc8c624172c5170935b9ec9b29",
+    "week8_common.py": "60d242188875815842e157aa475ea21ab796937fd519b587f28ba607bb83af91",
+    "week7_common.py": "6bfcd29830ac089c74eaa53f09f9ebdc9e2ec58764a76154a9594786b8033c5b",
+    "week6_lab.py": "52f79e40bd575626eaeb8bdbc0a6ecc66cd24d5cf2abea66c08f1a302ff46c2a",
+    "week6_common.py": "a15377a7cd05f73f6b17a2ce0210193da28e499af67ba8bd17e2faa64f7b312a"
+  },
+  "scope": "dongle on laptop USB power: correctness and CPU-time evidence, never energy numbers",
+  "samples": "D:\\HUST\\ASI_week8\\samples-20261023-c",
+  "refs": "D:\\HUST\\ASI_week13\\lab-a\\refs-a-20261211",
+  "set_sha256": "7cfecbb213eb7226b30ac0872239806f8435c093451951be7c77d12f3cc31639",
+  "plan_sha256": "5b1fcfe85b7057f5ea4ef52db4b6b3aa1b819a07d5af7a3c55bdb985f6eb4a9f"
+}

@@ -1,0 +1,349 @@
+"""Chạy nhiều lượt và chọn tham số trên trace dev (protocol §3.1 lọc tiện ích, §7.1 pin, §10.2 baseline, §13 chọn V).
+
+Chính sách được mô tả bằng tuple (picklable) để chạy song song nhiều tiến trình:
+    ("static", action, radio, r)        nhịp tại chỗ theo G(r), còn lại `action`, radio cố định (edge-only, static-best)
+    ("device",)                         device-only
+    ("ns", radio, mode)                 Neurosurgeon (mode "T") hoặc Neurosurgeon-E (mode "E")
+    ("heur", action, radio, r_fill)     heuristic chỉnh
+    ("dpp", V, opts)                    DPP; opts là tuple các cặp (tên, giá trị) của DPP.__init__
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import asdict, dataclass, field
+from fractions import Fraction
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+from . import lut as lut_mod
+from . import policies as P
+from . import sim, traces
+
+DEV_SEEDS = tuple(range(1, 11))          # §13
+EVAL_SEEDS = tuple(range(101, 131))      # §14.3
+V_EXPONENTS = tuple(x / 2 for x in range(-4, 9))      # V = 10^{−2; −1,5; …; 4}, 13 điểm (§13)
+Y_TOL = 0.005                            # §4
+LATE_CAP = 0.05                          # §13 bước 1
+NOK_TIE = 0.005                          # §13 bước 2: các V cách giá trị lớn nhất ≤ 0,5 %
+F1_RATIO = Fraction(19, 20)              # §3.1
+ABLATIONS = (("two-cuts", "two_cut"), ("no-Z", "z_zero"), ("no-q", "q_zero"), ("no-channel", "chan_nominal"),
+             ("fixed-budget", "fixed_budget"))      # nhãn vai trò (§15), cờ của DPP
+
+
+@dataclass(frozen=True)
+class Scenario:
+    name: str = "K1"
+    n_beats: int = 4500
+    phi: float = 0.2
+    channel: str = "static"               # "static" hoặc "ge"
+    p: Fraction = Fraction(1, 4)
+    p_ref: Fraction = Fraction(1, 4)      # Ē_ref tính một lần ở p = 0,25 (§7.1)
+    D: float = 500.0
+    kappa: float = 1.0
+    K: int | None = 100
+    W: int = 50
+    s10: str = "s10-fp32"
+
+
+# ---------------------------------------------------------------------- lọc tiện ích (§3.1)
+def early_path(model: lut_mod.Model, a: str) -> str | None:
+    """Đường dự đoán G5-early của hành động (§14.1); None nếu không có dòng macro-F1 nào."""
+    act = model.actions[a]
+    src = "s0-raw" if act.payload == "rice" else a
+    if act.s == 10:
+        order = ("INT8_full",) if act.head == "int8" else ("FP32",)
+    elif act.payload == "s0c":
+        order = ("FP32",)
+    elif act.s == 0:
+        order = ("DPU", "FP32")
+    else:
+        order = ("DPU", "INT8_ref")
+    for path in order:
+        if model.macro_f1(src, path) is not None:
+            return path
+    return None
+
+
+def action_set(model: lut_mod.Model, scn: Scenario) -> tuple[tuple[str, ...], list[dict]]:
+    """Tập hành động của lượt: một bản s10 (§3.1), hành động gửi qua lọc tiện ích; s0 raw luôn giữ."""
+    f1_a = model.macro_f1("s10-fp32", "FP32")
+    if f1_a is None:
+        raise lut_mod.LutGap("thiếu macro-F1 của checkpoint A (s10-fp32, FP32)")
+    thr = F1_RATIO * Fraction(f1_a)
+    keep, report = [], []
+    for a, act in model.actions.items():
+        if act.s == 10 and a != scn.s10:
+            continue
+        path = early_path(model, a)
+        f1 = None if path is None else model.macro_f1("s0-raw" if act.payload == "rice" else a, path)
+        passed = f1 is not None and Fraction(f1) >= thr
+        kept = passed or a == "s0-raw" or (a == scn.s10 and f1 is not None)
+        report.append({"action": a, "path": path, "macro_F1": f1, "threshold": float(thr), "pass": passed,
+                       "kept": kept, "note": "s0 raw luôn giữ (§3.1)" if (a == "s0-raw" and not passed) else ""})
+        if kept:
+            keep.append(a)
+    if scn.s10 not in keep:
+        raise ValueError(f"{scn.s10} không có trong tập hành động")
+    return tuple(keep), report
+
+
+# ---------------------------------------------------------------------- dựng chính sách
+def build_policy(spec: tuple, scn: Scenario):
+    kind = spec[0]
+    if kind == "static":
+        return P.StaticMix(spec[1], spec[2], Fraction(spec[3]))
+    if kind == "device":
+        return P.DeviceOnly()
+    if kind == "ns":
+        return P.Neurosurgeon(spec[1], scn.p, spec[2])
+    if kind == "heur":
+        return P.Heuristic(spec[1], spec[2], Fraction(spec[3]))
+    if kind == "dpp":
+        return P.DPP(spec[1], scn.p, **dict(spec[2]))
+    raise ValueError(spec)
+
+
+# ---------------------------------------------------------------------- tiến trình con
+_MODEL: lut_mod.Model | None = None
+
+
+def _init(lut_path: str, dataset: str) -> None:
+    global _MODEL
+    _MODEL = lut_mod.load(lut_path, dataset)
+
+
+@lru_cache(maxsize=64)
+def _traces(scn: Scenario, seed: int):
+    beats = traces.synthetic_beats(seed, scn.n_beats)
+    horizon = beats.t_ms[-1] + 60_000.0
+    load = traces.lburst_load(seed, horizon, _MODEL.t_svc_nominal(), phi=scn.phi)
+    chan = traces.static_channel() if scn.channel == "static" else traces.gilbert_elliott(seed, horizon)
+    return beats, load, chan
+
+
+def summarize(r: sim.Result) -> dict:
+    return {"policy": r.policy, "seed": r.seed, "n_arr": r.n_arr, "n_srv": r.n_srv, "n_ok": r.n_ok,
+            "late_frac": r.late_frac, "local_frac": r.local_frac, "e_per_beat": r.e_per_beat,
+            "energy_uJ": r.energy_uJ, "energy_hat_uJ": r.energy_hat_uJ, "died_at_ms": r.died_at_ms,
+            "n_f_empty": r.n_f_empty, "q_y_end": float(r.q_y_end), "n_radio_changes": r.n_radio_changes,
+            "n_phy_fail": r.n_phy_fail, "action_counts": r.action_counts, "radio_beats": r.radio_beats,
+            "n_late": r.n_late, "n_local": r.n_local, "n_timeout": r.n_timeout, "n_phy_requests": r.n_phy_requests,
+            "n_frames_extrapolated": r.n_frames_extrapolated, "t_end_ms": r.t_end_ms,
+            "T_mean_ms": math.fsum(r.T_ms) / len(r.T_ms) if r.T_ms else math.nan,
+            "T_p95_ms": float(np.percentile(r.T_ms, 95)) if r.T_ms else math.nan,
+            "T_p99_ms": float(np.percentile(r.T_ms, 99)) if r.T_ms else math.nan}
+
+
+def run_one(job: tuple) -> dict:
+    scn, spec, seed, battery, actions = job
+    beats, load, chan = _traces(scn, seed)
+    cfg = sim.Config(seed=seed, D=scn.D, p=scn.p, W=scn.W, K=scn.K, battery_uJ=battery, actions=actions)
+    res = sim.Sim(_MODEL, beats, load, chan, cfg, build_policy(spec, scn)).run()
+    out = summarize(res)
+    out["spec"] = spec
+    return out
+
+
+def trace_digest(job: tuple) -> dict:
+    """SHA-256 của ba trace của một seed (manifest trace, §18); số thực ghi bằng repr nên đúng từng bit."""
+    scn, seed = job
+    beats, load, chan = _traces(scn, seed)
+    text = json.dumps([beats.t_ms, beats.label, load.arrival_ms, load.service_ms, chan.slot_ms, chan.g])
+    return {"seed": seed, "n_beats": len(beats.t_ms), "n_jobs": len(load.arrival_ms), "beats": beats.name,
+            "load": load.name, "channel": chan.name, "sha256": hashlib.sha256(text.encode()).hexdigest()}
+
+
+class Pool:
+    """Chạy song song; workers = 0 chạy tuần tự trong tiến trình hiện tại (dùng cho test)."""
+
+    def __init__(self, lut_path: str | Path, dataset: str = "DS1_val", workers: int = 0):
+        self.lut_path, self.dataset, self.workers = str(lut_path), dataset, workers
+        self._ex = None
+        if workers > 0:
+            pkg_root = str(Path(__file__).resolve().parents[1])
+            os.environ["PYTHONPATH"] = pkg_root + os.pathsep + os.environ.get("PYTHONPATH", "")
+            self._ex = ProcessPoolExecutor(workers, initializer=_init, initargs=(self.lut_path, dataset))
+        else:
+            _init(self.lut_path, dataset)
+
+    def map(self, jobs: list[tuple], fn=run_one) -> list:
+        if self._ex is None:
+            return [fn(j) for j in jobs]
+        return list(self._ex.map(fn, jobs, chunksize=max(1, len(jobs) // (self.workers * 8))))
+
+    def close(self) -> None:
+        if self._ex is not None:
+            self._ex.shutdown()
+
+
+# ---------------------------------------------------------------------- pin (§7.1)
+def batteries(pool: Pool, scn: Scenario, seeds, actions) -> dict[int, float]:
+    """b(0) = κ·N_arr·Ē_ref; Ē_ref của chính sách tham chiếu "s0 raw ở base, s10 theo G(0,25)", pin không giới hạn."""
+    ref = ("static", "s0-raw", "base", scn.p_ref)
+    out = pool.map([(scn, ref, s, math.inf, actions) for s in seeds])
+    return {r["seed"]: scn.kappa * r["n_arr"] * (r["energy_uJ"] / r["n_arr"]) for r in out}
+
+
+# ---------------------------------------------------------------------- luật chọn (hàm thuần, có test)
+@dataclass
+class Agg:
+    spec: tuple
+    n_ok_sum: int
+    n_ok_mean: float
+    e_mean: float
+    y_ok: bool
+    late_ok: bool
+    runs: list = field(repr=False, default_factory=list)
+
+
+def aggregate(runs: list[dict], p: Fraction) -> dict[tuple, Agg]:
+    by: dict[tuple, list[dict]] = {}
+    for r in runs:
+        by.setdefault(r["spec"], []).append(r)
+    out = {}
+    for spec, rs in by.items():
+        n = len(rs)
+        out[spec] = Agg(spec, sum(r["n_ok"] for r in rs), sum(r["n_ok"] for r in rs) / n,
+                        sum(r["e_per_beat"] for r in rs) / n,
+                        all(r["local_frac"] >= float(p) - Y_TOL for r in rs),
+                        all(r["late_frac"] <= LATE_CAP for r in rs), rs)
+    return out
+
+
+def best_static(aggs: list[Agg], model: lut_mod.Model, radio_order: list[str]) -> Agg:
+    """N_ok lớn nhất, hòa thì Ē nhỏ hơn, rồi s nông hơn (§10.2); còn hòa: khung nhỏ hơn, thứ tự radio, r nhỏ hơn."""
+    def key(g: Agg):
+        _, a, c, r = g.spec
+        act = model.actions[a]
+        return (-g.n_ok_sum, g.e_mean, act.s, act.frame_B, radio_order.index(c), Fraction(r))
+    return min(aggs, key=key)
+
+
+def choose_V(aggs: dict[float, Agg]) -> tuple[float | None, str]:
+    """Luật §13 bước 1–3 trên các V đã chạy. Trả (V, lý do) hoặc (None, lý do) nếu không V nào qua bước 1."""
+    ok = {V: g for V, g in aggs.items() if g.y_ok and g.late_ok}
+    if not ok:
+        return None, "không V nào thỏa Y và trễ hạn ≤ 5 % trên cả 10 seed dev (§13 bước 3)"
+    top = max(g.n_ok_mean for g in ok.values())
+    near = [V for V, g in ok.items() if g.n_ok_mean >= top * (1 - NOK_TIE)]
+    V = min(near, key=lambda v: (ok[v].e_mean, v))
+    return V, f"{len(ok)}/{len(aggs)} V qua bước 1; {len(near)} V cách N_ok lớn nhất ≤ 0,5 %"
+
+
+def edge_extension(V: float, exps: list[float]) -> list[float]:
+    """§13 bước 4: V ở mép lưới thì thêm 2 điểm (bước 0,5 theo log10) phía đó."""
+    e = math.log10(V)
+    if abs(e - min(exps)) < 1e-9:
+        return [min(exps) - 0.5, min(exps) - 1.0]
+    if abs(e - max(exps)) < 1e-9:
+        return [max(exps) + 0.5, max(exps) + 1.0]
+    return []
+
+
+# ---------------------------------------------------------------------- chọn trên dev
+def _runs(pool, scn, specs, seeds, bat, actions):
+    return pool.map([(scn, sp, s, bat[s], actions) for sp in specs for s in seeds])
+
+
+def select_V(pool, scn, seeds, bat, actions, make_spec, label: str) -> dict:
+    exps = list(V_EXPONENTS)
+    aggs: dict[float, Agg] = {}
+
+    def run_exps(es):
+        specs = {10.0 ** e: make_spec(10.0 ** e) for e in es}
+        for g in aggregate(_runs(pool, scn, list(specs.values()), seeds, bat, actions), scn.p).values():
+            V = next(v for v, sp in specs.items() if sp == g.spec)
+            aggs[V] = g
+
+    run_exps(exps)
+    V, why = choose_V(aggs)
+    extended = []
+    if V is not None:
+        extended = edge_extension(V, exps)
+        if extended:
+            run_exps(extended)
+            V, why = choose_V(aggs)
+            why += f"; mở thêm {['%g' % (10 ** e) for e in extended]} ở mép lưới (§13 bước 4)"
+    table = [{"V": v, "n_ok_mean": g.n_ok_mean, "e_mean": g.e_mean, "y_ok": g.y_ok, "late_ok": g.late_ok,
+              "late_max": max(r["late_frac"] for r in g.runs), "local_min": min(r["local_frac"] for r in g.runs)}
+             for v, g in sorted(aggs.items())]
+    return {"label": label, "V": V, "reason": why, "extended_exponents": extended, "table": table,
+            "spec": None if V is None else aggs[V].spec}
+
+
+def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS, log=print) -> dict:
+    actions, f1_report = action_set(model, scn)
+    connected = sorted(r for r, rad in model.radios.items() if rad.connected)
+    send = [a for a in actions if model.actions[a].sends_data]
+    radios = [c for c in connected if model.usable("s0-raw", c)]
+    bat = batteries(pool, scn, seeds, actions)
+    out: dict = {"scenario": {k: (str(v) if isinstance(v, Fraction) else v) for k, v in asdict(scn).items()},
+                 "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "dev_seeds": list(seeds),
+                 "actions": list(actions), "utility_filter": f1_report, "b0_uJ": bat}
+
+    # static-best: vét (s, m) × c × r trên dev (§10.2)
+    grid = P.r_grid(scn.p)
+    specs = [("static", a, c, r) for a in send for c in radios if model.usable(a, c) for r in grid]
+    log(f"static-best: {len(specs)} tổ hợp × {len(seeds)} seed")
+    sb_aggs = aggregate(_runs(pool, scn, specs, seeds, bat, actions), scn.p)
+    sb = best_static(list(sb_aggs.values()), model, connected)
+    ranked = sorted(sb_aggs.values(), key=lambda g: (-g.n_ok_sum, g.e_mean))[:20]
+    out["static_best"] = {"spec": sb.spec, "n_ok_mean": sb.n_ok_mean, "e_mean": sb.e_mean, "n_candidates": len(specs),
+                          "top20": [{"spec": g.spec, "n_ok_mean": g.n_ok_mean, "e_mean": g.e_mean} for g in ranked]}
+    sb_radio = sb.spec[2]
+
+    # edge-only: s0, r = p; payload và trạng thái radio chọn cùng lúc bằng tiêu chí của static-best (§10.2)
+    eo_cand = [g for g in sb_aggs.values() if model.actions[g.spec[1]].s == 0 and Fraction(g.spec[3]) == scn.p]
+    eo_best = best_static(eo_cand, model, connected)
+    out["edge_only"] = {"spec": eo_best.spec, "n_ok_mean": eo_best.n_ok_mean, "e_mean": eo_best.e_mean,
+                        "n_candidates": len(eo_cand)}
+    eo_action = eo_best.spec[1]
+
+    # Neurosurgeon, Neurosurgeon-E: trạng thái radio của static-best
+    out["neurosurgeon"] = {"spec": ("ns", sb_radio, "T")}
+    out["neurosurgeon_e"] = {"spec": ("ns", sb_radio, "E")}
+
+    # heuristic: r_fill ∈ R_p chọn trên dev; payload của edge-only; radio của static-best
+    h_specs = [("heur", eo_action, sb_radio, r) for r in grid]
+    h_aggs = aggregate(_runs(pool, scn, h_specs, seeds, bat, actions), scn.p)
+    h = min(h_aggs.values(), key=lambda g: (-g.n_ok_sum, g.e_mean, Fraction(g.spec[3])))
+    out["heuristic"] = {"spec": h.spec, "n_ok_mean": h.n_ok_mean, "e_mean": h.e_mean}
+
+    # DPP: chọn V (§13)
+    log("DPP: chọn V")
+    out["dpp"] = select_V(pool, scn, seeds, bat, actions, lambda V: ("dpp", V, ()), "dpp")
+
+    # ablation: mỗi biến thể tự chọn V bằng luật §13; không V nào qua bước 1 thì dùng V của DPP và đánh dấu (§10.3)
+    out["ablations"] = {}
+    for role, flag in ABLATIONS:
+        log(f"{role}: chọn V")
+        sel = select_V(pool, scn, seeds, bat, actions, lambda V, f=flag: ("dpp", V, ((f, True),)), role)
+        sel["meets_constraints_on_dev"] = sel["V"] is not None
+        if sel["V"] is None and out["dpp"]["V"] is not None:
+            sel["V"], sel["spec"] = out["dpp"]["V"], ("dpp", out["dpp"]["V"], ((flag, True),))
+            sel["reason"] += "; dùng V của DPP, đánh dấu không đạt ràng buộc trên dev"
+        out["ablations"][role] = sel
+
+    # không hành động radio: (c, V) chọn bằng cùng luật cho chính biến thể (§10.3)
+    log("không hành động radio: chọn (c, V)")
+    per_c = {c: select_V(pool, scn, seeds, bat, actions, lambda V, c=c: ("dpp", V, (("fixed_radio", c),)),
+                         f"no-radio[{c}]") for c in radios}
+    feasible = {c: r for c, r in per_c.items() if r["V"] is not None}
+    if feasible:
+        def row(c):
+            return next(t for t in feasible[c]["table"] if t["V"] == feasible[c]["V"])
+        top = max(row(c)["n_ok_mean"] for c in feasible)
+        near = [c for c in feasible if row(c)["n_ok_mean"] >= top * (1 - NOK_TIE)]
+        c_best = min(near, key=lambda c: (row(c)["e_mean"], feasible[c]["V"], connected.index(c)))
+        out["no_radio_action"] = {"radio": c_best, "V": feasible[c_best]["V"], "spec": feasible[c_best]["spec"],
+                                  "per_radio": per_c}
+    else:
+        out["no_radio_action"] = {"radio": None, "V": None, "spec": None, "per_radio": per_c,
+                                  "reason": "không (c, V) nào qua bước 1 của §13"}
+    return out

@@ -1,4 +1,4 @@
-"""Test host cho contract I3 v1 (NHÁP v1-draft2): python -B contracts/i3_ref/test_i3_lut_v1.py"""
+"""Test host cho contract I3 v1: python -B contracts/i3_ref/test_i3_lut_v1.py"""
 from __future__ import annotations
 
 import copy
@@ -49,6 +49,7 @@ def expect_fail(doc: dict, rule: str, label: str) -> None:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     doc = lut.load(EXAMPLE)
     assert lut.check(doc) == [], "file ví dụ phải hợp lệ"
     assert lut.canonical_bytes(builder.build()) == EXAMPLE.read_bytes(), "file ví dụ phải tái tạo đúng từng byte"
@@ -77,7 +78,7 @@ def main() -> int:
     case("L12", "giá trị ngoài CI95", lambda d: first(d, "E_cycle_uJ").update(value=1e9))
     case("L12", "không CI và không note", lambda d: first(d, "P_conn_mW").pop("note"))
     case("L13", "Π > 1", lambda d: first(d, "Pi").update(value=1.2, ci95_high=1.3))
-    case("L15", "fit thiếu slope", lambda d: d.update(rows=[r for r in d["rows"] if r["metric"] != "E_tx_full_uJ_per_B"]))
+    case("L15", "fit thiếu slope", lambda d: d.update(rows=[r for r in d["rows"] if r["metric"] != "t_wait_ms_per_job"]))
     # draft2
     case("L5", "nguồn thiếu kind", lambda d: d["sources"][0].pop("kind"))
     case("L5", "kind lạ", lambda d: d["sources"][0].update(kind="raw"))
@@ -90,6 +91,23 @@ def main() -> int:
     case("L9", "payload_B stat median", lambda d: d["rows"].append(payload_row(stat="median")))
     case("L13", "payload_B âm", lambda d: d["rows"].append(payload_row(value=-1.0)))
     case("L17", "decode + tail > tổng", lambda d: d["rows"].extend(edge_rows(decode=60.0, tail=49.85, total=82.74)))
+    # draft4
+    case("L3", "payload p3 đã bỏ", lambda d: d["actions"][2].update(s=1, payload="p3"))
+    case("L3", "s10 tên cũ", lambda d: d["actions"][3].update(action_id="s10"))
+    case("L3", "s10-fp32 khai head int8", lambda d: d["actions"][3].update(head="int8"))
+    case("L3", "head INT8 ở s2", lambda d: d["actions"][2].update(head="int8"))
+    case("L3", "thiếu head", lambda d: d["actions"][0].pop("head"))
+    case("L3", "frame_B bằng payload_B", lambda d: d["actions"][0].update(frame_B=d["actions"][0]["payload_B"]))
+    case("L3", "S0c có frame_B cố định", lambda d: d["actions"][1].update(frame_B=112))
+    case("L7", "E_tx_full_uJ đã bỏ", lambda d: first(d, "E_comm_uJ").update(metric="E_tx_full_uJ"))
+    case("L9", "s10-fp32 dùng path INT8_full", lambda d: first(d, "macro_F1").update(path="INT8_full"))
+    case("L18", "E_echo_uJ thiếu frame_B", lambda d: first(d, "E_echo_uJ").pop("frame_B"))
+    case("L18", "frame_B ở E_dev_uJ", lambda d: first(d, "E_dev_uJ").update(frame_B=436))
+    case("L19", "E_comm_uJ ở s10", lambda d: first(d, "E_comm_uJ").update(action_id="s10-fp32"))
+    case("L19", "E_comm_uJ ở off", lambda d: first(d, "E_comm_uJ").update(radio_id="off"))
+    case("L19", "E_comm_uJ stat median", lambda d: first(d, "E_comm_uJ").update(stat="median"))
+    # draft5
+    case("L11", "Π ở s10", lambda d: first(d, "Pi").update(action_id="s10-fp32"))
     for rule, label, d in cases:
         expect_fail(d, rule, label)
 
@@ -99,7 +117,15 @@ def main() -> int:
     int8 = copy.deepcopy(first(good, "macro_F1"))
     int8.update(row_id="ds1val-s2-int8ref-macro_f1", action_id="s2-int8", path="INT8_ref")
     good["rows"].append(int8)
-    assert lut.check(good) == [], f"dòng hợp lệ của draft2 bị từ chối: {lut.check(good)}"
+    good["actions"].append({"action_id": "s10-int8", "s": 10, "payload": "none", "head": "int8", "rho": "rho0",
+                            "sends_data": False, "payload_B": 0, "frame_B": 0})
+    full = copy.deepcopy(first(good, "macro_F1"))
+    full.update(row_id="ds1val-s10-int8full-macro_f1", action_id="s10-int8", path="INT8_full")
+    good["rows"].append(full)
+    assert lut.check(good) == [], f"dòng hợp lệ của draft2, draft4 bị từ chối: {lut.check(good)}"
+    case_raw = copy.deepcopy(good)
+    case_raw["rows"][-1].update(path="FP32", row_id="ds1val-s10-int8-fp32-macro_f1")
+    expect_fail(case_raw, "L9", "s10-int8 chấm bằng path FP32")
 
     with tempfile.TemporaryDirectory() as tmp:
         crlf = Path(tmp) / "crlf.json"
@@ -122,7 +148,7 @@ def main() -> int:
             raise AssertionError("NaN phải bị từ chối")
 
     print(f"PASS test_i3_lut_v1: file ví dụ {len(doc['rows'])} dòng hợp lệ và tái tạo đúng; "
-          f"{len(cases) + 2} trường hợp sai bị từ chối")
+          f"{len(cases) + 3} trường hợp sai bị từ chối")
     return 0
 
 

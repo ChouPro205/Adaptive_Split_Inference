@@ -1,0 +1,117 @@
+{
+  "schema": "week13-verify/1",
+  "status": "PASS",
+  "created_utc": "2026-12-11T07:35:31.134888+00:00",
+  "command": [
+    "device\\scripts\\week13_lab.py",
+    "verify",
+    "--out",
+    "D:\\HUST\\ASI_week13\\lab-a\\verify-a-1431",
+    "--samples",
+    "D:\\HUST\\ASI_week8\\samples-20261023-c",
+    "--refs",
+    "D:\\HUST\\ASI_week13\\lab-a\\refs-a-20261211",
+    "--image",
+    "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev-usb",
+    "--week9-verify",
+    "D:\\HUST\\ASI_week9\\verify-20261029-1223"
+  ],
+  "image": {
+    "image": "D:\\HUST\\ASI_week13\\lab-a\\build-20261211-clean-dev-usb",
+    "build_id": "8c5bbcfe2b80-week13-dev-usb-hdrA552bc7eb-20261211T072527Z",
+    "variant": "dev-usb",
+    "bin_sha256": "6bff9d1352e800914d9b6daaa4b2cb1817b0b0a8242e169bd0ef555da72907fd",
+    "head_parameters_sha256": "552bc7eb3960ce84e17d30ce20f9c82f40468130457828892ae5c0fbeb78833e",
+    "headers_used": {
+      "D:/HUST/ASI_week13/lab-a/build-20261211-clean-dev-usb/generated/head_parameters.h": "552bc7eb3960ce84e17d30ce20f9c82f40468130457828892ae5c0fbeb78833e"
+    }
+  },
+  "refs": "D:\\HUST\\ASI_week13\\lab-a\\refs-a-20261211",
+  "week9_verify": "D:\\HUST\\ASI_week9\\verify-20261029-1223",
+  "checks": {
+    "week9_verify_checker_pass": true,
+    "banner_build_is_image": true,
+    "tdev_all_splits": true,
+    "tdev_within_2_pct_of_week9": true
+  },
+  "tdev": [
+    {
+      "split": 0,
+      "t_dev_ms_week13": 0.5486509375,
+      "t_dev_ms_week9": 0.5486509375,
+      "delta_pct": 0.0
+    },
+    {
+      "split": 1,
+      "t_dev_ms_week13": 11.737754375,
+      "t_dev_ms_week9": 11.6908103125,
+      "delta_pct": 0.40154669561105083
+    },
+    {
+      "split": 2,
+      "t_dev_ms_week13": 37.0860625,
+      "t_dev_ms_week9": 37.09848,
+      "delta_pct": -0.03347172175249519
+    },
+    {
+      "split": 3,
+      "t_dev_ms_week13": 71.09444406249999,
+      "t_dev_ms_week9": 71.16379281249999,
+      "delta_pct": -0.09744948555892878
+    },
+    {
+      "split": 4,
+      "t_dev_ms_week13": 126.04711781249998,
+      "t_dev_ms_week9": 126.16636593749999,
+      "delta_pct": -0.09451657271248161
+    },
+    {
+      "split": 5,
+      "t_dev_ms_week13": 176.5886575,
+      "t_dev_ms_week9": 176.69964249999998,
+      "delta_pct": -0.06280997427596438
+    },
+    {
+      "split": 6,
+      "t_dev_ms_week13": 246.21969,
+      "t_dev_ms_week9": 246.23769187500005,
+      "delta_pct": -0.007310771500074424
+    },
+    {
+      "split": 7,
+      "t_dev_ms_week13": 302.22574531249995,
+      "t_dev_ms_week9": 302.2314106250001,
+      "delta_pct": -0.0018744949402883006
+    },
+    {
+      "split": 8,
+      "t_dev_ms_week13": 373.4750753125,
+      "t_dev_ms_week9": 373.4620581250001,
+      "delta_pct": 0.003485544840950547
+    },
+    {
+      "split": 9,
+      "t_dev_ms_week13": 377.55095875000006,
+      "t_dev_ms_week9": 377.5513834375,
+      "delta_pct": -0.00011248468912797852
+    },
+    {
+      "split": 10,
+      "t_dev_ms_week13": 377.3985396875001,
+      "t_dev_ms_week9": 377.3986746875001,
+      "delta_pct": -3.577119080028652e-05
+    }
+  ],
+  "tool_sha256": {
+    "week13_lab.py": "e1c168b94fe0a780d8abb1c4359c657784726b8af4243f80d929e7c9a7400fcf",
+    "week13_common.py": "98612615d9d0bda7cc130f5668434d96361d90818f915684e5e17480c10731ef",
+    "generate_week13_refs.py": "f463664414fba2627a7261bcabaf937cef96fa511d7e4689a8265b59a65d25d7",
+    "week13_golden.py": "1069be118278be85d72b152b2be4bf5aa82dedc988c30eeabeadd7deddf8e2c7",
+    "check_week13_build.py": "312524d479b05c1e370a15b94186cb4941a40daf13b6bae2d31c4c87377368bb",
+    "week9_lab.py": "0004001f619b3c49031cfe441a627509e155ddd5db5e5c90a50434b3c1b6659a",
+    "check_week9.py": "59bb7121868a9c2aeaed34123ab393d3e2b156e4bc410dad634cd1072a09b55f",
+    "week9_ppk2.py": "cc7d09e1f1ec7ba7dfd4df5dddd23f4c340d4b32b0aa1c57c8727ed64f7d5922",
+    "week9_common.py": "2fc7f7a785992d159bb5711b761f654f301219c0dc506e2364528858b5480a5e",
+    "week9_figures.py": "acb151e12ff26a181bfa646c0e5ab34761aee18696db9046bc8b187289a7c381"
+  }
+}

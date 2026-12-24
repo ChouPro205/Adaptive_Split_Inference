@@ -6,28 +6,13 @@ và báo cáo của dự án.
 ## Báo cáo tiến độ
 
 ### Khối Thiết bị (SV1 - Device / Châu)
-- [Báo cáo SV1/Device (Châu) – Week 1](sv1_device_week1_report.md)
-- [Báo cáo SV1/Device (Châu) – Week 2](sv1_device_week2_report.md)
-- [Báo cáo SV1/Device (Châu) – Week 3](sv1_device_week3_report.md)
-- [Báo cáo SV1/Device (Châu) – Week 4](sv1_device_week4_report.md)
-- [Báo cáo SV1/Device (Châu) – Week 5](sv1_device_week5_report.md): sinh tự
-  động khi nghiệm thu ngày 09/10/2026 và giữ nguyên từng byte vì hash của nó
-  nằm trong hồ sơ nghiệm thu. Wire split ID được cấp sau đó, ngày 15/10/2026,
+- [**Báo cáo tuần 1–13 và kết quả đo**](sv1/README.md), tất cả nằm trong `docs/sv1/`.
+  Báo cáo tuần 5 sinh tự động khi nghiệm thu ngày 09/10/2026 và giữ nguyên từng byte vì
+  hash của nó nằm trong hồ sơ. Wire split ID được cấp sau đó, ngày 15/10/2026,
   trong [allocation hiện hành](../contracts/sv3_week5_allocation_v2.md).
-- [Kết quả và hình minh chứng Week 2](../results/week2/device/README.md)
-- [Kết quả MCU và timing Week 4](../results/week4/device/README.md)
-- [Kết quả MCU Week 5](../results/week5/device/README.md)
 - [Receipt tuần 5 cho source hiện tại](../ml/provenance/week5-current-20261015/README.md)
   và [đánh giá theo lớp](../ml/results/week5-per-class-20261015/README.md)
 - [Firmware và công cụ SV1](../device/README.md)
-- [Báo cáo SV1/Device (Châu) – Week 6](sv1_device_week6_report.md): 8 tiêu chí phía
-  Device PASS trên Dongle qua BLE ngày 19/10/2026, peer là laptop Windows; tiêu chí,
-  quyết định D1–D6, việc còn mở của SV2/SV3 và quy trình lab nằm trong phụ lục
-- [Kết quả Dongle Week 6](../results/week6/device/README.md)
-- [Báo cáo SV1/Device (Châu) – Week 7](sv1_device_week7_report.md): marker D0–D4, PPK2 và năng lượng
-  từng pha, 9 tiêu chí PASS ngày 22/10/2026, peer laptop; [kết quả](../results/week7/device/README.md)
-- [Báo cáo SV1/Device (Châu) – Week 8](sv1_device_week8_report.md): G2 Dongle → BLE → KV260 với 100 mẫu
-  PASS ngày 26/10/2026, chốt bàn đo tuần 9 (PHY 2M); [kết quả](../results/week8/device/README.md)
 
 ### Khối ML (SV3 - ML / Bùi Kỳ Anh)
 - [Báo cáo SV3/ML (Bùi Kỳ Anh) – Week 1](sv3_ml_week1_report.md)
@@ -72,7 +57,7 @@ Công cụ đang dùng được mô tả tại [README Edge](../edge/README.md).
 ## Quy ước đặt tên báo cáo
 
 Báo cáo mới dùng dạng `<sinh_vien>_<mang>_weekN_report.md`, ví dụ
-`sv1_device_weekN_report.md`, `sv2_edge_weekN_report.md` và
+`sv1/sv1_device_weekN_report.md`, `sv2_edge_weekN_report.md` và
 `sv3_ml_weekN_report.md`. Quy ước này không yêu cầu đổi tên tài liệu lịch sử của
 thành viên khác.
 

@@ -141,7 +141,7 @@ rồi chạy verifier P1/output/package với output mới. Lệnh và đường
 ## 8. Tiếp nhận của SV1/SV2 và cập nhật sau bàn giao
 
 Ngày 16/10, SV3 chỉ kết luận A+B host PASS. Ngày 19/10,
-[SV1 tuần 6](sv1_device_week6_report.md)/[PR #32](https://github.com/ChouPro205/Adaptive_Split_Inference/pull/32)
+[SV1 tuần 6](sv1/sv1_device_week6_report.md)/[PR #32](https://github.com/ChouPro205/Adaptive_Split_Inference/pull/32)
 cung cấp bằng chứng MCU dùng đúng manifest trên: protect/unprotect50/50,
 39 vector chứa0x80, 1.000/1.000 BLE loopback và 19/19 negative scenarios.
 Nonce stress có reset/mất điện/DFU. Đây là kết quả SV1, peer laptop Windows,

@@ -1,0 +1,52 @@
+{
+  "schema": "week13-refs/1",
+  "status": "PASS",
+  "created_utc": "2026-12-11T07:27:45.193504+00:00",
+  "scope": "HOST_C_ONLY: what the week 13 dev image computes; MCU evidence = VERIFY ALL on the dongle",
+  "package_a": "D:\\HUST\\Adaptive_Split_Inference\\ml\\data\\package-a\\m1-v4-package-a-20261105-v1",
+  "package_manifest_sha256": "f005b3ea4e2440186bce4218c537b12f3b54fe734631c56a90c2378748aedf2f",
+  "head_parameters_sha256": "552bc7eb3960ce84e17d30ce20f9c82f40468130457828892ae5c0fbeb78833e",
+  "samples": "D:\\HUST\\ASI_week8\\samples-20261023-c",
+  "set_sha256": "7cfecbb213eb7226b30ac0872239806f8435c093451951be7c77d12f3cc31639",
+  "week9_refs": "D:\\HUST\\ASI_week9\\refs-20261029",
+  "checks": {
+    "shim_ids_equal_set": true,
+    "shim_set_sha256": true,
+    "rows_550": true,
+    "shape_bytes_equal_tensor_sizes": true,
+    "s0_equal_week9_refs": true,
+    "s1_s10_differ_from_week9_refs": true
+  },
+  "outputs_sha256": {
+    "refs.csv": "54859b4aa5691c326b47398322d95c273c2e730a0530eaeca5763a1178f30134"
+  },
+  "sources_sha256": {
+    "device/week9/host_test/dev_shim.c": "a2e2615912870b0922001b35f3c8a038f3b558b21b9a8f1367505e363e9ec475",
+    "device/week7/head_fast.c": "2784ac89a27f9c06d97d11e27cca8e87d25c1e82b01fc71530be1540b9ae8c71",
+    "device/src/week4_head.c": "92e501bf8ab424e66d0e096d0f1e1950a890d7ce5c29f830fe1f40ca3d4885f5",
+    "device/week5/quantization.c": "08b2131b29eacb2a1822b97dca2f30fdd138f942fac16e1f202251213572f529",
+    "device/generated/week4_graph.h": "b91b5cd664cae32f03e49b91669bb337fbea950c575d2b0a0da8959818d37b6c",
+    "results/week5/device/tensor_sizes.csv": "9004115faaf2d9f6e7579adb65495d55d350c2dad3e8824e2222ae0d55c03549"
+  },
+  "tool_sha256": {
+    "generate_week13_refs.py": "f463664414fba2627a7261bcabaf937cef96fa511d7e4689a8265b59a65d25d7",
+    "week13_common.py": "98612615d9d0bda7cc130f5668434d96361d90818f915684e5e17480c10731ef"
+  },
+  "compiler": "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+  "cflags": [
+    "-std=c11",
+    "-O2",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-shared",
+    "-fPIC",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wno-unknown-pragmas"
+  ],
+  "git": {
+    "head": "8c5bbcfe2b805e042e890293ca8b01cfcdaae7cf",
+    "status_of_generator_sources": ""
+  }
+}

@@ -4,7 +4,7 @@ Hai ngày lab: 29/10/2026 (TC2 VERIFY + TDEV, ba phiên `E_dev` B4-1…3, hai ph
 với KV260 ở s = 2). Firmware tuần 9 commit `2e1daff` (image `dev`, `dev-usb`) và `a412624` (biến thể REG0/REG1 LDO),
 cây sạch; phần B dùng image `energy` sạch của tuần 8 (`5d070cbaddf0-…-20261026T055457Z`). **8/8 tiêu chí PASS.**
 
-- [Báo cáo tuần 9](../../../docs/sv1_device_week9_report.md)
+- [Báo cáo tuần 9](../../../docs/sv1/sv1_device_week9_report.md)
 - TC1: [build_check/](build_check/), [build_resources.csv](build_resources.csv), [dfu/](dfu/); thứ tự chu kỳ
   [plan/](plan/), tham chiếu host [refs/](refs/)
 - TC2: [VERIFY + TDEV](tc2_verify.json), SESSION khô [gap 0](tc2_session_dry_gap0.json) và

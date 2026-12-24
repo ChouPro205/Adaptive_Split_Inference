@@ -1,0 +1,69 @@
+"""Chọn tham số trên 10 seed dev (protocol G5 v2 §13): static-best, edge-only, heuristic, radio của Neurosurgeon,
+V của DPP, (c, V) của biến thể "không hành động radio". Ghi manifest JSON để commit TRƯỚC lượt eval (§13, §18).
+
+    python -B experiments/g5_sim/select_dev.py --lut experiments/g5_sim/fake/lut_fake_r0.json --out <file.json>
+
+Với LUT giả, chỉ dùng để thử code; không ghi kết quả vào results/.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from fractions import Fraction
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from g5sim import lut, runner  # noqa: E402
+
+
+def git_head() -> str:
+    try:
+        rev = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", str(HERE)], cwd=HERE, capture_output=True,
+                               text=True).stdout.strip()
+        return rev + ("+dirty" if dirty else "")
+    except OSError:
+        return "unknown"
+
+
+def main(argv=None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")                # console Windows mặc định cp1252
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--lut", required=True)
+    ap.add_argument("--dataset", default="DS1_val")
+    ap.add_argument("--scenario", default="K1")
+    ap.add_argument("--n-beats", type=int, default=4500)
+    ap.add_argument("--phi", type=float, default=0.2)
+    ap.add_argument("--p", default="1/4")
+    ap.add_argument("--s10", default="s10-fp32")
+    ap.add_argument("--workers", type=int, default=15)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    model = lut.load(a.lut, a.dataset)
+    scn = runner.Scenario(name=a.scenario, n_beats=a.n_beats, phi=a.phi, p=Fraction(a.p), s10=a.s10)
+    t0 = time.time()
+    pool = runner.Pool(a.lut, a.dataset, a.workers)
+    try:
+        out = runner.select_dev(pool, model, scn, log=lambda s: print(f"[{time.time() - t0:7.1f} s] {s}", flush=True))
+    finally:
+        pool.close()
+    out["code_commit"] = git_head()
+    out["elapsed_s"] = round(time.time() - t0, 1)
+    text = json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True, default=str) + "\n"
+    Path(a.out).write_text(text, encoding="utf-8", newline="\n")
+    print(f"ghi {a.out} (sha256 {hashlib.sha256(text.encode()).hexdigest()}) sau {out['elapsed_s']} s")
+    sb, d, nr = out["static_best"], out["dpp"], out["no_radio_action"]
+    print(f"static-best {sb['spec']} N_ok {sb['n_ok_mean']:.1f} Ē {sb['e_mean']:.1f}")
+    print(f"edge-only {out['edge_only']['spec']}; heuristic {out['heuristic']['spec']}")
+    print(f"DPP V = {d['V']} ({d['reason']}); không hành động radio: {nr['radio']} V = {nr['V']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
