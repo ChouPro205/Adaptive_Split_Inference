@@ -1,0 +1,25 @@
+Code, tests and random-data smoke for appendix b17 of attack protocol v3 r5 (17 B_composite pairs from s1, s3, s6, s7), 2026-12-24 (SV3).
+No run on MITDB: no array was loaded, no attacker was applied to a real beat, DS2 was not opened.
+
+Environment: Python 3.11.9 (ml/.venv), torch 2.14.0+cu130, numpy 2.4.6, Windows 11, RTX 5060. HEAD d1cd872; the new files were not yet committed.
+All commands from the repository root, python = ml/.venv, always with -B. Text logs are stored with LF.
+
+1. python -B ml/scripts/attack_m1_v3_b17.py prepare
+   -> ml/manifests/mitdb-attack-m1-v3-b17/plan-manifest.json; 24 saved files (18 attacker files of the six targets, 6 composites of the
+   r5 run) equal the appendix and the two receipts; the 12 sources of the locked v3 plan are unchanged
+2. python -B ml/scripts/attack_m1_v3_b17.py preflight -> exit 0 (preflight.json). SHA-256 and DS1 metadata only
+3. python -B ml/scripts/test_attack_m1_v3_b17.py -v -> 17 tests OK; with -O -> 17 tests OK (tests-normal.txt, tests-optimized.txt)
+   python -B ml/scripts/test_attack_m1_v3.py (locked runner) -> 34 tests OK
+4. python -B ml/scripts/attack_m1_v3_b17.py smoke --output ml/data/smoke-attack-m1-v3-b17-20261224 -> exit 0 (smoke-result.json)
+   python -B -O ml/scripts/attack_m1_v3_b17.py smoke --per 150 --epochs 1 --output ml/data/smoke-attack-m1-v3-b17-O-20261224 -> exit 0
+   (smoke-result-optimized.json)
+   Synthetic beats of 22 made-up records, stand-in attackers trained and saved by the locked runner. 17/17 pairs; the six path-check
+   composites equal attack_m1_v3.part_b (predictions equal, log-probability difference 0); items b and k computed twice are identical.
+   The Pi values in these files come from random data and say nothing about privacy.
+
+First test run, for the record: 16 tests, 1 failure and 4 errors. Two wrong expectations in the test file (channel length of z_s6 is 45, not
+90; the CPU was not configured) and no plan manifest yet. Cause of the golden difference, checked separately: package A golden z_s are
+bit-exact only with one thread and MKLDNN off (week3_sv2_common.configure); with MKLDNN on they differ by 2e-7 to 2e-5. The runner calls
+configure() before the golden check, and a test now fixes that order.
+
+Expected duration of the real run: about 15 minutes, scaled from the smoke by the number of beats and blocks (not measured).

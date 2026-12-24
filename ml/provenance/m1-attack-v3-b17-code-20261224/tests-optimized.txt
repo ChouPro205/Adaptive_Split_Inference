@@ -1,0 +1,26 @@
+test_appendix_agrees_with_runner_and_r5 (__main__.AppendixTests.test_appendix_agrees_with_runner_and_r5) ... ok
+test_changed_appendix_is_refused (__main__.AppendixTests.test_changed_appendix_is_refused) ... ok
+test_pair_keys_are_new (__main__.AppendixTests.test_pair_keys_are_new) ... ok
+test_seventeen_pairs (__main__.AppendixTests.test_seventeen_pairs) ... ok
+test_chain_from_unquantized_head (__main__.CompositeTests.test_chain_from_unquantized_head)
+Frozen ops from an unquantized z_s to s' give the observed tensor of s' for every one of the 17 pairs. ... ok
+test_golden_heads (__main__.CompositeTests.test_golden_heads) ... ok
+test_run_configures_the_cpu_before_the_golden_check (__main__.CompositeTests.test_run_configures_the_cpu_before_the_golden_check)
+A run whose golden check fails must stop before it creates its output directory. ... ok
+test_source_view_is_the_quantized_tensor (__main__.CompositeTests.test_source_view_is_the_quantized_tensor) ... ok
+test_accepts (__main__.GateTests.test_accepts) ... ok
+test_plan (__main__.GateTests.test_plan) ... ok
+test_refusals (__main__.GateTests.test_refusals) ... ok
+test_run_stops_before_data_without_authorization (__main__.GateTests.test_run_stops_before_data_without_authorization) ... ok
+test_item_b_equals_locked_part_b_on_a_shared_source (__main__.RunLogicTests.test_item_b_equals_locked_part_b_on_a_shared_source)
+Same function on an r5 source (s2) gives the Adv of attack_m1_v3.part_b. ... ok
+test_items_b_and_k (__main__.RunLogicTests.test_items_b_and_k) ... ok
+test_path_check_equals_locked_part_b (__main__.RunLogicTests.test_path_check_equals_locked_part_b) ... ok
+test_path_check_stops_on_one_changed_prediction (__main__.RunLogicTests.test_path_check_stops_on_one_changed_prediction) ... ok
+test_reproduction_gate_stops_on_one_changed_prediction (__main__.RunLogicTests.test_reproduction_gate_stops_on_one_changed_prediction) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 11.041s
+
+OK
+exit 0

@@ -1,0 +1,80 @@
+{
+  "schema": "m1-attack-b17-plan/1",
+  "status": "CANDIDATE_NOT_AUTHORIZED",
+  "appendix": {
+    "path": "ml/configs/mitdb_m1_attack_v3_r5_appendix_b17_v1.json",
+    "sha256": "13f0c15ae1d763f45bf837ce857e5e2c9b246bf9bcebe8c6b1db612887ca5a27"
+  },
+  "v3_plan_manifest_sha256": "96e24da7d24dfc5b2885fd093be33337e6866afa256b2bedcc6cb3725048d7c0",
+  "rho0": {
+    "path": "ml/data/runs/mitdb-baseline-v4-20261103/C5-seed20261101/attempt-1/checkpoint-epoch-004.pt",
+    "sha256": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c"
+  },
+  "saved_files_sha256": {
+    "ml/data/runs/attack-m1-v2-trial-20261113/s2-rho0-attackers.pt": "6f70a5746501477603f13ae0398aa85bec3503c087627e3b227ae2de2fbb072c",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s2-rho0-arrays.npz": "bc213b69d8ce300ff700e2ba180fab11731fe2d62fda0d06514c787a8138cdfb",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s2-rho0.json": "62f6336e4740799f901e45aa510409a1c814f25cba6801ca4868753304670993",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s4-rho0-attackers.pt": "55ffc95bd33378925f85d965aba73e5bed74b699326426ff2bc202d313432e00",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s4-rho0-arrays.npz": "9916611f8ff17bf71d622541b5adddd30ba721edb3e2987dd97dad9719ea9fea",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s4-rho0.json": "b3819f0ecc0f0f0f56f1c14f52b75651455632eccdcd1288712d78566a56ab3e",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s5-rho0-attackers.pt": "90ce26c111f0ba2a8530a754d2e78b2f88c1c6b30b96b173f36453b80166f856",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s5-rho0-arrays.npz": "b48da21cf3e28e1e4efbffb2d6817f735bf6958761b774ccedd76725b70e8401",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s5-rho0.json": "14de8ec517cd6db386198ba3cb4fa220c5d90094e3ec5b06340f735cf3d1e7c1",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s8-rho0-attackers.pt": "538a293ca6da4e7b03ef9cb5f924c62db468fd82308c0fd47c5769307008af40",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s8-rho0-arrays.npz": "f0b64e020655e526f6c18d7439ace147b395574b9b1b24ef0d63682c824ef474",
+    "ml/data/runs/attack-m1-v2-trial-20261113/s8-rho0.json": "47a29d3806332ec1852d98d453d5fb44f33e168109f3f31c2dd6c22b619d435c",
+    "ml/data/runs/attack-m1-v3-abd-20261127/s9-rho0-attackers.pt": "4a8426dba8c32f90d7f94555b98db7771952d4573eaad0bf38614a2cd87edd96",
+    "ml/data/runs/attack-m1-v3-abd-20261127/s9-rho0-arrays.npz": "92bb5cab267aabaf9d7c76e5914f0ff425dbf15268d346d6f5423ec6c6f9a9af",
+    "ml/data/runs/attack-m1-v3-abd-20261127/s9-rho0.json": "4bfc1c1e639242908bb7557548e8257d57a5adedf5494b6688e7d01c72fdb307",
+    "ml/data/runs/attack-m1-v3-abd-20261127/s10-rho0-attackers.pt": "de0ba679a6f8ec3bc95ef7fc17ff6a6a899245ca063b9d14ea8109c0f9ce855a",
+    "ml/data/runs/attack-m1-v3-abd-20261127/s10-rho0-arrays.npz": "ee778f3f86af82695a6ef3b2425068c883452d1a6f1eb98c5f1b6cc2df103fa3",
+    "ml/data/runs/attack-m1-v3-abd-20261127/s10-rho0.json": "c94de04f150db3ceead8ed86b4388e8f1e476660055040327d89b7b12225de03",
+    "ml/data/runs/attack-m1-v3-abd-20261127/composite-s0-to-s2.npz": "2b8cc70766fd86a6c5e8339f34b025c124a769b857425a0919b1551250b57b69",
+    "ml/data/runs/attack-m1-v3-abd-20261127/composite-s2-to-s4.npz": "01f741fd4bf8481956518c3aca92e8d7da8132abeec2d3018371e9085f94a854",
+    "ml/data/runs/attack-m1-v3-abd-20261127/composite-s4-to-s5.npz": "f715f33ae9c4baa5cce0cda127361873400bf75db47bc84891e96d9b31aa7f8f",
+    "ml/data/runs/attack-m1-v3-abd-20261127/composite-s5-to-s8.npz": "8f5e7dad3aca0dc7e52554deb42be3e639cd6e7b27c71fbf767c8e1242a83d24",
+    "ml/data/runs/attack-m1-v3-abd-20261127/composite-s8-to-s9.npz": "9bc537ec2016b0ee835b4e8ecd6a0f02275e5efc6df8bef1d2ffaf038e2570d6",
+    "ml/data/runs/attack-m1-v3-abd-20261127/composite-s9-to-s10.npz": "07726c47793520e417358459b9855de0cf58e381d4891bdf380c3a5ceaa18851"
+  },
+  "sources_sha256": {
+    "ml/scripts/attack_m1_v3_b17.py": "25a0f76726fb786cf2d06fcf00e46372771d3659bd3fe81c4fd0502b52cb6c5c",
+    "ml/scripts/attack_m1_v3.py": "edb73a0669e040aff75f4dce574d311f88c6f5d0e45e6ba8b7b6f253dd153186",
+    "ml/scripts/noise_m1_v3.py": "243aacb9ff748371154cbbf03a113c276322c9598e8e34f069d1bbe4a1e1aeb6",
+    "ml/scripts/nopeek_m1_v2.py": "393b22292fba8a33cc5a594d960801697ce892b8a62275f2a01ac8ee86ef69ac",
+    "ml/scripts/baseline_sampler_v4.py": "1ccc99035ebe96d455a4e92cef45782814e55f644acf649f6959191c4bcfa566",
+    "ml/scripts/m1_metrics_v4.py": "bbd4747f3f88a7f7b31b5ae2eb754bf437d4163f3ab45898e0f7ec91f716d860",
+    "ml/scripts/attack_m1_v2.py": "5064e09da9210da7a262818a1eab3647cbd0ef040929debc453f3040ea2f24b8",
+    "ml/scripts/package_m1_v4_a.py": "2c9662858cb0d504252adfc5cbb58895687f7737420384ed1e53a028cdb37cb6",
+    "ml/scripts/week3_common.py": "0c8edc254ea816cd4dd4ec29afe487942d038c68aab4197a76969947c1b64086",
+    "ml/scripts/week3_sv2_common.py": "3cec182cb615cd9bb912d091b39220c7db6bc1b6c09b553520092611b1da25e0",
+    "ml/scripts/week4_common.py": "c5509a4f2977caf090e2d76be0bb7e52c99e55e0f8dcb41c0315bc6849187190",
+    "ml/src/quantization.py": "cb2c6260784fddf43a6fa620d0b258efae643cf98d9399f9625c21d8f14faa3f",
+    "ml/src/mitdb_baseline_model.py": "520b615aa342b0a328b70de8ccffa141dbe13ad9b973bc4d2caf449a9d0afa14"
+  },
+  "pairs": [
+    "s1-to-s2",
+    "s1-to-s4",
+    "s1-to-s5",
+    "s1-to-s8",
+    "s1-to-s9",
+    "s1-to-s10",
+    "s3-to-s4",
+    "s3-to-s5",
+    "s3-to-s8",
+    "s3-to-s9",
+    "s3-to-s10",
+    "s6-to-s8",
+    "s6-to-s9",
+    "s6-to-s10",
+    "s7-to-s8",
+    "s7-to-s9",
+    "s7-to-s10"
+  ],
+  "pair_keys": {
+    "s1": 101,
+    "s3": 103,
+    "s6": 106,
+    "s7": 107
+  },
+  "DS2_access": false
+}

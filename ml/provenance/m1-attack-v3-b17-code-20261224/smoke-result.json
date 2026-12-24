@@ -1,0 +1,84 @@
+{
+  "status": "SMOKE_PASS_RANDOM_DATA_NOT_MITDB",
+  "epochs": 2,
+  "counts": {
+    "beats": 8800,
+    "dropped": 283,
+    "attacker_side": 4214,
+    "test": 4303,
+    "attacker_side_per_record": [
+      158,
+      214
+    ],
+    "test_per_record": [
+      171,
+      226
+    ],
+    "largest_patient_share_of_all_beats": 0.0455
+  },
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 5060",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "cudnn_allow_tf32": false,
+  "matmul_allow_tf32": false,
+  "deterministic_algorithms": true,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "golden_check": {
+    "beats": 20,
+    "splits": [
+      1,
+      3,
+      6,
+      7
+    ],
+    "bitwise_equal": true
+  },
+  "path_check": {
+    "s0-to-s2": {
+      "predictions_equal": true,
+      "beats": 4303,
+      "max_abs_logprob_diff": 0.0
+    },
+    "s2-to-s4": {
+      "predictions_equal": true,
+      "beats": 4303,
+      "max_abs_logprob_diff": 0.0
+    },
+    "s4-to-s5": {
+      "predictions_equal": true,
+      "beats": 4303,
+      "max_abs_logprob_diff": 0.0
+    },
+    "s5-to-s8": {
+      "predictions_equal": true,
+      "beats": 4303,
+      "max_abs_logprob_diff": 0.0
+    },
+    "s8-to-s9": {
+      "predictions_equal": true,
+      "beats": 4303,
+      "max_abs_logprob_diff": 0.0
+    },
+    "s9-to-s10": {
+      "predictions_equal": true,
+      "beats": 4303,
+      "max_abs_logprob_diff": 0.0
+    }
+  },
+  "pairs": 17,
+  "rerun_identical": true,
+  "Pi_upper_random_data": {
+    "s1": 0.5172003887120946,
+    "s3": 0.5178790389739993,
+    "s6": 0.518597350888431,
+    "s7": 0.5182361949027543
+  },
+  "Pi_k10_random_data": {
+    "s1": 0.46269841269841283,
+    "s3": 0.4549132039844115,
+    "s6": 0.44285714285714284,
+    "s7": 0.44169234236313704
+  }
+}
