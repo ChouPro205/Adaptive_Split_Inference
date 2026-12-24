@@ -1,18 +1,19 @@
 # Báo cáo SV1 tuần 13 — head gói A trên dongle, lượt DS2, chuẩn bị G2 r3, khóa protocol G5 v2
 
-> **BẢN NHÁP, cập nhật 24/12/2026, chưa nghiệm thu.** Chỗ ghi **[CHỜ]** cần hai phiên đo lại D0(b) hoặc xác nhận registry r3
-> của ba thành viên. Mọi số khác lấy từ file đã có, nguồn ghi tại chỗ.
+> **BẢN NHÁP, cập nhật 24/12/2026, chưa nghiệm thu.** Chỗ ghi **[CHỜ]** cần xác nhận registry r3 của SV2, SV3 hoặc PR.
+> Mọi số khác lấy từ file đã có, nguồn ghi tại chỗ.
 > - Tuần 13 theo lịch là 07–13/12. Phần cần cho bài hội nghị xong đúng tuần. Phần còn lại hoãn tới sau 17/12 theo
 >   quyết định của Châu (W13-D10, §1).
 > - Báo cáo này **đính chính §3.3–3.4 của báo cáo tuần 11** (§9). Báo cáo tuần 11 giữ nguyên, không sửa.
-> - Kết quả lab A ở `results/week13/device/lab-a` (42 file), lab B ở `results/week13/device/lab-b` (30 file); manifest tính
+> - Kết quả lab A ở `results/week13/device/lab-a` (42 file), lab B ở `results/week13/device/lab-b` (30 file)
+>   và `results/week13/device/lab-b-20261224` (hai phiên D0(b) ngày 24/12); manifest tính
 >   SHA-256 trên bản LF. Dữ liệu 100 nhịp DS2 của G2 nằm ngoài Git; repo chỉ có số gộp và SHA.
 
 | TC | Nội dung | Kết quả | Mục |
 |---|---|---|---|
 | TC1 | Chuỗi DS2: gói A, chạy thử, file cho phép, kiểm receipt | **ĐẠT, lệch hai điểm**: chạy thử chỉ trên CPU; ký ngày 10/12 thay vì 09/12 | §2 |
-| TC2 | Registry r3 | Phần khóa xmodel **ĐẠT** 10/12 (PR #56), G2 **ĐẠT** 22/12. Bản r3 đầy đủ **[CHỜ ba xác nhận]** | §7 |
-| TC3 | D0, đo lại khác ngày | (a) radio tắt: **ĐẠT** 11/12. (b) radio bật: phiên 22/12 hợp lệ nhưng **KHÔNG ĐẠT** W9-D11, chỉ s5, s8, s10 trong ngưỡng; đo thêm hai phiên **[CHỜ]** | §4, §6 |
+| TC2 | Registry r3 | Phần khóa xmodel **ĐẠT** 10/12 (PR #56), G2 **ĐẠT** 22/12. Bản r3 đầy đủ **[CHỜ SV2, SV3 xác nhận]** | §7 |
+| TC3 | D0, đo lại khác ngày | (a) radio tắt: **ĐẠT** 11/12. (b) radio bật: **KHÔNG ĐẠT** 22–24/12. Ba phiên hợp lệ đều trượt W9-D11, mỗi phiên có 3–7 trong 11 điểm cắt trong ngưỡng | §4, §6 |
 | TC4 | Head gói A: build, golden, VERIFY ALL | **ĐẠT, lệch ba điểm** ghi ở §3 | §3 |
 | TC5 | D4, trọng số có làm đổi E_dev không | **ĐẠT** 11/12 | §4 |
 | TC6 | 100 nhịp DS2 và G2 r3 | **ĐẠT**: chọn mẫu, image, VERIFY 20/12; G2 qua BLE 22/12, nhãn trùng 1000/1000 | §5 |
@@ -203,15 +204,50 @@ Nhận xét:
 4. Ở s1, lõi của B1 và B2 đã tự lệch nhau 21 %, nên lõi khi radio bật không dùng làm thước đo cho s1.
 5. **Cả chu kỳ lệch −5,4 % đến 0,0 %.** t_dev dài hơn khoảng 0,3 % ở s ≥ 1. P_conn 1,581 mW (B1, B2: 1,574 và 1,580); dòng nghỉ 24,2 µA (25,5 và 24,8).
 
-**Nguyên nhân chưa rõ.** Chưa loại được nhiệt độ (23 so với 25 °C), tiếp xúc dây, vị trí và trôi giữa các phiên. Phiên này chưa ghi nhiệt độ cuối và
-ảnh bàn đo. Ngưỡng W9-D11 giữ nguyên. Lab A đạt cùng ngưỡng khi radio tắt (§4), nên hiện **chỉ được nói lõi lặp lại trong khoảng 1 % khi radio tắt và s ≥ 2**
-(lệch lớn nhất 1,2 %), không nói cho radio bật.
+Sau phiên này chưa loại được nhiệt độ (23 so với 25 °C), tiếp xúc dây, vị trí và trôi giữa các phiên, nên nhóm đo thêm hai phiên liền nhau. Phiên này không
+ghi nhiệt độ cuối và không có ảnh bàn đo.
 
-**Đo thêm hai phiên liền nhau: [CHỜ].** Cách so khai trước khi đo: mỗi phiên hợp lệ so riêng với trung bình B1 và B2 bằng
-`week13_d0b_compare.py`, báo mọi phiên kể cả phiên 22/12, và TC3(b) chỉ đạt khi **mọi** phiên đạt. Phiên 22/12 đã trượt, nên hai phiên mới
-dùng để tìm nguyên nhân, không làm TC3(b) thành đạt.
+**Hai phiên ngày 24/12 (`D0b-1449`, `D0b-1508`): hợp lệ, cả hai KHÔNG ĐẠT.** Đo liền nhau, bắt đầu 14:49 và 15:08, 27 °C ở đầu và cuối mỗi
+phiên, KV260 cách 70 cm, không động dây giữa hai phiên, không nạp lại dongle từ 22/12. Seed của service là 101 và 102, như B1 và B2. Mọi phép
+kiểm của phiên PASS, mỗi phiên 550 chu kỳ, 500/500 nhãn và logits trùng bit. Không có ảnh bàn đo.
 
-Nguồn: `lab-b/d0b-compare-20261222`, `lab-b/D0b-1525`.
+Trong mỗi ô, số đầu là `D0b-1449`, số sau là `D0b-1508`; mọi độ lệch so với trung bình B1, B2:
+
+| s | Lệch thô (%) | Lệch lõi (%) | Lệch cả chu kỳ (%) | REG0 mức cao: 22/12; 1449; 1508 (%) | Thô, 1508 so 1449 (%) | Lõi, khoảng ba phiên tháng 12 (%) | W9-D11 |
+|---:|---|---|---|---|---:|---:|---|
+| 0 | −21,7; −22,8 | +9,1; +9,1 | −4,9; −3,9 | 21; 20; 19 | −1,3 | 1,6 | **không**; **không** |
+| 1 | +0,7; +0,8 | −17,8; −31,9 | −3,1; −2,5 | 33; 33; 33 | +0,2 | 18,2 | **không**; **không** |
+| 2 | −12,6; −5,1 | +3,3; +1,9 | −9,3; −5,4 | 45; 30; 46 | +8,3 | 1,4 | **không**; đạt |
+| 3 | −9,1; −3,5 | +1,7; +2,0 | −7,4; −3,9 | 48; 33; 44 | +6,1 | 0,5 | đạt; đạt |
+| 4 | −7,4; −0,6 | +2,0; +2,9 | −6,9; −1,3 | 43; 32; 45 | +7,1 | 0,9 | đạt; **không** |
+| 5 | −6,3; +0,1 | +1,4; +1,3 | −5,5; −0,7 | 41; 28; 40 | +6,6 | 0,6 | đạt; đạt |
+| 6 | −6,3; −0,7 | +2,0; +2,1 | −6,0; −1,0 | 39; 27; 37 | +5,7 | 0,4 | đạt; **không** |
+| 7 | −6,0; −0,7 | +1,7; +2,0 | −5,8; −1,1 | 36; 25; 35 | +5,5 | 0,5 | đạt; đạt |
+| 8 | −6,1; −1,5 | +1,8; +1,8 | −6,0; −1,5 | 34; 24; 32 | +4,8 | 0,3 | đạt; đạt |
+| 9 | −6,2; −2,0 | +2,3; +2,0 | −6,3; −2,1 | 35; 24; 32 | +4,4 | 0,4 | **không**; đạt |
+| 10 | −6,6; −1,3 | +0,9; +1,5 | −6,6; −1,3 | 33; 23; 33 | +5,5 | 0,6 | đạt; đạt |
+
+Cách so và luật kết luận đã ghi trong báo cáo này trước khi đo (`3429fff`), Châu xác nhận giữ trước khi có số: mỗi phiên hợp lệ so riêng với trung
+bình B1 và B2, báo mọi phiên, và TC3(b) chỉ đạt khi **mọi** phiên đạt. Cả ba phiên đều trượt, nên **TC3(b) KHÔNG ĐẠT**. Không đo thêm.
+
+Nhận xét trên cả ba phiên:
+1. **Lõi lệch ổn định, không trôi giữa các phiên.** Ở s ≥ 2, ba phiên tháng 12 chỉ khác nhau 0,3–1,4 %, nhưng đều cao hơn B1, B2 0,9–3,3 %. t_dev cũng dài hơn
+   khoảng 0,3 % ở s ≥ 1 trong cả ba phiên.
+2. **Nhiệt độ phòng khó là nguyên nhân chính.** Phiên 23 °C và hai phiên 27 °C cho lõi gần như nhau, còn B1, B2 đo ở 25 °C.
+3. **Thô thay đổi ngay trong ngày.** Ở s ≥ 2, hai phiên liền nhau khác nhau 4–8 %, cùng nhiệt độ và không động dây. Phiên có thô thấp hơn cũng có thời gian REG0 ở
+   mức cao ít hơn.
+4. **s0 và s1 trượt ở cả ba phiên.** Ở s0, lệch 22–23 % chỉ là khoảng 2 µJ. Ở s1, lõi không dùng làm thước đo được: B1, B2 đã tự lệch 21 %, ba phiên tháng 12 lệch 18 %.
+
+**Nguyên nhân gốc của độ lệch lõi giữa 19/11 và 22–24/12 chưa rõ.** Giữa hai đợt, dongle đã được nạp image khác, nạp lại image cũ và lắp lại lên bàn đo; chưa tách
+được từng yếu tố. Ngưỡng W9-D11 giữ nguyên. Hệ quả cho bài: chỉ nói lõi lặp lại khoảng 1 % giữa các ngày khi radio tắt và s ≥ 2 (§4, lệch lớn nhất 1,2 %). Khi radio bật,
+báo khoảng giữa các phiên. Ở s ≥ 1, độ lệch thô lớn nhất là 12,6 %, nằm trong dải quét E_dev ±15 % của G5; s0 nằm ngoài dải này.
+
+**Một lượt hỏng, không có số.** Lượt 14:43 (`D0b-1443`) dừng trước chu kỳ đầu tiên. KV260 đã kết nối, nhưng service thoát ở bước đọc PHY với lỗi
+"HCI event belongs to another command". Nhiều khả năng `hcitool` nhận một sự kiện HCI khác đến cùng lúc; chưa có log HCI của lượt này để xác nhận. Lượt
+14:49 dùng lại đúng lệnh và seed.
+
+Nguồn: `lab-b/d0b-compare-20261222`, `lab-b/D0b-1525`, `lab-b-20261224/d0b-compare-20261224`, `lab-b-20261224/D0b-{1449,1508}`. Cột khoảng ba phiên tính lại được bằng
+`week13_d0b_compare.py` với cả ba thư mục phiên.
 
 D0(b) thu hẹp so với hướng dẫn gốc. Không đo lại E_prot, vì P1 đã ra khỏi tập hành động. Không đo lại E_wait dưới tải (A1/A2). P_conn đã
 có một lần so khác ngày: H5 (03/12) 1,575 mW, tuần 10 là 1,577 mW.
@@ -238,10 +274,11 @@ Hai điểm người đọc cần biết:
 **Registry r3** (`contracts/sv1_sv2_sv3_week13_registry_revision_r3.json`) vẫn là `DRAFT_NOT_VALID`. Phần khóa xmodel đã xác nhận
 10/12. Để chuyển sang `CONFIRMED` cần:
 1. G2 đạt: **xong** 22/12 (§5).
-2. Chốt giữ hay đổi `model_profile_id` 1296651265. Đề xuất **giữ**: image G2, service KV260 và vector I1 đều dùng số này; đổi thì phải sửa hai
+2. `model_profile_id` 1296651265: **giữ**, Châu chốt 24/12. Lý do: image G2, service KV260 và vector I1 đều dùng số này; đổi thì phải sửa hai
    phía và làm lại G2. Checkpoint mới phân biệt bằng `model_version` và `checkpoint_sha256` của r3. Hạn chế: gói tin trên đường truyền không tự
-   cho biết checkpoint; phải đọc receipt của image và SHA xmodel. **[CHỜ Châu chốt]**
-3. Ba người xác nhận: SV1 **[CHỜ]**, SV2 **[CHỜ]**, SV3 **[CHỜ]**.
+   cho biết checkpoint; phải đọc receipt của image và SHA xmodel.
+3. Ba người xác nhận bản có SHA-256 `ad08862e4df218a4283e6c21dc5d76102d04ceb9997f6511cf4f0c3a08517aaa`: SV1 **xong** 24/12, SV2 **[CHỜ]**, SV3 **[CHỜ]**.
+   File r3 giữ nguyên đến khi đủ ba xác nhận, rồi mới ghi cả ba và đổi trạng thái.
 
 ## 8. Quyết định H10 (TC9)
 
@@ -304,12 +341,11 @@ tốn 5,5 µJ (H5); mã Rice chưa đo.
 | Macro-F1 DS2 thấp, lệch nhiều giữa các seed | Báo đủ ba seed và CI95. Luận điểm của bài đặt ở năng lượng |
 | Chỉ có một dongle | Không mua thêm (18/12). Ghi hạn chế "một thiết bị"; hỏng là dừng mọi việc phần cứng |
 | E_dev thô trôi tới 9,7 % trong ngày | G5 quét E_dev ±15 %; kết quả báo cả thô và lõi |
-| Radio bật không lặp lại trong ngưỡng W9-D11 (§6) | Mở. Cả chu kỳ lệch tối đa 5,4 %; ngoài s0, mọi độ lệch E_dev thô nằm trong dải quét ±15 % |
+| Radio bật không lặp lại trong ngưỡng W9-D11 (§6) | Mở, TC3(b) không đạt. Cả chu kỳ lệch tối đa 9,3 %; ngoài s0, mọi độ lệch E_dev thô nằm trong dải quét ±15 % |
 
 Việc còn mở để đóng tuần 13:
-1. D0(b): hai phiên đo thêm, điền §6.
-2. Registry r3: chốt `model_profile_id`, ba xác nhận, rồi đổi trạng thái sang `CONFIRMED`.
-3. PR `dev/device-sv1` → `main`, hạn 27/12.
+1. Registry r3: còn xác nhận của SV2 và SV3, rồi đổi trạng thái sang `CONFIRMED`.
+2. PR `dev/device-sv1` → `main`, hạn 27/12.
 
 ## Phụ lục A. Tiêu chí và quyết định
 
@@ -374,7 +410,7 @@ G2 chạy đủ mà nhãn dưới 999/1000 thì **không** chạy lại để l�
 
 ## Phụ lục C. Test host
 
-Chạy ngày 24/12/2026 trên cây ở commit `71346f8` (bản khóa) cộng các file mới của lab B, tất cả đạt:
+Chạy chiều 24/12/2026 trên cây đã gộp `main` (`e5d7adb`) cộng kết quả D0(b) ngày 24/12, 12/12 bộ đạt:
 
 | Test | Kết quả |
 |---|---|
@@ -388,4 +424,4 @@ Chạy ngày 24/12/2026 trên cây ở commit `71346f8` (bản khóa) cộng cá
 | `contracts/i1v2_ref/test_i1v2.py`, `contracts/i1v2_r1_ref/test_i1v2_r1.py` | 23, 14 test |
 | `experiments/g5_sim/tests` | 37 test |
 
-**[CHỜ]** Chạy lại sau khi gộp `main`, trước khi mở PR.
+Nếu `main` có commit mới trước khi mở PR thì gộp và chạy lại.
