@@ -9,6 +9,8 @@ Chính sách được mô tả bằng tuple (picklable) để chạy song song n
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import os
 from concurrent.futures import ProcessPoolExecutor
@@ -16,6 +18,8 @@ from dataclasses import asdict, dataclass, field
 from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
+
+import numpy as np
 
 from . import lut as lut_mod
 from . import policies as P
@@ -128,7 +132,12 @@ def summarize(r: sim.Result) -> dict:
             "late_frac": r.late_frac, "local_frac": r.local_frac, "e_per_beat": r.e_per_beat,
             "energy_uJ": r.energy_uJ, "energy_hat_uJ": r.energy_hat_uJ, "died_at_ms": r.died_at_ms,
             "n_f_empty": r.n_f_empty, "q_y_end": float(r.q_y_end), "n_radio_changes": r.n_radio_changes,
-            "n_phy_fail": r.n_phy_fail, "action_counts": r.action_counts, "radio_beats": r.radio_beats}
+            "n_phy_fail": r.n_phy_fail, "action_counts": r.action_counts, "radio_beats": r.radio_beats,
+            "n_late": r.n_late, "n_local": r.n_local, "n_timeout": r.n_timeout, "n_phy_requests": r.n_phy_requests,
+            "n_frames_extrapolated": r.n_frames_extrapolated, "t_end_ms": r.t_end_ms,
+            "T_mean_ms": math.fsum(r.T_ms) / len(r.T_ms) if r.T_ms else math.nan,
+            "T_p95_ms": float(np.percentile(r.T_ms, 95)) if r.T_ms else math.nan,
+            "T_p99_ms": float(np.percentile(r.T_ms, 99)) if r.T_ms else math.nan}
 
 
 def run_one(job: tuple) -> dict:
@@ -139,6 +148,15 @@ def run_one(job: tuple) -> dict:
     out = summarize(res)
     out["spec"] = spec
     return out
+
+
+def trace_digest(job: tuple) -> dict:
+    """SHA-256 của ba trace của một seed (manifest trace, §18); số thực ghi bằng repr nên đúng từng bit."""
+    scn, seed = job
+    beats, load, chan = _traces(scn, seed)
+    text = json.dumps([beats.t_ms, beats.label, load.arrival_ms, load.service_ms, chan.slot_ms, chan.g])
+    return {"seed": seed, "n_beats": len(beats.t_ms), "n_jobs": len(load.arrival_ms), "beats": beats.name,
+            "load": load.name, "channel": chan.name, "sha256": hashlib.sha256(text.encode()).hexdigest()}
 
 
 class Pool:
@@ -154,10 +172,10 @@ class Pool:
         else:
             _init(self.lut_path, dataset)
 
-    def map(self, jobs: list[tuple]) -> list[dict]:
+    def map(self, jobs: list[tuple], fn=run_one) -> list:
         if self._ex is None:
-            return [run_one(j) for j in jobs]
-        return list(self._ex.map(run_one, jobs, chunksize=max(1, len(jobs) // (self.workers * 8))))
+            return [fn(j) for j in jobs]
+        return list(self._ex.map(fn, jobs, chunksize=max(1, len(jobs) // (self.workers * 8))))
 
     def close(self) -> None:
         if self._ex is not None:

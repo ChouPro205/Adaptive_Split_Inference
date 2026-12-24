@@ -1,0 +1,219 @@
+"""Test lượt eval 30 seed (`g5sim.evaluate`, `run_eval.py`) trên LUT GIẢ: khóa trước khi chạy, cùng trace và cùng pin, CSV đúng dạng.
+
+    python -B -m unittest discover -s experiments/g5_sim/tests -v
+"""
+from __future__ import annotations
+
+import copy
+import csv
+import io
+import json
+import math
+import sys
+import tempfile
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+G5 = HERE.parent
+sys.path.insert(0, str(G5))
+
+import run_eval  # noqa: E402
+from g5sim import evaluate as ev  # noqa: E402
+from g5sim import lut, runner, sim  # noqa: E402
+
+FAKE = G5 / "fake" / "lut_fake_r0.json"
+SEEDS = (101, 102, 103)
+
+
+def selection(model, scn=None, **over) -> dict:
+    """Manifest như select_dev.py ghi, tham số đặt tay để test chạy nhanh."""
+    scn = scn or runner.Scenario(n_beats=300)
+    acts, _ = runner.action_set(model, scn)
+    dpp = {"spec": ("dpp", 100.0, ()), "reason": "test"}
+    doc = {"scenario": ev.jsonable({k: getattr(scn, k) for k in scn.__dataclass_fields__}), "lut_sha256": model.lut_sha256,
+           "dev_seeds": list(runner.DEV_SEEDS), "actions": list(acts), "code_commit": "0" * 40, "dpp": dpp,
+           "static_best": {"spec": ("static", "s0-raw", "k30", Fraction(3, 10))},
+           "edge_only": {"spec": ("static", "s0-s0c", "base", Fraction(1, 4))},
+           "neurosurgeon": {"spec": ("ns", "k30", "T")}, "neurosurgeon_e": {"spec": ("ns", "k30", "E")},
+           "heuristic": {"spec": ("heur", "s0-s0c", "k30", Fraction(1, 4))},
+           "no_radio_action": {"spec": ("dpp", 10.0, (("fixed_radio", "k30"),)), "reason": "test"},
+           "ablations": {role: {"spec": ("dpp", 10.0, ((flag, True),)), "meets_constraints_on_dev": role != "no-q", "reason": "test"}
+                         for role, flag in runner.ABLATIONS}}
+    doc.update(over)
+    return ev.jsonable(doc)
+
+
+class Base(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.m = lut.load(FAKE)
+        cls.pool = runner.Pool(FAKE, workers=0)
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+
+    def write(self, doc, name="sel.json") -> Path:
+        p = self.dir / name
+        p.write_text(json.dumps(doc), encoding="utf-8")
+        return p
+
+    def plan(self, doc=None, k3=False, seeds=SEEDS):
+        self.sel = self.write(doc or selection(self.m))
+        return json.loads(ev.dump(ev.make_plan([self.sel], FAKE, "x", self.pool, k3, seeds)))
+
+
+class TestRun(Base):
+    def test_rows_pairing_and_determinism(self):
+        plan = self.plan()
+        rows = ev.run_plan(plan, self.pool)
+        self.assertEqual(ev.check_rows(rows, plan), [])
+        self.assertEqual(len(rows), len(ev.ROLES) * len(SEEDS))
+        self.assertEqual({r["method"] for r in rows}, set(ev.ROLES))
+        for s in SEEDS:                                                # cùng trace, cùng pin cho mọi phương pháp
+            self.assertEqual(len({(r["n_arr"], r["b0_uJ"]) for r in rows if r["seed"] == s}), 1)
+        self.assertEqual(ev.to_csv(rows), ev.to_csv(ev.run_plan(plan, self.pool)))
+
+    def test_csv_is_what_g5_stats_reads(self):
+        rows = list(csv.DictReader(io.StringIO(ev.to_csv(ev.run_plan(self.plan(), self.pool)))))
+        self.assertEqual(tuple(rows[0])[:10], ev.KEY + ev.COUNTS)
+        for r in rows:
+            self.assertEqual((r["scenario"], r["s10_config"], r["p"]), ("K1", "s10-fp32", "0.25"))
+            for c in ev.COUNTS:
+                self.assertGreaterEqual(int(r[c]), 0)
+            for c in r:
+                if c not in ("scenario", "s10_config", "method", "p"):
+                    float(r[c])                                        # cột thêm phải là số
+
+    def test_row_equals_direct_simulation(self):
+        plan = self.plan()
+        rows = {(r["method"], r["seed"]): r for r in ev.run_plan(plan, self.pool)}
+        cell = plan["cells"][0]
+        scn, acts = ev.scenario_from(cell["scenario"]), tuple(cell["actions"])
+        beats, load, chan = runner._traces(scn, 102)
+        for role in ("DPP", "static-best", "neurosurgeon-e"):
+            pol = runner.build_policy(ev.as_tuple(cell["specs"][role]), scn)
+            b0 = rows[(role, 102)]["b0_uJ"]
+            res = sim.Sim(self.m, beats, load, chan, sim.Config(seed=102, battery_uJ=b0, actions=acts), pol).run()
+            r = rows[(role, 102)]
+            self.assertEqual((r["n_ok"], r["n_late"], r["n_local"], r["energy_uJ"]), (res.n_ok, res.n_late, res.n_local, res.energy_uJ))
+            f1 = {"s0-raw": self.m.macro_f1("s0-raw", "DPU") or self.m.macro_f1("s0-raw", "FP32"), "s10-fp32": self.m.macro_f1("s10-fp32", "FP32")}
+            if role == "static-best":
+                want = sum(f1[a] * c for a, c in res.action_counts.items()) / res.n_srv
+                self.assertTrue(math.isclose(r["macro_F1_expected"], want, rel_tol=1e-12))
+
+    def test_k3_changes_only_load(self):
+        plan = self.plan(k3=True)
+        self.assertEqual([c["scenario"]["name"] for c in plan["cells"]], ["K1", "K3-phi0.10", "K3-phi0.35"])
+        self.assertEqual([c["scenario"]["phi"] for c in plan["cells"]], [0.2, 0.1, 0.35])
+        self.assertEqual(plan["cells"][0]["specs"], plan["cells"][2]["specs"])
+        self.assertEqual(len({c["traces"][0]["sha256"] for c in plan["cells"]}), 3)
+
+    def test_p_sweep_cells_have_their_own_parameters(self):
+        a = self.write(selection(self.m), "a.json")
+        b = self.write(selection(self.m, runner.Scenario(n_beats=300, p=Fraction(1, 2)),
+                                 static_best={"spec": ("static", "s0-raw", "base", Fraction(1, 2))}), "b.json")
+        plan = json.loads(ev.dump(ev.make_plan([a, b], FAKE, "x", self.pool, False, (101,))))
+        rows = ev.run_plan(plan, self.pool)
+        self.assertEqual(ev.check_rows(rows, plan), [])
+        self.assertEqual({r["p"] for r in rows}, {"0.25", "0.5"})
+        # b(0) tính một lần ở p = 0,25 rồi giữ nguyên khi quét p (§7.1)
+        self.assertEqual(len({r["b0_uJ"] for r in rows}), 1)
+        with self.assertRaisesRegex(ev.PlanError, "hai manifest"):
+            ev.make_plan([a, a], FAKE, "x", self.pool, False, (101,))
+
+    def test_variant_without_valid_parameters_is_noted_not_run(self):
+        plan = self.plan(selection(self.m, no_radio_action={"spec": None, "reason": "không (c, V) nào qua bước 1"}))
+        cell = plan["cells"][0]
+        self.assertNotIn("no-radio", cell["specs"])
+        self.assertIn("không (c, V) nào", cell["notes"]["no-radio"])
+        self.assertIn("không đạt ràng buộc trên dev", cell["notes"]["no-q"])
+
+
+class TestRefusals(Base):
+    def refuses(self, pattern, doc, **kw):
+        with self.assertRaisesRegex(ev.PlanError, pattern):
+            self.plan(doc, **kw)
+
+    def test_plan_refuses_bad_selection(self):
+        self.refuses("LUT khác", selection(self.m, lut_sha256="0" * 64))
+        self.refuses("seed dev trùng", selection(self.m, dev_seeds=[1, 2, 101]))
+        self.refuses("tập hành động khác", selection(self.m, actions=["s0-raw", "s10-fp32"]))
+        self.refuses("DPP không đạt", selection(self.m, dpp={"spec": None, "reason": "không V nào"}))
+
+    def test_real_lut_needs_locked_protocol_and_committed_code(self):
+        doc = json.loads(FAKE.read_text(encoding="utf-8"))
+        doc["lut_id"] = "g5-early-test"
+        path = self.write(doc, "lut.json")
+        with self.assertRaisesRegex(ev.PlanError, "protocol"):
+            ev.make_plan([], path, "x", self.pool)
+        doc["protocol"]["sha256"] = ev.sha_text(ev.PROTOCOL)
+        path = self.write(doc, "lut.json")
+        m = lut.load(path)
+        with self.assertRaisesRegex(ev.PlanError, "chưa commit"):
+            ev.make_plan([self.write(selection(m, code_commit="abc+dirty"))], path, "x", self.pool)
+        with self.assertRaisesRegex(ev.PlanError, "10 seed dev"):
+            ev.make_plan([self.write(selection(m, dev_seeds=[1, 2]))], path, "x", self.pool)
+        with self.assertRaises(ev.PlanError):
+            run_eval.require_committed([path])
+
+    def test_run_refuses_changed_inputs(self):
+        plan = self.plan()
+        ev.verify_plan(plan, [self.sel], self.m)
+        for key, value, pattern in (("lut_sha256", "0", "LUT khác"), ("protocol_sha256", "0", "protocol khác"),
+                                    ("trial_fake_lut", False, "LUT giả")):
+            with self.assertRaisesRegex(ev.PlanError, pattern):
+                ev.verify_plan({**plan, key: value}, [self.sel], self.m)
+        code = dict(plan["code_sha256"])
+        code["experiments/g5_sim/g5sim/sim.py"] = "0"
+        with self.assertRaisesRegex(ev.PlanError, "sim.py"):
+            ev.verify_plan({**plan, "code_sha256": code}, [self.sel], self.m)
+        self.sel.write_text(self.sel.read_text(encoding="utf-8") + " ", encoding="utf-8")
+        with self.assertRaisesRegex(ev.PlanError, "manifest"):
+            ev.verify_plan(plan, [self.sel], self.m)
+        bad = copy.deepcopy(plan)
+        bad["cells"][0]["traces"][1]["sha256"] = "0"
+        with self.assertRaisesRegex(ev.PlanError, "trace khác"):
+            ev.run_plan(bad, self.pool)
+
+    def test_output_directory(self):
+        with self.assertRaisesRegex(ev.PlanError, "results/"):
+            run_eval.out_path("results/g5_sim/thu", True)
+        with self.assertRaisesRegex(ev.PlanError, "một lần"):
+            run_eval.out_path(str(self.dir), True)
+
+    def test_check_rows_catches_corruption(self):
+        plan = self.plan(seeds=(101, 102))
+        rows = ev.run_plan(plan, self.pool)
+        def broken(change):
+            r = copy.deepcopy(rows)
+            change(r)
+            return " ".join(ev.check_rows(r, plan))
+        self.assertIn("n_ok + n_late", broken(lambda r: r[0].update(n_ok=r[0]["n_ok"] + 1)))
+        self.assertIn("seed", broken(lambda r: r.pop()))
+        self.assertIn("trùng dòng", broken(lambda r: r.append(r[0])))
+        self.assertIn("khác pin", broken(lambda r: r[-1].update(b0_uJ=1.0)))
+        self.assertIn("phương pháp", broken(lambda r: [r.remove(x) for x in list(r) if x["method"] == "no-Z"]))
+
+
+class TestSmall(unittest.TestCase):
+    def test_p_text(self):
+        self.assertEqual([ev.p_text(Fraction(x)) for x in ("0", "1/10", "1/4", "1/2", "3/4", "1")], ["0", "0.1", "0.25", "0.5", "0.75", "1"])
+
+    def test_eval_seeds_and_roles(self):
+        self.assertEqual((runner.EVAL_SEEDS[0], runner.EVAL_SEEDS[-1], len(runner.EVAL_SEEDS)), (101, 130, 30))
+        self.assertFalse(set(runner.EVAL_SEEDS) & set(runner.DEV_SEEDS))
+        self.assertEqual(len(ev.ROLES) + len(ev.MISSING_ROLES), 14)     # 14 nhãn ở §15
+
+    def test_violations(self):
+        row = {"scenario": "K1", "s10_config": "x", "p": "0.25", "method": "DPP", "seed": 101, "n_srv": 100, "n_local": 20, "n_late": 6}
+        self.assertEqual(ev.violations([{**row, "y_ok": 1, "late_ok": 1}]), [])
+        v = ev.violations([{**row, "y_ok": 0, "late_ok": 0}])[0]
+        self.assertEqual((v["local_frac"], v["late_frac"]), (0.2, 0.06))
+
+
+if __name__ == "__main__":
+    unittest.main()
