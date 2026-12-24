@@ -1,0 +1,21 @@
+basis: contract I3 v1, locked 2026-12-22 at commit 71346f8 (contracts/i3_lut_v1.md sha256 cb25667c29e7212a76859192cd5f04300e72b19485497d10b09f64b0ff55a1d6), section 9 item 1: DS1 rows r1 by 2026-12-27
+script: ml/scripts/make_i3_ds1_rows_r1.py sha256 17a459c0bdc4261a57cdd38264cdbacd4bf97c14c4bb9720539630781664746d; reads only committed files, each pinned by SHA-256 of its content in Git; no MITDB, no DS2, no model run
+tests: ml/scripts/test_make_i3_ds1_rows_r1.py sha256 5556194dc540eb03b60a6272a67ccec3838997bb0807823f5562e997b652dc90: 10 tests pass on Python 3.11.9 (normal and -O) and 3.12.3. Run from the repository root: python -B ml/scripts/test_make_i3_ds1_rows_r1.py
+validator: i3_lut_v1_sv1_71346f8.py is a byte copy of contracts/i3_ref/i3_lut_v1.py at 71346f8, sha256 5ca40aecc1d93e3945d4a66858df71019625598f407abb4941d3af3a2efa34cb; kept here because the locked contract is not on dev/ml-sv3
+generate: python -I -B ml/scripts/make_i3_ds1_rows_r1.py --output ml/results/i3-ds1-rows-r1, exit 0, 31 rows, 13 actions, 5 sources
+validate: python -X utf8 -B ml/provenance/i3-ds1-rows-r1-20261224/i3_lut_v1_sv1_71346f8.py check ml/results/i3-ds1-rows-r1/sv3_ds1_rows_r1.json: PASS, 31 rows, status DRAFT, canonical sha256 cd8280eeac1435559d9113be88645d85f171bbded25bea89dcc208a398260a8e
+check: --check exit 0 on Python 3.11.9 (normal and -O) and 3.12.3 (normal and -O)
+merge trial (not stored): the actions, sources and rows of r1 put into the locked example contracts/i3_ref/lut_example_week10.json (its own three ML rows removed) give 110 rows and no error of the locked validator; the four actions shared with the example are identical
+output ml/results/i3-ds1-rows-r1/:
+  cd8280eeac1435559d9113be88645d85f171bbded25bea89dcc208a398260a8e *sv3_ds1_rows_r1.json
+  0e4d3840b3a90e395ec44476aa7d802ce4f687c6ee490942c0f792f9edb6bbaf *gaps.json
+  b33b343ffd252002c40fa2af96dca4dc55a03d22af206e750f041317ea87f281 *SHA256SUMS.txt
+rows: 14 macro_F1 on DS1_val, 3 payload_B of s0-s0c, 7 Pi (k = 1) and 7 Pi_k10 on DS1
+against r0 (kept unchanged; diff_script_r0_to_r1.diff, diff_rows_r0_to_r1.diff): no value changes in the 30 rows kept
+  added: head and frame_B of every action; action s10-int8 with its macro_F1 row (INT8_full, 0.5641309657923842, from ml/results/s10-int8-v1/quality.json); per_beat source of the S0c bytes (commit 4a1f313)
+  renamed: s10 to s10-fp32
+  removed: the two Pi rows of the s10 logits (rule L11); gaps.json says Pi = 1 by construction for both s10 actions
+  Pi_k10: n = 22 block and n_draws = 200 in place of n = 4,400
+gaps: no Pi row for s1, s3, s6, s7 (not measured by attack v3 r5; the b17 appendix has not been run)
+not done: s10-int8 has not run on the dongle; SV1 has not merged or confirmed the rows
+HEAD at run: aa7caa9 (dev/ml-sv3); new files not yet committed
