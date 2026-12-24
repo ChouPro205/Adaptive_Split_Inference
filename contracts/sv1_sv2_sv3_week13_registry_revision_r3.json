@@ -2,7 +2,7 @@
   "schema": "asi-project-registry-revision/1",
   "revision": "mitdb-week5-i2-registry-v1-r3",
   "supersedes_revision": "mitdb-week5-i2-registry-v1-r2",
-  "status": "DRAFT_NOT_VALID: draft 2026-12-07 by SV1. Part A (xmodel lock) is confirmed by the three members by 2026-12-09 through contracts/xmodel_lock_package_a_h7.json. The whole revision becomes CONFIRMED only after G2 r3 on the dongle with KV260 (part B, after 2026-12-23)",
+  "status": "DRAFT_NOT_VALID: draft 2026-12-07 by SV1. Part A (xmodel lock) is confirmed by the three members by 2026-12-09 through contracts/xmodel_lock_package_a_h7.json. Part B (G2 r3 on the dongle with KV260) passed on 2026-12-22. The whole revision becomes CONFIRMED only after SV1 decides on model_profile_id and the three members confirm it",
   "base_revision": {
     "path": "contracts/sv1_sv2_week8_registry_revision_r2.json",
     "sha256": "5ad6e38ab062dcdb7dab804328c4f728772cd38c8b40c5693e526783eeba8fa4",
@@ -35,7 +35,7 @@
       "field": "device.head_parameters",
       "to": "firmware/head_parameters.h of package A, sha256 552bc7eb3960ce84e17d30ce20f9c82f40468130457828892ae5c0fbeb78833e (2658881 B)",
       "from": "ml/results/week4-r3/firmware/head_parameters.h, sha256 3f811758ca6fc6a8fdefa74ff50ccb48031c006e9a12b617604dad033657487b (2659792 B, week 9-10 images); the file is git-ignored, its hash is recorded in ml/results/week4-r3/manifest.json",
-      "evidence": "pending: week-13 build dev-usb/dev (D1), golden 20 beats on host and dongle; lab A (D0(a) + D4) for the energy comparison"
+      "evidence": "results/week13/device/lab-a (2026-12-11): VERIFY ALL on the dongle, golden 20 beats on the host, D0(a) + D4 energy comparison (compare-20261211.json, sha256 1afa53281128f546604041c76dd582933d9215def823e9815fb56c4857b1030a)"
     },
     {
       "field": "edge.tail_models",
@@ -53,16 +53,25 @@
     }
   ],
   "unchanged_on_purpose": {
-    "model_profile_id and sender_scope.model_profile_id": "1296651265 (both copies), kept for the DS2 round of 2026-12-10 (T7 ran with it); whether it changes to tell checkpoint A from the week-2 model is decided in part B (G2 r3)",
+    "model_profile_id and sender_scope.model_profile_id": "1296651265 (both copies), kept for the DS2 round of 2026-12-10 (T7 ran with it); the G2 r3 round of 2026-12-22 ran with it too. PROPOSED by SV1 on 2026-12-24, NOT DECIDED: keep it; checkpoint A is told from the week-2 model by model_version and checkpoint_sha256 of this revision, not by the I1 frame",
     "runtime.provisioning": "NOT_ACCEPTED (only the bench key 65537, provisioned over USB CDC; no provisioning process for real deployments)",
     "runtime.p1_transmission_authorized": false,
     "runtime.i1_status": "REVIEW_CANDIDATE",
     "scope.production_authorized": false
   },
-  "part_B_after_2026_12_23": [
-    "G2 r3: dongle image with package A weights + KV260 with the locked xmodel, end-to-end labels against the offline reference",
-    "VERIFY ALL on the week-8 samples and 100 DS2 samples (D3)"
-  ],
+  "part_B": {
+    "g2_r3": {
+      "status": "PASS", "date": "2026-12-22",
+      "result": "dongle image with package A weights + KV260 with the locked xmodel, 100 DS2 beats, 1100 cycles over BLE 2M / 15 ms / latency 0: labels equal to the offline DPU labels in 1000/1000 cycles at s0..s9 (gate 999), s10 equal to PyTorch FP32 in 100/100, 1000 requests OK without retry; logits bit-equal in 996/1000 (report only)",
+      "evidence": "results/week13/device/lab-b/g2-1452/week13_g2_session.json",
+      "evidence_sha256": "4c7b05fbc6e5e387563a01b75f35dcce3274f3e18257ee03b7d5a4d9acfde5bf"
+    },
+    "verify_all": {
+      "status": "PASS",
+      "evidence": ["results/week13/device/lab-a/verify-a-1431/week13_verify.json (week-8 samples, 2026-12-11)",
+                   "results/week13/device/lab-b/verify-g2-20261220/week13_g2_verify.json (100 DS2 beats, 2026-12-20)"]
+    }
+  },
   "confirmations": {
     "device_SV1": {"who": "Le Hai Chau (SV1, project lead)", "status": "PENDING", "date": null},
     "edge_SV2": {"who": "Trung (SV2)", "status": "PENDING", "date": null},
