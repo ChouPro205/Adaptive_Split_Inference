@@ -2,7 +2,7 @@
   "schema": "asi-project-registry-revision/1",
   "revision": "mitdb-week5-i2-registry-v1-r3",
   "supersedes_revision": "mitdb-week5-i2-registry-v1-r2",
-  "status": "DRAFT_NOT_VALID: draft 2026-12-07 by SV1. Part A (xmodel lock) is confirmed by the three members by 2026-12-09 through contracts/xmodel_lock_package_a_h7.json. Part B (G2 r3 on the dongle with KV260) passed on 2026-12-22. The whole revision becomes CONFIRMED only after the three members confirm it (model_profile_id: kept, decided by SV1 on 2026-12-24)",
+  "status": "CONFIRMED 2026-12-24: SV1, SV2 and SV3 each confirmed the draft with sha256 ad08862e4df218a4283e6c21dc5d76102d04ceb9997f6511cf4f0c3a08517aaa; this version differs from that draft only in status, confirmations, and two dates of the xmodel lock corrected to 2026-12-10 as SV3 pointed out in the confirmation (contracts/xmodel_lock_package_a_h7.json: SV2 2026-12-07, SV3 2026-12-09, SV1 2026-12-10)",
   "base_revision": {
     "path": "contracts/sv1_sv2_week8_registry_revision_r2.json",
     "sha256": "5ad6e38ab062dcdb7dab804328c4f728772cd38c8b40c5693e526783eeba8fa4",
@@ -41,7 +41,7 @@
       "field": "edge.tail_models",
       "to": "the 10 xmodel of H7 pinned in contracts/xmodel_lock_package_a_h7.json",
       "evidence": "results/week12/edge/h7_summary.json (sha256 f338887b5110f5c17eb8e083d83f897ecff189ff94f0f04f001736a94a6b7334)",
-      "part": "A, confirmed by SV1 + SV2 + SV3 by 2026-12-09"
+      "part": "A, confirmed by SV1 + SV2 + SV3 by 2026-12-10"
     },
     {
       "field": "codec.s0c",
@@ -73,8 +73,8 @@
     }
   },
   "confirmations": {
-    "device_SV1": {"who": "Le Hai Chau (SV1, project lead)", "status": "PENDING", "date": null},
-    "edge_SV2": {"who": "Trung (SV2)", "status": "PENDING", "date": null},
-    "ml_SV3": {"who": "Ky Anh (SV3)", "status": "PENDING", "date": null}
+    "device_SV1": {"who": "Le Hai Chau (SV1, project lead)", "status": "CONFIRMED", "date": "2026-12-24", "draft_sha256": "ad08862e4df218a4283e6c21dc5d76102d04ceb9997f6511cf4f0c3a08517aaa", "where": "decided on 2026-12-24, recorded by SV1"},
+    "edge_SV2": {"who": "Trung (SV2)", "status": "CONFIRMED", "date": "2026-12-24", "draft_sha256": "ad08862e4df218a4283e6c21dc5d76102d04ceb9997f6511cf4f0c3a08517aaa", "where": "written message to SV1 quoting the draft sha256"},
+    "ml_SV3": {"who": "Ky Anh (SV3)", "status": "CONFIRMED", "date": "2026-12-24", "draft_sha256": "ad08862e4df218a4283e6c21dc5d76102d04ceb9997f6511cf4f0c3a08517aaa", "where": "written message to SV1 quoting the draft sha256; checked checkpoint_sha256, model_name, model_version, model.package, device.head_parameters, codec.s0c against the source files"}
   }
 }
