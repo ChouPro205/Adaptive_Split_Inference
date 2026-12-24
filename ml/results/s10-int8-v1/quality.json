@@ -1,0 +1,474 @@
+{
+  "status": "BUILT_ON_DS1_DS2_NOT_OPENED",
+  "plan": {
+    "path": "ml/configs/s10_int8_ptq_plan_v1.json",
+    "sha256": "fe4a33f94357a160bd26b9e1ba715c0c9908e2ea75b0705c22270b4946d44480"
+  },
+  "delivered_method": "minmax",
+  "delivery_rule_outcome": "minmax_passes",
+  "evaluation_beats": 9523,
+  "gate_row": "validation_all",
+  "runs": {
+    "minmax": {
+      "gate": {
+        "rule": "macro_f1_NSVF_fixed4(int8_s10) >= 19/20 x macro_f1_NSVF_fixed4(fp32_A), exact fractions, row validation_all",
+        "fp32_exact": "11488986689/20219195700",
+        "threshold_exact": "218290747091/404383914000",
+        "threshold": 0.5398106589645403,
+        "int8_exact": "33040361797/58568601620",
+        "int8": 0.5641309657923842,
+        "passes": true,
+        "secondary_row": {
+          "row": "validation_without_118",
+          "threshold": 0.5172274036960568,
+          "int8": 0.5464700629972277,
+          "passes_reported_only": true
+        }
+      },
+      "rows": {
+        "fp32_A": {
+          "validation_without_118": {
+            "confusion_matrix": [
+              [
+                6067,
+                80,
+                2,
+                8,
+                0
+              ],
+              [
+                45,
+                31,
+                0,
+                0,
+                0
+              ],
+              [
+                88,
+                67,
+                771,
+                62,
+                0
+              ],
+              [
+                17,
+                3,
+                1,
+                4,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "samples": 7246,
+            "accuracy": 0.9485233232128071,
+            "macro_f1_NSVF_fixed4": 0.5444498986274282,
+            "macro_f1_NSVF_fixed4_exact": "151012278145/277366711842",
+            "macro_f1_NSVFQ_fixed5": 0.43555991890194257,
+            "Se_S": 0.40789473684210525,
+            "P_S": 0.1712707182320442,
+            "Se_V": 0.7803643724696356,
+            "P_V": 0.9961240310077519,
+            "Q_beats": 0,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 3,
+              "low": 0.4964650618705073,
+              "high": 0.5713932996587152
+            }
+          },
+          "validation_all": {
+            "confusion_matrix": [
+              [
+                8221,
+                85,
+                8,
+                8,
+                0
+              ],
+              [
+                101,
+                70,
+                1,
+                0,
+                0
+              ],
+              [
+                92,
+                75,
+                774,
+                63,
+                0
+              ],
+              [
+                17,
+                3,
+                1,
+                4,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "samples": 9523,
+            "accuracy": 0.952325947705555,
+            "macro_f1_NSVF_fixed4": 0.5682217462784634,
+            "macro_f1_NSVF_fixed4_exact": "11488986689/20219195700",
+            "macro_f1_NSVFQ_fixed5": 0.4545773970227708,
+            "Se_S": 0.4069767441860465,
+            "P_S": 0.30042918454935624,
+            "Se_V": 0.7709163346613546,
+            "P_V": 0.9872448979591837,
+            "Q_beats": 0,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 4,
+              "low": 0.503555254333521,
+              "high": 0.6410598161558313
+            }
+          }
+        },
+        "int8_s10": {
+          "validation_without_118": {
+            "confusion_matrix": [
+              [
+                6069,
+                80,
+                2,
+                6,
+                0
+              ],
+              [
+                45,
+                31,
+                0,
+                0,
+                0
+              ],
+              [
+                98,
+                62,
+                769,
+                59,
+                0
+              ],
+              [
+                18,
+                2,
+                1,
+                4,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "samples": 7246,
+            "accuracy": 0.9485233232128071,
+            "macro_f1_NSVF_fixed4": 0.5464700629972277,
+            "macro_f1_NSVF_fixed4_exact": "93696960117/171458541760",
+            "macro_f1_NSVFQ_fixed5": 0.4371760503977822,
+            "Se_S": 0.40789473684210525,
+            "P_S": 0.17714285714285713,
+            "Se_V": 0.77834008097166,
+            "P_V": 0.9961139896373057,
+            "Q_beats": 0,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 3,
+              "low": 0.49825635141953434,
+              "high": 0.5705902075232809
+            }
+          },
+          "validation_all": {
+            "confusion_matrix": [
+              [
+                8223,
+                85,
+                8,
+                6,
+                0
+              ],
+              [
+                107,
+                64,
+                1,
+                0,
+                0
+              ],
+              [
+                104,
+                68,
+                772,
+                60,
+                0
+              ],
+              [
+                18,
+                2,
+                1,
+                4,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "samples": 9523,
+            "accuracy": 0.9516958941510029,
+            "macro_f1_NSVF_fixed4": 0.5641309657923842,
+            "macro_f1_NSVF_fixed4_exact": "33040361797/58568601620",
+            "macro_f1_NSVFQ_fixed5": 0.4513047726339074,
+            "Se_S": 0.37209302325581395,
+            "P_S": 0.2922374429223744,
+            "Se_V": 0.7689243027888446,
+            "P_V": 0.9872122762148338,
+            "Q_beats": 0,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 4,
+              "low": 0.5054374173351825,
+              "high": 0.6273874691630301
+            }
+          }
+        }
+      },
+      "agreement": {
+        "labels_equal": 9460,
+        "beats": 9523,
+        "fraction": 0.9933844376772025,
+        "dequantized_logit_abs_error": {
+          "max": 1.0902596712112427,
+          "mean": 0.15855024304836723
+        }
+      },
+      "calibration_ranges": {
+        "input": [
+          -9.980863571166992,
+          11.443029403686523
+        ],
+        "conv1": [
+          0.0,
+          15.809638977050781
+        ],
+        "conv2": [
+          0.0,
+          11.524925231933594
+        ],
+        "conv3": [
+          0.0,
+          16.183631896972656
+        ],
+        "conv4": [
+          0.0,
+          23.384069442749023
+        ],
+        "conv5": [
+          0.0,
+          62.090614318847656
+        ],
+        "conv6": [
+          0.0,
+          120.83636474609375
+        ],
+        "conv7": [
+          0.0,
+          188.098876953125
+        ],
+        "conv8": [
+          0.0,
+          143.1920623779297
+        ],
+        "fc1": [
+          0.0,
+          121.6202392578125
+        ],
+        "fc2": [
+          -18.951303482055664,
+          50.67768478393555
+        ]
+      },
+      "layers": {
+        "conv1": {
+          "scale_in": 0.08401526510715485,
+          "zp_in": -9,
+          "scale_out": 0.06199858337640762,
+          "zp_out": -128,
+          "shift_min": -8,
+          "shift_max": -7,
+          "relu": true
+        },
+        "conv2": {
+          "scale_in": 0.06199858337640762,
+          "zp_in": -128,
+          "scale_out": 0.04519578441977501,
+          "zp_out": -128,
+          "shift_min": -9,
+          "shift_max": -8,
+          "relu": true
+        },
+        "conv3": {
+          "scale_in": 0.04519578441977501,
+          "zp_in": -128,
+          "scale_out": 0.06346522271633148,
+          "zp_out": -128,
+          "shift_min": -10,
+          "shift_max": -9,
+          "relu": true
+        },
+        "conv4": {
+          "scale_in": 0.06346522271633148,
+          "zp_in": -128,
+          "scale_out": 0.09170223027467728,
+          "zp_out": -128,
+          "shift_min": -11,
+          "shift_max": -10,
+          "relu": true
+        },
+        "conv5": {
+          "scale_in": 0.09170223027467728,
+          "zp_in": -128,
+          "scale_out": 0.24349260330200195,
+          "zp_out": -128,
+          "shift_min": -12,
+          "shift_max": -10,
+          "relu": true
+        },
+        "conv6": {
+          "scale_in": 0.24349260330200195,
+          "zp_in": -128,
+          "scale_out": 0.47386810183525085,
+          "zp_out": -128,
+          "shift_min": -11,
+          "shift_max": -10,
+          "relu": true
+        },
+        "conv7": {
+          "scale_in": 0.47386810183525085,
+          "zp_in": -128,
+          "scale_out": 0.7376426458358765,
+          "zp_out": -128,
+          "shift_min": -11,
+          "shift_max": -10,
+          "relu": true
+        },
+        "conv8": {
+          "scale_in": 0.7376426458358765,
+          "zp_in": -128,
+          "scale_out": 0.561537504196167,
+          "zp_out": -128,
+          "shift_min": -10,
+          "shift_max": -9,
+          "relu": true
+        },
+        "fc1": {
+          "scale_in": 0.561537504196167,
+          "zp_in": -128,
+          "scale_out": 0.47694212198257446,
+          "zp_out": -128,
+          "shift_min": -11,
+          "shift_max": -9,
+          "relu": true
+        },
+        "fc2": {
+          "scale_in": 0.47694212198257446,
+          "zp_in": -128,
+          "scale_out": 0.2730548679828644,
+          "zp_out": -59,
+          "shift_min": -8,
+          "shift_max": -8,
+          "relu": false
+        }
+      },
+      "static_bounds": {
+        "conv1": {
+          "max_abs_acc_bound": 67725,
+          "max_after_left_shift": 67725,
+          "margin_bits": 14.952599131351453
+        },
+        "conv2": {
+          "max_abs_acc_bound": 1448623,
+          "max_after_left_shift": 1448623,
+          "margin_bits": 10.533749243527376
+        },
+        "conv3": {
+          "max_abs_acc_bound": 1233600,
+          "max_after_left_shift": 1233600,
+          "margin_bits": 10.765556759638434
+        },
+        "conv4": {
+          "max_abs_acc_bound": 2541188,
+          "max_after_left_shift": 2541188,
+          "margin_bits": 9.722928318432267
+        },
+        "conv5": {
+          "max_abs_acc_bound": 2501268,
+          "max_after_left_shift": 2501268,
+          "margin_bits": 9.74577178569717
+        },
+        "conv6": {
+          "max_abs_acc_bound": 3922003,
+          "max_after_left_shift": 3922003,
+          "margin_bits": 9.096840790934062
+        },
+        "conv7": {
+          "max_abs_acc_bound": 3694863,
+          "max_after_left_shift": 3694863,
+          "margin_bits": 9.18291055761766
+        },
+        "conv8": {
+          "max_abs_acc_bound": 4606930,
+          "max_after_left_shift": 4606930,
+          "margin_bits": 8.864625752925818
+        },
+        "fc1": {
+          "max_abs_acc_bound": 20681940,
+          "max_after_left_shift": 20681940,
+          "margin_bits": 6.698131815947955
+        },
+        "fc2": {
+          "max_abs_acc_bound": 505765,
+          "max_after_left_shift": 505765,
+          "margin_bits": 12.051892321962091
+        }
+      }
+    }
+  },
+  "checks": {
+    "C3_fc1_permutation_max_abs_diff": 5.364274354491272e-06,
+    "C4_reference_deterministic": true,
+    "C5_header_matches_params": true,
+    "C6_static_int32_bounds": true
+  },
+  "timings_s": {
+    "calibration_minmax_s": 9.58120000000008,
+    "evaluation_minmax_s": 85.19611719999966,
+    "golden_s": 0.10893510000005335
+  }
+}

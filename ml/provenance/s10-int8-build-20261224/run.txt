@@ -1,0 +1,34 @@
+Single authorized build of the s10 INT8 package (KA4), 2026-12-24 (SV3). DS2 was not opened.
+
+Authorization: ml/provenance/s10-int8-ptq-auth-20261224/s10_int8_ptq_authorization.json, sha256 3b846e25..., committed and
+  pushed at 5137e5c before the run.
+Plan: ml/configs/s10_int8_ptq_plan_v1.json, sha256 fe4a33f9..., locked 2026-12-19 (b2946ec).
+Environment: Python 3.11.9 (ml/.venv), torch 2.14.0+cu130, numpy 2.4.6, Windows 11, CPU. HEAD 5137e5c.
+
+1. Build, run once:
+  python -B ml/scripts/build_s10_int8.py build --authorization ml/provenance/s10-int8-ptq-auth-20261224/s10_int8_ptq_authorization.json
+  15:10:25 to 15:12:03 (+07:00), exit 0, empty stderr; stdout in build_stdout.txt (CRLF changed to LF)
+  outcome: minmax_passes. The percentile fallback was not run, as the plan requires when min-max passes.
+
+  macro-F1 (N, S, V, F) on DS1 validation      FP32 (A)   INT8       19/20 threshold   result
+  validation_all, 9,523 beats (gate row)       0.568222   0.564131   0.539811          PASS
+  validation_without_118, 7,246 beats          0.544450   0.546470   0.517227          reported only
+  exact INT8 value on the gate row: 33040361797/58568601620
+  FP32 values equal the exact fractions of the 03/12 dry run (plan check C2)
+  labels INT8 = FP32 on 9,460 of 9,523 beats (99.34 %); |dequantized logit - FP32 logit| max 1.090, mean 0.159
+  validation_all has 4 patients: the patient bootstrap interval of INT8 is [0.505; 0.627]
+  macro-F1 recomputed from the four confusion matrices of quality.json with separate code: 4/4 equal as fractions
+
+2. Package check, no MITDB: python -B ml/scripts/build_s10_int8.py check -> CHECK_OK (20 golden beats, 15 layers), exit 0;
+  with -O -> the same. sha256sum -c SHA256SUMS.txt: 7/7 OK.
+
+3. C8 on the built package (host, plain C path, gcc -O2; CMSIS-NN d20117c9e88cf9018d6fa06744dddac700c3e3a1, shim 4b56fad):
+  python -B ml/scripts/check_s10_int8_cmsis_nn.py --package ml/results/s10-int8-v1 --cmsis-nn <cmsis-nn tree> --out <report>
+  PASS, exit 0: golden 20/20, random 500/500 (seed 20261219), edge 5/5 beats equal on all 15 layers and the label
+  with -O -> exit 0, report byte-identical; stored as c8_cmsis_nn_package.json
+
+Not covered: the DSP path of the Cortex-M4 and the dongle itself (SV1, golden with per-layer SHA-256); energy and time of
+  s10 INT8; macro-F1 on DS2 (part (b) of the DS2 privacy round, separate authorization).
+
+Package: ml/results/s10-int8-v1/ (manifest.json, SHA256SUMS.txt). Not committed, git-ignored: ml/data/s10-int8-v1/
+  (per-beat predictions, parameters copy); their SHA-256 are in manifest.json.
