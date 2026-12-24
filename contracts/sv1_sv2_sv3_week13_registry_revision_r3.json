@@ -2,7 +2,7 @@
   "schema": "asi-project-registry-revision/1",
   "revision": "mitdb-week5-i2-registry-v1-r3",
   "supersedes_revision": "mitdb-week5-i2-registry-v1-r2",
-  "status": "DRAFT_NOT_VALID: draft 2026-12-07 by SV1. Part A (xmodel lock) is confirmed by the three members by 2026-12-09 through contracts/xmodel_lock_package_a_h7.json. Part B (G2 r3 on the dongle with KV260) passed on 2026-12-22. The whole revision becomes CONFIRMED only after SV1 decides on model_profile_id and the three members confirm it",
+  "status": "DRAFT_NOT_VALID: draft 2026-12-07 by SV1. Part A (xmodel lock) is confirmed by the three members by 2026-12-09 through contracts/xmodel_lock_package_a_h7.json. Part B (G2 r3 on the dongle with KV260) passed on 2026-12-22. The whole revision becomes CONFIRMED only after the three members confirm it (model_profile_id: kept, decided by SV1 on 2026-12-24)",
   "base_revision": {
     "path": "contracts/sv1_sv2_week8_registry_revision_r2.json",
     "sha256": "5ad6e38ab062dcdb7dab804328c4f728772cd38c8b40c5693e526783eeba8fa4",
@@ -53,7 +53,7 @@
     }
   ],
   "unchanged_on_purpose": {
-    "model_profile_id and sender_scope.model_profile_id": "1296651265 (both copies), kept for the DS2 round of 2026-12-10 (T7 ran with it); the G2 r3 round of 2026-12-22 ran with it too. PROPOSED by SV1 on 2026-12-24, NOT DECIDED: keep it; checkpoint A is told from the week-2 model by model_version and checkpoint_sha256 of this revision, not by the I1 frame",
+    "model_profile_id and sender_scope.model_profile_id": "1296651265 (both copies), kept for the DS2 round of 2026-12-10 (T7 ran with it); the G2 r3 round of 2026-12-22 ran with it too. DECIDED by SV1 (project lead) on 2026-12-24: keep it; checkpoint A is told from the week-2 model by model_version and checkpoint_sha256 of this revision, not by the I1 frame",
     "runtime.provisioning": "NOT_ACCEPTED (only the bench key 65537, provisioned over USB CDC; no provisioning process for real deployments)",
     "runtime.p1_transmission_authorized": false,
     "runtime.i1_status": "REVIEW_CANDIDATE",
