@@ -1,7 +1,6 @@
 # Báo cáo SV1 tuần 13 — head gói A trên dongle, lượt DS2, chuẩn bị G2 r3, khóa protocol G5 v2
 
-> **BẢN NHÁP, cập nhật 24/12/2026, chưa nghiệm thu.** Chỗ ghi **[CHỜ]** cần xác nhận registry r3 của SV2, SV3 hoặc PR.
-> Mọi số khác lấy từ file đã có, nguồn ghi tại chỗ.
+> Hoàn tất 24/12/2026. Mọi số lấy từ file đã có, nguồn ghi tại chỗ.
 > - Tuần 13 theo lịch là 07–13/12. Phần cần cho bài hội nghị xong đúng tuần. Phần còn lại hoãn tới sau 17/12 theo
 >   quyết định của Châu (W13-D10, §1).
 > - Báo cáo này **đính chính §3.3–3.4 của báo cáo tuần 11** (§9). Báo cáo tuần 11 giữ nguyên, không sửa.
@@ -12,7 +11,7 @@
 | TC | Nội dung | Kết quả | Mục |
 |---|---|---|---|
 | TC1 | Chuỗi DS2: gói A, chạy thử, file cho phép, kiểm receipt | **ĐẠT, lệch hai điểm**: chạy thử chỉ trên CPU; ký ngày 10/12 thay vì 09/12 | §2 |
-| TC2 | Registry r3 | Phần khóa xmodel **ĐẠT** 10/12 (PR #56), G2 **ĐẠT** 22/12. Bản r3 đầy đủ **[CHỜ SV2, SV3 xác nhận]** | §7 |
+| TC2 | Registry r3 | Phần khóa xmodel **ĐẠT** 10/12 (PR #56), G2 **ĐẠT** 22/12. Bản r3 đầy đủ **ĐẠT**: `CONFIRMED` 24/12 | §7 |
 | TC3 | D0, đo lại khác ngày | (a) radio tắt: **ĐẠT** 11/12. (b) radio bật: **KHÔNG ĐẠT** 22–24/12. Ba phiên hợp lệ đều trượt W9-D11, mỗi phiên có 3–7 trong 11 điểm cắt trong ngưỡng | §4, §6 |
 | TC4 | Head gói A: build, golden, VERIFY ALL | **ĐẠT, lệch ba điểm** ghi ở §3 | §3 |
 | TC5 | D4, trọng số có làm đổi E_dev không | **ĐẠT** 11/12 | §4 |
@@ -21,7 +20,7 @@
 | TC8 | Khóa protocol G5 v2 và I3 v1, LUT `g5-early-r0` | Khóa **ĐẠT** 22/12 (`71346f8`). LUT chưa dựng, vì phải khóa trước | §7 |
 | TC9 | Bảng quyết định H10 | **ĐẠT, trễ**: chốt 17/12 thay vì 13/12 | §8 |
 | TC10 | Phần việc bài hội nghị của tuần 13 | **ĐẠT** | §1 |
-| TC11 | Báo cáo, results, test host, PR | results và test host **ĐẠT**; báo cáo và PR **[CHỜ]** | phụ lục C |
+| TC11 | Báo cáo, results, test host, PR | **ĐẠT**; PR `dev/device-sv1` → `main` mở kèm báo cáo này | phụ lục C |
 
 ## 1. Thứ tự làm việc và lý do lệch lịch
 
@@ -271,14 +270,13 @@ Hai điểm người đọc cần biết:
   hai cách mã cho cùng dự đoán. Protocol đánh dấu **[sau DS2]** và yêu cầu báo thêm kết quả không có `rice`. Không tiêu chí, cổng,
   seed hay baseline nào khác đổi vì DS2.
 
-**Registry r3** (`contracts/sv1_sv2_sv3_week13_registry_revision_r3.json`) vẫn là `DRAFT_NOT_VALID`. Phần khóa xmodel đã xác nhận
-10/12. Để chuyển sang `CONFIRMED` cần:
-1. G2 đạt: **xong** 22/12 (§5).
+**Registry r3** (`contracts/sv1_sv2_sv3_week13_registry_revision_r3.json`) là `CONFIRMED` từ 24/12:
+1. Phần khóa xmodel: ba người xác nhận, xong 10/12. G2: đạt 22/12 (§5).
 2. `model_profile_id` 1296651265: **giữ**, Châu chốt 24/12. Lý do: image G2, service KV260 và vector I1 đều dùng số này; đổi thì phải sửa hai
    phía và làm lại G2. Checkpoint mới phân biệt bằng `model_version` và `checkpoint_sha256` của r3. Hạn chế: gói tin trên đường truyền không tự
    cho biết checkpoint; phải đọc receipt của image và SHA xmodel.
-3. Ba người xác nhận bản có SHA-256 `ad08862e4df218a4283e6c21dc5d76102d04ceb9997f6511cf4f0c3a08517aaa`: SV1 **xong** 24/12, SV2 **[CHỜ]**, SV3 **[CHỜ]**.
-   File r3 giữ nguyên đến khi đủ ba xác nhận, rồi mới ghi cả ba và đổi trạng thái.
+3. SV1, SV2 và SV3 cùng xác nhận ngày 24/12 bản nháp có SHA-256 `ad08862e4df218a4283e6c21dc5d76102d04ceb9997f6511cf4f0c3a08517aaa`. Bản `CONFIRMED` chỉ khác bản đó ở trạng thái, phần xác nhận và
+   ngày khóa xmodel (sửa 09/12 thành 10/12 theo góp ý của SV3).
 
 ## 8. Quyết định H10 (TC9)
 
@@ -342,10 +340,6 @@ tốn 5,5 µJ (H5); mã Rice chưa đo.
 | Chỉ có một dongle | Không mua thêm (18/12). Ghi hạn chế "một thiết bị"; hỏng là dừng mọi việc phần cứng |
 | E_dev thô trôi tới 9,7 % trong ngày | G5 quét E_dev ±15 %; kết quả báo cả thô và lõi |
 | Radio bật không lặp lại trong ngưỡng W9-D11 (§6) | Mở, TC3(b) không đạt. Cả chu kỳ lệch tối đa 9,3 %; ngoài s0, mọi độ lệch E_dev thô nằm trong dải quét ±15 % |
-
-Việc còn mở để đóng tuần 13:
-1. Registry r3: còn xác nhận của SV2 và SV3, rồi đổi trạng thái sang `CONFIRMED`.
-2. PR `dev/device-sv1` → `main`, hạn 27/12.
 
 ## Phụ lục A. Tiêu chí và quyết định
 
