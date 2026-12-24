@@ -1,0 +1,72 @@
+{
+  "status": "LOCKED",
+  "background_capacity": 32,
+  "selection": "Fixed seed dev 10 across all scenarios; previously used for K1",
+  "runs": [
+    {
+      "scenario": "K1",
+      "seed": 10,
+      "duration_ms": 600000,
+      "replays": 2,
+      "trace": "first/K1/10/trace.csv",
+      "trace_sha256": "5237e358b3438166a5e7cdb0b25f7a766dbd80bd6a2fa59afdf15140ded5983e",
+      "manifest_sha256": "9d27dffe5dbe13a26c1358d8afd15488e86e7c173f1022ba11d67777d5414841"
+    },
+    {
+      "scenario": "K3-phi0.10",
+      "seed": 10,
+      "duration_ms": 600000,
+      "replays": 2,
+      "trace": "first/K3-phi0.10/10/trace.csv",
+      "trace_sha256": "9539b8f872c50829989c135ca3a6abaf6395178c34d13dce65b39fdede98e56f",
+      "manifest_sha256": "b72690e9ecbbf06da8851de33ec25b38d861e8e906e9fd9f2a76c6f57b8097bd"
+    },
+    {
+      "scenario": "K3-phi0.35",
+      "seed": 10,
+      "duration_ms": 600000,
+      "replays": 2,
+      "trace": "first/K3-phi0.35/10/trace.csv",
+      "trace_sha256": "a2d6a5c1d31687b7d71abdcc559378cf2528c9b11798e986696efa570c942489",
+      "manifest_sha256": "459debba4ad65ef570d0a22148607dae9ae058bd3aa16eb9428e330fa955b285"
+    },
+    {
+      "scenario": "light",
+      "seed": 10,
+      "duration_ms": 600000,
+      "replays": 2,
+      "trace": "first/light/10/trace.csv",
+      "trace_sha256": "a4e3a2ff1930c2794c82e24b275bc80bb32b4b00c341ae7a4607d4a15de8e669",
+      "manifest_sha256": "6224245c53de202037c25f6bde0696ac37ab07d32eb8b105aac6f9ba8243ed72"
+    },
+    {
+      "scenario": "medium",
+      "seed": 10,
+      "duration_ms": 600000,
+      "replays": 2,
+      "trace": "first/medium/10/trace.csv",
+      "trace_sha256": "ddfdff8315ad9e78b9444c287638bbb8eaa30c6f8001b496ca3ce6a4b1d8a037",
+      "manifest_sha256": "b390b295ec09fc218094ad490b5e58701db68e8f9b013060fb6f7cad30d97011"
+    }
+  ],
+  "protocol_commit": "71346f8",
+  "scripts_sha256": {
+    "replay.py": "8e2623c1feb4db7fd11a47bbffddef42829ff84047c4816867469d7aaf35ff28",
+    "generate.py": "df055da5e97bf1d55352d777fcd4357c1af46a0ed407ce47655d278d55ec1291",
+    "verify_host.py": "c6d7834a05fb73f3aad199588bf496ce8cb0b3dd2d44f13afc89cd29d0a15068"
+  },
+  "pilot_service_sha256": "584aba83d3f6204cdb262ff8b06b295ad9bc6d91d506c20eaeb35a6c52ea9866",
+  "protocol_sha256": {
+    "experiments/g5_sim/protocol_v2.md": "e3a3295331f4ab6ca2fa6e948f42a529afbed745c3f9baa1c59b41479012ae64",
+    "contracts/i3_lut_v1.md": "cb25667c29e7212a76859192cd5f04300e72b19485497d10b09f64b0ff55a1d6"
+  },
+  "runtime_sha256": {
+    "backend_a.py": "75cb1a03dbd88da7cc96028288ad1eb25da971a887b025796aa0f7850e92306e",
+    "g2_config.py": "423441f0cb0cb4b5a89c8345d4e199c1ace45efca59a22f9071f6b82ffb03785",
+    "g5sim/__init__.py": "4a6760e4c9d804d80a45bb90db5a6335d3aec5362d9bee8f58f02c234930c250",
+    "g5sim/rng.py": "fcfb37e62b836b512dca236bdcdc4400506f51a1c1f9d18a75bccb4a6d7448ca",
+    "g5sim/traces.py": "d3ff3bd8b43dfc9959a52846a66b40d5c77d02cfdd9df2b3aad6ccbb6b9479fb",
+    "shared_queue.py": "606ff1d6cc23c60e03aa576fc0116e6d0b62b83664ce4594d377ed1be171143b",
+    "xmodel_lock_package_a_h7.json": "fe30d85c46e6b39e8618a35a24e899cbd4dc7f112acf7260cf0f985048c12f16"
+  }
+}
