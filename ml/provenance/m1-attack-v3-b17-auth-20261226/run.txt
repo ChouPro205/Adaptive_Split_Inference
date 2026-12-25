@@ -1,0 +1,19 @@
+Authorization of the single b17 run (17 B_composite pairs and their k-beat vote, DS1), checks before the run, 2026-12-26 (SV3).
+No MITDB array was read for these checks; the run had not been started when this file was written.
+
+m1_attack_v3_b17_run_authorization.json: byte copy of the file issued by SV1 on 2026-12-25,
+  sha256 a1fe2f309e072045b460dcd286a2ab24f5efaf0145a28fe9afd6bbd2e8de4e39 (equal to the value in SV1's message).
+  Scope: DS1 only, allow_DS2 false, items b and k, one run, inference with saved attackers only. Report only; Pi at s1, s3, s6, s7
+  is an upper bound. Deadline: before 2027-01-03.
+
+Environment: Python 3.11.9 (ml/.venv), torch 2.14.0+cu130, numpy 2.4.6, Windows 11, RTX 5060. HEAD da617e2, after git fetch origin.
+
+1. python -B ml/scripts/attack_m1_v3_b17.py preflight -> exit 0: DS1 time-split counts equal the protocol, 24 saved files equal the
+   appendix and their receipts, 17 pairs. SHA-256 and DS1 metadata only.
+2. Gate (attack_m1_v3_b17.require_authorization, items b and k), plain and -O: signed file accepted; 11 negative controls, one field
+   changed in a temporary copy, all rejected in both modes: type, allow_DS2 true, empty approved_by, draft status, and the SHA-256 of
+   the 7 bound files.
+3. python -B ml/scripts/test_attack_m1_v3_b17.py -> 17 tests OK; with -O -> 17 tests OK.
+
+Next: python -B ml/scripts/attack_m1_v3_b17.py run --items bk --output ml/data/runs/attack-m1-v3-b17-20261226
+  --authorization ml/provenance/m1-attack-v3-b17-auth-20261226/m1_attack_v3_b17_run_authorization.json

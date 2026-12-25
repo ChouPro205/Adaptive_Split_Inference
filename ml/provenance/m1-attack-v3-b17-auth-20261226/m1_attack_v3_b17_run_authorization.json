@@ -1,0 +1,51 @@
+{
+ "type": "M1_ATTACK_V3_R5_B17_RUN_AUTHORIZATION",
+ "status": "ISSUED by SV1 on 2026-12-25",
+ "approved_by": "Le Hai Chau (SV1)",
+ "date": "2026-12-25",
+ "allow_items": [
+  "b",
+  "k"
+ ],
+ "allow_items_note": "b = the 17 B_composite pairs; k = the k-beat vote on the same pairs (Pi_k10 of the LUT). Remove \"k\" to allow only the 17 pairs",
+ "allow_DS2": false,
+ "dataset": "DS1 only (N = 22, r5 time split). No DS2 file is opened",
+ "scope": "One run of `ml/scripts/attack_m1_v3_b17.py run --items <allowed items> --authorization <this file>` into one new directory under ml/data/runs. Inference with saved attackers only, no training. Report only; Pi at s1, s3, s6, s7 is an upper bound",
+ "fault_rule": "If the run stops part way, its directory and logs are kept and SV1 is told the cause before any rerun, which uses a new directory. A completed run is final",
+ "deadline": "Before 2027-01-03",
+ "bindings": {
+  "appendix": {
+   "path": "ml/configs/mitdb_m1_attack_v3_r5_appendix_b17_v1.json",
+   "sha256": "13f0c15ae1d763f45bf837ce857e5e2c9b246bf9bcebe8c6b1db612887ca5a27"
+  },
+  "plan_manifest": {
+   "path": "ml/manifests/mitdb-attack-m1-v3-b17/plan-manifest.json",
+   "sha256": "424fa4e11aa02856b7ad7ad7bee9a67e662d4df974d377820ba81cabc8ffc43a"
+  },
+  "runner": {
+   "path": "ml/scripts/attack_m1_v3_b17.py",
+   "sha256": "25a0f76726fb786cf2d06fcf00e46372771d3659bd3fe81c4fd0502b52cb6c5c"
+  },
+  "tests": {
+   "path": "ml/scripts/test_attack_m1_v3_b17.py",
+   "sha256": "3f2e8a62e95df8025411417746cb52638f9a583a4de75d7bfce27404f94b02f7"
+  },
+  "protocol": {
+   "path": "ml/configs/mitdb_m1_attack_protocol_v3_r5.json",
+   "sha256": "9235b795ec53b9d4c79e90cad4f1114c260e05b8070c67a62fc23be656ca82fb"
+  },
+  "protocol_lock": {
+   "path": "ml/provenance/m1-attack-v3-r5-lock-20261126/m1_attack_v3_r5_protocol_lock.json",
+   "sha256": "b3a89cbb07c23ca05671c3d8e95435a2de86d810775e80ec0d077c94d0eafff3"
+  },
+  "checkpoint_lock": {
+   "path": "ml/provenance/m1-v4-checkpoint-lock-20261105/m1_baseline_v4_checkpoint_lock.json",
+   "sha256": "6848b08dc1f4f55d7d66a4e36b719d55c92eabf37b0c6edbbfdd6b921047d0bc"
+  }
+ },
+ "not_covered": [
+  "DS2, in any form (the same pairs on DS2 belong to the DS2 privacy plan, separate authorization)",
+  "Training of any attacker",
+  "Any change to the bound files"
+ ]
+}
