@@ -1,0 +1,52 @@
+purpose: SV3 cross-check of SV2's T4 on the DS2 DPU path (11 paths), t4 block of the DS2 quality authorization of 2026-12-10 ("SV2 computes tiers 1 and 2 (N_test = 47,552), SV3 cross-checks with check_dpu_predictions.py --mode ds2"). Step 1 of 2: SV3 runs SV2's committed T4 script on SV3's own copies of the inputs and compares its output field by field with SV3's check report. Step 2 (pending): the same comparison on the T4 file SV2 sends, plus a byte comparison with the rerun below.
+status: step 1 done 2026-12-21; SV2's T4 result file not received yet (SV2's message of 2026-12-21 says it was sent; the files received were ho_so_SHA_DS2_va_DS1.zip, a second copy of ds2_csv.zip and two .sha256 files; README.txt of ho_so_SHA_DS2_va_DS1.zip states that T4 is outside that package)
+
+SV2's T4 script:
+  edge/server/week12/calculate_ds2_t4.py, commit 0fb4c5b2de72b8e48043718a5cb2d1e7591fc935 on origin/dev/edge-sv2, blob sha256 1e11ec1ffba2280ea9104ee2df5f28ec98a0937a88b9fdb9d28290355040b730 (equal to the value in SV2's message)
+  commit and author time 2026-12-21 07:09:25 UTC; GitHub push event 67b673a -> 0fb4c5b at 2026-12-21 07:09:40 UTC (repository activity API); 7914c11 (merge of origin/main) pushed 07:12:24 UTC
+  the script writes the SHA-256 of its own file into inputs.script_sha256 of its output: SV2's file must carry 1e11ec1f... to show it came from the committed version
+
+inputs (SV3's copies, SHA checked before the run):
+  --cpu local copy of ds2_cpu_round_20261210.zip sent to SV2 on 2026-12-21, sha256 e2c4dece1df77c56d690e326430576431b14cc5199f8fdebce934594fb1759e4 (summary.json 5b13a5d3..., predictions.csv dc691039...)
+  --dpu ds2_csv.zip from SV2 (received 2026-12-20), sha256 e2b88fb24d68a777097db8bf6d9137263502609ce1ca48265e2eab78c8b6ba15; the copy re-sent on 2026-12-21 is byte-identical
+
+run of SV2's script (copy taken with git show into a new directory outside the repository, sha256 checked = 1e11ec1f...; Python 3.11.9 of ml/.venv, Windows 11):
+  python -I -B calculate_ds2_t4.py --cpu <cpu zip> --dpu <ds2_csv.zip> --output t4_sv2_script_rerun_by_sv3.json
+  -> exit 0, about 12 s (2026-12-21 15:12:29 +07:00); same command with -O into a new file -> exit 0, byte-identical
+  output t4_sv2_script_rerun_by_sv3.json: sha256 c9179c22cf4fb961cb9be65be8f31b8b5f0fa9612c8ea2c60be94435c1eb33ed, 42,353 bytes, CRLF (the script opens the output in text mode, so Windows writes CRLF); after CRLF -> LF: sha256 644b1669e7fcb5a50f42e2bc5da8dc4c2aea344dce708f62d51784d40942a63a, 40,660 bytes (a Linux run of the same script on the same inputs is expected to give this LF file)
+  inputs block of the output: cpu_zip e2c4dece..., dpu_zip e2b88fb2..., script 1e11ec1f...
+
+comparison (SV3 script, not committed at the time of this run):
+  ml/scripts/compare_ds2_t4.py sha256 cdc1f8453478188209ae8120958c24ad695ec90e2b4d3487084b73f74d65d4bb; tests ml/scripts/test_compare_ds2_t4.py sha256 642d40d00484058a4cb5498c0d6c5f9be02b9914e5904f25400b921a31433e8a (synthetic reports only): 11/11 pass, plain and -O
+  the comparison computes no new statistic; it reads both JSON files and states equal / different for every shared field
+  python -B compare_ds2_t4.py --sv2 t4_sv2_script_rerun_by_sv3.json --sv3 ../ds2-dpu-check-20261221/check_dpu_ds2.json --output compare_rerun_vs_sv3_check.json --expect-script-sha256 1e11ec1f... --expect-cpu-zip-sha256 e2c4dece... --expect-dpu-zip-sha256 e2b88fb2...
+  -> exit 0 (2026-12-21 15:15:15 +07:00); same command with -O -> exit 0, byte-identical
+  report compare_rerun_vs_sv3_check.json sha256 05444c76865a3b5985ee917f6bdb5c15fa930f8bf299e78e7c415f147ec8b14a
+  result: 424 fields equal, 0 different, 88 on SV2's side only
+    equal, for each of the 11 paths: CSV SHA-256, gate threshold (exact Fraction), and on test_main and test_aux22: samples, confusion matrix, correct beats, accuracy, macro-F1 NSVF (exact Fraction and float), Se_S, P_S, Se_V, P_V, beats with the same label as the CPU path and as fp32_A; on test_aux22: max |logit error| against both; on test_main: gate 19/20, reference (fp32_A; s0c CPU for dpu_s0c), tier-1 difference and pass, tier-2 drops (|diff| <= 1e-12: SV3 subtracts floats, SV2 subtracts Fractions), tier-2 warning set; dpu_s0c: beats with xc_match = 0
+    only in SV2's report (no SV3 counterpart): max |logit error| on test_main; macro-F1 with xc_match = 0 beats counted wrong (equal to macro-F1 here, 0 such beats); gate, tier 1 and tier 2 computed on test_aux22 (reported only: the protocol row is test_main)
+
+definitions read in SV2's script (to state in the T4 record):
+  same as the checker: reference fp32_A (s0c CPU path for dpu_s0c); tier 1 passes when 200 x (correct_ref - correct_dpu) < N; tier-2 drops on Se_S, P_S, Se_V, P_V with limit 0.02; macro-F1 on N, S, V, F divided by 4; gate = 19/20 x fp32_A macro-F1 on test_main, checked against summary.json gate.threshold_exact; rows matched by (row_index, record_id, patient_id, r_peak_sample, true_class) in order
+  differences of presentation: SV2 calls tier 2 pass/fail (the checker and the protocol report warnings); SV2 also applies the gate and tiers to test_aux22; SV2 computes the metrics itself instead of the score mode of evaluate_ds2_quality_v2.py, which makes the cross-check independent of SV3's scorer; no CI95 in SV2's report
+
+next (step 2), when SV2's T4 file arrives:
+  check its SHA-256 against SV2's .sha256; then
+  python -B compare_ds2_t4.py --sv2 <SV2 T4 file> --sv3 ../ds2-dpu-check-20261221/check_dpu_ds2.json --rerun t4_sv2_script_rerun_by_sv3.json --output <new file> --expect-script-sha256 1e11ec1f... --expect-cpu-zip-sha256 e2c4dece... --expect-dpu-zip-sha256 e2b88fb2...
+  expected: 0 different and SV2 file == rerun after CRLF -> LF
+  commit compare_ds2_t4.py and its tests before the T4 record is sent
+
+publication: this directory holds DS2 DPU numbers (the rerun JSON); like ds2-dpu-check-20261221 it is not committed until SV1 decides whether DPU numbers go to the public repository
+
+---- step 2, added 2026-12-25 (the text above is the record of 2026-12-21, unchanged) ----
+status: done. SV2's T4 result file received on 2026-12-24 through SV1: ho_so_T4.zip sha256 4de384dc6a56bf8db8efb2e701be3ff90d90663c1b342f1d19f547af352c9578 (equal to the value in SV1's message of 2026-12-24), 4 entries, no unsafe path; its T4_SHA256SUMS.txt: 3/3 OK
+  t4.json sha256 644b1669e7fcb5a50f42e2bc5da8dc4c2aea344dce708f62d51784d40942a63a, 40,660 bytes, LF: byte-identical to t4_sv2_script_rerun_by_sv3.json after CRLF -> LF, as expected in step 1
+  t4.csv sha256 18dae5959e71d036bcc294011c34641ee0a8ee77fc66edae5797628e775a970a; t4_provenance.txt sha256 ee369c3d60e3d8ec38b163790d01ea48d729e82e9f044a7e7797cb7990a33169 (script commit 0fb4c5b, script and input SHA-256 equal to those above)
+run (from ml/scripts, ml/.venv, Python 3.11.9, Windows 11, 2026-12-25 16:50 +07:00):
+  python -B compare_ds2_t4.py --sv2 t4.json --sv3 ../provenance/ds2-dpu-check-20261221/check_dpu_ds2.json --rerun ../provenance/ds2-t4-crosscheck-20261221/t4_sv2_script_rerun_by_sv3.json --output ../provenance/ds2-t4-crosscheck-20261221/compare_sv2_t4_vs_sv3_check.json --expect-script-sha256 1e11ec1f... --expect-cpu-zip-sha256 e2c4dece... --expect-dpu-zip-sha256 e2b88fb2... (full values given)
+  -> exit 0; same command with -O into a new file -> exit 0, byte-identical
+  compare_ds2_t4.py and its tests are those of step 1 (cdc1f845..., 642d40d0...), committed and pushed at 4afdcac; tests 11/11 pass, plain and -O
+  report compare_sv2_t4_vs_sv3_check.json sha256 e13ced6b4f60df26d4356b6582414aa18fc10c01349a78d6bbb7ee8c924ea848 (LF)
+result: 425 fields equal, 0 different, 88 on SV2's side only. The 425 are the 424 of step 1 plus the comparison with the rerun
+conclusion: SV2's T4 numbers and SV3's independent check give the same T4 for all 11 paths. This checks the scoring of the received label files; it does not check how the DPU produced them
+publication: SV1 agreed on 2026-12-24 to commit this directory and ds2-dpu-check-20261221 in full, after the G5 v2 protocol was locked (71346f8, 2026-12-22). No per-beat file is committed

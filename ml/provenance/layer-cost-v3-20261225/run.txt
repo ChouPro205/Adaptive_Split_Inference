@@ -1,0 +1,21 @@
+basis: criteria ml/configs/layer_cost_model_criteria_v3_r3.json (sha256 0a59cddcf6693b233825a3d0c555421638f15cf35de7fbdbce4484ce419ac361), pushed at df02d40 before any number of version 3 was computed
+script: ml/scripts/layer_cost_table_v3.py sha256 c7b7a000413604dbf98252a0bf05bbe9892bedfdfcc3ea9c7012d2bab4769448; models, shapes, MAC counts and byte rules from ml/scripts/layer_cost_table_v2_r1.py, loaded unchanged (sha256 eab09ebe35d019a507df27f626233a36766293d8901b4a5aaacc6ca8b3f17c69). Every input is pinned by the SHA-256 written in the criteria
+trial: the script ran first into a folder outside the repository. After that run two reporting items were added (wins per sensitivity row, range of the JPEG threshold); no rule, constant or input changed
+generate: python -I -B ml/scripts/layer_cost_table_v3.py --output ml/results/layer-cost-v3 (ml/.venv, Python 3.11.9, Windows), exit 0: 8610 split rows, 4643 labelled combinations
+output ml/results/layer-cost-v3/:
+  42889c2cda1697b3b57a630d74b58b9c33dbcfbeda3d3c72867e7aba7db0b595 *layers.csv
+  9b78053434ffff865e51a2b579f9807c3d8e1d4a8a99b4958cdc1aa240ed2ce5 *splits.csv
+  93c2e4db7974f99bd584481bffd16623104751cc0ebf5863a6c56c09721f97d7 *baselines.csv
+  1a326295422013615775f8aed3a93986ea74a8b9a4f87b07565c48a09e682d60 *labelled.csv
+  eaf93822e9673f9286785e91f329b8c4c5ddfb8a1040597553e6fbef251f4fc2 *beta_axis.csv
+  3e280efc3ba1b31e630e932b058556ff4f59d049b2f3809c5d014101e68b2c3a *jpeg_threshold.csv
+  1164fcde4adb3884249d359a6ddaf3fb2174d78665ee59506a39c00834e1fc70 *kappa_star.csv
+  734256542d2330c04ee9f238ba26a1bfc2add9cd31a783dd02aec244298deff3 *sensitivity.csv
+  9695c42b80b2d413828bb0c774e94e13521637122d760be59db6379bd906dfa8 *summary.json
+  a143da1298c735f94fcb4b2641e96b739c695b9064b28e8ddb33979fb23b4e73 *table.md
+check: python -I -B ml/scripts/layer_cost_table_v3.py --output ml/results/layer-cost-v3 --check: exit 0 in normal and -O mode on Python 3.11.9 and 3.12.3
+tests: ml/scripts/test_layer_cost_table_v3.py sha256 22337566633868d2d9044be6241543df13ef7b616d7f7cb603c9ebde24183717, run from ml/scripts with python -B: 18 tests pass in normal and -O mode on Python 3.11.9 and 3.12.3. Three energies are recomputed from the measurement files with separate code; every label is rebuilt from the split and baseline rows
+result: no split wins against the headline baseline in any of the 14 radio states, for any head row or t_edge value, in the main rows and in the seven sensitivity rows
+after the table was seen: observe_device_only_not_feasible.py (output observe_output.txt) looks at models whose whole network does not fit the dongle; it is an observation outside the criteria and changes no table entry
+not done: no MITDB data read; DS2 not opened; cycles per MAC of INT8 heads and the JPEG encoding cost are not measured
+HEAD at run: df02d40 (dev/ml-sv3); new files not yet committed

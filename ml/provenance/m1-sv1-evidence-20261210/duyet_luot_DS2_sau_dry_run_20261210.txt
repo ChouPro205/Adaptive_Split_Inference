@@ -1,0 +1,30 @@
+Tin duyệt của SV1 (Lê Hải Châu) cho lượt DS2 chất lượng, ngày 10/12/2026. File này là review_evidence của M1_DS2_QUALITY_AUTHORIZATION.
+
+1. Dry-run phiên bản 2 trên DS1 validation (CPU)
+- SV3 chạy 03/12. SV1 chạy lại ngày 07/12 ở ml/data/ds2q-v2-dryrun-sv1-20261207/, trùng từng byte: summary.json 869c12bfd8a492773de1b9ca070d4762448d11e36d199d57f7c17157d34ba789, predictions.csv d662cca53d12901803c2ca095dcb0c450c566df5f0ee3f626caa62c8854fa787, s0c_stream.csv 0b7a30131dd2188c853379edca99e5f30073b299cc64d68d4d80acf8937680fc; DS2_opened false; gate 11/11.
+- Script ml/scripts/evaluate_ds2_quality_v2.py sha256 013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124, commit 0074471, không đổi.
+
+2. Khóa xmodel
+- contracts/xmodel_lock_package_a_h7.json CONFIRMED (SV2 07/12, SV3 09/12, SV1 10/12), sha256 fe30d85c46e6b39e8618a35a24e899cbd4dc7f112acf7260cf0f985048c12f16, lên main ở merge 6386b8c (PR #56). SV3 kiểm ngày 10/12: chỉ khác bản nháp db4bc553… ở status và confirmations.
+
+3. Luật chọn 100 mẫu G2 khóa trước lượt
+- device/scripts/generate_week13_samples.py sha256 bd7981a1308b1a39301662dcf2a93b246478d981cb2ab645dadcc30432930e7f, commit 203c813, push lên dev/device-sv1 ngày 10/12 trước khi ký (W13-D4, W13-D11). Chạy một lần sau receipt.
+
+4. Dry-run đường DPU trên DS1 validation
+- ds1val_dpu_kv260.zip sha256 f461362e3300b9ec9d8640beb86c85ef8aa230f5aa6412eeae9fe8055a8fd45c, chạy 09/12 07:56–09:30 UTC, nhận 16:50 (+07:00), sau hạn 12:00.
+- SV3 chấm bằng ml/scripts/check_dpu_predictions.py (sha256 263eebc5f02c60c96e18153326775ebffaac954897b246fe23fcef5547e83f62, commit b25b722), báo cáo check_dpu_val.json 796efc583367c95df56beef5e04448d6ef669c3470d12c939192a2cfe73ebffb (commit fe7e9bf). SV1 kiểm độc lập ngày 10/12 bằng script riêng, so với dry-run CPU 07/12: khớp trên cả 11 đường (0 lệch thứ tự, 0 lỗi argmax, macro-F1, khớp nhãn, số nhịp bị chặn logit 99–273, xc_match = 1 trên 9.523 nhịp). Mọi điều kiện chặn C5 đạt.
+- Hạn 12:00/15:00 của C5 lỡ, nhưng việc ký cũng lỡ sang 10/12, nên khối dpu_path vẫn vào lần ký này nếu SV2 gửi đủ mục trước 20:00 ngày 10/12 (tin SV1 gửi SV2 ngày 10/12; hạn 19:00 dời sang 20:00 trong tin thứ hai). SV2 gửi đủ ngày 10/12, xác nhận cuối lúc 15:47 (+07:00).
+- SV2 chọn runner của dry-run (không dùng runner chạy từng split). Commit 38a949d trên dev/edge-sv2; SV1 tính sha256 trên file lấy từ git (git show 38a949d:<đường dẫn>), trùng receipt dry-run: edge/server/week12/run_ds2_dpu.py cb62055ce00a3cdeef52ef02ef668ac1af04521f24ea738b1925d4269bd89f57, edge/server/week12/prepare_ds2_dpu.py 7a19c355d3924cab9943581360ec3ef592efca917234c04ff53dec4481dbfc80 (source_sha256 trong receipt), contracts/s0c_v1_ref/s0c_v1_ref.py 323ffabaa255f80de9730279e7d0abee7571125bb61d1c36e871dc113bcaf0a0 (decoder_sha256); edge/server/week12/run_validation.sh 87fd369088c7155691987659a49545fdc4827b18fe7214930a74eb4a7e1308ab là lệnh của dry-run DS1 val.
+- asi-cache-worker sha256 2ce046aeff04ced12606d6d8edae2e1d1651ff02d3414d9224b53f007be0a545 (runner_sha256 trong receipt), SV2 xác nhận build từ commit 8c76fb1. Op CPU build từ edge/runtime/cpu_ops ở commit 91aa696 (SV2 đối chiếu log build); sha256 ba file .so khớp experiments/configs/sv2_edge_week9/expected_backend.json trên main: libvart_op_imp_conv1d.so ba0eeaa3559c5d42c672536ebe3cc65f77558ead8eb43c77f99bb0e80829a2ee, libvart_op_imp_relu.so 6c3a30cd53404a9e691bed554056243e22d06ec42c07b222a1955b243f740f50, libvart_op_imp_maxpool1d.so 7c81f9eb3d754bc52b2e995b77c895cdd73120c68ffa6515cc0eb9084a2f5b19. 8c76fb1 và 91aa696 đều có trên main.
+- Phân vùng (SV2 kiểm cả 10 graph H7): Conv1d, ReLU, MaxPool1d còn lại của tail (s0–s7) chạy trên lõi Arm bằng custom op, tính FP32 trên giá trị đã lượng tử; DPU chạy hai lớp Linear (s0–s8) hoặc lớp Linear cuối (s9), trình biên dịch biểu diễn là conv2d-fix; chuẩn bị tensor và fix2float ở đầu ra chạy trên Arm. Tail H6 49,846/55,595 ms gồm CPU, DPU, chọn model và IPC.
+- Receipt dry-run ghi xmodel_lock_sha256 0a3964c6… (bản nháp 07/12 SV2 đã xác nhận); 10 SHA xmodel trong receipt trùng bản CONFIRMED fe30d85c…, checkpoint trùng built_from. Lượt DS2 chạy với --lock bản CONFIRMED.
+
+5. Hai file DS2 giao sớm
+- SV3 gửi riêng SV2 test_aux22_X.npy và test_aux22_metadata.csv lúc 16:29 ngày 07/12, trước khi ký, do SV3 hiểu nhầm là đã ký. SV3 tự báo ngày 09/12. SV3 chưa chạy gì trên DS2.
+- SV2 trả lời bằng văn bản ngày 10/12, xác nhận lúc 15:47 (+07:00), nguyên văn: "Từ 16:29 ngày 07/12/2026 đến khi nhận file cho phép đã ký, trên mọi máy và mọi công cụ, mình chỉ tính SHA-256 của test_aux22_X.npy và test_aux22_metadata.csv. Lần kiểm gần nhất lúc 15:02:31 (+07:00) ngày 10/12, cả hai khớp manifest. Mình chưa chép hai file sang máy khác hay lên KV260, chưa tính z_s, chưa chạy xmodel hay bất kỳ suy luận nào trên DS2, chưa mở hay thống kê nhãn true_class."
+- SV2 đồng ý kế hoạch chạy ở mục 6 (cùng tin 15:47).
+- SV2 chưa chạy suy luận nào trên DS2, nên đường DPU tính khóa từ lúc ký và vào lần ký này.
+
+6. Duyệt
+- SV1 duyệt SV3 chạy lượt CPU một lần theo file cho phép kèm theo, đầu ra ml/data/ds2-m1-quality, gửi receipt kèm SHA ngay sau khi chạy. SV1 kiểm receipt, không chạy lại.
+- SV2 chạy đường DPU theo khối dpu_path, đúng từng byte bộ script và binary của dry-run 09/12, chỉ đổi file đầu vào và --lock. Hai lần gọi run_ds2_dpu.py, mỗi lần một thư mục đầu ra mới: --part raw (s0–s9) sau khi nhận file đã ký; --part s0c với --s0c-sha256 bằng SHA của s0c_stream.csv SV3 gửi sau lượt CPU. Trước khi chạy, SV2 kiểm SHA file khóa, SHA 10 xmodel trên board, ghi sha256sum của asi-cache-worker và ba file .so vào thư mục đầu ra. Gửi SHA256SUMS và receipt cho SV1 và SV3 sau mỗi lần gọi; chỉ nhận summary.json và predictions.csv của lượt CPU sau khi đủ SHA của 11 file.

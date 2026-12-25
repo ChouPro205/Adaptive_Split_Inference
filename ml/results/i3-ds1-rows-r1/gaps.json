@@ -1,0 +1,19 @@
+{
+ "lut_id": "sv3-ds1-rows-r1",
+ "pi_by_construction": {
+  "s10-fp32": "Π = 1 theo cấu tạo, không gửi dữ liệu",
+  "s10-int8": "Π = 1 theo cấu tạo, không gửi dữ liệu"
+ },
+ "pi_not_measured_by_attack_v3_r5": [
+  "s1-int8",
+  "s3-int8",
+  "s6-int8",
+  "s7-int8"
+ ],
+ "notes": [
+  "Attack v3 r5 đo Π trên DS1 cho s0, s0c, s2, s4, s5, s8, s9; I3 v1 mục 5 cho phép dòng DS1 thiếu bốn hành động còn lại. Phụ lục b17 (17 cặp B_composite) chưa chạy, chờ SV1 ký file cho phép.",
+  "Π của logits s10 (r5) là trường hợp giả định, chỉ ở bảng riêng tư của bài.",
+  "s0-rice: SV1 cấp hành động và payload_B; macro_F1, Pi, Pi_k10 tra dòng của s0-raw (I3 v1 mục 7), nên file này không có dòng.",
+  "Đường DPU trên DS1_val không có dòng; G5-early dùng INT8_ref (s1–s9) hoặc FP32 (s0-raw)."
+ ]
+}

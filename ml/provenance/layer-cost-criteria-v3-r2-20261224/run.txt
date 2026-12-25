@@ -1,0 +1,15 @@
+basis: SV1 task KA5 of 2026-12-17 (H5 numbers, frame length, INT8 at 2 to 3 cycles per MAC, band for the JPEG encoding cost); SV1 answer of 2026-12-04 on r1 (E_wait from the ECHO cells together with version 3); locked G5 v2 protocol section 5.2 and contract I3 v1 (commit 71346f8)
+timing: written on 2026-12-24 after SV3 saw the H5 numbers, the version 2 results and SV1's energy check, and before any number of version 3 of the per-layer cost table. ml/results holds only layer-cost-v1, -v2 and -v2-r1; no version 3 script exists
+file: ml/configs/layer_cost_model_criteria_v3_r2.json sha256 5601c561fc6b2592a82c46405439ba8f7d49c46a0144192327c8708e7cc8a4b5
+revision of: ml/configs/layer_cost_model_criteria_v3_r1.json sha256 284e0088763602ccb95cf3c2ffda71755e0fa40940710ae4d2799f62f0833cdd, kept unchanged. Diff: diff_v3_r1_to_r2.diff (r1 re-indented to one space per level first, because it is stored with inline objects; no word of r1 changed)
+changes:
+  header: 68 + 6 C beyond the payload in place of a fixed 74 B. The fixed value was SV3's error in version 3 and r1; for C5 the frame was short by 90 B (s1, s2), 186 B (s3, s4, s9), 282 B (s5, s6) and 378 B (s7, s8)
+  link energy: H5 ECHO energy above connection keeping, per state and frame length (E_op_marg), plus delta_w * t_edge; for C5 at the measured t_edge plus eps_s, as protocol section 5.2. The main rule of r1 is kept as the sensitivity row tc5_level
+  head: INT8 at 2 and 3 cycles per MAC at the power of the FP32 head, energy and time (2.33 and 1.55 times cheaper than 4.66 cycles per MAC); head energy per radio state by the interpolation of protocol section 5.2; device-only with the radio off printed next to device-only connected
+  JPEG: band of 0 to 200 cycles per pixel; the bound X also in cycles per pixel
+  checks: C5 cycle with eps = 0, and leave-one-out on the ECHO lengths, in place of the TC5 leave-one-out
+  D8 (new, reported only): break-even cycles per MAC per model and radio state
+verify: python -I -B ml/provenance/layer-cost-criteria-v3-r2-20261224/verify_criteria_v3_r2.py, run from the repository root: exit 0, 35 PASS, 0 FAIL, identical output (verify_output.txt, stored with LF) on Python 3.11.9 normal and -O and on Python 3.12.3. It checks the pins, the text kept from r1, the two locked documents at 71346f8, and recomputes the constants derived for r2 (input constants, not table entries). Not recomputed: 1.21 nJ per MAC and the t_edge band (from version 2), P_off (from the protocol)
+JPEG literature: page read on 2026-12-24 through a page reader, not archived; an engineering article, not a reviewed paper. Not accessible: Lee et al. IPSN 2007 (10.1145/1236360.1236390) and 10.1007/978-3-030-37277-4_15
+not done: no entry of version 3 of the per-layer cost table is computed; no MITDB data read; DS2 not opened; SV1 has not answered r2
+HEAD at run: aa7caa9 (dev/ml-sv3); new files not yet committed

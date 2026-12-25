@@ -1,0 +1,41 @@
+purpose: SV3 check of SV2's DPU dry run on DS1 validation (11 paths dpu_s0 ... dpu_s9, dpu_s0c, 9,523 beats), condition C5 of SV1's message of 2026-12-08 (ml/provenance/m1-sv1-evidence-20261208/) for signing the dpu_path block of the DS2 quality authorization
+received: ds1val_dpu_kv260.zip from SV2 on 2026-12-09 (file time 16:50 +07:00), sha256 f461362e3300b9ec9d8640beb86c85ef8aa230f5aa6412eeae9fe8055a8fd45c, 1,304,175 bytes, 20 entries, no unsafe path; extracted into a new directory under ignored ml/data/dpu-dryrun-ds1val-20261209/kv260 (not committed)
+SV2 files (not committed; SV2's receipt holds absolute board paths):
+  SHA256SUMS.txt bfd1cd78ab3eefc18ad9d6b95de03bd7fe9150d0e06064466b93ee16964c10eb (11 CSV); sha256sum -c: 11/11 OK
+  receipt.json d6b059f639f1a18e1375c62c0dd5e3e1d1ac80c07293f52ddbafb67a8f8e8cde; check_results.json 792dd8c6c46c5eca950236c21a6048e0cc77f66ba32382219ea48f2f767b7707; worker.log 7e33f6f6325be14d5d3e25170f790ca24109cd97fe06fc92f34e3cafc4538d69; logs/console.log 61e16464948b9cf533825fca882a8cd42d8632eb74e2b97974a9508eafedd195; sha256sum_results.txt 08855e97056976ec33bf0a0d0779191b365220347208daa4261a322b0458cd1a
+  CSV sha256: dpu_s0 bc6f59af..., dpu_s1 f48c08d2..., dpu_s2 8c55bd05..., dpu_s3 63817878..., dpu_s4 7176c86c..., dpu_s5 7441a7ff..., dpu_s6 e4f727c5..., dpu_s7 3d50abc2..., dpu_s8 9341a4fa..., dpu_s9 9a0c7b5f..., dpu_s0c 5565b7ac... (full values in SHA256SUMS.txt and in check_dpu_val.json)
+SV2 receipt (as stated by SV2, not re-run here): status PASS_EXECUTION, worker_exit 0, row_errors 0, started 2026-12-09T07:56:59Z, finished 09:30:30Z (about 1 h 34 min for 11 x 9,523 beats); inputs val_X.npy b4a38f6a..., val_metadata.csv ed6218bf..., processed manifest 7de30a1c..., checkpoint fcf3f846...; the 10 model sha256 equal the xmodel lock rows; xmodel_lock_sha256 0a3964c6... (draft of 2026-12-07; same 10 rows as db4bc553...); decoder_sha256 323ffaba... (= contracts/s0c_v1_ref/s0c_v1_ref.py); s0c_stream 0b7a3013... (dry run of 2026-12-03); script run_ds2_dpu.py sha256 cb62055ce00a3cdeef52ef02ef668ac1af04521f24ea738b1925d4269bd89f57, runner asi-cache-worker 2ce046ae..., preparation source 7a19c355...; Vitis AI 2.5, DPUCZDX8G_ISA1_B4096 at 300 MHz, PetaLinux 2022.1
+not on GitHub at the time of the check (git fetch 2026-12-09 16:52 +07:00): edge/server/week12/run_ds2_dpu.py is on neither origin/main (b4039af) nor origin/dev/edge-sv2 (75c0916); no commit is given for the runner, the head/I1 preparation or the decoder
+
+command (from ml/scripts, ml/.venv of the main checkout, Python 3.11.9):
+  python -B check_dpu_predictions.py check --mode val --dpu-dir ../data/dpu-dryrun-ds1val-20261209/kv260 --sha256sums ../data/dpu-dryrun-ds1val-20261209/kv260/SHA256SUMS.txt --output ../data/dpu-dryrun-ds1val-20261209/check_dpu_val.json
+  -> exit 0, 14 s, conditions met; same command with -O -> exit 0, report equal
+checker: ml/scripts/check_dpu_predictions.py sha256 263eebc5f02c60c96e18153326775ebffaac954897b246fe23fcef5547e83f62 (commit b25b722, pushed 2026-12-08, before the files were received); scorer evaluate_ds2_quality_v2.py 013b86eb...
+reference: CPU dry run of 2026-12-03, predictions.csv d662cca5..., summary.json 869c12bf... (pinned in the checker)
+report: check_dpu_val.json (this directory) sha256 796efc583367c95df56beef5e04448d6ef669c3470d12c939192a2cfe73ebffb
+
+blocking conditions (SV1 C5), all 11 files: present; required columns (xc_match on dpu_s0c); 9,523 rows; row identity and order of fp32_A; 0 error rows (including predicted_class = first argmax of the logits); SHA256SUMS of SV2 -> all met
+
+reported only (main row validation_without_118, 7,246 beats; fp32_A macro-F1 0.5444, all rows 0.5682; gate threshold 19/20 x 0.5444 = 0.5172):
+path     | macro-F1 main [CI95]       | all rows | gate | tier 1 diff (ref)   | largest tier-2 drop | labels = CPU path / = fp32_A (of 9,523) | mean |logit err| vs CPU path
+dpu_s0   | 0.5404 [0.4926, 0.5699]    | 0.5638   | pass | 16 (fp32_A), <= 36  | P_S  +0.0106        | 9464 / 9461                              | 0.2199
+dpu_s1   | 0.5375 [0.4875, 0.5723]    | 0.5600   | pass | 22                  | P_S  +0.0054        | 9450 / 9451                              | 0.2221
+dpu_s2   | 0.5389 [0.4893, 0.5715]    | 0.5595   | pass | 18                  | Se_S +0.0132        | 9459 / 9459                              | 0.2141
+dpu_s3   | 0.5486 [0.4995, 0.5714]    | 0.5710   | pass | -10                 | none                | 9485 / 9484                              | 0.1833
+dpu_s4   | 0.5460 [0.4981, 0.5698]    | 0.5662   | pass | -2                  | Se_V +0.0020        | 9485 / 9481                              | 0.1786
+dpu_s5   | 0.5406 [0.4922, 0.5698]    | 0.5586   | pass | -4                  | none                | 9479 / 9479                              | 0.1751
+dpu_s6   | 0.5397 [0.4904, 0.5698]    | 0.5595   | pass | 0                   | P_S  +0.0028        | 9476 / 9476                              | 0.1712
+dpu_s7   | 0.5393 [0.4894, 0.5698]    | 0.5640   | pass | 8                   | Se_V +0.0040        | 9490 / 9487                              | 0.1398
+dpu_s8   | 0.5447 [0.4951, 0.5706]    | 0.5630   | pass | 7                   | Se_V +0.0061        | 9501 / 9493                              | 0.0890
+dpu_s9   | 0.5424 [0.4922, 0.5698]    | 0.5635   | pass | 10                  | Se_V +0.0071        | 9497 / 9496                              | 0.0767
+dpu_s0c  | 0.5575 [0.4993, 0.5640]    | 0.5712   | pass | 16 (s0c CPU)        | P_S  +0.0074        | 9456 / 9382                              | 0.1757
+tier 1 passes on every path (largest difference 22 of the allowed 36); no tier-2 warning (every drop <= 0.0132 < 0.02); dpu_s0c: 0 x_c mismatches (xc_match = 1 on 9,523 beats); label agreement equals SV2's check_results.json on every path
+
+logit error (read-only analysis with a scratch script outside the repository, same files):
+- DPU logits are multiples of 1/8 and are clipped at 127/8 = 15.875; CPU logits reach 29.9. The largest |error| of about 14 on every path is this clipping: 99 to 273 beats per path have a clipped logit (mostly true class V)
+- of the 22 to 73 label differences against the CPU path, 0 to 2 per path are on beats with a clipped logit (a tie at 15.875 goes to the lower class index); ties at the maximum logit occur on 22 to 40 beats per path and are 7 to 15 of the label differences
+- without clipped cells: mean |error| 0.06 to 0.21, largest 0.3 (s9) to 5.4 (s0-s2)
+observation: worker.log shows CPU custom operators loaded for conv1d, ReLU and maxpool1d in the tail models (consistent with the H7 audit HAS_DPU_AND_CPU); which layers run on the DPU is for SV2 to state
+
+not covered: the runner, the head/I1 preparation and the decoder were not re-run or reviewed here; only the output files were checked
+end: 2026-12-09T17:05+07:00

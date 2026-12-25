@@ -30,6 +30,7 @@ và báo cáo của dự án.
 - [Báo cáo SV3/ML – Week 10](sv3_ml_week10_report.md): NoPeek v2, giao gói A (M2), attack v2 và lượt thử Π trên DS1
 - [Báo cáo SV3/ML – Week 11](sv3_ml_week11_report.md): attack protocol v3 r1–r5, kết quả DS1, nhánh R đóng (H9), threat model và DCentNet bản 2–4
 - [Báo cáo SV3/ML – Week 12](sv3_ml_week12_report.md): ICISN thay EMBC, việc K0–K5, threat model và DCentNet bản 5, bảng chi phí từng lớp bản 1, 2, 2 r1, tiêu chí v3 và v3 r1 (sau số H5), script DS2 chất lượng bản 2, dòng LUT DS1, threat model bản 6 (đang cập nhật)
+- [Báo cáo SV3/ML – Week 13](sv3_ml_week13_report.md): lượt DS2 chất lượng (CPU, DPU), T4, G2 và registry r3
 - [Lưu trữ tài liệu SV3](sv3_archive/README.md): review, protocol và hồ sơ ngày lẻ (tuần 3–12), kèm bảng đường dẫn cũ → mới và SHA-256
   - [Protocol tuần 8 đã chốt](sv3_archive/sv3_week8_protocol_approved_joint_v1.md)
   - [Checklist phụ thuộc SV3 tuần 7](sv3_archive/sv3_week7_dependency_checklist.md)

@@ -1,0 +1,29 @@
+purpose: checker for the DPU prediction files of SV2 (dpu_s0 ... dpu_s9, dpu_s0c), written on 2026-12-08 before any DPU file was received
+basis: SV1 message 2026-12-08 (ml/provenance/m1-sv1-evidence-20261208/tra_loi_Ky_Anh_registry_r3_va_duong_DPU_20261208.txt, sha256 05a3c5d28ee2e6388c79660d9b3a89d816fbf2d2b48e1c992a177b779c8b2e9c), C5 (dry run on DS1 validation, conditions for signing dpu_path), C6 (S0c x_c mismatches, G5 v2 section 14.1), C7 (tiers of T4, SV3 cross-checks)
+script: ml/scripts/check_dpu_predictions.py sha256 263eebc5f02c60c96e18153326775ebffaac954897b246fe23fcef5547e83f62
+tests: ml/scripts/test_check_dpu_predictions.py sha256 2c84ee4b883dbd8b76d0d92970205895b0332d9390c5354ebeb9a7df11ca51ba (17 tests on synthetic CPU-round files, never reads MITDB)
+scorer: ml/scripts/evaluate_ds2_quality_v2.py sha256 013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124, unchanged; the checker refuses to run if this SHA differs and calls its `score` with the excluded record of the round ('118' on DS1 validation; the score command line has no option for it, '202' is the default for DS2)
+python: ml/.venv of the main checkout, Python 3.11.9, torch 2.14.0+cu130, CPU; commands run from ml/scripts with -B
+HEAD: d21a29657e149112368f47e6c147f4494732d7db (dev/ml-sv3); new files untracked at the time of the runs: the two scripts and these two provenance directories
+
+blocking conditions (exit 1 if any fails), per file: present; UTF-8 CSV with the required columns (dpu_s0c also xc_match); rows = CPU round (9,523 / 49,687); row k has the identity (row_index, record_id, patient_id, r_peak_sample, true_class) of row k of fp32_A; 0 error rows (missing or extra field, predicted_class not 0-4, non-finite logit, predicted_class not the first argmax of the logits, xc_match not 0/1); SHA256SUMS of SV2 matches if given
+reported only: score (macro-F1, patient bootstrap CI95, 19/20 gate, both rows); T4 tier 1 (200 x (correct_ref - correct_dpu) < N on the main row; ref fp32_A for dpu_sN, CPU s0c for dpu_s0c) and tier 2 (drop > 0.02 in Se or +P of S or V on the main row); label agreement and logit error against int8_sN or s0c and fp32_A; dpu_s0c x_c mismatches with the two macro-F1 rows of G5 v2 section 14.1
+DS1 validation main row: validation_without_118, 7,246 beats, tier 1 allows a difference of at most 36; DS2 main row: test_main, 47,552 beats, at most 237
+
+1. tests
+   python -B test_check_dpu_predictions.py      -> Ran 17 tests, OK, exit 0
+   python -B -O test_check_dpu_predictions.py   -> Ran 17 tests, OK, exit 0
+
+2. rehearsal on the CPU dry run of 2026-12-03 (ml/data/ds2q-v2-dryrun-20261203, predictions.csv d662cca5..., summary.json 869c12bf..., pinned in the script)
+   python -B check_dpu_predictions.py standin --mode val --output ../data/dpu-check-rehearsal-20261208/standin
+     -> exit 0; 11 stand-in files written from the CPU paths int8_s0 ... int8_s9 and s0c in the DPU file format (xc_match = 1), SHA256SUMS.txt sha256 781326d1f7bdf888782bc2c7872d32c8ac202bcc5f28c2474eba983925cc45f3
+   python -B check_dpu_predictions.py check --mode val --dpu-dir ../data/dpu-check-rehearsal-20261208/standin --sha256sums ../data/dpu-check-rehearsal-20261208/standin/SHA256SUMS.txt --output ../data/dpu-check-rehearsal-20261208/check_standin.json
+     -> exit 0, 9 s, conditions met; report copied here as rehearsal_check_standin.json (sha256 4d5eeb8941e6536855ff536a0a8886de5819d539a699fd7ca5c397c46464def1)
+   same command with -O (output check_standin_O.json) -> exit 0; equal to the normal run except checker_sha256 (same value)
+   the score of every stand-in file equals the dry-run summary.json of the matching CPU path: exact macro-F1 and CI95, 11 paths x 2 rows, and the gate
+   label agreement 100 % and logit error 0 for every file (stand-ins are the CPU paths themselves); tier 1 differences against fp32_A from -3 to 5 beats
+   negative case: copy of the stand-ins with rows 0 and 1 of dpu_s4 swapped and dpu_s9 removed
+     -> exit 1, failures "dpu_s4: order", "dpu_s9: file missing"; report check_negative.json sha256 e3ee007eded2f0d9d0a88036ae332c6cad78dd8ae7dec602a8674e4daef28150 (kept under ignored ml/data)
+
+not covered: no DPU file of SV2 has been checked yet (expected 2026-12-09 12:00); the stand-ins test the format and the code path, not the DPU; the DS2 mode (reference bound by summary.json files_sha256, the test_main flag and an optional summary SHA) is covered only by tests on synthetic data, its reference (ml/data/ds2-m1-quality) does not exist before the round of 2026-12-10
+end: 2026-12-08T21:50:25+07:00

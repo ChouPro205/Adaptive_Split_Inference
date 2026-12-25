@@ -1,0 +1,79 @@
+model,head,t_edge_ms,baseline,jpeg_cycles_per_pixel,beta_star_uJ_per_B,beta_star_split,beta_star_mac_per_B,winning_beta,winning_beta_head_fits_ram,winning_mac_per_B,winning_beta_against_connected_device_only
+C5,FP32,measured,raw,,,,,none,none,none,none
+C5,FP32,measured,s0c_mean,,,,,none,none,none,none
+C5,FP32,7.4,raw,,,,,none,none,none,none
+C5,FP32,7.4,s0c_mean,,,,,none,none,none,none
+C5,FP32,99.5,raw,,,,,none,none,none,none
+C5,FP32,99.5,s0c_mean,,,,,none,none,none,none
+C5,INT8 k=2,measured,raw,,,,,none,none,none,none
+C5,INT8 k=2,measured,s0c_mean,,,,,none,none,none,none
+C5,INT8 k=2,7.4,raw,,,,,none,none,none,none
+C5,INT8 k=2,7.4,s0c_mean,,,,,none,none,none,none
+C5,INT8 k=2,99.5,raw,,,,,none,none,none,none
+C5,INT8 k=2,99.5,s0c_mean,,,,,none,none,none,none
+C5,INT8 k=3,measured,raw,,,,,none,none,none,none
+C5,INT8 k=3,measured,s0c_mean,,,,,none,none,none,none
+C5,INT8 k=3,7.4,raw,,,,,none,none,none,none
+C5,INT8 k=3,7.4,s0c_mean,,,,,none,none,none,none
+C5,INT8 k=3,99.5,raw,,,,,none,none,none,none
+C5,INT8 k=3,99.5,s0c_mean,,,,,none,none,none,none
+MLPerfTiny-KWS-DSCNN,FP32,7.4,raw,,,,,none,none,none,none
+MLPerfTiny-KWS-DSCNN,FP32,99.5,raw,,,,,none,none,none,none
+MLPerfTiny-KWS-DSCNN,INT8 k=2,7.4,raw,,,,,none,none,none,none
+MLPerfTiny-KWS-DSCNN,INT8 k=2,99.5,raw,,,,,none,none,none,none
+MLPerfTiny-KWS-DSCNN,INT8 k=3,7.4,raw,,,,,none,none,none,none
+MLPerfTiny-KWS-DSCNN,INT8 k=3,99.5,raw,,,,,none,none,none,none
+MLPerfTiny-VWW-MobileNetV1-0.25,FP32,7.4,raw,,0.0619361,1,51.1869,0.0619361-0.861138,0.0619361-0.861138,51.1869-711.685,0.0619361-1.61509
+MLPerfTiny-VWW-MobileNetV1-0.25,FP32,7.4,jpeg75_mean,0,,,,none,none,none,none
+MLPerfTiny-VWW-MobileNetV1-0.25,FP32,7.4,jpeg75_mean,200,,,,none,none,none,none
+MLPerfTiny-VWW-MobileNetV1-0.25,FP32,99.5,raw,,0.0619361,1,51.1869,0.0619361-0.857147,0.0619361-0.857147,51.1869-708.386,0.0619361-1.6111
+MLPerfTiny-VWW-MobileNetV1-0.25,FP32,99.5,jpeg75_mean,0,,,,none,none,none,none
+MLPerfTiny-VWW-MobileNetV1-0.25,FP32,99.5,jpeg75_mean,200,,,,none,none,none,none
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=2,7.4,raw,,0.0280324,1,53.9661,0.0280324-0.161609,0.0280324-0.161609,53.9661-311.118,0.0280324-0.668358
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=2,7.4,jpeg75_mean,0,,,,none,none,none,none
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=2,7.4,jpeg75_mean,200,0,1,0,0-0.0114274,0-0.0114274,0-21.9992,0-0.0114274
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=2,99.5,raw,,0.0280324,1,53.9661,0.0280324-0.159275,0.0280324-0.159275,53.9661-306.624,0.0280324-0.664366
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=2,99.5,jpeg75_mean,0,,,,none,none,none,none
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=2,99.5,jpeg75_mean,200,0,1,0,0-0.0114274,0-0.0114274,0-21.9992,0-0.0114274
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=3,7.4,raw,,0.0407839,1,52.3428,0.0407839-0.395911,0.0407839-0.395911,52.3428-508.12,0.0407839-1.02443
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=3,7.4,jpeg75_mean,0,,,,none,none,none,none
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=3,7.4,jpeg75_mean,200,0,1,0,0-0.00408826,0-0.00408826,0-5.24695,0-0.00408826
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=3,99.5,raw,,0.0407839,1,52.3428,0.0407839-0.391919,0.0407839-0.391919,52.3428-502.997,0.0407839-1.02044
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=3,99.5,jpeg75_mean,0,,,,none,none,none,none
+MLPerfTiny-VWW-MobileNetV1-0.25,INT8 k=3,99.5,jpeg75_mean,200,0,1,0,0-0.00408826,0-0.00408826,0-5.24695,0-0.00408826
+MLPerfTiny-IC-ResNet8,FP32,7.4,raw,,,,,none,none,none,none
+MLPerfTiny-IC-ResNet8,FP32,99.5,raw,,,,,none,none,none,none
+MLPerfTiny-IC-ResNet8,INT8 k=2,7.4,raw,,,,,none,none,none,none
+MLPerfTiny-IC-ResNet8,INT8 k=2,99.5,raw,,,,,none,none,none,none
+MLPerfTiny-IC-ResNet8,INT8 k=3,7.4,raw,,,,,none,none,none,none
+MLPerfTiny-IC-ResNet8,INT8 k=3,99.5,raw,,,,,none,none,none,none
+MLPerfTiny-AD-FC-AE,FP32,7.4,raw,,,,,none,none,none,0.112669-1.12874
+MLPerfTiny-AD-FC-AE,FP32,99.5,raw,,,,,none,none,none,0.112669-0.991684
+MLPerfTiny-AD-FC-AE,INT8 k=2,7.4,raw,,,,,none,none,none,0.0126494-0.217721
+MLPerfTiny-AD-FC-AE,INT8 k=2,99.5,raw,,,,,none,none,none,0.0126494-0.161287
+MLPerfTiny-AD-FC-AE,INT8 k=3,7.4,raw,,,,,none,none,none,0.0502675-0.515422
+MLPerfTiny-AD-FC-AE,INT8 k=3,99.5,raw,,,,,none,none,none,0.0502675-0.378369
+MobileNetV2-0.35-96,FP32,7.4,raw,,0.144357,3,119.303,0.144357-3.70422,none,119.303-3061.34,0.144357-6.26364
+MobileNetV2-0.35-96,FP32,7.4,jpeg75_mean,0,,,,none,none,none,4.04898-6.26364
+MobileNetV2-0.35-96,FP32,7.4,jpeg75_mean,200,,,,none,none,none,3.7595-6.26364
+MobileNetV2-0.35-96,FP32,99.5,raw,,0.144357,3,119.303,0.144357-3.69397,none,119.303-3052.87,0.144357-6.2534
+MobileNetV2-0.35-96,FP32,99.5,jpeg75_mean,0,,,,none,none,none,4.04898-6.2534
+MobileNetV2-0.35-96,FP32,99.5,jpeg75_mean,200,,,,none,none,none,3.7595-6.2534
+MobileNetV2-0.35-96,INT8 k=2,7.4,raw,,0.0634506,3,122.151,0.0634506-0.957122,0.0634506-0.957122,122.151-1842.58,0.0634506-2.60605
+MobileNetV2-0.35-96,INT8 k=2,7.4,jpeg75_mean,0,,,,none,none,none,1.73948-2.60605
+MobileNetV2-0.35-96,INT8 k=2,7.4,jpeg75_mean,200,,,,none,none,none,1.45-2.60605
+MobileNetV2-0.35-96,INT8 k=2,99.5,raw,,0.0634506,3,122.151,0.0634506-0.94688,0.0634506-0.94688,122.151-1822.87,0.0634506-2.5958
+MobileNetV2-0.35-96,INT8 k=2,99.5,jpeg75_mean,0,,,,none,none,none,1.73948-2.5958
+MobileNetV2-0.35-96,INT8 k=2,99.5,jpeg75_mean,200,,,,none,none,none,1.45-2.5958
+MobileNetV2-0.35-96,INT8 k=3,7.4,raw,,0.09388,3,120.487,0.09388-1.98741,0.09388-1.98741,120.487-2550.67,0.09388-3.94547
+MobileNetV2-0.35-96,INT8 k=3,7.4,jpeg75_mean,0,,,,none,none,none,2.6081-3.94547
+MobileNetV2-0.35-96,INT8 k=3,7.4,jpeg75_mean,200,,,,none,none,none,2.31862-3.94547
+MobileNetV2-0.35-96,INT8 k=3,99.5,raw,,0.09388,3,120.487,0.09388-1.97716,0.09388-1.97716,120.487-2537.53,0.09388-3.93523
+MobileNetV2-0.35-96,INT8 k=3,99.5,jpeg75_mean,0,,,,none,none,none,2.6081-3.93523
+MobileNetV2-0.35-96,INT8 k=3,99.5,jpeg75_mean,200,,,,none,none,none,2.31862-3.93523
+Hannun2019-ECG-ResNet34,FP32,7.4,raw,,,,,none,none,none,none
+Hannun2019-ECG-ResNet34,FP32,99.5,raw,,,,,none,none,none,none
+Hannun2019-ECG-ResNet34,INT8 k=2,7.4,raw,,,,,none,none,none,none
+Hannun2019-ECG-ResNet34,INT8 k=2,99.5,raw,,,,,none,none,none,none
+Hannun2019-ECG-ResNet34,INT8 k=3,7.4,raw,,,,,none,none,none,none
+Hannun2019-ECG-ResNet34,INT8 k=3,99.5,raw,,,,,none,none,none,none

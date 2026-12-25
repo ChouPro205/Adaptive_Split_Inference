@@ -1,0 +1,31 @@
+MLPerfTiny-IC-ResNet8, FP32: whole network does not fit; splits below the headline input baseline with a head that fits:
+  none in any state
+MLPerfTiny-AD-FC-AE, FP32: whole network does not fit; splits below the headline input baseline with a head that fits:
+  base: 6 splits; best s1 (fc1) 1439 uJ against 1500 uJ, 4.1 % less
+  k7.5: 2 splits; best s1 (fc1) 2612 uJ against 2647 uJ, 1.3 % less
+  k30: 6 splits; best s1 (fc1) 863 uJ against 928 uJ, 7.0 % less
+  k50: 6 splits; best s1 (fc1) 622 uJ against 687 uJ, 9.4 % less
+  k100: 6 splits; best s1 (fc1) 493 uJ against 557 uJ, 11.4 % less
+  L2: 6 splits; best s1 (fc1) 697 uJ against 762 uJ, 8.5 % less
+  L4: 6 splits; best s1 (fc1) 572 uJ against 633 uJ, 9.6 % less
+  L9: 7 splits; best s1 (fc1) 463 uJ against 533 uJ, 13.2 % less
+  1M: 9 splits; best s1 (fc1) 1710 uJ against 1835 uJ, 6.8 % less
+  len27: 9 splits; best s5 (fc5) 1524 uJ against 1771 uJ, 13.9 % less
+  tx-8: 6 splits; best s1 (fc1) 1440 uJ against 1508 uJ, 4.5 % less
+  coded-k30: 9 splits; best s5 (fc5) 2290 uJ against 4609 uJ, 50.3 % less
+  coded-k30-len27: 9 splits; best s5 (fc5) 2375 uJ against 4774 uJ, 50.3 % less
+  1M-k30: 9 splits; best s1 (fc1) 1022 uJ against 1163 uJ, 12.1 % less
+MobileNetV2-0.35-96, FP32: whole network does not fit; splits below the headline input baseline with a head that fits:
+  none in any state
+MobileNetV2-0.35-96, INT8 k=2: whole network does not fit; splits below the headline input baseline with a head that fits:
+  coded-k30: 10 splits; best s8 (block7) 8865 uJ against 11845 uJ, 25.2 % less
+  coded-k30-len27: 10 splits; best s8 (block7) 9067 uJ against 12077 uJ, 24.9 % less
+MobileNetV2-0.35-96, INT8 k=3: whole network does not fit; splits below the headline input baseline with a head that fits:
+  coded-k30: 5 splits; best s8 (block7) 10226 uJ against 11845 uJ, 13.7 % less
+  coded-k30-len27: 5 splits; best s8 (block7) 10428 uJ against 12077 uJ, 13.7 % less
+Hannun2019-ECG-ResNet34, FP32: whole network does not fit; splits below the headline input baseline with a head that fits:
+  none in any state
+Hannun2019-ECG-ResNet34, INT8 k=2: whole network does not fit; splits below the headline input baseline with a head that fits:
+  none in any state
+Hannun2019-ECG-ResNet34, INT8 k=3: whole network does not fit; splits below the headline input baseline with a head that fits:
+  none in any state

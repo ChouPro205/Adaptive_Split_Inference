@@ -1,0 +1,2960 @@
+{
+  "schema": "asi-dpu-prediction-check/1",
+  "mode": "ds2",
+  "checker_sha256": "263eebc5f02c60c96e18153326775ebffaac954897b246fe23fcef5547e83f62",
+  "scorer": {
+    "path": "ml/scripts/evaluate_ds2_quality_v2.py",
+    "sha256": "013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124"
+  },
+  "cpu_round": {
+    "dir": "ml/data/ds2-m1-quality",
+    "sha256": {
+      "predictions.csv": "dc691039b1f22b9ef2faae80cd738e024801653487c7afcbe7432131eb13607e",
+      "summary.json": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78"
+    },
+    "rows": 49687,
+    "main_rows": 47552,
+    "excluded": "202",
+    "row_names": [
+      "test_main",
+      "test_aux22"
+    ]
+  },
+  "dpu_dir_name": "kv260",
+  "sha256sums": true,
+  "conditions": {
+    "met": true,
+    "failures": [],
+    "rule": "SV1 2026-12-08 C5: every file present, rows and order of fp32_A, 0 error rows, xc_match on dpu_s0c (and SHA256SUMS if given)"
+  },
+  "files": {
+    "dpu_s0": {
+      "sha256": "71b2001ea55dbef4314349ff970c8ba23f06f054a8b44e4d171e46de3e032354",
+      "bytes": 2667008,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    },
+    "dpu_s1": {
+      "sha256": "9c08a626eb20a5357cd32de53ead13d48c7629d0ac16ab3c26a7bd5ab7790330",
+      "bytes": 2667621,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    },
+    "dpu_s2": {
+      "sha256": "42677e9af79230d51bc2f9e3131df5760788c2b32090731c1fcce69a594f1962",
+      "bytes": 2668188,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    },
+    "dpu_s3": {
+      "sha256": "b4f3d038b54c1fc6accdc2907cd29dc7dadcd2984d4b065567b7969d43469d62",
+      "bytes": 2672585,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    },
+    "dpu_s4": {
+      "sha256": "fae1b22ec034dcbeb1d8bd5d3c5f9e6ed3712e2ef57fd981666b5e41697cfec4",
+      "bytes": 2672466,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    },
+    "dpu_s5": {
+      "sha256": "df632b3d34ae08f83b042168655405c099b48cff5a9e2c39f662f6c3dfb2d9c1",
+      "bytes": 2672819,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    },
+    "dpu_s6": {
+      "sha256": "9372cdbc0c193c7ef69073abcefd63967741b292e7dd3f37bda2b08b4f452335",
+      "bytes": 2673071,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    },
+    "dpu_s7": {
+      "sha256": "69d751511a5606c0db03e7c0126f08f068a62a64ee0de15f7be786e2e2ed5678",
+      "bytes": 2675198,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    },
+    "dpu_s8": {
+      "sha256": "b9abcab377f479879eed5af749ed38eb89feceb34d88db2e95c72cc2f8f4be96",
+      "bytes": 2677391,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    },
+    "dpu_s9": {
+      "sha256": "80d2cdd3dd8d8e2b4c060971ddd73be63c8483ccab1f5f059e1f3794e5e68eb1",
+      "bytes": 2677460,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    },
+    "dpu_s0c": {
+      "sha256": "2d1ebd0a5895a6e9bcb1894f7b87465af7fa284b6ee10f11fb7785567981f894",
+      "bytes": 2758923,
+      "bom": false,
+      "crlf": false,
+      "columns": [
+        "row_index",
+        "record_id",
+        "patient_id",
+        "r_peak_sample",
+        "true_class",
+        "predicted_class",
+        "logit_N",
+        "logit_S",
+        "logit_V",
+        "logit_F",
+        "logit_Q",
+        "xc_match"
+      ],
+      "extra_columns": [],
+      "rows": 49687,
+      "checks": {
+        "present": true,
+        "utf8": true,
+        "columns": true,
+        "rows": true,
+        "order": true,
+        "error_rows": true,
+        "xc_match_column": true,
+        "sha256sums": true
+      },
+      "problems": {
+        "missing_columns": [],
+        "order_rows": 0,
+        "order_first_row_index": [],
+        "error_rows": 0,
+        "error_rows_first": {}
+      }
+    }
+  },
+  "reported_only": {
+    "dpu_s0": {
+      "score": {
+        "path": "dpu_s0",
+        "predictions_sha256": "71b2001ea55dbef4314349ff970c8ba23f06f054a8b44e4d171e46de3e032354",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                30185,
+                4417,
+                5008,
+                2565,
+                0
+              ],
+              [
+                1358,
+                379,
+                39,
+                6,
+                0
+              ],
+              [
+                193,
+                165,
+                2817,
+                26,
+                0
+              ],
+              [
+                17,
+                56,
+                290,
+                24,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.7024941117092867,
+            "macro_f1_NSVF_fixed4": 0.35999459721090943,
+            "macro_f1_NSVF_fixed4_exact": "19322704632333/53674985074880",
+            "macro_f1_NSVFQ_fixed5": 0.28799567776872753,
+            "Se_S": 0.21268237934904602,
+            "P_S": 0.0755431532788519,
+            "Se_V": 0.880037488284911,
+            "P_V": 0.34526289986517955,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.28449113089593314,
+              "high": 0.45144903410912035
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                31698,
+                4733,
+                5040,
+                2764,
+                0
+              ],
+              [
+                1361,
+                422,
+                45,
+                9,
+                0
+              ],
+              [
+                194,
+                165,
+                2835,
+                26,
+                0
+              ],
+              [
+                17,
+                56,
+                290,
+                25,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.7040070843480186,
+            "macro_f1_NSVF_fixed4": 0.36159067226030206,
+            "macro_f1_NSVF_fixed4_exact": "2969927003446621/8213505577678808",
+            "macro_f1_NSVFQ_fixed5": 0.2892725378082417,
+            "Se_S": 0.22972237343494828,
+            "P_S": 0.07849702380952381,
+            "Se_V": 0.8804347826086957,
+            "P_V": 0.3451004260499087,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.28608424132220206,
+              "high": 0.4521061691196786
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": false
+        }
+      },
+      "tier1": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 34780,
+        "correct_dpu": 33405,
+        "difference": 1375,
+        "max_difference": 237,
+        "passes": false
+      },
+      "tier2": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.21717171717171718,
+          "P_S": 0.07363013698630137,
+          "Se_V": 0.8644173695720088,
+          "P_V": 0.4255613657336204
+        },
+        "dpu_values": {
+          "Se_S": 0.21268237934904602,
+          "P_S": 0.0755431532788519,
+          "Se_V": 0.880037488284911,
+          "P_V": 0.34526289986517955
+        },
+        "drop": {
+          "Se_S": 0.004489337822671163,
+          "P_S": -0.001913016292550529,
+          "Se_V": -0.015620118712902253,
+          "P_V": 0.08029846586844086
+        },
+        "warnings": [
+          "P_V"
+        ]
+      },
+      "agreement": {
+        "int8_s0": {
+          "labels_equal_all": 46698,
+          "labels_equal_main": 44713,
+          "rate_all": 0.939843419807998,
+          "rate_main": 0.9402969380888291,
+          "differing_row_index": [
+            3608,
+            3678,
+            3682,
+            4374,
+            4383,
+            4435,
+            4449,
+            4495,
+            4529,
+            4530,
+            4532,
+            4574,
+            4575,
+            4611,
+            4633,
+            4634,
+            4640,
+            4641,
+            4657,
+            4691
+          ],
+          "logit_abs_error": {
+            "max": 32.43257522583008,
+            "mean": 0.42701211508652814
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 46710,
+          "labels_equal_main": 44724,
+          "rate_all": 0.9400849316722684,
+          "rate_main": 0.940528263795424,
+          "differing_row_index": [
+            3608,
+            3678,
+            3682,
+            4374,
+            4383,
+            4435,
+            4449,
+            4495,
+            4529,
+            4530,
+            4532,
+            4574,
+            4575,
+            4611,
+            4633,
+            4634,
+            4640,
+            4641,
+            4657,
+            4691
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.42730699821234186
+          }
+        }
+      }
+    },
+    "dpu_s1": {
+      "score": {
+        "path": "dpu_s1",
+        "predictions_sha256": "9c08a626eb20a5357cd32de53ead13d48c7629d0ac16ab3c26a7bd5ab7790330",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                30431,
+                4434,
+                4642,
+                2668,
+                0
+              ],
+              [
+                1363,
+                376,
+                39,
+                4,
+                0
+              ],
+              [
+                189,
+                170,
+                2805,
+                37,
+                0
+              ],
+              [
+                17,
+                56,
+                286,
+                28,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.7074360699865411,
+            "macro_f1_NSVF_fixed4": 0.36493524360535157,
+            "macro_f1_NSVF_fixed4_exact": "143854563722503/394192027882268",
+            "macro_f1_NSVFQ_fixed5": 0.29194819488428125,
+            "Se_S": 0.21099887766554434,
+            "P_S": 0.07466243050039714,
+            "Se_V": 0.8762886597938144,
+            "P_V": 0.3606789250353607,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.29086592416203444,
+              "high": 0.4512020264758029
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                31941,
+                4750,
+                4670,
+                2874,
+                0
+              ],
+              [
+                1365,
+                416,
+                46,
+                10,
+                0
+              ],
+              [
+                190,
+                170,
+                2823,
+                37,
+                0
+              ],
+              [
+                17,
+                56,
+                286,
+                29,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.7086159357578441,
+            "macro_f1_NSVF_fixed4": 0.3662628328521444,
+            "macro_f1_NSVF_fixed4_exact": "151862336886301/414626664965500",
+            "macro_f1_NSVFQ_fixed5": 0.2930102662817155,
+            "Se_S": 0.22645617855198694,
+            "P_S": 0.0771513353115727,
+            "Se_V": 0.8767080745341614,
+            "P_V": 0.36053639846743296,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.29203653714102995,
+              "high": 0.4531079377006778
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": false
+        }
+      },
+      "tier1": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 34780,
+        "correct_dpu": 33640,
+        "difference": 1140,
+        "max_difference": 237,
+        "passes": false
+      },
+      "tier2": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.21717171717171718,
+          "P_S": 0.07363013698630137,
+          "Se_V": 0.8644173695720088,
+          "P_V": 0.4255613657336204
+        },
+        "dpu_values": {
+          "Se_S": 0.21099887766554434,
+          "P_S": 0.07466243050039714,
+          "Se_V": 0.8762886597938144,
+          "P_V": 0.3606789250353607
+        },
+        "drop": {
+          "Se_S": 0.006172839506172839,
+          "P_S": -0.0010322935140957695,
+          "Se_V": -0.011871290221805664,
+          "P_V": 0.06488244069825971
+        },
+        "warnings": [
+          "P_V"
+        ]
+      },
+      "agreement": {
+        "int8_s1": {
+          "labels_equal_all": 47003,
+          "labels_equal_main": 45024,
+          "rate_all": 0.9459818463582024,
+          "rate_main": 0.9468371467025573,
+          "differing_row_index": [
+            3608,
+            4374,
+            4383,
+            4435,
+            4449,
+            4495,
+            4529,
+            4530,
+            4532,
+            4574,
+            4611,
+            4633,
+            4634,
+            4640,
+            4641,
+            4657,
+            4691,
+            4701,
+            4709,
+            4715
+          ],
+          "logit_abs_error": {
+            "max": 32.497806549072266,
+            "mean": 0.4056711890590949
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 47001,
+          "labels_equal_main": 45022,
+          "rate_all": 0.9459415943808239,
+          "rate_main": 0.9467950874831763,
+          "differing_row_index": [
+            3608,
+            4374,
+            4383,
+            4435,
+            4449,
+            4495,
+            4529,
+            4530,
+            4532,
+            4574,
+            4611,
+            4633,
+            4634,
+            4640,
+            4641,
+            4657,
+            4691,
+            4701,
+            4709,
+            4715
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.4057741922032727
+          }
+        }
+      }
+    },
+    "dpu_s2": {
+      "score": {
+        "path": "dpu_s2",
+        "predictions_sha256": "42677e9af79230d51bc2f9e3131df5760788c2b32090731c1fcce69a594f1962",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                30489,
+                4405,
+                4603,
+                2678,
+                0
+              ],
+              [
+                1360,
+                377,
+                39,
+                6,
+                0
+              ],
+              [
+                190,
+                169,
+                2811,
+                31,
+                0
+              ],
+              [
+                17,
+                56,
+                287,
+                27,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.7087819650067295,
+            "macro_f1_NSVF_fixed4": 0.36584319990150854,
+            "macro_f1_NSVF_fixed4_exact": "4209859052553755/11507277034770972",
+            "macro_f1_NSVFQ_fixed5": 0.29267455992120683,
+            "Se_S": 0.21156004489337824,
+            "P_S": 0.07529458757739166,
+            "Se_V": 0.8781630740393627,
+            "P_V": 0.3629438347320852,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.29133715871439286,
+              "high": 0.452402281336187
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                32004,
+                4718,
+                4632,
+                2881,
+                0
+              ],
+              [
+                1362,
+                417,
+                46,
+                12,
+                0
+              ],
+              [
+                191,
+                169,
+                2829,
+                31,
+                0
+              ],
+              [
+                17,
+                56,
+                287,
+                28,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.7100046289773985,
+            "macro_f1_NSVF_fixed4": 0.3671833587580221,
+            "macro_f1_NSVF_fixed4_exact": "140142667496233/381669441584330",
+            "macro_f1_NSVFQ_fixed5": 0.29374668700641765,
+            "Se_S": 0.22700054436581382,
+            "P_S": 0.07779850746268657,
+            "Se_V": 0.8785714285714286,
+            "P_V": 0.36273881266829083,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.292636599415261,
+              "high": 0.45448197463643497
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": false
+        }
+      },
+      "tier1": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 34780,
+        "correct_dpu": 33704,
+        "difference": 1076,
+        "max_difference": 237,
+        "passes": false
+      },
+      "tier2": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.21717171717171718,
+          "P_S": 0.07363013698630137,
+          "Se_V": 0.8644173695720088,
+          "P_V": 0.4255613657336204
+        },
+        "dpu_values": {
+          "Se_S": 0.21156004489337824,
+          "P_S": 0.07529458757739166,
+          "Se_V": 0.8781630740393627,
+          "P_V": 0.3629438347320852
+        },
+        "drop": {
+          "Se_S": 0.005611672278338947,
+          "P_S": -0.0016644505910902857,
+          "Se_V": -0.013745704467353903,
+          "P_V": 0.06261753100153522
+        },
+        "warnings": [
+          "P_V"
+        ]
+      },
+      "agreement": {
+        "int8_s2": {
+          "labels_equal_all": 47044,
+          "labels_equal_main": 45064,
+          "rate_all": 0.9468070118944593,
+          "rate_main": 0.947678331090175,
+          "differing_row_index": [
+            3608,
+            4374,
+            4383,
+            4435,
+            4449,
+            4495,
+            4529,
+            4530,
+            4532,
+            4574,
+            4575,
+            4611,
+            4633,
+            4634,
+            4640,
+            4641,
+            4657,
+            4691,
+            4701,
+            4709
+          ],
+          "logit_abs_error": {
+            "max": 32.496665954589844,
+            "mean": 0.3967301560681403
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 47062,
+          "labels_equal_main": 45081,
+          "rate_all": 0.9471692796908648,
+          "rate_main": 0.9480358344549125,
+          "differing_row_index": [
+            3608,
+            4374,
+            4383,
+            4435,
+            4449,
+            4495,
+            4529,
+            4530,
+            4532,
+            4574,
+            4575,
+            4611,
+            4633,
+            4634,
+            4640,
+            4641,
+            4657,
+            4691,
+            4701,
+            4709
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.3969571261007215
+          }
+        }
+      }
+    },
+    "dpu_s3": {
+      "score": {
+        "path": "dpu_s3",
+        "predictions_sha256": "b4f3d038b54c1fc6accdc2907cd29dc7dadcd2984d4b065567b7969d43469d62",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                31280,
+                4515,
+                4114,
+                2266,
+                0
+              ],
+              [
+                1378,
+                370,
+                30,
+                4,
+                0
+              ],
+              [
+                303,
+                181,
+                2700,
+                17,
+                0
+              ],
+              [
+                68,
+                81,
+                233,
+                5,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.7224722409152086,
+            "macro_f1_NSVF_fixed4": 0.3668793386837627,
+            "macro_f1_NSVF_fixed4_exact": "405131025518915/1104262308617286",
+            "macro_f1_NSVFQ_fixed5": 0.2935034709470102,
+            "Se_S": 0.20763187429854096,
+            "P_S": 0.07188653584612395,
+            "Se_V": 0.8434864104967198,
+            "P_V": 0.38124823496187515,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.28606331364668003,
+              "high": 0.4518480384776735
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                32860,
+                4911,
+                4117,
+                2347,
+                0
+              ],
+              [
+                1382,
+                414,
+                35,
+                6,
+                0
+              ],
+              [
+                304,
+                181,
+                2718,
+                17,
+                0
+              ],
+              [
+                68,
+                81,
+                233,
+                6,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.7244953408336184,
+            "macro_f1_NSVF_fixed4": 0.3689196507985617,
+            "macro_f1_NSVF_fixed4_exact": "6643290584033/18007418606336",
+            "macro_f1_NSVFQ_fixed5": 0.29513572063884935,
+            "Se_S": 0.22536744692433316,
+            "P_S": 0.07410059065688204,
+            "Se_V": 0.8440993788819876,
+            "P_V": 0.3823860438942037,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.28730400956899405,
+              "high": 0.4545124575469752
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": false
+        }
+      },
+      "tier1": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 34780,
+        "correct_dpu": 34355,
+        "difference": 425,
+        "max_difference": 237,
+        "passes": false
+      },
+      "tier2": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.21717171717171718,
+          "P_S": 0.07363013698630137,
+          "Se_V": 0.8644173695720088,
+          "P_V": 0.4255613657336204
+        },
+        "dpu_values": {
+          "Se_S": 0.20763187429854096,
+          "P_S": 0.07188653584612395,
+          "Se_V": 0.8434864104967198,
+          "P_V": 0.38124823496187515
+        },
+        "drop": {
+          "Se_S": 0.009539842873176219,
+          "P_S": 0.0017436011401774226,
+          "Se_V": 0.02093095907528897,
+          "P_V": 0.04431313077174526
+        },
+        "warnings": [
+          "Se_V",
+          "P_V"
+        ]
+      },
+      "agreement": {
+        "int8_s3": {
+          "labels_equal_all": 48035,
+          "labels_equal_main": 45915,
+          "rate_all": 0.9667518666854509,
+          "rate_main": 0.9655745289367429,
+          "differing_row_index": [
+            3608,
+            4374,
+            4434,
+            4574,
+            4611,
+            4747,
+            4765,
+            4770,
+            5118,
+            5285,
+            5495,
+            5531,
+            5532,
+            5564,
+            5787,
+            5851,
+            6020,
+            6026,
+            6028,
+            6032
+          ],
+          "logit_abs_error": {
+            "max": 32.48027420043945,
+            "mean": 0.2327551247605757
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 48042,
+          "labels_equal_main": 45922,
+          "rate_all": 0.9668927486062753,
+          "rate_main": 0.965721736204576,
+          "differing_row_index": [
+            3608,
+            4374,
+            4434,
+            4574,
+            4611,
+            4747,
+            4765,
+            4770,
+            4976,
+            5118,
+            5285,
+            5495,
+            5531,
+            5532,
+            5564,
+            5787,
+            6020,
+            6026,
+            6028,
+            6032
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.23284634749720937
+          }
+        }
+      }
+    },
+    "dpu_s4": {
+      "score": {
+        "path": "dpu_s4",
+        "predictions_sha256": "fae1b22ec034dcbeb1d8bd5d3c5f9e6ed3712e2ef57fd981666b5e41697cfec4",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                31338,
+                4503,
+                4056,
+                2278,
+                0
+              ],
+              [
+                1372,
+                376,
+                30,
+                4,
+                0
+              ],
+              [
+                306,
+                176,
+                2701,
+                18,
+                0
+              ],
+              [
+                68,
+                81,
+                233,
+                5,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.7238391655450875,
+            "macro_f1_NSVF_fixed4": 0.3683649652224142,
+            "macro_f1_NSVF_fixed4_exact": "879950928739283/2388801899789736",
+            "macro_f1_NSVFQ_fixed5": 0.29469197217793136,
+            "Se_S": 0.21099887766554434,
+            "P_S": 0.07320872274143302,
+            "Se_V": 0.8437988128709778,
+            "P_V": 0.38448398576512455,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.28774400634298714,
+              "high": 0.45255637526339126
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                32919,
+                4896,
+                4060,
+                2360,
+                0
+              ],
+              [
+                1375,
+                420,
+                35,
+                7,
+                0
+              ],
+              [
+                307,
+                176,
+                2719,
+                18,
+                0
+              ],
+              [
+                68,
+                81,
+                233,
+                6,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.7258236560871053,
+            "macro_f1_NSVF_fixed4": 0.3703659883258148,
+            "macro_f1_NSVF_fixed4_exact": "68684759458397/185451044705472",
+            "macro_f1_NSVFQ_fixed5": 0.29629279066065184,
+            "Se_S": 0.2286336418072945,
+            "P_S": 0.07536335905257492,
+            "Se_V": 0.8444099378881987,
+            "P_V": 0.38556437889960293,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.2884781869972496,
+              "high": 0.45495951183945316
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": true
+        }
+      },
+      "tier1": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 34780,
+        "correct_dpu": 34420,
+        "difference": 360,
+        "max_difference": 237,
+        "passes": false
+      },
+      "tier2": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.21717171717171718,
+          "P_S": 0.07363013698630137,
+          "Se_V": 0.8644173695720088,
+          "P_V": 0.4255613657336204
+        },
+        "dpu_values": {
+          "Se_S": 0.21099887766554434,
+          "P_S": 0.07320872274143302,
+          "Se_V": 0.8437988128709778,
+          "P_V": 0.38448398576512455
+        },
+        "drop": {
+          "Se_S": 0.006172839506172839,
+          "P_S": 0.00042141424486835666,
+          "Se_V": 0.020618556701030966,
+          "P_V": 0.041077379968495864
+        },
+        "warnings": [
+          "Se_V",
+          "P_V"
+        ]
+      },
+      "agreement": {
+        "int8_s4": {
+          "labels_equal_all": 48102,
+          "labels_equal_main": 45983,
+          "rate_all": 0.9681003079276269,
+          "rate_main": 0.9670045423956931,
+          "differing_row_index": [
+            3608,
+            4374,
+            4434,
+            4574,
+            4611,
+            4770,
+            4817,
+            5118,
+            5285,
+            5453,
+            5495,
+            5531,
+            5532,
+            5564,
+            5775,
+            5851,
+            6020,
+            6026,
+            6028,
+            6032
+          ],
+          "logit_abs_error": {
+            "max": 32.463462829589844,
+            "mean": 0.22147680978077863
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 48112,
+          "labels_equal_main": 45993,
+          "rate_all": 0.9683015678145189,
+          "rate_main": 0.9672148384925976,
+          "differing_row_index": [
+            3608,
+            4374,
+            4434,
+            4574,
+            4611,
+            4770,
+            4817,
+            5118,
+            5285,
+            5453,
+            5531,
+            5532,
+            5564,
+            5775,
+            5851,
+            6020,
+            6026,
+            6028,
+            6032,
+            6046
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.22167993713664602
+          }
+        }
+      }
+    },
+    "dpu_s5": {
+      "score": {
+        "path": "dpu_s5",
+        "predictions_sha256": "df632b3d34ae08f83b042168655405c099b48cff5a9e2c39f662f6c3dfb2d9c1",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                31362,
+                4462,
+                4063,
+                2288,
+                0
+              ],
+              [
+                1379,
+                369,
+                30,
+                4,
+                0
+              ],
+              [
+                307,
+                179,
+                2697,
+                18,
+                0
+              ],
+              [
+                66,
+                82,
+                234,
+                5,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.7241125504710633,
+            "macro_f1_NSVF_fixed4": 0.3678555950645931,
+            "macro_f1_NSVF_fixed4_exact": "1347282592893/3662531196940",
+            "macro_f1_NSVFQ_fixed5": 0.29428447605167446,
+            "Se_S": 0.20707070707070707,
+            "P_S": 0.07246661429693638,
+            "Se_V": 0.8425492033739457,
+            "P_V": 0.38369611609048226,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.2874125848174762,
+              "high": 0.4524556051671198
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                32944,
+                4855,
+                4068,
+                2368,
+                0
+              ],
+              [
+                1383,
+                414,
+                34,
+                6,
+                0
+              ],
+              [
+                308,
+                179,
+                2715,
+                18,
+                0
+              ],
+              [
+                66,
+                82,
+                234,
+                6,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.7261255459174432,
+            "macro_f1_NSVF_fixed4": 0.36994911573955974,
+            "macro_f1_NSVF_fixed4_exact": "15170432286383/41006807803976",
+            "macro_f1_NSVFQ_fixed5": 0.2959592925916478,
+            "Se_S": 0.22536744692433316,
+            "P_S": 0.07486437613019892,
+            "Se_V": 0.843167701863354,
+            "P_V": 0.38477891156462585,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.28817652594476345,
+              "high": 0.45529502865287597
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": true
+        }
+      },
+      "tier1": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 34780,
+        "correct_dpu": 34433,
+        "difference": 347,
+        "max_difference": 237,
+        "passes": false
+      },
+      "tier2": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.21717171717171718,
+          "P_S": 0.07363013698630137,
+          "Se_V": 0.8644173695720088,
+          "P_V": 0.4255613657336204
+        },
+        "dpu_values": {
+          "Se_S": 0.20707070707070707,
+          "P_S": 0.07246661429693638,
+          "Se_V": 0.8425492033739457,
+          "P_V": 0.38369611609048226
+        },
+        "drop": {
+          "Se_S": 0.01010101010101011,
+          "P_S": 0.0011635226893649958,
+          "Se_V": 0.021868166198063088,
+          "P_V": 0.04186524964313815
+        },
+        "warnings": [
+          "Se_V",
+          "P_V"
+        ]
+      },
+      "agreement": {
+        "int8_s5": {
+          "labels_equal_all": 48124,
+          "labels_equal_main": 46007,
+          "rate_all": 0.9685430796787893,
+          "rate_main": 0.9675092530282638,
+          "differing_row_index": [
+            3608,
+            4374,
+            4434,
+            4574,
+            4611,
+            4747,
+            4770,
+            4817,
+            4976,
+            5118,
+            5285,
+            5495,
+            5531,
+            5532,
+            5564,
+            5775,
+            6020,
+            6024,
+            6026,
+            6028
+          ],
+          "logit_abs_error": {
+            "max": 32.47095489501953,
+            "mean": 0.21670175055073587
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 48129,
+          "labels_equal_main": 46012,
+          "rate_all": 0.9686437096222352,
+          "rate_main": 0.967614401076716,
+          "differing_row_index": [
+            3608,
+            4374,
+            4434,
+            4574,
+            4611,
+            4747,
+            4770,
+            4817,
+            4976,
+            5118,
+            5285,
+            5495,
+            5531,
+            5532,
+            5564,
+            5775,
+            6020,
+            6024,
+            6026,
+            6028
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.21676145885026116
+          }
+        }
+      }
+    },
+    "dpu_s6": {
+      "score": {
+        "path": "dpu_s6",
+        "predictions_sha256": "9372cdbc0c193c7ef69073abcefd63967741b292e7dd3f37bda2b08b4f452335",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                31455,
+                4461,
+                4009,
+                2250,
+                0
+              ],
+              [
+                1374,
+                374,
+                30,
+                4,
+                0
+              ],
+              [
+                307,
+                179,
+                2695,
+                20,
+                0
+              ],
+              [
+                69,
+                80,
+                233,
+                5,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.7261313930013459,
+            "macro_f1_NSVF_fixed4": 0.36922958761955477,
+            "macro_f1_NSVF_fixed4_exact": "432541679828591/1171470798473148",
+            "macro_f1_NSVFQ_fixed5": 0.2953836700956438,
+            "Se_S": 0.20987654320987653,
+            "P_S": 0.07341970946211229,
+            "Se_V": 0.8419243986254296,
+            "P_V": 0.3865461847389558,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.2883473231486506,
+              "high": 0.4531089748123964
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                33042,
+                4850,
+                4013,
+                2330,
+                0
+              ],
+              [
+                1378,
+                418,
+                35,
+                6,
+                0
+              ],
+              [
+                308,
+                179,
+                2713,
+                20,
+                0
+              ],
+              [
+                69,
+                80,
+                233,
+                6,
+                0
+              ],
+              [
+                2,
+                0,
+                5,
+                0,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.7281381447863626,
+            "macro_f1_NSVF_fixed4": 0.3712517705825873,
+            "macro_f1_NSVF_fixed4_exact": "138001781398353/371720197271500",
+            "macro_f1_NSVFQ_fixed5": 0.2970014164660698,
+            "Se_S": 0.2275449101796407,
+            "P_S": 0.07562873168083951,
+            "Se_V": 0.8425465838509317,
+            "P_V": 0.38762680382911846,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.28914527979475874,
+              "high": 0.45634049998443244
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": true
+        }
+      },
+      "tier1": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 34780,
+        "correct_dpu": 34529,
+        "difference": 251,
+        "max_difference": 237,
+        "passes": false
+      },
+      "tier2": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.21717171717171718,
+          "P_S": 0.07363013698630137,
+          "Se_V": 0.8644173695720088,
+          "P_V": 0.4255613657336204
+        },
+        "dpu_values": {
+          "Se_S": 0.20987654320987653,
+          "P_S": 0.07341970946211229,
+          "Se_V": 0.8419243986254296,
+          "P_V": 0.3865461847389558
+        },
+        "drop": {
+          "Se_S": 0.007295173961840651,
+          "P_S": 0.00021042752418908017,
+          "Se_V": 0.022492970946579205,
+          "P_V": 0.03901518099466461
+        },
+        "warnings": [
+          "Se_V",
+          "P_V"
+        ]
+      },
+      "agreement": {
+        "int8_s6": {
+          "labels_equal_all": 48155,
+          "labels_equal_main": 46039,
+          "rate_all": 0.9691669853281543,
+          "rate_main": 0.968182200538358,
+          "differing_row_index": [
+            3608,
+            4374,
+            4434,
+            4574,
+            4611,
+            4747,
+            4770,
+            4817,
+            5118,
+            5285,
+            5531,
+            5532,
+            5564,
+            5851,
+            6020,
+            6024,
+            6026,
+            6028,
+            6032,
+            6046
+          ],
+          "logit_abs_error": {
+            "max": 32.479095458984375,
+            "mean": 0.21121611392082115
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 48148,
+          "labels_equal_main": 46034,
+          "rate_all": 0.9690261034073299,
+          "rate_main": 0.9680770524899058,
+          "differing_row_index": [
+            3608,
+            4374,
+            4434,
+            4574,
+            4611,
+            4747,
+            4770,
+            4817,
+            5118,
+            5285,
+            5495,
+            5531,
+            5532,
+            5564,
+            5579,
+            5851,
+            6020,
+            6024,
+            6026,
+            6028
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.21150814515807317
+          }
+        }
+      }
+    },
+    "dpu_s7": {
+      "score": {
+        "path": "dpu_s7",
+        "predictions_sha256": "69d751511a5606c0db03e7c0126f08f068a62a64ee0de15f7be786e2e2ed5678",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                31458,
+                4683,
+                3686,
+                2348,
+                0
+              ],
+              [
+                1373,
+                377,
+                28,
+                4,
+                0
+              ],
+              [
+                307,
+                172,
+                2697,
+                25,
+                0
+              ],
+              [
+                95,
+                86,
+                192,
+                14,
+                0
+              ],
+              [
+                2,
+                0,
+                4,
+                1,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.7264888963660835,
+            "macro_f1_NSVF_fixed4": 0.3751377556607758,
+            "macro_f1_NSVF_fixed4_exact": "39103806358203/104238525096800",
+            "macro_f1_NSVFQ_fixed5": 0.3001102045286206,
+            "Se_S": 0.21156004489337824,
+            "P_S": 0.07089131252350507,
+            "Se_V": 0.8425492033739457,
+            "P_V": 0.40820342061449977,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.2974249340432436,
+              "high": 0.4556911821330687
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                33046,
+                5068,
+                3690,
+                2431,
+                0
+              ],
+              [
+                1378,
+                422,
+                31,
+                6,
+                0
+              ],
+              [
+                308,
+                172,
+                2715,
+                25,
+                0
+              ],
+              [
+                95,
+                86,
+                192,
+                15,
+                0
+              ],
+              [
+                2,
+                0,
+                4,
+                1,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.7285205385714574,
+            "macro_f1_NSVF_fixed4": 0.3772068273545019,
+            "macro_f1_NSVF_fixed4_exact": "66533944016753/176385842439230",
+            "macro_f1_NSVFQ_fixed5": 0.3017654618836015,
+            "Se_S": 0.22972237343494828,
+            "P_S": 0.07341684064022269,
+            "Se_V": 0.843167701863354,
+            "P_V": 0.40937876960193004,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.29634098780879453,
+              "high": 0.4585007765854999
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": true
+        }
+      },
+      "tier1": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 34780,
+        "correct_dpu": 34546,
+        "difference": 234,
+        "max_difference": 237,
+        "passes": true
+      },
+      "tier2": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.21717171717171718,
+          "P_S": 0.07363013698630137,
+          "Se_V": 0.8644173695720088,
+          "P_V": 0.4255613657336204
+        },
+        "dpu_values": {
+          "Se_S": 0.21156004489337824,
+          "P_S": 0.07089131252350507,
+          "Se_V": 0.8425492033739457,
+          "P_V": 0.40820342061449977
+        },
+        "drop": {
+          "Se_S": 0.005611672278338947,
+          "P_S": 0.002738824462796302,
+          "Se_V": 0.021868166198063088,
+          "P_V": 0.017357945119120644
+        },
+        "warnings": [
+          "Se_V"
+        ]
+      },
+      "agreement": {
+        "int8_s7": {
+          "labels_equal_all": 48498,
+          "labels_equal_main": 46380,
+          "rate_all": 0.9760701994485479,
+          "rate_main": 0.9753532974427994,
+          "differing_row_index": [
+            4374,
+            4435,
+            4574,
+            4611,
+            4770,
+            5118,
+            5285,
+            5334,
+            5495,
+            5579,
+            6020,
+            6024,
+            6026,
+            6028,
+            6032,
+            6046,
+            6052,
+            6068,
+            6074,
+            6075
+          ],
+          "logit_abs_error": {
+            "max": 32.45463943481445,
+            "mean": 0.1451293005177646
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 48500,
+          "labels_equal_main": 46382,
+          "rate_all": 0.9761104514259263,
+          "rate_main": 0.9753953566621804,
+          "differing_row_index": [
+            4374,
+            4435,
+            4574,
+            4611,
+            4770,
+            5118,
+            5285,
+            5334,
+            5495,
+            5579,
+            5851,
+            6020,
+            6024,
+            6026,
+            6028,
+            6032,
+            6046,
+            6052,
+            6068,
+            6074
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.14557906550008665
+          }
+        }
+      }
+    },
+    "dpu_s8": {
+      "score": {
+        "path": "dpu_s8",
+        "predictions_sha256": "b9abcab377f479879eed5af749ed38eb89feceb34d88db2e95c72cc2f8f4be96",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                31996,
+                4527,
+                3325,
+                2327,
+                0
+              ],
+              [
+                1373,
+                375,
+                30,
+                4,
+                0
+              ],
+              [
+                331,
+                171,
+                2660,
+                39,
+                0
+              ],
+              [
+                192,
+                57,
+                104,
+                34,
+                0
+              ],
+              [
+                2,
+                0,
+                4,
+                1,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.737403263795424,
+            "macro_f1_NSVF_fixed4": 0.38616726547859836,
+            "macro_f1_NSVF_fixed4_exact": "1747924965313/4526341618176",
+            "macro_f1_NSVFQ_fixed5": 0.3089338123828787,
+            "Se_S": 0.21043771043771045,
+            "P_S": 0.07309941520467836,
+            "Se_V": 0.830990315526398,
+            "P_V": 0.43442756818552997,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.3121197219254792,
+              "high": 0.45745211065384966
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                33585,
+                4910,
+                3329,
+                2411,
+                0
+              ],
+              [
+                1377,
+                420,
+                34,
+                6,
+                0
+              ],
+              [
+                332,
+                171,
+                2678,
+                39,
+                0
+              ],
+              [
+                192,
+                57,
+                104,
+                35,
+                0
+              ],
+              [
+                2,
+                0,
+                4,
+                1,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.7389860526898384,
+            "macro_f1_NSVF_fixed4": 0.38802766476520567,
+            "macro_f1_NSVF_fixed4_exact": "18289273351865/47133941758848",
+            "macro_f1_NSVFQ_fixed5": 0.31042213181216455,
+            "Se_S": 0.2286336418072945,
+            "P_S": 0.07556675062972293,
+            "Se_V": 0.8316770186335404,
+            "P_V": 0.4355179704016913,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.3095966349764397,
+              "high": 0.4605573533546092
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": true
+        }
+      },
+      "tier1": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 34780,
+        "correct_dpu": 35065,
+        "difference": -285,
+        "max_difference": 237,
+        "passes": true
+      },
+      "tier2": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.21717171717171718,
+          "P_S": 0.07363013698630137,
+          "Se_V": 0.8644173695720088,
+          "P_V": 0.4255613657336204
+        },
+        "dpu_values": {
+          "Se_S": 0.21043771043771045,
+          "P_S": 0.07309941520467836,
+          "Se_V": 0.830990315526398,
+          "P_V": 0.43442756818552997
+        },
+        "drop": {
+          "Se_S": 0.006734006734006731,
+          "P_S": 0.0005307217816230142,
+          "Se_V": 0.03342705404561075,
+          "P_V": -0.008866202451909555
+        },
+        "warnings": [
+          "Se_V"
+        ]
+      },
+      "agreement": {
+        "int8_s8": {
+          "labels_equal_all": 48850,
+          "labels_equal_main": 46727,
+          "rate_all": 0.9831545474671444,
+          "rate_main": 0.9826505720053835,
+          "differing_row_index": [
+            5495,
+            5579,
+            6020,
+            6024,
+            6026,
+            6028,
+            6032,
+            6046,
+            6052,
+            6068,
+            6074,
+            6075,
+            6082,
+            6188,
+            6190,
+            6217,
+            6219,
+            6220,
+            6221,
+            6304
+          ],
+          "logit_abs_error": {
+            "max": 32.489830017089844,
+            "mean": 0.10195302135294254
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 48849,
+          "labels_equal_main": 46727,
+          "rate_all": 0.9831344214784551,
+          "rate_main": 0.9826505720053835,
+          "differing_row_index": [
+            4976,
+            5579,
+            5851,
+            6020,
+            6024,
+            6026,
+            6028,
+            6032,
+            6046,
+            6052,
+            6068,
+            6074,
+            6075,
+            6082,
+            6188,
+            6190,
+            6217,
+            6219,
+            6220,
+            6221
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.10268467603591387
+          }
+        }
+      }
+    },
+    "dpu_s9": {
+      "score": {
+        "path": "dpu_s9",
+        "predictions_sha256": "80d2cdd3dd8d8e2b4c060971ddd73be63c8483ccab1f5f059e1f3794e5e68eb1",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                31896,
+                4601,
+                3355,
+                2323,
+                0
+              ],
+              [
+                1367,
+                381,
+                30,
+                4,
+                0
+              ],
+              [
+                325,
+                172,
+                2663,
+                41,
+                0
+              ],
+              [
+                195,
+                55,
+                104,
+                33,
+                0
+              ],
+              [
+                2,
+                0,
+                4,
+                1,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.7354685397039031,
+            "macro_f1_NSVF_fixed4": 0.38541790859122443,
+            "macro_f1_NSVF_fixed4_exact": "74183752178452/192476142194865",
+            "macro_f1_NSVFQ_fixed5": 0.30833432687297957,
+            "Se_S": 0.2138047138047138,
+            "P_S": 0.07314263774236898,
+            "Se_V": 0.8319275226491721,
+            "P_V": 0.4325860948667966,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.3116826147807985,
+              "high": 0.4571974612286812
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                33478,
+                4989,
+                3358,
+                2410,
+                0
+              ],
+              [
+                1371,
+                426,
+                34,
+                6,
+                0
+              ],
+              [
+                326,
+                172,
+                2681,
+                41,
+                0
+              ],
+              [
+                195,
+                55,
+                104,
+                34,
+                0
+              ],
+              [
+                2,
+                0,
+                4,
+                1,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.7369935798096081,
+            "macro_f1_NSVF_fixed4": 0.3872441883629616,
+            "macro_f1_NSVF_fixed4_exact": "11009388091343/28430092489920",
+            "macro_f1_NSVFQ_fixed5": 0.3097953506903693,
+            "Se_S": 0.23189983669025585,
+            "P_S": 0.07550514002126905,
+            "Se_V": 0.8326086956521739,
+            "P_V": 0.4337485843714609,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.30911127437943964,
+              "high": 0.46015803072271505
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": true
+        }
+      },
+      "tier1": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 34780,
+        "correct_dpu": 34973,
+        "difference": -193,
+        "max_difference": 237,
+        "passes": true
+      },
+      "tier2": {
+        "reference": "fp32_A",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.21717171717171718,
+          "P_S": 0.07363013698630137,
+          "Se_V": 0.8644173695720088,
+          "P_V": 0.4255613657336204
+        },
+        "dpu_values": {
+          "Se_S": 0.2138047138047138,
+          "P_S": 0.07314263774236898,
+          "Se_V": 0.8319275226491721,
+          "P_V": 0.4325860948667966
+        },
+        "drop": {
+          "Se_S": 0.0033670033670033794,
+          "P_S": 0.0004874992439323905,
+          "Se_V": 0.03248984692283663,
+          "P_V": -0.0070247291331762
+        },
+        "warnings": [
+          "Se_V"
+        ]
+      },
+      "agreement": {
+        "int8_s9": {
+          "labels_equal_all": 48970,
+          "labels_equal_main": 46845,
+          "rate_all": 0.9855696661098476,
+          "rate_main": 0.9851320659488559,
+          "differing_row_index": [
+            4434,
+            4976,
+            5495,
+            5579,
+            5851,
+            6020,
+            6024,
+            6026,
+            6028,
+            6032,
+            6046,
+            6052,
+            6068,
+            6074,
+            6075,
+            6082,
+            6188,
+            6190,
+            6210,
+            6217
+          ],
+          "logit_abs_error": {
+            "max": 32.47632598876953,
+            "mean": 0.09127978676218593
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 48968,
+          "labels_equal_main": 46843,
+          "rate_all": 0.9855294141324693,
+          "rate_main": 0.9850900067294751,
+          "differing_row_index": [
+            4434,
+            4976,
+            5495,
+            5579,
+            5851,
+            6020,
+            6024,
+            6026,
+            6028,
+            6032,
+            6046,
+            6052,
+            6068,
+            6074,
+            6075,
+            6082,
+            6188,
+            6190,
+            6210,
+            6217
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.09128657622354268
+          }
+        }
+      }
+    },
+    "dpu_s0c": {
+      "score": {
+        "path": "dpu_s0c",
+        "predictions_sha256": "2d1ebd0a5895a6e9bcb1894f7b87465af7fa284b6ee10f11fb7785567981f894",
+        "summary_sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78",
+        "rows": {
+          "test_main": {
+            "confusion_matrix": [
+              [
+                29473,
+                4582,
+                5550,
+                2570,
+                0
+              ],
+              [
+                1315,
+                419,
+                39,
+                9,
+                0
+              ],
+              [
+                166,
+                177,
+                2839,
+                19,
+                0
+              ],
+              [
+                18,
+                29,
+                312,
+                28,
+                0
+              ],
+              [
+                1,
+                0,
+                6,
+                0,
+                0
+              ]
+            ],
+            "samples": 47552,
+            "accuracy": 0.6889089838492598,
+            "macro_f1_NSVF_fixed4": 0.35490006771318394,
+            "macro_f1_NSVF_fixed4_exact": "13062056859706955/36804886918937384",
+            "macro_f1_NSVFQ_fixed5": 0.28392005417054716,
+            "Se_S": 0.2351290684624018,
+            "P_S": 0.08046859996159017,
+            "Se_V": 0.886910340518588,
+            "P_V": 0.324605533958381,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 21,
+              "low": 0.2807002203030911,
+              "high": 0.4450648001833734
+            }
+          },
+          "test_aux22": {
+            "confusion_matrix": [
+              [
+                30990,
+                4867,
+                5600,
+                2778,
+                0
+              ],
+              [
+                1317,
+                457,
+                48,
+                15,
+                0
+              ],
+              [
+                167,
+                177,
+                2857,
+                19,
+                0
+              ],
+              [
+                18,
+                29,
+                313,
+                28,
+                0
+              ],
+              [
+                1,
+                0,
+                6,
+                0,
+                0
+              ]
+            ],
+            "samples": 49687,
+            "accuracy": 0.6909654436774206,
+            "macro_f1_NSVF_fixed4": 0.35590765998212825,
+            "macro_f1_NSVF_fixed4_exact": "293069164985/823441577514",
+            "macro_f1_NSVFQ_fixed5": 0.28472612798570257,
+            "Se_S": 0.2487751769188895,
+            "P_S": 0.08264014466546112,
+            "Se_V": 0.8872670807453417,
+            "P_V": 0.3237760652765186,
+            "Q_beats": 7,
+            "macro_f1_NSVF_fixed4_ci95": {
+              "method": "patient bootstrap, percentile",
+              "resamples": 2000,
+              "seed": 20261210,
+              "patients": 22,
+              "low": 0.2833421610214357,
+              "high": 0.4452305465701617
+            }
+          }
+        },
+        "gate": {
+          "threshold_exact": "4785141311126511/13040530639568560",
+          "passes": false
+        }
+      },
+      "xc_mismatch": {
+        "beats": 0,
+        "row_index": [],
+        "true_class_Q": 0
+      },
+      "tier1": {
+        "reference": "s0c",
+        "row": "test_main",
+        "N": 47552,
+        "correct_reference": 33188,
+        "correct_dpu": 32759,
+        "difference": 429,
+        "max_difference": 237,
+        "passes": false
+      },
+      "tier2": {
+        "reference": "s0c",
+        "row": "test_main",
+        "reference_values": {
+          "Se_S": 0.24298540965207632,
+          "P_S": 0.07915904936014626,
+          "Se_V": 0.8850359262730397,
+          "P_V": 0.35109679018465734
+        },
+        "dpu_values": {
+          "Se_S": 0.2351290684624018,
+          "P_S": 0.08046859996159017,
+          "Se_V": 0.886910340518588,
+          "P_V": 0.324605533958381
+        },
+        "drop": {
+          "Se_S": 0.007856341189674515,
+          "P_S": -0.001309550601443915,
+          "Se_V": -0.0018744142455482393,
+          "P_V": 0.02649125622627635
+        },
+        "warnings": [
+          "P_V"
+        ]
+      },
+      "agreement": {
+        "s0c": {
+          "labels_equal_all": 47681,
+          "labels_equal_main": 45708,
+          "rate_all": 0.9596272666894761,
+          "rate_main": 0.961221399730821,
+          "differing_row_index": [
+            4375,
+            4383,
+            4434,
+            4449,
+            4495,
+            4529,
+            4530,
+            4612,
+            4633,
+            4634,
+            4641,
+            4701,
+            4747,
+            4748,
+            4765,
+            4817,
+            4841,
+            4920,
+            4958,
+            4959
+          ],
+          "logit_abs_error": {
+            "max": 31.876068115234375,
+            "mean": 0.26469397061041694
+          }
+        },
+        "fp32_A": {
+          "labels_equal_all": 45117,
+          "labels_equal_main": 43172,
+          "rate_all": 0.9080242316903818,
+          "rate_main": 0.9078903095558546,
+          "differing_row_index": [
+            229,
+            2066,
+            3540,
+            3608,
+            3678,
+            4374,
+            4375,
+            4383,
+            4435,
+            4449,
+            4495,
+            4529,
+            4530,
+            4574,
+            4611,
+            4612,
+            4633,
+            4634,
+            4640,
+            4641
+          ],
+          "logit_abs_error": {
+            "max": 32.47764587402344,
+            "mean": 0.6940604578608949
+          }
+        }
+      }
+    }
+  }
+}
