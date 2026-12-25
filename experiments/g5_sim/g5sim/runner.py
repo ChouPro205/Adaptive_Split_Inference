@@ -23,7 +23,7 @@ import numpy as np
 
 from . import lut as lut_mod
 from . import policies as P
-from . import sim, traces
+from . import oracle, sim, traces
 
 DEV_SEEDS = tuple(range(1, 11))          # §13
 EVAL_SEEDS = tuple(range(101, 131))      # §14.3
@@ -144,8 +144,11 @@ def run_one(job: tuple) -> dict:
     scn, spec, seed, battery, actions = job
     beats, load, chan = _traces(scn, seed)
     cfg = sim.Config(seed=seed, D=scn.D, p=scn.p, W=scn.W, K=scn.K, battery_uJ=battery, actions=actions)
-    res = sim.Sim(_MODEL, beats, load, chan, cfg, build_policy(spec, scn)).run()
-    out = summarize(res)
+    if spec[0] == "oracle":
+        res, info = oracle.solve(_MODEL, beats, load, chan, cfg)
+        out = {**summarize(res), "oracle": info}
+    else:
+        out = summarize(sim.Sim(_MODEL, beats, load, chan, cfg, build_policy(spec, scn)).run())
     out["spec"] = spec
     return out
 

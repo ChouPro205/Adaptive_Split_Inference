@@ -206,7 +206,7 @@ class TestSmall(unittest.TestCase):
     def test_eval_seeds_and_roles(self):
         self.assertEqual((runner.EVAL_SEEDS[0], runner.EVAL_SEEDS[-1], len(runner.EVAL_SEEDS)), (101, 130, 30))
         self.assertFalse(set(runner.EVAL_SEEDS) & set(runner.DEV_SEEDS))
-        self.assertEqual(len(ev.ROLES) + len(ev.MISSING_ROLES), 14)     # 14 nhãn ở §15
+        self.assertEqual(len(ev.ROLES), 14)     # 14 nhãn ở §15
 
     def test_violations(self):
         row = {"scenario": "K1", "s10_config": "x", "p": "0.25", "method": "DPP", "seed": 101, "n_srv": 100, "n_local": 20, "n_late": 6}

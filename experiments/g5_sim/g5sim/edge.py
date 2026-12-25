@@ -53,6 +53,17 @@ class Edge:
         self.last_xmodel = xmodel
         return st, sw, en
 
+    def peek(self, t_req: float, xmodel: str, t_edge: float, t_switch: float) -> tuple[float, float, float]:
+        """Như `submit` nhưng không đổi trạng thái: Oracle biết trước tải nên hỏi được nhiều hành động cho một nhịp."""
+        i, free, last = self.next_bg, self.free_at, self.last_xmodel
+        while i < len(self.bg_arr) and self.bg_arr[i] <= t_req:
+            free = max(free, self.bg_arr[i]) + self.bg_svc[i]
+            last = "bg"
+            i += 1
+        st = max(free, t_req)
+        sw = t_switch if last != xmodel else 0.0
+        return st, sw, st + sw + t_edge
+
     def snapshot(self, g: float) -> tuple[int, bool, float]:
         """(q, có job đang chạy, t_svc) tại thời điểm g ≤ thời điểm hiện tại của mô phỏng."""
         self.advance(g)

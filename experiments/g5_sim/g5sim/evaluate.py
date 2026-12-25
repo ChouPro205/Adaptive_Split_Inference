@@ -4,7 +4,7 @@ Bước 1, `make_plan`: từ các manifest của `select_dev.py` (tham số ch�
 mã mô phỏng, trace của từng seed eval, tham số của từng phương pháp và thư mục kết quả. Commit kế hoạch trước khi chạy.
 Bước 2, `run_plan`: tính lại mọi SHA, từ chối nếu lệch, chạy mọi phương pháp trên cùng trace và cùng pin, trả các dòng CSV.
 
-Module này không tính thống kê và không kết luận N1, R1: việc đó của `ml/scripts/g5_stats.py` (SV3). Oracle chưa có (S7).
+Module này không tính thống kê và không kết luận N1, R1: việc đó của `ml/scripts/g5_stats.py` (SV3). Oracle (§10.2) chỉ là mốc tham khảo: cột pct_oracle và danh sách S7.
 """
 from __future__ import annotations
 
@@ -25,14 +25,13 @@ G5_DIR = Path(__file__).resolve().parents[1]
 PROTOCOL = G5_DIR / "protocol_v2.md"
 # Nhãn vai trò ghi trong CSV (§15), theo thứ tự chạy.
 ROLES = ("DPP", "static-best", "no-radio", "edge-only", "device-only", "neurosurgeon", "neurosurgeon-e", "heuristic",
-         "fixed-budget", "two-cuts", "no-Z", "no-q", "no-channel")
-MISSING_ROLES = ("oracle",)
+         "fixed-budget", "two-cuts", "no-Z", "no-q", "no-channel", "oracle")
 K3_PHI = (("K3-phi0.10", 0.10), ("K3-phi0.35", 0.35))          # §12
 KEY = ("scenario", "s10_config", "p", "method", "seed")
 COUNTS = ("n_arr", "n_srv", "n_ok", "n_late", "n_local")        # cột bắt buộc của g5_stats.py
 METRICS = ("n_timeout", "n_f_empty", "died", "t_life_ms", "T_mean_ms", "T_p95_ms", "T_p99_ms", "e_per_beat_uJ", "energy_uJ",
            "energy_hat_uJ", "energy_hat_bias", "b0_uJ", "q_y_end", "n_radio_changes", "n_phy_requests", "n_phy_fail",
-           "n_frames_extrapolated", "macro_F1_expected", "y_ok", "late_ok")
+           "n_frames_extrapolated", "pct_oracle", "macro_F1_expected", "y_ok", "late_ok")
 
 
 class PlanError(ValueError):
@@ -94,7 +93,7 @@ def specs_from(sel: dict) -> tuple[dict[str, tuple], dict[str, str]]:
     raw = {"DPP": sel["dpp"]["spec"], "static-best": sel["static_best"]["spec"], "no-radio": sel["no_radio_action"]["spec"],
            "edge-only": sel["edge_only"]["spec"], "device-only": ("device",), "neurosurgeon": sel["neurosurgeon"]["spec"],
            "neurosurgeon-e": sel["neurosurgeon_e"]["spec"], "heuristic": sel["heuristic"]["spec"],
-           **{role: abl[role]["spec"] for role, _ in runner.ABLATIONS}}
+           **{role: abl[role]["spec"] for role, _ in runner.ABLATIONS}, "oracle": ("oracle",)}
     specs, notes = {}, {}
     for role in ROLES:
         if raw[role] is None:
@@ -143,8 +142,7 @@ def make_plan(selections: list[Path], lut_path: Path, out_dir: str, pool: runner
     need(not k3 or any(c["scenario"]["name"].startswith("K3") for c in cells), "K3 cần manifest K1 ở p = 0,25")
     return {"schema": PLAN_SCHEMA, "trial_fake_lut": fake, "out_dir": out_dir, "eval_seeds": list(seeds),
             "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "lut_status": doc["status"], "dataset": pool.dataset,
-            "protocol_sha256": sha_text(PROTOCOL), "code_sha256": code_sha(), "selections": sel_info, "cells": cells,
-            "roles_not_available": list(MISSING_ROLES)}
+            "protocol_sha256": sha_text(PROTOCOL), "code_sha256": code_sha(), "selections": sel_info, "cells": cells}
 
 
 # ---------------------------------------------------------------------- bước 2: chạy
@@ -225,7 +223,17 @@ def run_plan(plan: dict, pool: runner.Pool, log=lambda s: None) -> list[dict]:
         for (role, s), r in sorted(zip(tags, res), key=lambda x: (order.index(x[0][0]), x[0][1])):
             need(r["seed"] == s, "kết quả lệch seed")
             rows.append(_row(cell, scn, role, r, bat[s]))
+    ref = {tuple(r[k] for k in KEY if k != "method"): r["n_ok"] for r in rows if r["method"] == "oracle"}
+    for r in rows:
+        top = ref[tuple(r[k] for k in KEY if k != "method")]
+        r["pct_oracle"] = 100.0 * r["n_ok"] / top if top else math.nan
     return rows
+
+
+def s7_failures(rows: list[dict]) -> list[dict]:
+    """S7: mọi dòng có N_ok lớn hơn Oracle cùng seed. Phải báo và tìm nguyên nhân; phương pháp trượt Y thì vượt là có thể."""
+    return [{**{k: r[k] for k in KEY}, "n_ok": r["n_ok"], "pct_oracle": r["pct_oracle"], "y_ok": bool(r["y_ok"])}
+            for r in rows if r["pct_oracle"] > 100.0]
 
 
 def to_csv(rows: list[dict]) -> str:

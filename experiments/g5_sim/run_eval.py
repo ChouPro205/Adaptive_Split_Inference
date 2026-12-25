@@ -85,11 +85,11 @@ def cmd_run(a) -> None:
         pool.close()
     bad = ev.check_rows(rows, plan)
     ev.need(not bad, "kết quả sai bất biến, không ghi:\n" + "\n".join(bad[:20]))
-    viol = ev.violations(rows)
+    viol, s7 = ev.violations(rows), ev.s7_failures(rows)
     files = {"runs.csv": ev.to_csv(rows),
              "run.json": ev.dump({"schema": "g5-eval-run/1", "trial_fake_lut": plan["trial_fake_lut"], "commit": head,
                                   "plan": a.plan.name, "plan_sha256": hashlib.sha256(plan_bytes).hexdigest(), "rows": len(rows),
-                                  "constraint_violations": viol, "roles_not_available": plan["roles_not_available"],
+                                  "constraint_violations": viol, "s7_failures": s7,
                                   "notes": {f"{c['scenario']['name']}|{c['scenario']['p']}": c["notes"] for c in plan["cells"]}})}
     files["SHA256SUMS.txt"] = "".join(f"{hashlib.sha256(t.encode()).hexdigest()}  {n}\n" for n, t in sorted(files.items()))
     tmp = out.with_name(out.name + ".partial")
@@ -97,7 +97,7 @@ def cmd_run(a) -> None:
     for name, text in files.items():
         (tmp / name).write_text(text, encoding="utf-8", newline="\n")
     os.replace(tmp, out)
-    print(f"{len(rows)} dòng, {len(viol)} dòng trượt Y hoặc trễ hạn > 5 % -> {out} sau {time.time() - t0:.1f} s")
+    print(f"{len(rows)} dòng, {len(viol)} dòng trượt Y hoặc trễ hạn > 5 %, {len(s7)} dòng vượt Oracle (S7) -> {out} sau {time.time() - t0:.1f} s")
 
 
 def main(argv=None) -> int:

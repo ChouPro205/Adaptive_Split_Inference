@@ -111,6 +111,7 @@ class Sim:
             raise ValueError(f"mỗi lượt đúng một bản s10 (§3.1), có {s10}")
         self.order = sorted(acts, key=lambda a: (acts[a].s, acts[a].frame_B))
         self._terms: dict = {}
+        self._peek: dict = {}
         self._usable = {r: [a for a in self.order if model.usable(a, r)] for r in list(model.radios) + ["connecting"]
                         if r != "connecting"}
         self._usable["connecting"] = self._usable["off"]
@@ -346,6 +347,27 @@ class Sim:
         res.energy_uJ = sum(res.ledger.values())
         res.q_y_end = getattr(pol, "QY", 0.0)
         return res
+
+    def peek(self, a: str, now: float) -> tuple[float, float]:
+        """(t_done, năng lượng trên nền) thật nếu chạy hành động a lúc `now`, không đổi trạng thái. Chỉ Oracle được gọi;
+        phải khớp từng số với nhánh thực thi trong `run` (có test)."""
+        rad = "off" if self.radio in ("off", "connecting") else self.radio
+        t_win, e_win, _, t_edge_a = self._win_terms(a, rad)
+        act = self.m.actions[a]
+        t1 = now + t_win
+        if not act.sends_data:
+            return t1, e_win
+        B = act.frame_B / self.channel.at(t1)
+        key = (a, self.radio, B)
+        v = self._peek.get(key)
+        if v is None:
+            v = self._peek[key] = (self.m.t_tx(a, self.radio, B), self.m.t_air(a, self.radio), self.m.C(a, self.radio, B))
+        t_req = t1 + v[0]
+        st, sw, t_res = self.edge.peek(t_req, str(act.s), t_edge_a, self.pred.t_switch)
+        t_done, extra = t_res + v[1], (st - t_req) + sw
+        if t_done - t_req > self.cfg.timeout_ms:
+            t_done, extra = t_req + self.cfg.timeout_ms, min(extra, self.cfg.timeout_ms)
+        return t_done, e_win + v[2] + self.pred.delta_w * extra
 
     def _win_terms(self, a: str, rad: str):
         key = (a, rad)
