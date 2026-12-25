@@ -37,7 +37,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lut", required=True)
     ap.add_argument("--dataset", default="DS1_val")
-    ap.add_argument("--scenario", default="K1")
+    ap.add_argument("--scenario", default="K1", choices=("K1", "K2", "K5"))
     ap.add_argument("--n-beats", type=int, default=4500)
     ap.add_argument("--phi", type=float, default=0.2)
     ap.add_argument("--p", default="1/4")
@@ -49,7 +49,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     model = lut.load(a.lut, a.dataset)
     scn = runner.Scenario(name=a.scenario, n_beats=a.n_beats, phi=a.phi, p=Fraction(a.p), s10=a.s10, rice=not a.no_rice,
-                          holter=a.scenario == "K5", D=1000.0 * a.dr_s if a.scenario == "K5" else 500.0)
+                          channel="away" if a.scenario == "K2" else "static", holter=a.scenario == "K5", D=1000.0 * a.dr_s if a.scenario == "K5" else 500.0)
     t0 = time.time()
     pool = runner.Pool(a.lut, a.dataset, a.workers)
     try:
@@ -64,6 +64,8 @@ def main(argv=None) -> int:
     sb, d, nr = out["static_best"], out["dpp"], out["no_radio_action"]
     print(f"static-best {sb['spec']} N_ok {sb['n_ok_mean']:.1f} Ē {sb['e_mean']:.1f}")
     print(f"edge-only {out['edge_only']['spec']}; heuristic {out['heuristic']['spec']}")
+    if "k1_property" in out:
+        print(f"tính chất K1 (q ≥ {out['k1_property']['q_burst']}, có nhịp s0 trễ hạn) trên seed dev: {'đạt' if out['k1_property']['ok'] else 'KHÔNG ĐẠT'}")
     print(f"DPP V = {d['V']} ({d['reason']}); không hành động radio: {nr['radio']} V = {nr['V']}")
     old = out["law_v2"]
     print(f"luật v2: DPP V = {old['dpp']['V']}; không hành động radio: {old['no_radio_action']['radio']} V = {old['no_radio_action']['V']}")

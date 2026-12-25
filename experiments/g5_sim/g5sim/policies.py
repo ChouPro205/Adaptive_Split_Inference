@@ -113,7 +113,7 @@ class Heuristic(Policy):
         self.name = f"heuristic[r_fill={r_fill}]"
 
     def choose(self, ctx):
-        t_send, e_send = self.TE(ctx, self.action)
+        t_send, e_send = self.TE(ctx, self.action) if self.action in ctx.allowed else (math.inf, 0.0)      # mất kết nối: s10
         if t_send > ctx.D or self.gen.is_local(ctx.n):
             a = self.local_action(ctx)
             return a, self.TE(ctx, a)[1]

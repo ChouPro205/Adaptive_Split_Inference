@@ -15,6 +15,7 @@ K5 (Scenario.holter, chạy bằng `holter.HolterSim`):
 """
 from __future__ import annotations
 
+import bisect
 import hashlib
 import json
 import math
@@ -41,6 +42,8 @@ NOK_TIE = 0.005                          # §13 bước 2: các V cách giá tr�
 F1_RATIO = Fraction(19, 20)              # §3.1
 ABLATIONS = (("two-cuts", "two_cut"), ("no-Z", "z_zero"), ("no-q", "q_zero"), ("no-channel", "chan_nominal"),
              ("fixed-budget", "fixed_budget"))      # nhãn vai trò (§15), cờ của DPP
+CHANNELS = {"ge": traces.gilbert_elliott, "away": traces.walk_away}
+Q_BURST = 8                              # K1: đợt ON phải làm q ≥ 8 (§12)
 LAW_V2 = (("law", "v2"),)                # luật v2, chạy để báo cả hai kết quả (§18)
 
 
@@ -49,7 +52,8 @@ class Scenario:
     name: str = "K1"
     n_beats: int = 4500
     phi: float = 0.2
-    channel: str = "static"               # "static" hoặc "ge"
+    channel: str = "static"               # "static", "ge", hoặc "away" (K2, kênh xa dần tới mất kết nối)
+    rr_ms: float | None = None            # nhịp cách đều (S9: 800 ms); None: trace nhịp
     p: Fraction = Fraction(1, 4)
     p_ref: Fraction = Fraction(1, 4)      # Ē_ref tính một lần ở p = 0,25 (§7.1)
     D: float = 500.0
@@ -145,10 +149,10 @@ def _init(lut_path: str, dataset: str) -> None:
 
 @lru_cache(maxsize=64)
 def _traces(scn: Scenario, seed: int):
-    beats = traces.synthetic_beats(seed, scn.n_beats)
+    beats = traces.synthetic_beats(seed, scn.n_beats) if scn.rr_ms is None else traces.even_beats(scn.n_beats, scn.rr_ms)
     horizon = beats.t_ms[-1] + 60_000.0
     load = traces.lburst_load(seed, horizon, _MODEL.t_svc_nominal(), phi=scn.phi)
-    chan = traces.static_channel() if scn.channel == "static" else traces.gilbert_elliott(seed, horizon)
+    chan = traces.static_channel() if scn.channel == "static" else CHANNELS[scn.channel](seed, horizon)
     return beats, load, chan
 
 
@@ -159,7 +163,7 @@ def summarize(r: sim.Result) -> dict:
             "n_f_empty": r.n_f_empty, "n_y_guard": r.n_y_guard, "q_y_end": float(r.q_y_end), "n_radio_changes": r.n_radio_changes,
             "n_phy_fail": r.n_phy_fail, "action_counts": r.action_counts, "radio_beats": r.radio_beats,
             "n_late": r.n_late, "n_local": r.n_local, "n_timeout": r.n_timeout, "n_phy_requests": r.n_phy_requests,
-            "n_frames_extrapolated": r.n_frames_extrapolated, "t_end_ms": r.t_end_ms, "batch_counts": r.batch_counts,
+            "n_frames_extrapolated": r.n_frames_extrapolated, "n_send_fail": r.n_send_fail, "n_link_loss": r.n_link_loss, "t_end_ms": r.t_end_ms, "batch_counts": r.batch_counts,
             "T_mean_ms": math.fsum(r.T_ms) / len(r.T_ms) if r.T_ms else math.nan,
             "T_p95_ms": float(np.percentile(r.T_ms, 95)) if r.T_ms else math.nan,
             "T_p99_ms": float(np.percentile(r.T_ms, 99)) if r.T_ms else math.nan}
@@ -190,6 +194,19 @@ def trace_digest(job: tuple) -> dict:
     text = json.dumps([beats.t_ms, beats.label, load.arrival_ms, load.service_ms, chan.slot_ms, chan.g, *loop])
     return {"seed": seed, "n_beats": len(beats.t_ms), "n_jobs": len(load.arrival_ms), "beats": beats.name,
             "load": load.name, "channel": chan.name, "sha256": hashlib.sha256(text.encode()).hexdigest()}
+
+
+def load_property(job: tuple) -> dict:
+    """Tính chất của tải K1 (§12) trên một seed dev: q lớn nhất của job nền, và số nhịp s0 trễ hạn của chính sách tham chiếu (§7.1)."""
+    scn, seed, actions = job
+    _, load, _ = _traces(scn, seed)
+    q, free, starts = 0, 0.0, []
+    for i, (t, v) in enumerate(zip(load.arrival_ms, load.service_ms)):
+        starts.append(max(free, t))
+        free = starts[-1] + v
+        q = max(q, i + 1 - bisect.bisect_right(starts, t))           # job đang chờ ngay sau khi job i đến
+    late = run_one((scn, ("static", "s0-raw", "base", scn.p_ref), seed, math.inf, actions))["n_late"]
+    return {"seed": seed, "q_max": q, "n_s0_late": late, "ok": q >= Q_BURST and late >= 1}
 
 
 class Pool:
@@ -411,6 +428,11 @@ def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS,
     out: dict = {"scenario": {k: (str(v) if isinstance(v, Fraction) else v) for k, v in asdict(scn).items()},
                  "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "dev_seeds": list(seeds),
                  "actions": list(actions), "utility_filter": f1_report, "b0_uJ": bat}
+
+    if scn.name == "K1":                                     # kiểm trên seed dev, không dùng để lọc seed eval (§12)
+        rows = pool.map([(scn, s, actions) for s in seeds], load_property)
+        out["k1_property"] = {"ok": all(r["ok"] for r in rows), "q_burst": Q_BURST, "seeds": rows}
+        log(f"tính chất K1: {sum(r['ok'] for r in rows)}/{len(rows)} seed dev đạt")
 
     # static-best: vét (s, m) × c × r trên dev (§10.2)
     grid = P.r_grid(scn.p)

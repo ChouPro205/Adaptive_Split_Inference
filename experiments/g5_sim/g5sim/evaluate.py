@@ -23,7 +23,7 @@ from . import runner
 PLAN_SCHEMA = "g5-eval-plan/1"
 G5_DIR = Path(__file__).resolve().parents[1]
 PROTOCOL = G5_DIR / "protocol_v2.md"                             # bản LUT phải ghi SHA (v2.1 không đổi nội dung LUT)
-PROTOCOLS = (PROTOCOL, G5_DIR / "protocol_v2_1.md", G5_DIR / "protocol_v2_2.md")      # các văn bản đang có hiệu lực, ghi vào kế hoạch
+PROTOCOLS = (PROTOCOL, G5_DIR / "protocol_v2_1.md", G5_DIR / "protocol_v2_2.md", G5_DIR / "protocol_v2_3.md")      # các văn bản đang có hiệu lực, ghi vào kế hoạch
 # Nhãn vai trò ghi trong CSV (§15, v2.1 §3.8), theo thứ tự chạy.
 ROLES = ("DPP", "static-best", "no-radio", "edge-only", "device-only", "neurosurgeon", "neurosurgeon-e", "heuristic",
          "greedy-count", "fixed-budget", "two-cuts", "no-Z", "no-q", "no-channel", "oracle")
@@ -31,11 +31,12 @@ LAW_V2_ROLES = ("DPP", "no-radio")                              # chạy thêm b
 LAW_FREE = ("static-best", "edge-only", "device-only", "neurosurgeon", "neurosurgeon-e", "heuristic", "greedy-count",
             "oracle")
 K3_PHI = (("K3-phi0.10", 0.10), ("K3-phi0.35", 0.35))          # §12
+S9 = {"name": "S9-phi0.00", "phi": 0.0, "rr_ms": 800.0}         # §12, §16: không tắc nghẽn, kênh đứng yên, nhịp cách đều 0,8 s
 KEY = ("scenario", "s10_config", "p", "method", "seed")
 COUNTS = ("n_arr", "n_srv", "n_ok", "n_late", "n_local")        # cột bắt buộc của g5_stats.py
 METRICS = ("n_timeout", "n_f_empty", "n_y_guard", "died", "t_life_ms", "T_mean_ms", "T_p95_ms", "T_p99_ms", "e_per_beat_uJ", "energy_uJ",
            "energy_hat_uJ", "energy_hat_bias", "b0_uJ", "q_y_end", "n_radio_changes", "n_phy_requests", "n_phy_fail",
-           "n_frames_extrapolated", "pct_oracle", "macro_F1_expected", "y_ok", "late_ok")
+           "n_frames_extrapolated", "n_send_fail", "n_link_loss", "pct_oracle", "macro_F1_expected", "y_ok", "late_ok")
 
 
 class PlanError(ValueError):
@@ -126,7 +127,7 @@ def law_v2_from(sel: dict) -> dict:
 
 # ---------------------------------------------------------------------- bước 1: kế hoạch
 def make_plan(selections: list[Path], lut_path: Path, out_dir: str, pool: runner.Pool, k3: bool = False,
-              seeds=runner.EVAL_SEEDS) -> dict:
+              seeds=runner.EVAL_SEEDS, s9: bool = False) -> dict:
     model = lut_mod.load(lut_path, pool.dataset)
     doc = json.loads(Path(lut_path).read_text(encoding="utf-8"))
     fake = is_fake(model.lut_id)
@@ -145,9 +146,11 @@ def make_plan(selections: list[Path], lut_path: Path, out_dir: str, pool: runner
         need(list(actions) == sel["actions"], f"{path}: tập hành động khác lúc chọn tham số")
         specs, notes = specs_from(sel)
         need("DPP" in specs, f"{path}: DPP không đạt ở kịch bản {base.name} (§13 bước 3): {notes.get('DPP')}")
+        need(fake or base.name != "K1" or sel["k1_property"]["ok"], f"{path}: tải K1 không có tính chất của §12 trên mọi seed dev")
         scns = [base]
-        if k3 and base.name == "K1" and base.p == Fraction(1, 4):
-            scns += [replace(base, name=name, phi=phi) for name, phi in K3_PHI]      # giữ tham số chọn ở K1 (§11, §12)
+        if base.name == "K1" and base.p == Fraction(1, 4):                           # giữ tham số chọn ở K1 (§11, §12)
+            scns += [replace(base, name=name, phi=phi) for name, phi in K3_PHI if k3]
+            scns += [replace(base, **S9)] if s9 else []
         index = len(sel_info)
         sel_info.append({"file": Path(path).name, "sha256": sha_text(path), "code_commit": sel.get("code_commit")})
         for scn in scns:
@@ -158,7 +161,7 @@ def make_plan(selections: list[Path], lut_path: Path, out_dir: str, pool: runner
                           "law_v2": law_v2_from(sel),
                           "macro_F1": {r["action"]: r["macro_F1"] for r in f1 if r["kept"]},
                           "traces": pool.map([(scn, s) for s in seeds], runner.trace_digest)})
-    need(not k3 or any(c["scenario"]["name"].startswith("K3") for c in cells), "K3 cần manifest K1 ở p = 0,25")
+    need(not (k3 or s9) or len(cells) > len(sel_info), "K3 và S9 cần manifest K1 ở p = 0,25")
     return {"schema": PLAN_SCHEMA, "trial_fake_lut": fake, "out_dir": out_dir, "eval_seeds": list(seeds),
             "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "lut_status": doc["status"], "dataset": pool.dataset,
             "protocol_sha256": protocol_shas(), "code_sha256": code_sha(), "selections": sel_info, "cells": cells}

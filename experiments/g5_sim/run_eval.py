@@ -1,7 +1,7 @@
 """Lượt eval 30 seed (101–130) của G5 v2: hai bước, khóa trước rồi mới chạy (protocol §13, §18).
 
     # 1) Kế hoạch: SHA của LUT, mã, trace, tham số đã chọn. Commit file này cùng LUT và manifest TRƯỚC bước 2.
-    python -B experiments/g5_sim/run_eval.py plan --lut <lut.json> --select <select_K1.json> [--select ...] [--k3] \
+    python -B experiments/g5_sim/run_eval.py plan --lut <lut.json> --select <select_K1.json> [--select ...] [--k3] [--s9] \
         --out-dir results/g5_sim/<lượt> --plan <plan.json>
     # 2) Chạy một lần. Từ chối nếu SHA lệch, file chưa commit hoặc thư mục kết quả đã có.
     python -B experiments/g5_sim/run_eval.py run --lut <lut.json> --select <...> --plan <plan.json>
@@ -58,7 +58,7 @@ def cmd_plan(a) -> None:
         require_committed([a.lut, *a.select])
     pool = runner.Pool(a.lut, a.dataset, a.workers)
     try:
-        plan = ev.make_plan(a.select, a.lut, a.out_dir, pool, a.k3)
+        plan = ev.make_plan(a.select, a.lut, a.out_dir, pool, a.k3, s9=a.s9)
     finally:
         pool.close()
     text = ev.dump(plan)
@@ -123,6 +123,7 @@ def main(argv=None) -> int:
             p.add_argument("--dataset", default="DS1_val")
             p.add_argument("--out-dir", required=True, help="thư mục kết quả, tính từ gốc repo")
             p.add_argument("--k3", action="store_true", help="thêm K3-phi0.10 và K3-phi0.35 với tham số chọn ở K1")
+            p.add_argument("--s9", action="store_true", help="thêm S9-phi0.00 (không tắc nghẽn) với tham số chọn ở K1")
     a = ap.parse_args(argv)
     try:
         a.fn(a)

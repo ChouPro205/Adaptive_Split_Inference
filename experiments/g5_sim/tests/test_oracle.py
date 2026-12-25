@@ -55,7 +55,7 @@ class Base(unittest.TestCase):
 
 class TestPeek(Base):
     def test_peek_equals_execution(self):
-        for scn in (runner.Scenario(n_beats=400), runner.Scenario(n_beats=400, channel="ge", phi=0.6)):
+        for scn in (runner.Scenario(n_beats=400), runner.Scenario(n_beats=400, channel="ge", phi=0.6), runner.Scenario(name="K2", n_beats=1500, channel="away")):
             tr, cfg = self.job(scn, 5)
             for radio in ("base", "k100", "off"):
                 pol = Spy("s0-raw", radio, Fraction(0)) if radio != "off" else Spy("s0-raw", "base", Fraction(0))

@@ -9,8 +9,10 @@ Mỗi nhịp cực tiểu hóa M·1{T > D} + T + μ·E + ν·1[gửi]. Cách gi�
  4. Vài kế hoạch tốt nhất theo bảng được chạy trong chính bộ mô phỏng (T, E thật từng nhịp qua `Sim.peek`, gồm cả tải do thiết bị gây ra);
     kết quả là lượt có N_ok lớn nhất trong các lượt thỏa Y, hòa thì T trung bình nhỏ hơn.
 
-Đây là mốc tham khảo, KHÔNG phải tối ưu chứng minh được: bảng bỏ qua tải của chính thiết bị, và `off` chỉ vào, ra ở biên epoch. Gom nhịp
-chưa có trong bộ mô phỏng nên Oracle cũng chưa có; khi thêm K5 phải thêm cả hai. Oracle không
+Kênh mất (v2.3): bảng gồm cả khung chờ kênh, khung lỗi và các khoảng mất kết nối, nên Oracle biết trước cả ba.
+
+Đây là mốc tham khảo, KHÔNG phải tối ưu chứng minh được: bảng bỏ qua tải của chính thiết bị, và `off` chỉ vào, ra ở biên epoch. Oracle
+của K5 ở `holter_oracle.py`. Oracle không
 dùng kết quả của phương pháp nào khác, nên S7 là phép kiểm thật. Ở lượt rất ngắn và thiếu pin (300 nhịp, 6 epoch) có thể bị vượt 1–4 nhịp.
 """
 from __future__ import annotations
@@ -108,7 +110,10 @@ class Table:
         for i, (t, v) in enumerate(zip(load.arrival_ms, load.service_ms)):
             free = max(free, t) + v
             fin[i + 1] = free
-        g = np.asarray(chan.g) if chan.g else None
+        g = np.asarray(chan.g) if chan.g else np.ones(1)
+        slot = lambda t: np.clip(t // chan.slot_ms, 0, len(g) - 1).astype(int)      # noqa: E731
+        up = (lambda t: np.where(g[slot(t)] > 0, t, np.asarray(chan.up_ms)[slot(t)])) if chan.up_ms else (lambda t: t)
+        lim = cfg.timeout_ms
         T_s, E_s = np.full((N, nc, len(self.send)), np.inf), np.full((N, nc, len(self.send)), np.inf)
         T_l, E_l = np.empty((N, nc)), np.empty((N, nc))
         idle = {}
@@ -121,18 +126,25 @@ class Table:
                     continue
                 t_win, e_win, _, t_edge = s._win_terms(a, c)
                 t1 = tau + t_win
-                if g is None:
-                    gs, inv = np.array([1.0]), np.zeros(N, dtype=int)
-                else:
-                    gs, inv = np.unique(g[np.clip((t1 // chan.slot_ms).astype(int), 0, len(g) - 1)], return_inverse=True)
+                begin = up(t1)
+                never = begin - t1 >= lim                           # khung không bắt đầu được trong 5 s
+                begin = np.where(never, t1, begin)
+                gs, inv = np.unique(np.where(never, 1.0, g[slot(begin)]), return_inverse=True)
                 fb = m.actions[a].frame_B
-                t_req = t1 + np.array([m.t_tx(a, c, fb / x) for x in gs])[inv]
+                tx = np.array([m.t_tx(a, c, fb / x) for x in gs])[inv]
+                t_req, held = begin + tx, begin - t1
+                fail = never | (t_req - t1 > lim)
                 wait = np.maximum(fin[np.searchsorted(arr, t_req, "right")] - t_req, 0.0) + s.pred.t_switch
+                res = t_req + wait + t_edge
+                wait = wait + (up(res) - res)
                 back = wait + t_edge + m.t_air(a, c)
-                over = back > cfg.timeout_ms
-                T_s[:, ci, ai] = t_req + np.where(over, cfg.timeout_ms, back) - tau
-                E_s[:, ci, ai] = (e_win + np.array([m.C(a, c, fb / x) for x in gs])[inv]
-                                  + s.pred.delta_w * np.where(over, np.minimum(wait, cfg.timeout_ms), wait))
+                over = back > lim
+                part = np.where(never, 0.0, np.where(fail, (lim - held) / tx, 1.0))
+                T_s[:, ci, ai] = np.where(fail, t1 + lim, t_req + np.where(over, lim, back)) - tau
+                E_s[:, ci, ai] = (e_win + np.array([m.C(a, c, fb / x) for x in gs])[inv] * part + s.pred.delta_w * np.where(
+                    never, lim, np.where(fail, held, held + np.where(over, np.minimum(wait, lim), wait))))
+                for lost, ret in chan.losses:                       # mất kết nối: chỉ còn s10
+                    T_s[(tau >= lost) & (tau < ret + (0.0 if c == "base" else m.t_sw(c))), ci, ai] = np.inf
                 idle[c] = min(idle[c], t_win + m.t_tx(a, c) + s.pred.t_switch + t_edge + m.t_air(a, c))
         self.t_min = idle
         late_at = [tau + cfg.D - idle[c] for c in self.radios]
@@ -142,8 +154,17 @@ class Table:
                                for ci in range(nc)], axis=1)
         self.bad_s = np.stack([(T_s[:, ci] > cfg.D) + np.maximum(np.searchsorted(late_at[ci], tau[:, None] + T_s[:, ci]) - nxt[:, None], 0)
                                for ci in range(nc)], axis=1)
-        self.E_l = E_l + self.P * self.dt[:, None]                  # gồm nền tới nhịp kế tiếp
-        self.E_s = E_s + (self.P * self.dt[:, None])[:, :, None]
+        ground = self.P * self.dt[:, None]                          # nền tới nhịp kế tiếp
+        end = np.append(tau, tau[-1])
+        p_link = m.E_link() / m.t_link()
+        for ci, c in enumerate(self.radios[:-1]):
+            for lost, ret in chan.losses:                           # mất kết nối: nền là E_link/t_link, rồi đổi về trạng thái cũ
+                over = lambda a, b: np.maximum(np.minimum(end[1:], b) - np.maximum(end[:-1], a), 0.0)      # noqa: E731
+                ground[:, ci] += (p_link - self.P[ci]) * over(lost, ret)
+                if c != "base" and math.isfinite(ret):
+                    ground[:, ci] += (m.E_sw(c) / m.t_sw(c) - self.P[ci]) * over(ret, ret + m.t_sw(c))
+        self.E_l = E_l + ground
+        self.E_s = E_s + ground[:, :, None]
         # đổi trạng thái: năng lượng thêm so với nền của trạng thái đích, số nhịp trễ vì thiết bị bận t_sw, khoảng chỉ chạy s10
         off = nc - 1
         self.dE, self.dbad = np.zeros((nc, nc)), np.zeros((len(self.first), nc))
@@ -161,7 +182,10 @@ class Table:
                     self.dE[c1, c2] = m.E_sw(r) - self.P[c2] * t_sw
             self.dbad[:, c2] = np.maximum(np.searchsorted(late_at[c2], tau[self.first] + t_sw) - self.first, 0)
         since = tau - tau[self.first][np.arange(N) // W]
-        self.in_link = since[:, None] < self.link_ms[None, :]        # nếu epoch này vừa rời `off`
+        ready = tau[self.first] + m.t_link()
+        more = np.minimum(up(ready) - ready, 1e9)                    # kênh đang mất: kết nối lại xong muộn hơn
+        self.in_link = since[:, None] < (self.link_ms + more[:, None])[np.arange(N) // W]        # nếu epoch này vừa rời `off`
+        self.late_link = (p_link - self.P[off]) * more               # năng lượng thêm của phần muộn đó
         # đổi PHY: lần xin nào tăng bộ đếm, kiểu đổi nào có thể hỏng, và lần thứ j có hỏng không (cùng luồng với `Sim`)
         phy = [None if c == "off" else m.radios[c].phy for c in self.radios]
         self.asks = np.array([[a is not None and b is not None and a != b for b in phy] for a in phy])
@@ -212,7 +236,7 @@ class Table:
         tot = np.full((K, J * nc * nc + 1), np.inf)
         for e in range(len(first)):
             tr = np.repeat((mu[e] * self.dE + M * np.where(eye, 0.0, self.dbad[e]))[None], K, axis=0)
-            tr[:, off] = mu[e] * self.dE[off] + np.where(eye[off], 0.0, pen[:, e])
+            tr[:, off] = mu[e] * (self.dE[off] + np.where(eye[off], 0.0, self.late_link[e])) + np.where(eye[off], 0.0, pen[:, e])
             tr = tr[:, None]
             if J > 1:
                 tr = np.where(fail, mu[e] * self.dE_fail + M * self.dbad[e], tr)
@@ -258,6 +282,7 @@ class Table:
         E = np.where(local, self.E_l[n, r], self.E_s[n, r, a])
         first = self.first[: len(path)]
         E[first] += np.where(prev == ask_for, 0.0, np.where(path == ask_for, self.dE[prev, ask_for], self.dE_fail[prev, ask_for]))
+        E[first] += np.where((prev == off) & (path != off), self.late_link[: len(path)], 0.0)
         E[0] += self.P[start] * self.tau[0]
         cum = np.cumsum(E)
         srv = int(np.searchsorted(cum, b0, "left"))

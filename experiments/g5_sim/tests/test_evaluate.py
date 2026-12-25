@@ -114,6 +114,27 @@ class TestRun(Base):
         self.assertEqual(plan["cells"][0]["specs"], plan["cells"][2]["specs"])
         self.assertEqual(len({c["traces"][0]["sha256"] for c in plan["cells"]}), 3)
 
+    def test_s9_and_k2_cells(self):
+        """Ô φ = 0 giữ tham số K1, chạy được cùng K2 (kênh mất) trong một kế hoạch; ghi lựa chọn của mọi phương pháp."""
+        k1 = self.write(selection(self.m), "k1.json")
+        k2 = self.write(selection(self.m, runner.Scenario(name="K2", channel="away", n_beats=900)), "k2.json")
+        plan = json.loads(ev.dump(ev.make_plan([k1, k2], FAKE, "x", self.pool, seeds=(101, 102), s9=True)))
+        self.assertEqual([c["scenario"]["name"] for c in plan["cells"]], ["K1", "S9-phi0.00", "K2"])
+        k1c, s9, k2c = plan["cells"]
+        self.assertEqual((s9["specs"], s9["scenario"]["phi"], s9["scenario"]["rr_ms"], s9["scenario"]["channel"]), (k1c["specs"], 0.0, 800.0, "static"))
+        self.assertEqual({t["channel"] for t in k2c["traces"]}, {"walk-away"})
+        rows = ev.run_plan(plan, self.pool)
+        self.assertEqual(ev.check_rows(rows, plan), [])
+        self.assertEqual(ev.check_rows(ev.run_law_v2(plan, self.pool, rows), plan, law_v2=True), [])
+        self.assertEqual(ev.s7_failures(rows), [])
+        self.assertGreater(sum(r["n_link_loss"] for r in rows if r["scenario"] == "K2"), 0)
+        self.assertEqual(sum(r["n_link_loss"] for r in rows if r["scenario"] != "K2"), 0)
+        head = ev.to_csv(rows).split("\n", 1)[0]
+        for col in ("n_send_fail", "n_link_loss", "act[s0-raw]", "radio[connecting]"):
+            self.assertIn(col, head)
+        with self.assertRaisesRegex(ev.PlanError, "cần manifest K1"):
+            ev.make_plan([k2], FAKE, "x", self.pool, seeds=(101,), s9=True)
+
     def test_p_sweep_cells_have_their_own_parameters(self):
         a = self.write(selection(self.m), "a.json")
         b = self.write(selection(self.m, runner.Scenario(n_beats=300, p=Fraction(1, 2)),
@@ -194,6 +215,12 @@ class TestRefusals(Base):
             ev.make_plan([self.write(selection(m, code_commit="abc+dirty"))], path, "x", self.pool)
         with self.assertRaisesRegex(ev.PlanError, "10 seed dev"):
             ev.make_plan([self.write(selection(m, dev_seeds=[1, 2]))], path, "x", self.pool)
+        for ok in (False, True):                              # tải K1 phải có tính chất của §12 trên seed dev (v2.3 G7)
+            sel = self.write(selection(m, k1_property={"ok": ok}))
+            if ok:
+                ev.make_plan([sel], path, "x", self.pool, seeds=(101,))
+            else:
+                self.assertRaisesRegex(ev.PlanError, "tính chất", ev.make_plan, [sel], path, "x", self.pool)
         with self.assertRaises(ev.PlanError):
             run_eval.require_committed([path])
 
@@ -257,12 +284,20 @@ class TestSmall(unittest.TestCase):
             self.assertIn(f"`{role}`", text)
 
     def test_protocol_v22_binds_locked_files(self):
-        """v2.2 ghi đúng SHA-256 của v2, v2.1 và I3 v1; kế hoạch ghi cả ba văn bản."""
+        """v2.2 ghi đúng SHA-256 của v2, v2.1 và I3 v1."""
         text = (G5 / "protocol_v2_2.md").read_text(encoding="utf-8")
         for f in (G5 / "protocol_v2.md", G5 / "protocol_v2_1.md", G5.parents[1] / "contracts" / "i3_lut_v1.md"):
             self.assertIn(ev.sha_text(f), text)
         self.assertEqual(ev.sha_text(G5 / "protocol_v2_1.md"), "0f36e770820fde43b94455888b3ddd0458c6ba44d9ca52f836c348c5e7884983")
-        self.assertEqual(set(ev.protocol_shas()), {"protocol_v2.md", "protocol_v2_1.md", "protocol_v2_2.md"})
+
+    def test_protocol_v23_binds_locked_files(self):
+        """v2.3 ghi đúng SHA-256 của v2, v2.1, v2.2 và I3 v1; kế hoạch ghi cả bốn văn bản."""
+        text = (G5 / "protocol_v2_3.md").read_text(encoding="utf-8")
+        for f in (G5 / "protocol_v2.md", G5 / "protocol_v2_1.md", G5 / "protocol_v2_2.md", G5.parents[1] / "contracts" / "i3_lut_v1.md"):
+            self.assertIn(ev.sha_text(f), text)
+        self.assertEqual(ev.sha_text(G5 / "protocol_v2_2.md"), "54d4fb8319b54d7c9abb89858524b249123b8fc5424acb2034fe2129545f2779")
+        self.assertIn(ev.S9["name"], text)
+        self.assertEqual(set(ev.protocol_shas()), {"protocol_v2.md", "protocol_v2_1.md", "protocol_v2_2.md", "protocol_v2_3.md"})
 
     def test_violations(self):
         row = {"scenario": "K1", "s10_config": "x", "p": "0.25", "method": "DPP", "seed": 101, "n_srv": 100, "n_local": 20, "n_late": 6}

@@ -16,6 +16,7 @@ thêm baseline `greedy-count`, báo kết quả của cả luật v2. Không đ�
 
 [Protocol v2.2](g5_sim/protocol_v2_2.md) (25/12/2026): chỉ định nghĩa đủ kịch bản K5 (Holter): hẹn giờ gửi, lượt gom, khối nhịp tại chỗ với radio tắt,
 baseline và Oracle ở K5. K1–K3 không đổi. Mã: `g5sim/holter.py`, `g5sim/holter_oracle.py`.
+[Protocol v2.3](g5_sim/protocol_v2_3.md) (25/12/2026): kênh mất và mất kết nối ở K2, ô không tắc nghẽn `S9-phi0.00`, kiểm tính chất tải K1. K1, K3, K5 không đổi.
 
 ## SV2 tuần 5–6
 

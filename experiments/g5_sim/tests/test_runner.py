@@ -89,6 +89,13 @@ class TestStatic(unittest.TestCase):
 
 
 class TestSelectDevSmall(unittest.TestCase):
+    def test_k1_manifest_records_load_property(self):
+        """v2.3 G7: chỉ manifest K1 có `k1_property`, một dòng cho mỗi seed dev; trace quá ngắn thì không đạt."""
+        m, pool = lut.load(FAKE), runner.Pool(FAKE, workers=0)
+        out = runner.select_dev(pool, m, runner.Scenario(n_beats=60, p=Fraction(3, 4)), seeds=(1, 2), log=lambda s: None)
+        self.assertEqual([r["seed"] for r in out["k1_property"]["seeds"]], [1, 2])
+        self.assertEqual(out["k1_property"]["ok"], all(r["ok"] for r in out["k1_property"]["seeds"]))
+
     def test_select_dev_runs_and_is_deterministic(self):
         m = lut.load(FAKE)
         scn = runner.Scenario(n_beats=150, p=Fraction(3, 4))
