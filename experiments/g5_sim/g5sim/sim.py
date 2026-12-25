@@ -70,6 +70,7 @@ class Result:
     n_timeout: int = 0
     n_local: int = 0
     n_f_empty: int = 0
+    n_y_guard: int = 0                  # nhịp mà chốt đếm của Y (v2.1 §8.2) loại các hành động gửi
     died_at_ms: float | None = None
     t_end_ms: float = 0.0
     energy_uJ: float = 0.0

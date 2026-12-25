@@ -1,4 +1,4 @@
-"""Controller DPP v2 (protocol §8) và các baseline của §10.2, ablation của §10.3.
+"""Controller DPP (protocol v2 §8, sửa ở v2.1) và các baseline của §10.2, ablation của §10.3.
 
 Mỗi chính sách có: `name`, `start_radio`, `adaptive_radio`, `bind(sim)`, `choose(ctx) -> (action, Ê)`,
 `update(ctx, action, sent, Ê)`; chính sách đổi radio có thêm `epoch(ctx)` và `early_exit(ctx)`.
@@ -7,6 +7,7 @@ Hòa: chọn s nông hơn rồi khung nhỏ hơn (thứ tự `sim.order`), so s�
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 from fractions import Fraction
 
 import numpy as np
@@ -23,6 +24,12 @@ class LocalGen:
 
     def is_local(self, n: int) -> bool:
         return math.floor((n + 1) * self.r) > math.floor(n * self.r)
+
+
+def must_stay_local(p: Fraction, n_srv: int, n_local: int) -> bool:
+    """Chốt đếm của Y (v2.1 §8.2): sau n_srv nhịp đã phục vụ, gửi thêm nhịp này thì số nhịp tại chỗ dưới ⌊p·(n_srv + 1)⌋, tức dưới
+    mức của bộ sinh G(p). Chỉ dùng số nguyên. Giữ chốt ở mọi nhịp thì n_local(N) ≥ ⌊p·N⌋ với mọi N, kể cả khi hết pin giữa lượt."""
+    return n_local < (n_srv + 1) * p.numerator // p.denominator
 
 
 def r_grid(p: Fraction) -> list[Fraction]:
@@ -113,28 +120,62 @@ class Heuristic(Policy):
         return self.action, e_send
 
 
+class GreedyCount(Policy):
+    """Tham lam có bộ đếm (v2.1 §10.2): argmin Ê(a) thỏa T̂(a) ≤ D (không có thì argmin T̂) trên các hành động mà chốt đếm của Y cho phép.
+    Như Neurosurgeon-E nhưng nhịp tại chỗ vì trễ hạn được tính vào Y; không có hàng đợi ảo, không có V."""
+
+    def __init__(self, radio: str, p: Fraction):
+        self.start_radio, self.p, self.name = radio, Fraction(p), "greedy-count"
+
+    def bind(self, sim):
+        super().bind(sim)
+        self.n_srv = self.n_local = 0
+
+    def choose(self, ctx):
+        allowed = ctx.allowed
+        if must_stay_local(self.p, self.n_srv, self.n_local):
+            allowed = [a for a in allowed if not self.m.actions[a].sends_data]
+            self.sim.res.n_y_guard += len(allowed) < len(ctx.allowed)
+        te = {a: self.TE(ctx, a) for a in allowed}
+        feas = [x for x in allowed if te[x][0] <= ctx.D]
+        a = min(feas, key=lambda x: te[x][1]) if feas else min(allowed, key=lambda x: te[x][0])
+        return a, te[a][1]
+
+    def update(self, ctx, a, sent, e_hat):
+        self.n_srv += 1
+        self.n_local += not sent
+
+
 class DPP(Policy):
-    """Controller DPP v2 (§8). Tùy chọn cho ablation: fixed_radio (không hành động radio), two_cut, z_zero,
-    q_zero (q̂ ≡ 0), chan_nominal (r̂ ≡ 1), fixed_budget (K = ∞), float32 (bản cho port C, kiểm S8)."""
+    """Controller DPP (§8). Tùy chọn cho ablation: fixed_radio (không hành động radio), two_cut, z_zero,
+    q_zero (q̂ ≡ 0), chan_nominal (r̂ ≡ 1), fixed_budget (K = ∞), float32 (bản cho port C, kiểm S8).
+
+    law = "v2.1" (mặc định) có ba sửa đổi của protocol v2.1: chốt đếm của Y (§8.2), ngưỡng vào `off` tính cả các nhịp bị ép
+    s10 lúc kết nối lại (§8.3), E_b khi fuel gauge đọc 0 (§8.1). law = "v2" là luật cũ, chạy để báo cả hai kết quả (§18)."""
     adaptive_radio = True
+    LAWS = ("v2", "v2.1")
 
     def __init__(self, V: float, p: Fraction, fixed_radio: str | None = None, two_cut: bool = False,
                  z_zero: bool = False, q_zero: bool = False, chan_nominal: bool = False, fixed_budget: bool = False,
-                 float32: bool = False, name: str | None = None, miss_cap: float = 0.05):
-        self.V, self.p = V, float(p)
+                 float32: bool = False, name: str | None = None, miss_cap: float = 0.05, law: str = "v2.1"):
+        if law not in self.LAWS:
+            raise ValueError(f"luật {law!r} không có")
+        self.V, self.p, self.p_frac = V, float(p), Fraction(p)
+        self.v21 = law == "v2.1"
         self.fixed_radio = fixed_radio
         self.adaptive_radio = fixed_radio is None
         self.start_radio = fixed_radio or "base"
         self.two_cut, self.z_zero, self.q_zero, self.chan_nominal = two_cut, z_zero, q_zero, chan_nominal
         self.fixed_budget, self.miss_cap = fixed_budget, miss_cap
         self.f = np.float32 if float32 else float
-        self.name = name or f"dpp[V={V:g}]"
+        self.name = name or (f"dpp[V={V:g}]" if self.v21 else f"dpp-law-v2[V={V:g}]")
 
     def bind(self, sim):
         super().bind(sim)
         f = self.f
         self.Z, self.QY = f(0.0), f(0.0)
         self.Eb = math.inf
+        self.n_srv = self.n_local = 0                      # hai bộ đếm nguyên của chốt Y
         self.last_conn = self.start_radio if self.start_radio != "off" else "base"
         self.decisions: list[str] = []
 
@@ -145,7 +186,10 @@ class DPP(Policy):
             if ctx.n == 0:
                 self.Eb = ctx.b0 / max(ctx.n_rem, 1)
         elif K is not None and ctx.n % K == 0:
-            self.Eb = ctx.b_hat / max(ctx.n_rem, 1)
+            b = ctx.b_hat
+            if self.v21 and b <= 0:                        # gauge đọc 0: lấy nửa bước lượng tử, không bỏ hạng năng lượng (v2.1 §8.1)
+                b = 0.5 * self.cfg.gauge_step * ctx.b0
+            self.Eb = b / max(ctx.n_rem, 1)
 
     def _view(self, ctx: Ctx) -> Ctx:
         if self.q_zero:
@@ -160,6 +204,12 @@ class DPP(Policy):
         return allowed
 
     # -------------------------------------------------------------- §8.2
+    def _must_stay_local(self, n_srv: int, n_local: int) -> bool:
+        return self.v21 and must_stay_local(self.p_frac, n_srv, n_local)
+
+    def _local_only(self, allowed: list[str]) -> list[str]:
+        return [a for a in allowed if not self.m.actions[a].sends_data]
+
     def _pick(self, allowed, radio, ctx, Z, QY, t_wait):
         f = self.f
         D, V = f(ctx.D), f(self.V)
@@ -181,7 +231,12 @@ class DPP(Policy):
     def choose(self, ctx):
         self._refresh_budget(ctx)
         ctx = self._view(ctx)
-        a, e, f_empty = self._pick(self._candidates(ctx.allowed), ctx.radio, ctx, self.Z, self.QY, ctx.t_wait_dev)
+        allowed = self._candidates(ctx.allowed)
+        if self._must_stay_local(self.n_srv, self.n_local):
+            local = self._local_only(allowed)
+            self.sim.res.n_y_guard += len(local) < len(allowed)
+            allowed = local
+        a, e, f_empty = self._pick(allowed, ctx.radio, ctx, self.Z, self.QY, ctx.t_wait_dev)
         if f_empty:
             self.sim.res.n_f_empty += 1
         return a, e
@@ -191,6 +246,8 @@ class DPP(Policy):
         if not (self.z_zero or math.isinf(self.Eb) or self.Eb <= 0):
             self.Z = max(self.Z + f(e_hat) / f(self.Eb) - f(1.0), f(0.0))
         self.QY = max(self.QY + (f(1.0) if sent else f(0.0)) - f(1.0 - self.p), f(0.0))
+        self.n_srv += 1
+        self.n_local += not sent
         self.decisions.append(a)
 
     # -------------------------------------------------------------- §8.3
@@ -201,15 +258,19 @@ class DPP(Policy):
             return math.inf, 1.0, True
         f = self.f
         Z, QY = self.Z, self.QY
+        n_srv, n_local, local = self.n_srv, self.n_local, self._local_only(allowed)
         tot, miss, all_local = 0.0, 0, True
         W = self.cfg.W
         for _ in range(W):
-            a, e, f_empty = self._pick(allowed, radio, ctx, Z, QY, 0.0)
+            forced = self._must_stay_local(n_srv, n_local)
+            a, e, f_empty = self._pick(local if forced else allowed, radio, ctx, Z, QY, 0.0)
             T, _ = self.pred.T_E(a, radio, 0.0, ctx.ev, ctx.delta_bar, ctx.r_hat)
             tot += e
             miss += (f_empty or T > ctx.D)
             sent = self.m.actions[a].sends_data
             all_local &= not sent
+            n_srv += 1
+            n_local += not sent
             if not (self.z_zero or math.isinf(self.Eb) or self.Eb <= 0):
                 Z = max(Z + f(e) / f(self.Eb) - f(1.0), f(0.0))
             QY = max(QY + (f(1.0) if sent else f(0.0)) - f(1.0 - self.p), f(0.0))
@@ -222,6 +283,19 @@ class DPP(Policy):
         if cur == "off":
             return self.m.E_link() + (0.0 if c == "base" else self.m.E_sw(c))
         return self.m.E_sw(c)
+
+    def _off_cost(self, c: str, ctx: Ctx) -> float:
+        """Vế phải của ngưỡng vào `off`, với c là trạng thái kết nối tốt nhất c'. v2: chỉ E_link. v2.1: cộng E_sw(off), E_sw(c')
+        và phần tốn thêm của các nhịp bị ép s10 trong lúc kết nối lại, tính với hàng đợi trống."""
+        m = self.m
+        if not self.v21:
+            return m.E_link()
+        ev = replace(ctx.ev, q=0.0, busy=False)
+        te = {a: self.pred.T_E(a, c, 0.0, ev, ctx.delta_bar, ctx.r_hat) for a in self._candidates(self.sim._usable[c])}
+        e_local = min(te[a][1] for a in self._local_only(list(te)))
+        e_best = min((e for t, e in te.values() if t <= ctx.D), default=e_local)
+        n_link = math.ceil((m.t_link() + (0.0 if c == "base" else m.t_sw(c))) / ctx.delta_bar)
+        return m.E_sw("off") + self._switch_cost("off", c) + n_link * max(e_local - e_best, 0.0)
 
     def epoch(self, ctx):
         self._refresh_budget(ctx)
@@ -242,9 +316,9 @@ class DPP(Policy):
         scored.sort(key=lambda x: (x[0], x[1], self.sim.connected.index(x[2])))
         _, _, best, all_local = scored[0]
         if all_local and cur == "off":
-            return "off"                                   # ở lại không tốn gì, không xét lại ngưỡng E_link (§8.3)
+            return "off"                                   # ở lại không tốn gì, không xét lại ngưỡng vào (§8.3)
         p_gap = self.m.P_base(best) - self.m.P_base("off")
-        if all_local and W * ctx.delta_bar * p_gap > self.m.E_link():
+        if all_local and W * ctx.delta_bar * p_gap > self._off_cost(best, ctx):
             return "off"
         self.last_conn = best
         return best

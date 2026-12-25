@@ -11,7 +11,7 @@ Mỗi nhịp cực tiểu hóa M·1{T > D} + T + μ·E + ν·1[gửi]. Cách gi�
 
 Đây là mốc tham khảo, KHÔNG phải tối ưu chứng minh được: bảng bỏ qua tải của chính thiết bị, và `off` chỉ vào, ra ở biên epoch. Gom nhịp
 chưa có trong bộ mô phỏng nên Oracle cũng chưa có; khi thêm K5 phải thêm cả hai. Oracle không
-dùng kết quả của phương pháp nào khác, nên S7 là phép kiểm thật.
+dùng kết quả của phương pháp nào khác, nên S7 là phép kiểm thật. Ở lượt rất ngắn và thiếu pin (300 nhịp, 6 epoch) có thể bị vượt 1–4 nhịp.
 """
 from __future__ import annotations
 

@@ -239,9 +239,9 @@ class TestBehaviour(Base):
         s.run()
         return s
 
-    def _epoch_at(self, cur, delta_bar, all_local=True, W=50):
+    def _epoch_at(self, cur, delta_bar, all_local=True, W=50, law="v2"):
         """Gọi DPP.epoch ở trạng thái `cur` với dự báo ấn định trước: k100 rẻ nhất, toàn s10 hay không."""
-        pol = P.DPP(1.0, self.p)
+        pol = P.DPP(1.0, self.p, law=law)
         s = sim.Sim(self.m, traces.BeatTrace([]), traces.LoadTrace([], []), self.chan,
                     sim.Config(seed=3, p=self.p, W=W), pol)
         s.run()
@@ -257,6 +257,29 @@ class TestBehaviour(Base):
         for d in (0.5 * thr, 0.99 * thr, 1.01 * thr):           # đang `off` thì ở lại, không xét lại ngưỡng (§8.3)
             self.assertEqual(self._epoch_at("off", d), "off")
             self.assertEqual(self._epoch_at("off", d, all_local=False), "k100")
+
+    def test_v21_off_threshold_counts_forced_local_beats(self):
+        """v2.1 §8.3: vế phải = E_link + E_sw(off) + E_sw(c') + n_link·(Ê(s10) − Ê rẻ nhất), viết lại độc lập với `_off_cost`."""
+        m, tr = self.m, self._idle_sim().pred
+        gap = m.P_base("k100") - m.P_base("off")
+
+        def gain_minus_cost(d, W):
+            free = EdgeView(0.0, False, m.t_svc_nominal(), 0.0)
+            e = {a: tr.T_E(a, "k100", 0.0, free, d) for a in m.actions if m.usable(a, "k100")}
+            extra = e["s10-fp32"][1] - min(x[1] for x in e.values() if x[0] <= 500.0)
+            n = math.ceil((m.t_link() + m.t_sw("k100")) / d)
+            return W * d * gap - (m.E_link() + m.E_sw("off") + m.E_sw("k100") + n * extra)
+        seen = set()
+        for d in (400.0, 700.0, 800.0, 1000.0, 1500.0):
+            for W in (50, 80, 120, 200, 400):
+                want = "off" if gain_minus_cost(d, W) > 0 else "k100"
+                self.assertEqual(self._epoch_at("k100", d, W=W, law="v2.1"), want, (d, W))
+                seen.add(want)
+                self.assertEqual(self._epoch_at("off", d, W=W, law="v2.1"), "off")                     # ở lại: không xét ngưỡng
+                self.assertEqual(self._epoch_at("off", d, all_local=False, W=W, law="v2.1"), "k100")
+        self.assertEqual(seen, {"off", "k100"})
+        self.assertEqual(self._epoch_at("k100", 800.0), "off")                  # luật v2 vào `off` ở điểm mà v2.1 không vào
+        self.assertEqual(self._epoch_at("k100", 800.0, law="v2.1"), "k100")
 
     def test_forecast_switch_cost_matches_ledger(self):
         pol = P.DPP(1.0, self.p)
@@ -328,6 +351,69 @@ class TestBehaviour(Base):
         s = self._idle_sim()
         s._change_radio("k100", 10_250.0)
         self.assertEqual(s._last_periodic(10_300.0)[1], 10_000.0)
+
+
+class TestV21(Base):
+    """Các sửa đổi của protocol v2.1."""
+
+    def run_capped(self, pol, p, battery, chan=None):
+        r = self.simulate(pol, battery=battery, p=p, keep=True, chan=chan)
+        local = 0
+        for n, (_, a, _, _) in enumerate(r.beats, 1):
+            local += a == "s10-fp32"
+            self.assertGreaterEqual(local, math.floor(n * p), (pol.name, p, n))
+        return r
+
+    def test_y_holds_after_every_beat(self):
+        """Y đúng ở mọi tiền tố, nên đúng cả khi hết pin giữa lượt; với V rất lớn, pin rất thiếu và kênh xấu."""
+        ge = traces.gilbert_elliott(7, self.beats.t_ms[-1] + 10_000)
+        for p in (Fraction(1, 10), Fraction(1, 4), Fraction(1, 3), Fraction(1, 2), Fraction(3, 4), Fraction(1)):
+            for V in (0.01, 1e4):
+                r = self.run_capped(P.DPP(V, p), p, 0.5 * self.b0, ge)
+                self.assertIsNotNone(r.died_at_ms)
+            self.run_capped(P.GreedyCount("k100", p), p, 0.5 * self.b0)
+        old = self.simulate(P.DPP(1e4, Fraction(3, 4), law="v2"), battery=0.5 * self.b0, p=Fraction(3, 4))
+        self.assertLess(old.local_frac, 0.745)                                  # luật v2 trượt Y ở đây
+
+    def test_guard_equals_generator_when_nothing_else_forces_local(self):
+        """Edge rảnh, V rất lớn, pin vô hạn: DPP và luật có bộ đếm gửi đúng những nhịp mà G(p) gửi."""
+        empty = traces.LoadTrace([], [])
+        for p in (Fraction(0), Fraction(1, 4), Fraction(1, 3), Fraction(3, 4)):
+            gen = P.LocalGen(p)
+            for pol in (P.DPP(1e6, p, fixed_radio="base", z_zero=True), P.GreedyCount("base", p)):
+                r = sim.Sim(self.m, self.beats, empty, self.chan, sim.Config(seed=7, p=p, keep_beats=True), pol).run()
+                self.assertEqual([b[1] == "s10-fp32" for b in r.beats], [gen.is_local(n) for n in range(r.n_srv)], (pol.name, p))
+                self.assertEqual(r.n_y_guard, r.n_local)
+
+    def test_guard_is_inactive_at_p_zero_and_for_law_v2(self):
+        self.assertEqual(self.simulate(P.DPP(1.0, Fraction(0)), p=Fraction(0)).n_y_guard, 0)
+        self.assertEqual(self.simulate(P.DPP(1.0, Fraction(3, 4), law="v2"), p=Fraction(3, 4)).n_y_guard, 0)
+        with self.assertRaises(ValueError):
+            P.DPP(1.0, self.p, law="v3")
+
+    def test_budget_when_gauge_reads_zero(self):
+        for law, want in (("v2", 0.0), ("v2.1", 0.005 * 1e6 / 40)):
+            pol = P.DPP(1.0, self.p, law=law)
+            s = sim.Sim(self.m, traces.BeatTrace([]), traces.LoadTrace([], []), self.chan, sim.Config(seed=1, p=self.p, battery_uJ=1e6), pol)
+            s.run()
+            pol._refresh_budget(sim.Ctx(100, 0.0, 0.0, 0.0, "base", s._usable["base"], EdgeView(), 800.0, 1.0, 0.0, 1e6, 40, 500.0))
+            self.assertAlmostEqual(pol.Eb, want)
+
+    def test_greedy_count_is_argmin_energy_on_F(self):
+        s = sim.Sim(self.m, self.beats, self.load, self.chan, sim.Config(seed=7, p=self.p), pol := P.GreedyCount("base", self.p))
+        s.run()
+        for q, n_local in ((0.0, 50), (4.0, 50), (12.0, 50), (0.0, 0)):
+            pol.n_srv, pol.n_local = 100, n_local
+            ctx = sim.Ctx(100, 0.0, 0.0, 0.0, "base", s._usable["base"], EdgeView(q, False, 40.0, 0.0), 800.0, 1.0, 1e6, 1e6, 100, 500.0)
+            te = {a: s.pred.T_E(a, "base", 0.0, ctx.ev, 800.0, 1.0) for a in ctx.allowed if n_local or a == "s10-fp32"}
+            self.assertEqual(pol.choose(ctx)[0], min((a for a in te if te[a][0] <= 500.0), key=lambda a: te[a][1]))
+
+    def test_S8_float32_with_guard(self):
+        for p in (Fraction(1, 4), Fraction(3, 4)):
+            a = self.simulate(P.DPP(100.0, p), battery=self.b0, p=p, keep=True)
+            b = self.simulate(P.DPP(100.0, p, float32=True), battery=self.b0, p=p, keep=True)
+            same = sum(x[1] == y[1] for x, y in zip(a.beats, b.beats))
+            self.assertGreaterEqual(same / len(a.beats), 0.999)
 
 
 if __name__ == "__main__":

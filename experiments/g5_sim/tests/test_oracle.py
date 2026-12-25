@@ -181,6 +181,7 @@ class TestOracle(Base):
         base = runner.Scenario(n_beats=400)
         specs = [("device",), ("static", "s0-raw", "k30", Fraction(1, 4)), ("static", "s0-raw", "base", Fraction(1, 4)),
                  ("ns", "k30", "T"), ("ns", "k30", "E"), ("heur", "s0-raw", "k30", Fraction(1, 4)),
+                 ("gc", "k100"), ("dpp", 100.0, (("fixed_radio", "k100"),)), ("dpp", 100.0, runner.LAW_V2),
                  *(("dpp", V, ()) for V in (1.0, 100.0, 1e4))]
         for scn in (base, replace(base, phi=0.35), replace(base, channel="ge"), replace(base, p=Fraction(1, 2), p_ref=Fraction(1, 2))):
             acts, _ = runner.action_set(self.m, scn)

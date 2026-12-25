@@ -37,7 +37,9 @@ def selection(model, scn=None, **over) -> dict:
            "static_best": {"spec": ("static", "s0-raw", "k30", Fraction(3, 10))},
            "edge_only": {"spec": ("static", "s0-s0c", "base", Fraction(1, 4))},
            "neurosurgeon": {"spec": ("ns", "k30", "T")}, "neurosurgeon_e": {"spec": ("ns", "k30", "E")},
-           "heuristic": {"spec": ("heur", "s0-s0c", "k30", Fraction(1, 4))},
+           "heuristic": {"spec": ("heur", "s0-s0c", "k30", Fraction(1, 4))}, "greedy_count": {"spec": ("gc", "k30")},
+           "law_v2": {"dpp": {"spec": ("dpp", 100.0, runner.LAW_V2), "reason": "test"},
+                      "no_radio_action": {"spec": ("dpp", 10.0, (("fixed_radio", "k30"), *runner.LAW_V2)), "reason": "test"}},
            "no_radio_action": {"spec": ("dpp", 10.0, (("fixed_radio", "k30"),)), "reason": "test"},
            "ablations": {role: {"spec": ("dpp", 10.0, ((flag, True),)), "meets_constraints_on_dev": role != "no-q", "reason": "test"}
                          for role, flag in runner.ABLATIONS}}
@@ -133,6 +135,41 @@ class TestRun(Base):
         self.assertIn("không đạt ràng buộc trên dev", cell["notes"]["no-q"])
 
 
+    def test_no_rice_cell(self):
+        scn = runner.Scenario(n_beats=300, rice=False)
+        a, b = self.write(selection(self.m), "a.json"), self.write(selection(self.m, scn), "b.json")
+        plan = json.loads(ev.dump(ev.make_plan([a, b], FAKE, "x", self.pool, False, (101,))))
+        self.assertEqual([("s0-rice" in c["actions"]) for c in plan["cells"]], [True, False])
+        rows = ev.run_plan(plan, self.pool)
+        self.assertEqual(ev.check_rows(rows, plan), [])
+        self.assertEqual({r["s10_config"] for r in rows}, {"s10-fp32", "s10-fp32-norice"})
+        self.assertEqual(len({r["b0_uJ"] for r in rows}), 1)                    # b(0) không phụ thuộc M (§7.1)
+
+    def test_law_v2_file(self):
+        plan = self.plan()
+        rows = ev.run_plan(plan, self.pool)
+        old = ev.run_law_v2(plan, self.pool, rows)
+        self.assertEqual(ev.check_rows(old, plan, law_v2=True), [])
+        by = {(r["method"], r["seed"]): r for r in rows}
+        for r in old:
+            if r["method"] in ev.LAW_FREE:
+                self.assertEqual(r, by[(r["method"], r["seed"])])
+        cell = plan["cells"][0]
+        scn = ev.scenario_from(cell["scenario"])
+        r = next(r for r in old if (r["method"], r["seed"]) == ("DPP", 101))
+        b0 = by[("DPP", 101)]["b0_uJ"]
+        res = sim.Sim(self.m, *runner._traces(scn, 101), sim.Config(seed=101, battery_uJ=b0, actions=tuple(cell["actions"])),
+                      runner.build_policy(("dpp", 100.0, runner.LAW_V2), scn)).run()
+        self.assertEqual((r["n_ok"], r["energy_uJ"]), (res.n_ok, res.energy_uJ))
+        self.assertTrue(res.policy.startswith("dpp-law-v2"))
+        self.assertIn("thiếu", " ".join(ev.check_rows(old[:-1], plan, law_v2=True)))
+        none = {"dpp": {"spec": None, "reason": "không V nào"}, "no_radio_action": {"spec": None, "reason": "không V nào"}}
+        plan = self.plan(selection(self.m, law_v2=none))
+        self.assertEqual(ev.run_law_v2(plan, self.pool, rows), [])              # DPP luật v2 không đạt trên dev: ghi chú, không có dòng
+        self.assertIn("không V nào", plan["cells"][0]["law_v2"]["notes"]["DPP"])
+        self.assertEqual(ev.check_rows([], plan, law_v2=True), [])
+
+
 class TestRefusals(Base):
     def refuses(self, pattern, doc, **kw):
         with self.assertRaisesRegex(ev.PlanError, pattern):
@@ -206,7 +243,18 @@ class TestSmall(unittest.TestCase):
     def test_eval_seeds_and_roles(self):
         self.assertEqual((runner.EVAL_SEEDS[0], runner.EVAL_SEEDS[-1], len(runner.EVAL_SEEDS)), (101, 130, 30))
         self.assertFalse(set(runner.EVAL_SEEDS) & set(runner.DEV_SEEDS))
-        self.assertEqual(len(ev.ROLES), 14)     # 14 nhãn ở §15
+        self.assertEqual(len(ev.ROLES), 15)     # 14 nhãn ở v2 §15 và `greedy-count` của v2.1
+        self.assertEqual(set(ev.LAW_FREE), {"static-best", "edge-only", "device-only", "neurosurgeon", "neurosurgeon-e", "heuristic",
+                                            "greedy-count", "oracle"})
+
+    def test_protocol_v21_binds_locked_files(self):
+        """v2.1 ghi đúng SHA-256 của v2 và I3 v1 mà nó dựa vào."""
+        text = (G5 / "protocol_v2_1.md").read_text(encoding="utf-8")
+        self.assertIn(ev.sha_text(G5 / "protocol_v2.md"), text)
+        self.assertIn(ev.sha_text(G5.parents[1] / "contracts" / "i3_lut_v1.md"), text)
+        self.assertEqual(ev.sha_text(ev.PROTOCOL), "e3a3295331f4ab6ca2fa6e948f42a529afbed745c3f9baa1c59b41479012ae64")
+        for role in ev.ROLES:
+            self.assertIn(f"`{role}`", text)
 
     def test_violations(self):
         row = {"scenario": "K1", "s10_config": "x", "p": "0.25", "method": "DPP", "seed": 101, "n_srv": 100, "n_local": 20, "n_late": 6}

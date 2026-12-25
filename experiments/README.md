@@ -7,9 +7,12 @@ Nơi lưu cấu hình thí nghiệm, metadata, dữ liệu đo đã xử lý và
 [Protocol v1](g5_sim/protocol_v1.md), khóa ngày 12/11/2026 trước khi có Π thử và số đo tuần 10–11:
 mô hình, controller, baseline, ablation, trace, tiêu chí G5, thống kê. Code mô phỏng viết sau, theo đúng file này.
 
-[Protocol v2](g5_sim/protocol_v2.md) (NHÁP, draft5 ngày 17/12/2026, khóa 22/12/2026): thay v1.1 theo hướng xử lý 19–20/11 và
+[Protocol v2](g5_sim/protocol_v2.md) (khóa 22/12/2026): thay v1.1 theo hướng xử lý 19–20/11 và
 biên bản TC3 (hành động gồm trạng thái radio, ràng buộc tỉ lệ tại chỗ ≥ p, tiêu chí G5 v2). Kiểm công thức năng lượng của
 draft5 trên số đã commit: `python -B experiments/g5_sim/draft5_energy_check.py`.
+
+[Protocol v2.1](g5_sim/protocol_v2_1.md) (25/12/2026): bản sửa đổi, đọc kèm v2. Sửa ngưỡng vào `off`, thêm chốt đếm cho ràng buộc riêng tư,
+thêm baseline `greedy-count`, báo kết quả của cả luật v2. Không đổi nội dung LUT nên I3 v1 và các file ghi SHA của v2 giữ nguyên.
 
 ## SV2 tuần 5–6
 

@@ -42,11 +42,12 @@ def main(argv=None) -> int:
     ap.add_argument("--phi", type=float, default=0.2)
     ap.add_argument("--p", default="1/4")
     ap.add_argument("--s10", default="s10-fp32")
+    ap.add_argument("--no-rice", action="store_true", help="bỏ payload rice (cấu hình `…-norice`, chỉ báo)")
     ap.add_argument("--workers", type=int, default=15)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     model = lut.load(a.lut, a.dataset)
-    scn = runner.Scenario(name=a.scenario, n_beats=a.n_beats, phi=a.phi, p=Fraction(a.p), s10=a.s10)
+    scn = runner.Scenario(name=a.scenario, n_beats=a.n_beats, phi=a.phi, p=Fraction(a.p), s10=a.s10, rice=not a.no_rice)
     t0 = time.time()
     pool = runner.Pool(a.lut, a.dataset, a.workers)
     try:
@@ -62,6 +63,8 @@ def main(argv=None) -> int:
     print(f"static-best {sb['spec']} N_ok {sb['n_ok_mean']:.1f} Ē {sb['e_mean']:.1f}")
     print(f"edge-only {out['edge_only']['spec']}; heuristic {out['heuristic']['spec']}")
     print(f"DPP V = {d['V']} ({d['reason']}); không hành động radio: {nr['radio']} V = {nr['V']}")
+    old = out["law_v2"]
+    print(f"luật v2: DPP V = {old['dpp']['V']}; không hành động radio: {old['no_radio_action']['radio']} V = {old['no_radio_action']['V']}")
     return 0
 
 

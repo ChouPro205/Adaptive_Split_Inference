@@ -5,7 +5,8 @@ Chính sách được mô tả bằng tuple (picklable) để chạy song song n
     ("device",)                         device-only
     ("ns", radio, mode)                 Neurosurgeon (mode "T") hoặc Neurosurgeon-E (mode "E")
     ("heur", action, radio, r_fill)     heuristic chỉnh
-    ("dpp", V, opts)                    DPP; opts là tuple các cặp (tên, giá trị) của DPP.__init__
+    ("gc", radio)                       tham lam có bộ đếm (v2.1 §10.2)
+    ("dpp", V, opts)                    DPP; opts là tuple các cặp (tên, giá trị) của DPP.__init__; luật mặc định là v2.1
 """
 from __future__ import annotations
 
@@ -34,6 +35,7 @@ NOK_TIE = 0.005                          # §13 bước 2: các V cách giá tr�
 F1_RATIO = Fraction(19, 20)              # §3.1
 ABLATIONS = (("two-cuts", "two_cut"), ("no-Z", "z_zero"), ("no-q", "q_zero"), ("no-channel", "chan_nominal"),
              ("fixed-budget", "fixed_budget"))      # nhãn vai trò (§15), cờ của DPP
+LAW_V2 = (("law", "v2"),)                # luật v2, chạy để báo cả hai kết quả (§18)
 
 
 @dataclass(frozen=True)
@@ -49,6 +51,12 @@ class Scenario:
     K: int | None = 100
     W: int = 50
     s10: str = "s10-fp32"
+    rice: bool = True                     # False: bỏ payload `rice` khỏi M, chỉ báo (§3.1; nhãn cấu hình ở v2.1 §15)
+
+    @property
+    def s10_config(self) -> str:
+        """Nhãn cột s10_config của CSV: `s10-fp32`, hoặc `s10-fp32-norice` khi bỏ Rice."""
+        return self.s10 + ("" if self.rice else "-norice")
 
 
 # ---------------------------------------------------------------------- lọc tiện ích (§3.1)
@@ -78,7 +86,7 @@ def action_set(model: lut_mod.Model, scn: Scenario) -> tuple[tuple[str, ...], li
     thr = F1_RATIO * Fraction(f1_a)
     keep, report = [], []
     for a, act in model.actions.items():
-        if act.s == 10 and a != scn.s10:
+        if (act.s == 10 and a != scn.s10) or (act.payload == "rice" and not scn.rice):
             continue
         path = early_path(model, a)
         f1 = None if path is None else model.macro_f1("s0-raw" if act.payload == "rice" else a, path)
@@ -104,6 +112,8 @@ def build_policy(spec: tuple, scn: Scenario):
         return P.Neurosurgeon(spec[1], scn.p, spec[2])
     if kind == "heur":
         return P.Heuristic(spec[1], spec[2], Fraction(spec[3]))
+    if kind == "gc":
+        return P.GreedyCount(spec[1], scn.p)
     if kind == "dpp":
         return P.DPP(spec[1], scn.p, **dict(spec[2]))
     raise ValueError(spec)
@@ -131,7 +141,7 @@ def summarize(r: sim.Result) -> dict:
     return {"policy": r.policy, "seed": r.seed, "n_arr": r.n_arr, "n_srv": r.n_srv, "n_ok": r.n_ok,
             "late_frac": r.late_frac, "local_frac": r.local_frac, "e_per_beat": r.e_per_beat,
             "energy_uJ": r.energy_uJ, "energy_hat_uJ": r.energy_hat_uJ, "died_at_ms": r.died_at_ms,
-            "n_f_empty": r.n_f_empty, "q_y_end": float(r.q_y_end), "n_radio_changes": r.n_radio_changes,
+            "n_f_empty": r.n_f_empty, "n_y_guard": r.n_y_guard, "q_y_end": float(r.q_y_end), "n_radio_changes": r.n_radio_changes,
             "n_phy_fail": r.n_phy_fail, "action_counts": r.action_counts, "radio_beats": r.radio_beats,
             "n_late": r.n_late, "n_local": r.n_local, "n_timeout": r.n_timeout, "n_phy_requests": r.n_phy_requests,
             "n_frames_extrapolated": r.n_frames_extrapolated, "t_end_ms": r.t_end_ms,
@@ -280,6 +290,22 @@ def select_V(pool, scn, seeds, bat, actions, make_spec, label: str) -> dict:
             "spec": None if V is None else aggs[V].spec}
 
 
+def select_no_radio(pool, scn, seeds, bat, actions, radios, order, opts: tuple = ()) -> dict:
+    """(c, V) của biến thể "không hành động radio", chọn bằng cùng luật §13 cho chính biến thể (§10.3)."""
+    per_c = {c: select_V(pool, scn, seeds, bat, actions, lambda V, c=c: ("dpp", V, (("fixed_radio", c), *opts)),
+                         f"no-radio[{c}]") for c in radios}
+    feasible = {c: r for c, r in per_c.items() if r["V"] is not None}
+    if not feasible:
+        return {"radio": None, "V": None, "spec": None, "per_radio": per_c, "reason": "không (c, V) nào qua bước 1 của §13"}
+
+    def row(c):
+        return next(t for t in feasible[c]["table"] if t["V"] == feasible[c]["V"])
+    top = max(row(c)["n_ok_mean"] for c in feasible)
+    near = [c for c in feasible if row(c)["n_ok_mean"] >= top * (1 - NOK_TIE)]
+    c_best = min(near, key=lambda c: (row(c)["e_mean"], feasible[c]["V"], order.index(c)))
+    return {"radio": c_best, "V": feasible[c_best]["V"], "spec": feasible[c_best]["spec"], "per_radio": per_c}
+
+
 def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS, log=print) -> dict:
     actions, f1_report = action_set(model, scn)
     connected = sorted(r for r, rad in model.radios.items() if rad.connected)
@@ -308,9 +334,10 @@ def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS,
                         "n_candidates": len(eo_cand)}
     eo_action = eo_best.spec[1]
 
-    # Neurosurgeon, Neurosurgeon-E: trạng thái radio của static-best
+    # Neurosurgeon, Neurosurgeon-E, tham lam có bộ đếm: trạng thái radio của static-best
     out["neurosurgeon"] = {"spec": ("ns", sb_radio, "T")}
     out["neurosurgeon_e"] = {"spec": ("ns", sb_radio, "E")}
+    out["greedy_count"] = {"spec": ("gc", sb_radio)}
 
     # heuristic: r_fill ∈ R_p chọn trên dev; payload của edge-only; radio của static-best
     h_specs = [("heur", eo_action, sb_radio, r) for r in grid]
@@ -333,20 +360,11 @@ def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS,
             sel["reason"] += "; dùng V của DPP, đánh dấu không đạt ràng buộc trên dev"
         out["ablations"][role] = sel
 
-    # không hành động radio: (c, V) chọn bằng cùng luật cho chính biến thể (§10.3)
     log("không hành động radio: chọn (c, V)")
-    per_c = {c: select_V(pool, scn, seeds, bat, actions, lambda V, c=c: ("dpp", V, (("fixed_radio", c),)),
-                         f"no-radio[{c}]") for c in radios}
-    feasible = {c: r for c, r in per_c.items() if r["V"] is not None}
-    if feasible:
-        def row(c):
-            return next(t for t in feasible[c]["table"] if t["V"] == feasible[c]["V"])
-        top = max(row(c)["n_ok_mean"] for c in feasible)
-        near = [c for c in feasible if row(c)["n_ok_mean"] >= top * (1 - NOK_TIE)]
-        c_best = min(near, key=lambda c: (row(c)["e_mean"], feasible[c]["V"], connected.index(c)))
-        out["no_radio_action"] = {"radio": c_best, "V": feasible[c_best]["V"], "spec": feasible[c_best]["spec"],
-                                  "per_radio": per_c}
-    else:
-        out["no_radio_action"] = {"radio": None, "V": None, "spec": None, "per_radio": per_c,
-                                  "reason": "không (c, V) nào qua bước 1 của §13"}
+    out["no_radio_action"] = select_no_radio(pool, scn, seeds, bat, actions, radios, connected)
+
+    # luật v2 (trước khi sửa): chọn lại tham số bằng cùng luật §13, chỉ để báo cả hai kết quả (§18)
+    log("luật v2: chọn V và (c, V)")
+    out["law_v2"] = {"dpp": select_V(pool, scn, seeds, bat, actions, lambda V: ("dpp", V, LAW_V2), "dpp-law-v2"),
+                     "no_radio_action": select_no_radio(pool, scn, seeds, bat, actions, radios, connected, LAW_V2)}
     return out

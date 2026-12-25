@@ -98,6 +98,12 @@ class TestSelectDevSmall(unittest.TestCase):
         self.assertEqual(json.dumps(a, default=str, sort_keys=True), json.dumps(b, default=str, sort_keys=True))
         self.assertEqual(a["static_best"]["n_candidates"], 12 * 4 * len(runner.P.r_grid(Fraction(3, 4))))
         self.assertEqual(a["neurosurgeon"]["spec"][1], a["static_best"]["spec"][2])
+        self.assertEqual(a["greedy_count"]["spec"], ("gc", a["static_best"]["spec"][2]))
+        for sel, law in ((a, ()), (a["law_v2"], runner.LAW_V2)):                 # hai luật chọn tham số riêng (v2.1 §18)
+            for spec in (sel["dpp"]["spec"], sel["no_radio_action"]["spec"]):
+                self.assertEqual(None if spec is None else ("law", "v2") in spec[2], None if spec is None else bool(law))
+        for row in a["dpp"]["table"]:                                           # lượt ngắn, pin thiếu: tỉ lệ ≥ ⌊p·N⌋/N > p − 1/N, N ≥ 90
+            self.assertGreater(row["local_min"], 0.75 - 1 / 90)
         self.assertEqual(a["heuristic"]["spec"][1], a["edge_only"]["spec"][1])
         self.assertEqual(m.actions[a["edge_only"]["spec"][1]].s, 0)
         self.assertEqual(Fraction(a["edge_only"]["spec"][3]), scn.p)

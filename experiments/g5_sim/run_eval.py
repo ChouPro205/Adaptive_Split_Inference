@@ -6,7 +6,7 @@
     # 2) Chạy một lần. Từ chối nếu SHA lệch, file chưa commit hoặc thư mục kết quả đã có.
     python -B experiments/g5_sim/run_eval.py run --lut <lut.json> --select <...> --plan <plan.json>
 
-Kết quả: runs.csv (đầu vào của ml/scripts/g5_stats.py), run.json, SHA256SUMS.txt. LUT giả chỉ để thử code: bỏ qua kiểm commit và không
+Kết quả: runs.csv (đầu vào của ml/scripts/g5_stats.py), runs_law_v2.csv (cùng dạng, DPP và no-radio theo luật v2, §18), run.json, SHA256SUMS.txt. LUT giả chỉ để thử code: bỏ qua kiểm commit và không
 được ghi vào results/.
 """
 from __future__ import annotations
@@ -66,7 +66,7 @@ def cmd_plan(a) -> None:
     print(f"ghi {a.plan} (sha256 {hashlib.sha256(text.encode()).hexdigest()})")
     for c in plan["cells"]:
         s = c["scenario"]
-        print(f"  {s['name']} p = {s['p']} {s['s10']}: {len(c['specs'])} phương pháp × {len(plan['eval_seeds'])} seed; ghi chú {c['notes'] or 'không'}")
+        print(f"  {s['name']} p = {s['p']} {ev.scenario_from(s).s10_config}: {len(c['specs'])} phương pháp × {len(plan['eval_seeds'])} seed; ghi chú {c['notes'] or 'không'}")
     print("LUT GIẢ: chỉ để thử code" if fake else "Commit file kế hoạch rồi mới chạy bước run.")
 
 
@@ -80,17 +80,25 @@ def cmd_run(a) -> None:
     t0 = time.time()
     pool = runner.Pool(a.lut, plan["dataset"], a.workers)
     try:
-        rows = ev.run_plan(plan, pool, log=lambda s: print(f"[{time.time() - t0:7.1f} s] {s}", flush=True))
+        def log(s):
+            print(f"[{time.time() - t0:7.1f} s] {s}", flush=True)
+        rows = ev.run_plan(plan, pool, log)
+        rows_v2 = ev.run_law_v2(plan, pool, rows, log)
     finally:
         pool.close()
-    bad = ev.check_rows(rows, plan)
+    bad = ev.check_rows(rows, plan) + ev.check_rows(rows_v2, plan, law_v2=True)
     ev.need(not bad, "kết quả sai bất biến, không ghi:\n" + "\n".join(bad[:20]))
     viol, s7 = ev.violations(rows), ev.s7_failures(rows)
-    files = {"runs.csv": ev.to_csv(rows),
+    only_v2 = [r for r in rows_v2 if r["method"] in ev.LAW_V2_ROLES]
+    label = {id(c): "|".join((c["scenario"]["name"], ev.scenario_from(c["scenario"]).s10_config, c["scenario"]["p"])) for c in plan["cells"]}
+    files = {"runs.csv": ev.to_csv(rows), "runs_law_v2.csv": ev.to_csv(rows_v2),
              "run.json": ev.dump({"schema": "g5-eval-run/1", "trial_fake_lut": plan["trial_fake_lut"], "commit": head,
                                   "plan": a.plan.name, "plan_sha256": hashlib.sha256(plan_bytes).hexdigest(), "rows": len(rows),
                                   "constraint_violations": viol, "s7_failures": s7,
-                                  "notes": {f"{c['scenario']['name']}|{c['scenario']['p']}": c["notes"] for c in plan["cells"]}})}
+                                  "notes": {label[id(c)]: c["notes"] for c in plan["cells"]},
+                                  "law_v2": {"rows": len(rows_v2), "constraint_violations": ev.violations(only_v2),
+                                             "s7_failures": ev.s7_failures(only_v2),
+                                             "notes": {label[id(c)]: c["law_v2"]["notes"] for c in plan["cells"]}}})}
     files["SHA256SUMS.txt"] = "".join(f"{hashlib.sha256(t.encode()).hexdigest()}  {n}\n" for n, t in sorted(files.items()))
     tmp = out.with_name(out.name + ".partial")
     tmp.mkdir(parents=True)
