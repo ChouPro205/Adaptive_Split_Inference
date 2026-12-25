@@ -24,7 +24,7 @@ PLAN_SCHEMA = "g5-eval-plan/1"
 G5_DIR = Path(__file__).resolve().parents[1]
 PROTOCOL = G5_DIR / "protocol_v2.md"                             # bản LUT phải ghi SHA (v2.1 không đổi nội dung LUT)
 PROTOCOLS = (PROTOCOL, G5_DIR / "protocol_v2_1.md", G5_DIR / "protocol_v2_2.md", G5_DIR / "protocol_v2_3.md",
-             G5_DIR / "protocol_v2_4.md")      # các văn bản đang có hiệu lực, ghi vào kế hoạch
+             G5_DIR / "protocol_v2_4.md", G5_DIR / "protocol_v2_5.md")      # các văn bản đang có hiệu lực, ghi vào kế hoạch
 # Nhãn vai trò ghi trong CSV (§15, v2.1 §3.8), theo thứ tự chạy.
 ROLES = ("DPP", "static-best", "no-radio", "edge-only", "device-only", "neurosurgeon", "neurosurgeon-e", "heuristic",
          "greedy-count", "fixed-budget", "two-cuts", "no-Z", "no-q", "no-channel", "oracle")

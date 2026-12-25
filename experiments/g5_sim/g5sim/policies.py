@@ -1,4 +1,4 @@
-"""Controller DPP (protocol v2 §8, sửa ở v2.1) và các baseline của §10.2, ablation của §10.3.
+"""Controller DPP (protocol v2 §8, sửa ở v2.1 và v2.5) và các baseline của §10.2, ablation của §10.3.
 
 Mỗi chính sách có: `name`, `start_radio`, `adaptive_radio`, `bind(sim)`, `choose(ctx) -> (action, Ê)`,
 `update(ctx, action, sent, Ê)`; chính sách đổi radio có thêm `epoch(ctx)` và `early_exit(ctx)`.
@@ -151,25 +151,27 @@ class DPP(Policy):
     """Controller DPP (§8). Tùy chọn cho ablation: fixed_radio (không hành động radio), two_cut, z_zero,
     q_zero (q̂ ≡ 0), chan_nominal (r̂ ≡ 1), fixed_budget (K = ∞), float32 (bản cho port C, kiểm S8).
 
-    law = "v2.1" (mặc định) có ba sửa đổi của protocol v2.1: chốt đếm của Y (§8.2), ngưỡng vào `off` tính cả các nhịp bị ép
-    s10 lúc kết nối lại (§8.3), E_b khi fuel gauge đọc 0 (§8.1). law = "v2" là luật cũ, chạy để báo cả hai kết quả (§18)."""
+    law = "v2.5" (mặc định): các sửa đổi của protocol v2.1 (chốt đếm của Y ở §8.2, ngưỡng vào `off` tính cả các nhịp bị ép s10 lúc kết nối lại
+    ở §8.3, E_b khi fuel gauge đọc 0 ở §8.1) và N_rem suy từ thời gian còn lại (v2.5). law = "v2" là luật cũ, chạy để báo cả hai kết quả (§18);
+    law = "v2.1" chỉ để kiểm hồi quy. Hai luật cũ đọc đúng số nhịp còn lại của trace."""
     adaptive_radio = True
-    LAWS = ("v2", "v2.1")
+    LAWS = ("v2", "v2.1", "v2.5")
+    N_PRIOR = 100                      # trọng số (nhịp) của Δ̄₀ trong Δ̄_dài, bằng K (v2.5)
 
     def __init__(self, V: float, p: Fraction, fixed_radio: str | None = None, two_cut: bool = False,
                  z_zero: bool = False, q_zero: bool = False, chan_nominal: bool = False, fixed_budget: bool = False,
-                 float32: bool = False, name: str | None = None, miss_cap: float = 0.05, law: str = "v2.1"):
+                 float32: bool = False, name: str | None = None, miss_cap: float = 0.05, law: str = "v2.5"):
         if law not in self.LAWS:
             raise ValueError(f"luật {law!r} không có")
         self.V, self.p, self.p_frac = V, float(p), Fraction(p)
-        self.v21 = law == "v2.1"
+        self.v21, self.causal = law != "v2", law == "v2.5"
         self.fixed_radio = fixed_radio
         self.adaptive_radio = fixed_radio is None
         self.start_radio = fixed_radio or "base"
         self.two_cut, self.z_zero, self.q_zero, self.chan_nominal = two_cut, z_zero, q_zero, chan_nominal
         self.fixed_budget, self.miss_cap = fixed_budget, miss_cap
         self.f = np.float32 if float32 else float
-        self.name = name or (f"dpp[V={V:g}]" if self.v21 else f"dpp-law-v2[V={V:g}]")
+        self.name = name or (f"dpp[V={V:g}]" if self.causal else f"dpp-law-{law}[V={V:g}]")
 
     def bind(self, sim):
         super().bind(sim)
@@ -181,16 +183,25 @@ class DPP(Policy):
         self.decisions: list[str] = []
 
     # -------------------------------------------------------------- §8.1
+    def _n_rem(self, ctx: Ctx) -> float:
+        """N_rem (v2.5): (H − τ_n)/Δ̄_dài. H là thời gian phải chạy, biết trước; Δ̄_dài là khoảng nhịp trung bình từ đầu lượt, có Δ̄₀ nặng 100 nhịp làm
+        giá trị đầu. Luật cũ: số nhịp còn lại của trace, tức biết trước số nhịp tương lai."""
+        if not self.causal:
+            return max(ctx.n_rem, 1)
+        t, d0 = self.sim.beats.t_ms, self.cfg.delta0_ms
+        H = self.sim.beats.period_ms or (t[-1] + d0 if t else d0)
+        return max((H - ctx.tau) * (self.N_PRIOR + ctx.n) / (self.N_PRIOR * d0 + ctx.tau - (t[0] if t else ctx.tau)), 1.0)
+
     def _refresh_budget(self, ctx: Ctx) -> None:
         K = self.cfg.K
         if self.fixed_budget:
             if ctx.n == 0:
-                self.Eb = ctx.b0 / max(ctx.n_rem, 1)
+                self.Eb = ctx.b0 / self._n_rem(ctx)
         elif K is not None and ctx.n % K == 0:
             b = ctx.b_hat
             if self.v21 and b <= 0:                        # gauge đọc 0: lấy nửa bước lượng tử, không bỏ hạng năng lượng (v2.1 §8.1)
                 b = 0.5 * self.cfg.gauge_step * ctx.b0
-            self.Eb = b / max(ctx.n_rem, 1)
+            self.Eb = b / self._n_rem(ctx)
 
     def _view(self, ctx: Ctx) -> Ctx:
         if self.q_zero:

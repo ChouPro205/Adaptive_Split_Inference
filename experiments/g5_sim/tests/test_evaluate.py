@@ -310,12 +310,19 @@ class TestSmall(unittest.TestCase):
         self.assertIn(ev.S9["name"], text)
 
     def test_protocol_v24_binds_locked_files(self):
-        """v2.4 ghi đúng SHA-256 của bốn bản trước và I3 v1; kế hoạch ghi cả năm văn bản."""
+        """v2.4 ghi đúng SHA-256 của bốn bản trước và I3 v1."""
         text = (G5 / "protocol_v2_4.md").read_text(encoding="utf-8")
         for f in (*(G5 / f"protocol_{v}.md" for v in ("v2", "v2_1", "v2_2", "v2_3")), G5.parents[1] / "contracts" / "i3_lut_v1.md"):
             self.assertIn(ev.sha_text(f), text)
         self.assertEqual(ev.sha_text(G5 / "protocol_v2_3.md"), "96b58120e1946e28afd1a761bdb762aceebf518ec39ab603ebdfbe5bef0ce54d")
-        self.assertEqual(set(ev.protocol_shas()), {f"protocol_{v}.md" for v in ("v2", "v2_1", "v2_2", "v2_3", "v2_4")})
+
+    def test_protocol_v25_binds_locked_files(self):
+        """v2.5 ghi đúng SHA-256 của năm bản trước và I3 v1; kế hoạch ghi cả sáu văn bản."""
+        text = (G5 / "protocol_v2_5.md").read_text(encoding="utf-8")
+        for f in (*(G5 / f"protocol_{v}.md" for v in ("v2", "v2_1", "v2_2", "v2_3", "v2_4")), G5.parents[1] / "contracts" / "i3_lut_v1.md"):
+            self.assertIn(ev.sha_text(f), text)
+        self.assertEqual(ev.sha_text(G5 / "protocol_v2_4.md"), "e82c95c92c468d2a3d340f2edf642408f1d0b18b98ecf8e31049ef5c39da003d")
+        self.assertEqual(set(ev.protocol_shas()), {f"protocol_{v}.md" for v in ("v2", "v2_1", "v2_2", "v2_3", "v2_4", "v2_5")})
 
     def test_violations(self):
         row = {"scenario": "K1", "s10_config": "x", "p": "0.25", "method": "DPP", "seed": 101, "n_srv": 100, "n_local": 20, "n_late": 6}

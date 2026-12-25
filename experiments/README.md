@@ -18,10 +18,15 @@ thêm baseline `greedy-count`, báo kết quả của cả luật v2. Không đ�
 baseline và Oracle ở K5. K1–K3 không đổi. Mã: `g5sim/holter.py`, `g5sim/holter_oracle.py`.
 [Protocol v2.3](g5_sim/protocol_v2_3.md) (25/12/2026): kênh mất và mất kết nối ở K2, ô không tắc nghẽn `S9-phi0.00`, kiểm tính chất tải K1. K1, K3, K5 không đổi.
 [Protocol v2.4](g5_sim/protocol_v2_4.md) (25/12/2026): năng lượng thật của mô phỏng lấy mẫu lại từ [chu kỳ đo theo phiên](g5_sim/cycles/README.md), controller chỉ thấy LUT gộp.
+[Protocol v2.5](g5_sim/protocol_v2_5.md) (25/12/2026): số nhịp còn lại của controller suy từ thời gian còn lại, không đọc từ trace.
+
+[Đặc tả controller](g5_sim/controller_spec.md) (25/12/2026): luật đầy đủ, các mệnh đề và định lý kèm chứng minh, yêu cầu của bản C. Thay bản 05/11.
+
 Trace thật (nhịp MITDB, tải và kênh của SV2) đọc theo [bộ trace đã khóa SHA](g5_sim/traces/README.md); LUT thật không chạy được trên trace tổng hợp.
 
 Kiểm tra trước khi đọc kết quả của một LUT (protocol §16, S1–S11), chỉ dùng seed dev:
 `python -B experiments/g5_sim/check_sanity.py --lut <lut.json> --trace-set <set.json> --energy-cycles <cycles.json>`.
+Kèm phép kiểm các mệnh đề và định lý của đặc tả (S28), cùng tham số: `python -B experiments/g5_sim/check_theory.py --lut <lut.json> …`.
 Riêng S6 (phát lại chu kỳ đo): `python -B experiments/g5_sim/replay_s6.py`; [kết quả 25/12](../results/week15/device/s6-20261225/README.md).
 
 ## SV2 tuần 5–6

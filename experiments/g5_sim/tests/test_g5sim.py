@@ -393,7 +393,7 @@ class TestV21(Base):
             P.DPP(1.0, self.p, law="v3")
 
     def test_budget_when_gauge_reads_zero(self):
-        for law, want in (("v2", 0.0), ("v2.1", 0.005 * 1e6 / 40)):
+        for law, want in (("v2", 0.0), ("v2.1", 0.005 * 1e6 / 40), ("v2.5", 0.005 * 1e6 / 2)):      # v2.5: H = Δ̄₀, n = 100 → N_rem = 2
             pol = P.DPP(1.0, self.p, law=law)
             s = sim.Sim(self.m, traces.BeatTrace([]), traces.LoadTrace([], []), self.chan, sim.Config(seed=1, p=self.p, battery_uJ=1e6), pol)
             s.run()
