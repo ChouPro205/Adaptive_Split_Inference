@@ -1,0 +1,161 @@
+diff --git a/ml/configs/layer_cost_model_criteria_v3_r2.json b/ml/configs/layer_cost_model_criteria_v3_r3.json
+index 181fca5..be5e873 100644
+--- a/ml/configs/layer_cost_model_criteria_v3_r2.json
++++ b/ml/configs/layer_cost_model_criteria_v3_r3.json
+@@ -1,14 +1,14 @@
+ {
+  "schema_version": 1,
+- "id": "layer-cost-model-criteria-v3-r2",
++ "id": "layer-cost-model-criteria-v3-r3",
+  "revision_of": {
+-  "path": "ml/configs/layer_cost_model_criteria_v3_r1.json",
+-  "sha256": "284e0088763602ccb95cf3c2ffda71755e0fa40940710ae4d2799f62f0833cdd",
++  "path": "ml/configs/layer_cost_model_criteria_v3_r2.json",
++  "sha256": "5601c561fc6b2592a82c46405439ba8f7d49c46a0144192327c8708e7cc8a4b5",
+   "kept_unchanged": true
+  },
+- "status": "Revision r2 of version 3, written AFTER SV3 saw the lab H5 numbers (2026-12-03), the version 2 results, and SV1's checks and projections for the locked G5 v2 protocol (seen_before_writing), and BEFORE any number of version 3 of the per-layer cost table is computed. No version 3 table exists under version 3, r1 or r2. The table is computed only after this file is on GitHub and SV1 has been told.",
++ "status": "Revision r3 of version 3, written AFTER SV1 reviewed r2 and with the same numbers seen as r2 (seen_before_writing), and BEFORE any number of version 3 of the per-layer cost table is computed. No version 3 table exists under version 3, r1, r2 or r3. The table is computed only after this file is on GitHub.",
+  "prepared_by": "SV3",
+- "date": "2026-12-24",
++ "date": "2026-12-25",
+  "purpose": "Same as versions 1 to 3: select the models of the per-layer cost table (break-even map, version 3 after lab H5) and of the shortlist of auxiliary models (decision date 2026-12-13 passed; no model of version 2 entered the shortlist). The table is a projection with bands, not a measurement; it uses no MITDB data and needs no lock, but its script carries SHA-256.",
+  "basis": {
+   "protocol": {
+@@ -16,7 +16,8 @@
+    "path": "experiments/g5_sim/protocol_v2.md",
+    "commit": "71346f81212b08dc7f9d08bec3cfa64d27b7e20d",
+    "sha256": "e3a3295331f4ab6ca2fa6e948f42a529afbed745c3f9baa1c59b41479012ae64",
+-   "sections": "2 (frame length B(a)), 3.1 (INT8 head), 5.1 (t_air,rt), 5.2 (C(a, c), M(B, c), epsilon, delta_w, E_dev per state)"
++   "sections": "2 (frame length B(a)), 3.1 (INT8 head), 5.1 (t_air,rt), 5.2 (C(a, c), M(B, c), epsilon, delta_w, E_dev per state)",
++   "amendments": "v2.1, v2.2 and v2.3 (locked 2026-12-25 on dev/device-sv1, commits 85fe427, 592f33b and 79c08f3) change controller laws, the K5 and K2 scenarios and reporting. None changes a quantity, a unit or a formula used here, or the content of the LUT."
+   },
+   "contract": {
+    "id": "ASI-I3-LUT v1",
+@@ -27,14 +28,16 @@
+   },
+   "requests": [
+    "SV1, 2026-12-17 (task KA5): version 3 uses the H5 numbers and the frame length, takes INT8 as a band of 2 to 3 cycles per MAC instead of dividing by 2 and 4, and adds a band for the JPEG encoding cost.",
+-   "SV1 message of 2026-12-04, point A5: the revision of E_wait from the H5 ECHO cells is made together with version 3."
++   "SV1 message of 2026-12-04, point A5: the revision of E_wait from the H5 ECHO cells is made together with version 3.",
++   "SV1 review of r2, 2026-12-25: r2 accepted with two additions, both committed before computing. (i) A split must also beat device-only with the radio off; a split that beats only the connected form is reported separately and is not a win. (ii) For JPEG the break-even cost in cycles per pixel is the main number and the band of 0 to 200 is an illustration."
+   ]
+  },
+  "seen_before_writing": [
+   "All H5 summary files pinned below, including E_op_marg, t_op, P_conn and t_air,rt of the 14 states.",
+   "All version 2 results (no split wins against the compressed input; JPEG bound X of about 0.62 mJ for the VWW cut after dw6 with the INT8/4 head).",
+   "SV1's check of protocol section 5.2 (experiments/g5_sim/draft5_energy_check.py): with M(B, base) in place of the measured C(s, base) the C5 cycle energy moves by -1.5 to +0.7 %; epsilon between -51 and +31 uJ.",
+-  "SV1's projections for C5 with an INT8 head (protocol section 22, D5-6, and task planning of 2026-12-17): device-only stays above sending s0 except near Coded S8 at 30 ms, where the order can change, and a tie at c_ref needs about 1.2 cycles per MAC. D8 recomputes both."
++  "SV1's projections for C5 with an INT8 head (protocol section 22, D5-6, and task planning of 2026-12-17): device-only stays above sending s0 except near Coded S8 at 30 ms, where the order can change, and a tie at c_ref needs about 1.2 cycles per MAC. D8 recomputes both.",
++  "Nothing new for this table since r2: no entry of the version 3 table was computed between r2 and r3."
+  ],
+  "why_r2": [
+   "Header error of version 3 and r1: they use a fixed I1 v2 header of 74 B. The header is 68 + 6 C beyond the payload, so 74 B holds only for one channel. For C5 the frame was short by 90 B at s1 and s2, 186 B at s3, s4 and s9, 282 B at s5 and s6, and 378 B at s7 and s8. Found by SV3 while reading contract I3 v1; not caused by, and not chosen from, any version 3 result.",
+@@ -42,6 +45,10 @@
+   "The head energy window contains connection keeping, so the head costs less in a state with a lower P_conn; r1 kept the c_ref value in every state, which would overstate device-only in the low-power states. The locked protocol interpolates it in P_conn(c).",
+   "INT8 band and JPEG band: requested by SV1."
+  ],
++ "why_r3": [
++  "Device-only with the connection kept is not the cheapest way to run everything on the device: with the radio off the head costs r_off times as much and the idle time costs P_off in place of P_conn(c). Counting a win over the connected form alone would compare splitting with a weak baseline.",
++  "The upper end of the JPEG band (200 cycles per pixel) rests on one engineering article. The break-even cost needs no such number, so it carries the statement and the band does not."
++ ],
+  "unchanged_from_v2": [
+   "sources",
+   "inclusion I1, I2 (v2 wording), I3, I4",
+@@ -74,6 +81,15 @@
+   "D7 (two ends of the JPEG band)",
+   "D8 (new, reported only)"
+  ],
++ "changed_in_r3": [
++  "D2.projection (win rule: device-only with the radio off; label depends_on_connection)",
++  "D2.head.device_only_off (now the baseline of the win rule)",
++  "D3.definition and D3.reported (upper condition with the radio off; the part won only against the connected form listed apart)",
++  "D4.X (minimum over the splits that beat device-only with the radio off), D4.main_number (new), D4.reading",
++  "D7.rule",
++  "D8.definition (JPEG at cost 0; the 200 end as illustration)",
++  "Clarified, not changed: D3.definition (general intersection of the two conditions, beta >= 0), D2.sensitivity.byte_rule (where the C1 sensitivity of version 2 is computed)"
++ ],
+  "history": [
+   {
+    "date": "2026-12-01",
+@@ -126,6 +142,18 @@
+   {
+    "date": "2026-12-24",
+    "entry": "SV3 searches for published software JPEG encoding costs on Cortex-M. Found: one engineering article with enough context to convert (D4.literature). The JPEGENC library page gives no time; the ST UM2611 times use the STM32H7 hardware encoder; the IPSN 2007 paper of Lee et al. and the chapter 10.1007/978-3-030-37277-4_15 were not accessible."
++  },
++  {
++   "date": "2026-12-24",
++   "entry": "r2 committed (ddaf116) and pushed before any number of version 3 was computed."
++  },
++  {
++   "date": "2026-12-25",
++   "entry": "SV1 accepts the six points of r2, reruns its check with the same output, and asks for two additions before computing: the win rule against device-only with the radio off, and the break-even cycles per pixel as the main JPEG number (SV1 knows no better source for the encoding cost on a Cortex-M4)."
++  },
++  {
++   "date": "2026-12-25",
++   "entry": "SV3 writes r3. The device-only condition appears in three places of r2 (projection, beta axis, set of splits of X); all three now use the radio off, so that the three outputs of the table state the same thing."
+   }
+  ],
+  "changes": {
+@@ -161,28 +189,30 @@
+     "fp32_c_ref": "E_head = 1.21 nJ * MACs + quantization term; t_head = t_MAC * MACs + quantization time, as version 2.",
+     "int8": "INT8 heads take kappa = 2 and kappa = 3 cycles per MAC at the power of the FP32 head: energy per MAC = 1.21 nJ * kappa / kappa_FP32 and time per MAC = kappa / 64 MHz, with kappa_FP32 = t_MAC * 64 MHz (week 10, 4.66 with the radio on). This replaces the rows INT8/2 and INT8/4 of version 2, which divided the energy and left the time unchanged; kappa = 2 and 3 correspond to 2.33 and 1.55 times cheaper. Both the head of the split and the device-only network take the same kappa. kappa is assumed equal for all layer types; not measured. When SV1 measures s10-int8 on the dongle, the measured kappa is shown next to the band; the band does not change.",
+     "per_state": "The MAC term of E_head is multiplied by rho(c) = 1 + (1 - r_off) * (P_conn(c) - P_conn(base)) / (P_conn(base) - P_off), r_off = E_dev(s10, radio off, week 9) / E_dev(s10, base, week 10) (both in table_iii_week10.csv), P_off = 25.4 uA * 5 V = 0.127 mW: the linear interpolation of protocol section 5.2, extended to the states with P_conn above base. rho(base) = 1. t_head does not depend on the state. The quantization term is not scaled (its radio-on and radio-off values do not differ beyond their scatter).",
+-    "device_only_off": "Next to device-only with the connection kept (version 2 baseline, main), device-only with the radio off is printed in every row: E = r_off * MAC term + P_off * (T - t_head), no label sent, no reconnection. It is the cheaper form of device-only; a split that beats only the connected form is flagged."
++    "device_only_off": "The device-only baseline of the win rule: E = r_off * MAC term + P_off * (T - t_head), no label sent, no reconnection. It is below device-only with the connection kept in every state, because P_conn(c) > P_off in all 14 states. Device-only with the connection kept (version 2 baseline) is printed next to it."
+    },
+    "encoding": "S0c: E_enc = 5.525 uJ, t_enc = 0.403 ms (summary.json, s0c.E_encode_uJ.mean and s0c.t_encode_ms.mean, gross), in every state. JPEG: the band of D4. PNG: 0, as version 2 (not the headline encoder).",
+    "cycle_energy": "E(s, c) = E_head + E_enc + X + P_conn(c) * (T - t_head - t_enc). Device-only: E_head + P_conn(c) * (T - t_head). E_head and E_enc are energies of the whole window and already contain connection keeping. P_conn(c) = P_conn_gross_mW of p_conn.csv. E_ctrl (4.1 to 6.4 uJ, the same within 2.4 uJ for every C5 split) is not modelled, as in version 2.",
+-   "projection": "Models, splits, head rows (FP32, INT8 at 2 and at 3 cycles per MAC), t_edge band ends and measured C5 t_edge, input baselines (raw; JPEG 75, JPEG 90 and PNG at mean and 95th percentile; S0c at mean and 95th percentile), repeated for the 14 states. A split wins when E(s) < E(baseline) and E(s) < E(device-only, connected).",
++   "projection": "Models, splits, head rows (FP32, INT8 at 2 and at 3 cycles per MAC), t_edge band ends and measured C5 t_edge, input baselines (raw; JPEG 75, JPEG 90 and PNG at mean and 95th percentile; S0c at mean and 95th percentile), repeated for the 14 states. A split wins when E(s) < E(baseline) and E(s) < E(device-only, radio off). A split with E(s) < E(baseline) and E(device-only, radio off) <= E(s) < E(device-only, connected) is not a win: it is labelled depends_on_connection and reported apart, with its model, state, head row and baseline. Both device-only energies are printed in every row.",
+    "sensitivity": {
+     "tc5_level": "Main rule of r1 with the header of r2: E_tx = E_v2(b) + dA_c + dB_c * F, E_wait and t_wait of version 2, t_tx = t_tx,v2(b) + [t_H5(F, c) - t_H5(F, base)]; E = E_head + E_enc + E_tx + E_wait + P_conn(c) * (T - t_cycle) with t_cycle = t_head + t_enc + t_tx + t_wait; head, encoding and P_conn as the main rows of r2. Computed for every state.",
+     "sv1_payload_form": "As r1 (dB_c * b in place of dB_c * F), every other term as tc5_level. Kept because SV1 confirmed its role on 2026-12-04.",
+     "eps_for_split, eps_against_split": "eps is known only for C5. For the rows without eps_s: X of the split plus min(eps_s) and X of the baseline plus max(eps_s) (favours the split), and the reverse, with the minimum and maximum over s0 to s9.",
+     "int8_no_quant": "INT8 rows with the per-element quantization term set to 0 for the split and for the raw input, because an INT8 head already produces INT8 values. Favours the split.",
+     "version2": "At c_ref only: the version 2 row unchanged.",
+-    "dropped": "h5_raw of r1: the main rows now use the H5 ECHO energy itself. The offset report of r1 (TC5 against H5 levels) is dropped, because no main number uses the TC5 level."
++    "dropped": "h5_raw of r1: the main rows now use the H5 ECHO energy itself. The offset report of r1 (TC5 against H5 levels) is dropped, because no main number uses the TC5 level.",
++    "byte_rule": "The two alternative C1 rules of version 2 (one scale per channel everywhere; one scale per tensor everywhere) for every model except C5, with F = b + 68 + 6 n of the rule, on the main rows in all 14 states, against the raw and the headline baseline."
+    }
+   },
+   "D3_break_even_beta": {
+-   "definition": "beta is the sending energy per frame byte above connection keeping (uJ/B). On the axis X(F; beta) = X(F, base) + (beta - beta_ref) * F with beta_ref = 0.23306831935667421 uJ/B, the slope beta_prime_uJ_per_B of etx_fits.csv in state base (OLS of E_op_marg on the 7 teacher lengths), so that beta_ref reproduces the c_ref projection. Every other term stays at c_ref. Winning intervals (beta_lo(s), beta_hi(s)) are solved exactly from the two linear conditions, as r1.",
++   "definition": "beta is the sending energy per frame byte above connection keeping (uJ/B). On the axis X(F; beta) = X(F, base) + (beta - beta_ref) * F with beta_ref = 0.23306831935667421 uJ/B, the slope beta_prime_uJ_per_B of etx_fits.csv in state base (OLS of E_op_marg on the 7 teacher lengths), so that beta_ref reproduces the c_ref projection. Every other term stays at c_ref. Split s wins at beta when E_s(beta) < E_baseline(beta) and E_s(beta) < E(device-only, radio off). Both conditions are linear in beta and are solved exactly; the winning interval of s is their intersection with beta >= 0, possibly empty. The baseline condition gives a lower end when F_s < F_baseline and an upper end when F_s > F_baseline.",
+    "states_on_axis": "State c sits at beta_prime_uJ_per_B(c) of etx_fits.csv.",
+    "mac_per_B": "mac_per_B = beta / e_MAC of the head row: 1.21 nJ for FP32; 1.21 * kappa / kappa_FP32 for INT8 at kappa = 2 and 3.",
+-   "reported": "As r1 (beta*, union of winning intervals, restriction to heads that fit 256 KB RAM), for the raw baseline and the headline baseline at both ends of the JPEG band.",
++   "reported": "As r1 (beta*, union of winning intervals, restriction to heads that fit 256 KB RAM), for the raw baseline and the headline baseline; for JPEG at encoding cost 0, and at 200 cycles per pixel as illustration. The part of the axis won only against device-only with the connection kept is listed apart as depends_on_connection.",
+    "limitation": "The axis moves only the per-byte sending energy. A state c also changes the level of M, P_conn, rho and the time; the axis does not. The report shows the axis and the per-state projection side by side and says where they disagree. mac_per_B ignores the quantization term."
+   },
+   "D4_jpeg_bound_X": {
++   "main_number": "X_cpp, the break-even encoding cost in cycles per pixel, for the headline baseline (JPEG 75 at the mean payload); JPEG 90 and the 95th percentiles next to it. Every statement about JPEG is made with X_cpp. The band below is an illustration.",
+    "band": "The JPEG baselines (quality 75 and 90, mean and 95th percentile) are computed at two ends of the encoding cost: 0 cycles per pixel (version 2, favours the baseline) and 200 cycles per pixel (favours the split), on 96 x 96 = 9,216 pixels. Energy per cycle = 1.21 nJ * rho(c) / kappa_FP32 (the power of the FP32 head), clock 64 MHz; E_enc and t_enc enter D2.cycle_energy. The cost does not depend on the quality.",
+    "literature": {
+     "source": "https://tech.hoomanely.com/jpeg-compression-on-a-microcontroller/ (read 2026-12-24)",
+@@ -190,8 +220,8 @@
+     "conversion": "250 MHz * 0.2 s / 256,000 = 195 cycles per pixel for the whole pipeline; 92 for the JPEG part (47 %). 200 is the whole pipeline rounded up.",
+     "quality_of_source": "An engineering article, not a reviewed paper; it does not state the JPEG quality or the subsampling, and it gives the 200 ms both as a time budget and as the total. The upper end is therefore an assumption with one anchor, not a proven bound; an unoptimized encoder can cost more. For this reason X is also given in cycles per pixel, so that a reader can insert another encoder."
+    },
+-   "X": "For each image model, head row, t_edge value and radio state: X = min over splits s with E(s) < E(device-only, connected) of E(s) - E_JPEG at encoding cost 0. X_cpp = X / [9,216 * (1.21 nJ * rho(c) / kappa_FP32 - P_conn(c) / 64 MHz)] is the encoding cost in cycles per pixel above which the split beats JPEG while the period is not exceeded. X < 0: the split wins even at cost 0. No split below device-only: none. Reported over all splits and over splits whose head fits 256 KB RAM.",
+-   "reading": "A win at both ends is a win. A win only at 200 cycles per pixel is reported as \"depends on the JPEG cost\", with its X_cpp, never as a win.",
++   "X": "For each image model, head row, t_edge value and radio state: X = min over splits s with E(s) < E(device-only, radio off) of E(s) - E_JPEG at encoding cost 0. X_cpp = X / [9,216 * (1.21 nJ * rho(c) / kappa_FP32 - P_conn(c) / 64 MHz)] is the encoding cost in cycles per pixel above which the split beats JPEG while the period is not exceeded. X < 0: the split wins even at cost 0. No split below device-only with the radio off: none, splitting does not win whatever the encoding costs. The same number over the splits that beat only the connected form is printed apart as depends_on_connection. Reported over all splits and over splits whose head fits 256 KB RAM.",
++   "reading": "A win at encoding cost 0 is a win. Otherwise the result is the threshold: the split beats JPEG only if encoding costs more than X_cpp cycles per pixel. A row won at 200 cycles per pixel and not at 0 is labelled depends_on_jpeg_cost and is never counted as a win. A row that needs both the kept connection and the JPEG cost carries both labels.",
+    "not_covered": "Accuracy on decoded JPEG images is not measured. The energy of the camera and of a PNG encoder is not included."
+   },
+   "D5_check_points": {
+@@ -204,12 +234,12 @@
+    "status": "No PDF received by 2026-12-24. If none arrives by 2027-01-03, the three models stay in the not-included list with the reason \"full text not accessible\", as version 2."
+   },
+   "D7_reporting": {
+-   "rule": "The version 2 conclusion (at c_ref, for every model in the table, sending the input, compressed where possible, or running everything on the device costs less than splitting) is restated for every H5 state, for the three head rows, on the beta axis and at both ends of the JPEG band, whether or not it changes. Where a sensitivity row gives a different conclusion, the report names the model, state, head row and split. Counts of winning combinations that depend on extrapolation (F above 4,096 B for the split or the baseline) are given per state.",
++   "rule": "The version 2 conclusion (at c_ref, for every model in the table, sending the input, compressed where possible, or running everything on the device costs less than splitting) is restated for every H5 state, for the three head rows and on the beta axis, whether or not it changes, with device-only with the radio off. Wins, depends_on_connection and depends_on_jpeg_cost are counted apart; for JPEG the threshold X_cpp is given, not a win at an assumed cost. Where a sensitivity row gives a different conclusion, the report names the model, state, head row and split. Counts of winning combinations that depend on extrapolation (F above 4,096 B for the split or the baseline) are given per state.",
+    "wording": "The table is a projection for every model except C5, and for C5 with an INT8 head. It is not a measurement of those models."
+   },
+   "D8_break_even_cycles_per_MAC": {
+    "item": "Break-even map by radio state and cycles per MAC, needed by the paper",
+-   "definition": "For every model and state: kappa* = the cycles per MAC at which device-only costs the same as a baseline, solved exactly from the linear energy, for device-only with the radio off (main) and with the connection kept, against the raw input and the headline compressed input (JPEG at both ends of the band). Device-only is cheaper below kappa*. Printed with kappa_FP32 and the band 2 to 3; values whose head time exceeds the period are flagged. For C5 the s0 Rice baseline (mean body 157.41 B on DS1 validation, method s0_rice of codec_results.json, frame 233.41 B) is added with eps_0 and encoding cost 0 until SV1 measures it, and is labelled so.",
++   "definition": "For every model and state: kappa* = the cycles per MAC at which device-only costs the same as a baseline, solved exactly from the linear energy, for device-only with the radio off (main) and with the connection kept, against the raw input and the headline compressed input (JPEG at encoding cost 0; at 200 cycles per pixel as illustration). Device-only is cheaper below kappa*. Printed with kappa_FP32 and the band 2 to 3; values whose head time exceeds the period are flagged. For C5 the s0 Rice baseline (mean body 157.41 B on DS1 validation, method s0_rice of codec_results.json, frame 233.41 B) is added with eps_0 and encoding cost 0 until SV1 measures it, and is labelled so.",
+    "role": "Reported only; no selection uses it."
+   }
+  }
