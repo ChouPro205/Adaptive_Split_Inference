@@ -1,0 +1,6877 @@
+{
+ "type": "LAYER_COST_TABLE_V3",
+ "prepared_by": "SV3",
+ "date": "2026-12-25",
+ "status": "PROJECTION_WITH_BANDS_NOT_MEASUREMENT",
+ "criteria": {
+  "path": "ml/configs/layer_cost_model_criteria_v3_r3.json",
+  "sha256": "0a59cddcf6693b233825a3d0c555421638f15cf35de7fbdbce4484ce419ac361",
+  "id": "layer-cost-model-criteria-v3-r3"
+ },
+ "models_and_byte_rules_from": {
+  "path": "ml/scripts/layer_cost_table_v2_r1.py",
+  "sha256": "eab09ebe35d019a507df27f626233a36766293d8901b4a5aaacc6ca8b3f17c69"
+ },
+ "inputs": {
+  "results/week12/device/summary/summary-h5-20261203/etx_fits.csv": "6e7bfa496bd13f02e7b12197b3e0ab158eb1f7e4bb6fb36506d022a2e6d788ed",
+  "results/week12/device/summary/summary-h5-20261203/echo_cells.csv": "82e6de28faac0a1c86b9d68cf40cb12f24c5cca953fc81505cbc84c88298e0e8",
+  "results/week12/device/summary/summary-h5-20261203/p_conn.csv": "705d2e21004349b063e28eb798caf13ae142557f0f910ed1bceca295036a960d",
+  "results/week12/device/summary/summary-h5-20261203/air_rt.csv": "55ad7e57548b5b3c163c4dc26dd09d996e527d7279df2827c11122a71d51efc1",
+  "results/week12/device/summary/summary-h5-20261203/summary.json": "16eb695cfda6e86cbee276d942608f4dd0e151fe226773a8126a1f04eb133d48",
+  "results/week12/device/manifest.json": "beaed8dfe992a0ec768d128f5eb2978062a77f249d288bdb1972293ec5546be3",
+  "results/week11/device/tc5_etx-20261127/summary.json": "4953e5694d416ae6215164d6fe15029b9dff9037aaaf116c89e6f671044ddbec",
+  "results/week10/device/analysis/table_iii_week10.csv": "b43f94bc7002a59fea9758d385602d8150c97697645f4e125d7862be9a128384",
+  "results/week10/device/analysis/week10_analysis.json": "b992114d0f024da6f2a4b61a0fb15a24a34c3b3645dc4cb3cbe702c681497728",
+  "ml/results/layer-cost-v2/image-codecs/image_codecs.json": "3181d62a46870b359d954bc91283e1567eb9f467edb7ef0dfdc2d987f51c5290",
+  "results/week11/device/analysis/compression-20261120/codec_results.json": "65185afe4be3b0db73eee5b16510dba478fccbd9cfbc2e80bb48390729c0ea7b"
+ },
+ "win_rule": "E(split) < E(input baseline at encoding cost 0 for JPEG) and E(split) < E(device-only, radio off)",
+ "labels": {
+  "win": "both conditions hold",
+  "depends_on_connection": "beats the baseline and only the device-only form that keeps the connection; not a win",
+  "depends_on_jpeg_cost": "beats device-only with the radio off, and JPEG only when encoding costs 200 cycles per pixel; not a win",
+  "depends_on_both": "needs both; not a win"
+ },
+ "constants": {
+  "E_MAC_nJ_fp32": 1.21,
+  "kappa_fp32": 4.6588121451132904,
+  "kappa_int8_rows": [
+   2,
+   3
+  ],
+  "r_off": 0.8007799303229634,
+  "P_off_mW": 0.127,
+  "delta_w_mW": 0.125,
+  "P_conn_week10_mW": 1.5772355818249273,
+  "beta_ref_uJ_per_B": 0.23306831935667421,
+  "e_quant_uJ_per_element": 0.026150166666666665,
+  "t_quant_ms_per_element": 0.0015174999999999998,
+  "E_enc_s0c_uJ": 5.525389845465043,
+  "t_enc_s0c_ms": 0.4031252525252526,
+  "t_edge_band_ms": [
+   7.4,
+   99.5
+  ],
+  "clock_MHz": 64.0,
+  "image_pixels": 9216
+ },
+ "states": {
+  "base": {
+   "phy": "2M",
+   "interval_ms": 15.0,
+   "latency": 0,
+   "P_conn": 1.5750430726205151,
+   "rho": 1.0,
+   "beta_prime": 0.23306831935667421,
+   "t_op_slope_above": 0.012988156922195068,
+   "mac_per_B_fp32": 192.61844574931754,
+   "mac_per_B_int8": [
+    448.686577214883,
+    299.124384809922
+   ]
+  },
+  "k7.5": {
+   "phy": "2M",
+   "interval_ms": 7.5,
+   "latency": 0,
+   "P_conn": 3.0259412466587157,
+   "rho": 1.1996128711855836,
+   "beta_prime": 0.21790033990644145,
+   "t_op_slope_above": 0.012988156922195068,
+   "mac_per_B_fp32": 180.0829255425136,
+   "mac_per_B_int8": [
+    419.4862603224974,
+    279.6575068816649
+   ]
+  },
+  "k30": {
+   "phy": "2M",
+   "interval_ms": 30.0,
+   "latency": 0,
+   "P_conn": 0.8526391228212816,
+   "rho": 0.9006125108188092,
+   "beta_prime": 0.23028320190776583,
+   "t_op_slope_above": 0.012988156922195068,
+   "mac_per_B_fp32": 190.316695791542,
+   "mac_per_B_int8": [
+    443.32486688573374,
+    295.54991125715577
+   ]
+  },
+  "k50": {
+   "phy": "2M",
+   "interval_ms": 50.0,
+   "latency": 0,
+   "P_conn": 0.5634453027827848,
+   "rho": 0.8608255638228366,
+   "beta_prime": 0.22118092338833859,
+   "t_op_slope_above": 0.012988156922195068,
+   "mac_per_B_fp32": 182.7941515606104,
+   "mac_per_B_int8": [
+    425.80180667312567,
+    283.8678711154171
+   ]
+  },
+  "k100": {
+   "phy": "2M",
+   "interval_ms": 100.0,
+   "latency": 0,
+   "P_conn": 0.3848766463280443,
+   "rho": 0.8362582972451447,
+   "beta_prime": 0.22717824206818052,
+   "t_op_slope_above": 0.012988156922195068,
+   "mac_per_B_fp32": 187.75061327948802,
+   "mac_per_B_int8": [
+    437.3474186994738,
+    291.56494579964914
+   ]
+  },
+  "L2": {
+   "phy": "2M",
+   "interval_ms": 15.0,
+   "latency": 2,
+   "P_conn": 0.6168348991999012,
+   "rho": 0.8681708419567241,
+   "beta_prime": 0.2307762910738232,
+   "t_op_slope_above": 0.012988156922195068,
+   "mac_per_B_fp32": 190.72420749902744,
+   "mac_per_B_int8": [
+    444.2741271317882,
+    296.1827514211921
+   ]
+  },
+  "L4": {
+   "phy": "2M",
+   "interval_ms": 15.0,
+   "latency": 4,
+   "P_conn": 0.4528631957551955,
+   "rho": 0.8456118070751164,
+   "beta_prime": 0.2328934866763115,
+   "t_op_slope_above": 0.012988156922195068,
+   "mac_per_B_fp32": 192.47395593083593,
+   "mac_per_B_int8": [
+    448.3500017542894,
+    298.9000011695262
+   ]
+  },
+  "L9": {
+   "phy": "2M",
+   "interval_ms": 15.0,
+   "latency": 9,
+   "P_conn": 0.3043640455770936,
+   "rho": 0.8251814679472034,
+   "beta_prime": 0.2471078788471683,
+   "t_op_slope_above": 0.015734301228240863,
+   "mac_per_B_fp32": 204.22138747699861,
+   "mac_per_B_int8": [
+    475.7145401348642,
+    317.1430267565761
+   ]
+  },
+  "1M": {
+   "phy": "1M",
+   "interval_ms": 15.0,
+   "latency": 0,
+   "P_conn": 1.8479534466603242,
+   "rho": 1.0375466895700867,
+   "beta_prime": 0.3608949321428852,
+   "t_op_slope_above": 0.01603119720487525,
+   "mac_per_B_fp32": 298.2602744982522,
+   "mac_per_B_int8": [
+    694.7692946186407,
+    463.1795297457604
+   ]
+  },
+  "len27": {
+   "phy": "2M",
+   "interval_ms": 15.0,
+   "latency": 0,
+   "P_conn": 1.5754046088513054,
+   "rho": 1.0000497397311245,
+   "beta_prime": 0.5647103052911205,
+   "t_op_slope_above": 0.033075595901401335,
+   "mac_per_B_fp32": 466.7027316455542,
+   "mac_per_B_int8": [
+    1087.1401771739284,
+    724.7601181159522
+   ]
+  },
+  "tx-8": {
+   "phy": "2M",
+   "interval_ms": 15.0,
+   "latency": 0,
+   "P_conn": 1.5671800742008655,
+   "rho": 0.9989182178882302,
+   "beta_prime": 0.22454430924496435,
+   "t_op_slope_above": 0.012988156922195068,
+   "mac_per_B_fp32": 185.57380929335898,
+   "mac_per_B_int8": [
+    432.27675827541924,
+    288.1845055169461
+   ]
+  },
+  "coded-k30": {
+   "phy": "CodedS8",
+   "interval_ms": 30.0,
+   "latency": 0,
+   "P_conn": 2.1185586569754338,
+   "rho": 1.074776237415224,
+   "beta_prime": 3.8104281830422315,
+   "t_op_slope_above": 0.1632722430103026,
+   "mac_per_B_fp32": 3149.1142008613483,
+   "mac_per_B_int8": [
+    7335.565742660792,
+    4890.377161773861
+   ]
+  },
+  "coded-k30-len27": {
+   "phy": "CodedS8",
+   "interval_ms": 30.0,
+   "latency": 0,
+   "P_conn": 2.119268134864675,
+   "rho": 1.0748738465521355,
+   "beta_prime": 3.853736137589811,
+   "t_op_slope_above": 0.1663818611271382,
+   "mac_per_B_fp32": 3184.905898834555,
+   "mac_per_B_int8": [
+    7418.939141266693,
+    4945.959427511128
+   ]
+  },
+  "1M-k30": {
+   "phy": "1M",
+   "interval_ms": 30.0,
+   "latency": 0,
+   "P_conn": 1.0131017552145116,
+   "rho": 0.9226887718157205,
+   "beta_prime": 0.3714065871649194,
+   "t_op_slope_above": 0.012988156922195068,
+   "mac_per_B_fp32": 306.9475926982805,
+   "mac_per_B_int8": [
+    715.0055863880185,
+    476.6703909253456
+   ]
+  }
+ },
+ "eps_uJ": {
+  "s0": 4.383348754719833,
+  "s1": 26.566115470906425,
+  "s2": 0.5546819941353078,
+  "s3": 31.24233000929189,
+  "s4": -20.649777260595783,
+  "s5": -15.46022478397117,
+  "s6": -26.52483328050164,
+  "s7": -10.868437032926977,
+  "s8": -51.43983371968989,
+  "s9": -5.434811740687138
+ },
+ "models": {
+  "C5": {
+   "task": "ECG beat, 5 AAMI classes",
+   "source": "ml/src/mitdb_baseline_model.py",
+   "assumption": null,
+   "input_note": null,
+   "E3": null,
+   "byte_rule": "per_channel",
+   "period_ms": 800.0,
+   "splits": 11,
+   "total_macs": 5258016,
+   "input_frame_B": 436,
+   "device_only_fits_ram_fp32": true,
+   "device_only_fits_ram_int8": true,
+   "device_only_fits_flash_fp32": true,
+   "device_only_fits_flash_int8": true,
+   "headline_baseline": "s0c_mean",
+   "combinations_per_baseline": 1134,
+   "wins_headline": [],
+   "labels_headline": []
+  },
+  "MLPerfTiny-KWS-DSCNN": {
+   "task": "keyword spotting, 12 classes",
+   "source": "mlcommons/tiny training/keyword_spotting/keras_model.py",
+   "assumption": null,
+   "input_note": "MFCC extraction comes before s0 and is common to every split; it is not counted",
+   "E3": null,
+   "byte_rule": "main",
+   "period_ms": 800.0,
+   "splits": 12,
+   "total_macs": 2656768,
+   "input_frame_B": 566,
+   "device_only_fits_ram_fp32": true,
+   "device_only_fits_ram_int8": true,
+   "device_only_fits_flash_fp32": true,
+   "device_only_fits_flash_int8": true,
+   "headline_baseline": "raw",
+   "combinations_per_baseline": 840,
+   "wins_headline": [],
+   "labels_headline": []
+  },
+  "MLPerfTiny-VWW-MobileNetV1-0.25": {
+   "task": "visual wake words, 2 classes",
+   "source": "mlcommons/tiny training/visual_wake_words/vww_model.py",
+   "assumption": null,
+   "input_note": null,
+   "E3": null,
+   "byte_rule": "main",
+   "period_ms": 800.0,
+   "splits": 30,
+   "total_macs": 7489664,
+   "input_frame_B": 27740,
+   "device_only_fits_ram_fp32": true,
+   "device_only_fits_ram_int8": true,
+   "device_only_fits_flash_fp32": true,
+   "device_only_fits_flash_int8": true,
+   "headline_baseline": "jpeg75_mean",
+   "combinations_per_baseline": 2352,
+   "wins_headline": [],
+   "labels_headline": []
+  },
+  "MLPerfTiny-IC-ResNet8": {
+   "task": "CIFAR-10, 10 classes",
+   "source": "mlcommons/tiny training/image_classification/keras_model.py",
+   "assumption": "conv_filters = 26 from the official train.py; the v1.0 paper describes 16",
+   "input_note": "No compressed baseline: no winning region against the raw input, and a cheaper baseline can only remove regions",
+   "E3": null,
+   "byte_rule": "main",
+   "period_ms": 800.0,
+   "splits": 7,
+   "total_macs": 32562192,
+   "input_frame_B": 3164,
+   "device_only_fits_ram_fp32": false,
+   "device_only_fits_ram_int8": true,
+   "device_only_fits_flash_fp32": true,
+   "device_only_fits_flash_int8": true,
+   "headline_baseline": "raw",
+   "combinations_per_baseline": 420,
+   "wins_headline": [],
+   "labels_headline": []
+  },
+  "MLPerfTiny-AD-FC-AE": {
+   "task": "anomaly detection (reconstruction)",
+   "source": "mlcommons/tiny training/anomaly_detection/keras_model.py",
+   "assumption": null,
+   "input_note": null,
+   "E3": null,
+   "byte_rule": "main",
+   "period_ms": 800.0,
+   "splits": 11,
+   "total_macs": 264192,
+   "input_frame_B": 716,
+   "device_only_fits_ram_fp32": true,
+   "device_only_fits_ram_int8": true,
+   "device_only_fits_flash_fp32": false,
+   "device_only_fits_flash_int8": true,
+   "headline_baseline": "raw",
+   "combinations_per_baseline": 756,
+   "wins_headline": [],
+   "labels_headline": [
+    {
+     "label": "depends_on_connection",
+     "combinations": 166
+    }
+   ]
+  },
+  "MobileNetV2-0.35-96": {
+   "task": "ImageNet, 1000 classes",
+   "source": "Sandler et al., CVPR 2018, Table 2",
+   "assumption": null,
+   "input_note": null,
+   "E3": null,
+   "byte_rule": "main",
+   "period_ms": 800.0,
+   "splits": 22,
+   "total_macs": 11934128,
+   "input_frame_B": 27740,
+   "device_only_fits_ram_fp32": false,
+   "device_only_fits_ram_int8": true,
+   "device_only_fits_flash_fp32": false,
+   "device_only_fits_flash_int8": false,
+   "headline_baseline": "jpeg75_mean",
+   "combinations_per_baseline": 1680,
+   "wins_headline": [],
+   "labels_headline": [
+    {
+     "label": "depends_on_connection",
+     "combinations": 6
+    }
+   ]
+  },
+  "Hannun2019-ECG-ResNet34": {
+   "task": "ECG rhythm, 12 classes, one output per 256 samples (200 Hz)",
+   "source": "Hannun et al., Nat. Med. 2019 (10.1038/s41591-018-0268-3) and awni/ecg",
+   "assumption": "input length 5,888 samples: 30 s records truncated to a multiple of 256 (23 output steps), criteria v2 C7",
+   "input_note": null,
+   "E3": "unverified: DPU support of Conv1D width 16 and the zero-padded shortcut to be confirmed by SV2",
+   "byte_rule": "main",
+   "period_ms": 29440.0,
+   "splits": 19,
+   "total_macs": 1595618560,
+   "input_frame_B": 5964,
+   "device_only_fits_ram_fp32": false,
+   "device_only_fits_ram_int8": false,
+   "device_only_fits_flash_fp32": false,
+   "device_only_fits_flash_int8": false,
+   "headline_baseline": "raw",
+   "combinations_per_baseline": 1428,
+   "wins_headline": [],
+   "labels_headline": []
+  }
+ },
+ "not_included": {
+  "Kiranyaz et al., IEEE TBME 2016 (10.1109/TBME.2015.2468589)": "Full text not accessible on 2026-12-01; SV1 is trying the university library (before 2026-12-04); not read",
+  "Acharya et al., Comput. Biol. Med. 2017 (10.1016/j.compbiomed.2017.08.022)": "As above",
+  "Kachuee et al., IEEE ICHI 2018 (arXiv 1805.00794)": "Read on 2026-11-30: I1 fails, two items missing (fixed input length; \"13 weight layers\" does not match the described blocks)",
+  "Yildirim et al., Comput. Biol. Med. 2018 (10.1016/j.compbiomed.2018.09.009)": "As Kiranyaz et al."
+ },
+ "not_included_status": "No PDF of Kiranyaz 2016, Acharya 2017 or Yildirim 2018 received by 2026-12-25: full text not accessible.",
+ "labels_all_baselines": [
+  {
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "label": "depends_on_connection",
+   "combinations": 166
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "jpeg90_p95",
+   "label": "depends_on_both",
+   "combinations": 2
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "label": "depends_on_connection",
+   "combinations": 178
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 214
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "label": "depends_on_connection",
+   "combinations": 295
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 303
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "label": "depends_on_connection",
+   "combinations": 357
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 434
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_mean",
+   "label": "depends_on_connection",
+   "combinations": 6
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "label": "depends_on_both",
+   "combinations": 3
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "label": "depends_on_connection",
+   "combinations": 27
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_mean",
+   "label": "depends_on_connection",
+   "combinations": 30
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_p95",
+   "label": "depends_on_connection",
+   "combinations": 30
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_p95",
+   "label": "depends_on_jpeg_cost",
+   "combinations": 6
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "label": "depends_on_connection",
+   "combinations": 125
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 513
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "label": "depends_on_connection",
+   "combinations": 185
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 669
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "label": "depends_on_connection",
+   "combinations": 221
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 879
+  }
+ ],
+ "headline_wins_by_state": {
+  "base": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 22,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "k7.5": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 19,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "k30": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 19,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "k50": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 19,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "k100": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 15,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "L2": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 11,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "L4": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 10,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "L9": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 7,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "1M": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 10,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "len27": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 4,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "tx-8": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 19,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "coded-k30": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 4,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "coded-k30-len27": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 2,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  },
+  "1M-k30": {
+   "wins": 0,
+   "wins_extrapolated": 0,
+   "depends_on_connection": 11,
+   "depends_on_jpeg_cost": 0,
+   "depends_on_both": 0
+  }
+ },
+ "all_wins_by_state": {
+  "base": {
+   "wins": 186,
+   "wins_extrapolated": 186
+  },
+  "k7.5": {
+   "wins": 60,
+   "wins_extrapolated": 60
+  },
+  "k30": {
+   "wins": 280,
+   "wins_extrapolated": 280
+  },
+  "k50": {
+   "wins": 306,
+   "wins_extrapolated": 306
+  },
+  "k100": {
+   "wins": 328,
+   "wins_extrapolated": 328
+  },
+  "L2": {
+   "wins": 312,
+   "wins_extrapolated": 312
+  },
+  "L4": {
+   "wins": 325,
+   "wins_extrapolated": 325
+  },
+  "L9": {
+   "wins": 354,
+   "wins_extrapolated": 354
+  },
+  "1M": {
+   "wins": 178,
+   "wins_extrapolated": 178
+  },
+  "len27": {
+   "wins": 195,
+   "wins_extrapolated": 195
+  },
+  "tx-8": {
+   "wins": 196,
+   "wins_extrapolated": 196
+  },
+  "coded-k30": {
+   "wins": 0,
+   "wins_extrapolated": 0
+  },
+  "coded-k30-len27": {
+   "wins": 0,
+   "wins_extrapolated": 0
+  },
+  "1M-k30": {
+   "wins": 292,
+   "wins_extrapolated": 292
+  }
+ },
+ "headline_wins": {
+  "main": 0,
+  "tc5_level": 0,
+  "sv1_payload_form": 0,
+  "eps_for_split": 0,
+  "eps_against_split": 0,
+  "int8_no_quant": 0,
+  "byte_rule_per_channel": 0,
+  "byte_rule_per_tensor": 0
+ },
+ "jpeg_threshold_range_cycles_per_pixel": [
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": false,
+   "smallest": 1207.4760849739455,
+   "largest": 1673.1759734189357,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": true,
+   "smallest": 1207.4760849739455,
+   "largest": 1673.1759734189357,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": false,
+   "smallest": 1128.359732130404,
+   "largest": 1435.4832245116875,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": true,
+   "smallest": 1128.359732130404,
+   "largest": 1435.4832245116875,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": false,
+   "smallest": 1080.5078753094065,
+   "largest": 1291.7197801755722,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": true,
+   "smallest": 1080.5078753094065,
+   "largest": 1291.7197801755722,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": false,
+   "smallest": 947.3653705154192,
+   "largest": 1091.0414827878176,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": true,
+   "smallest": 947.3653705154192,
+   "largest": 1091.0414827878176,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=2",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": false,
+   "smallest": 734.3202275192021,
+   "largest": 742.7310840281061,
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=2",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": true,
+   "smallest": 734.3202275192021,
+   "largest": 742.7310840281061,
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=2",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": false,
+   "smallest": 624.8530851178346,
+   "largest": 638.4810374463173,
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=2",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": true,
+   "smallest": 624.8530851178346,
+   "largest": 638.4810374463173,
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=2",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": false,
+   "smallest": 553.5570644663912,
+   "largest": 579.6106334074278,
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=2",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": true,
+   "smallest": 553.5570644663912,
+   "largest": 579.6106334074278,
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=2",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": false,
+   "smallest": 382.7827816442158,
+   "largest": 438.9445830876156,
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=2",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": true,
+   "smallest": 382.7827816442158,
+   "largest": 438.9445830876156,
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=3",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": false,
+   "smallest": 965.4555141991996,
+   "largest": 1089.4174473890444,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "1M",
+    "len27",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=3",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": true,
+   "smallest": 965.4555141991996,
+   "largest": 1089.4174473890444,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "1M",
+    "len27",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=3",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": false,
+   "smallest": 879.9668858068189,
+   "largest": 941.8524470028391,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "1M",
+    "len27",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=3",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": true,
+   "smallest": 879.9668858068189,
+   "largest": 941.8524470028391,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "1M",
+    "len27",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=3",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": false,
+   "smallest": 828.2608925623439,
+   "largest": 870.5564263513958,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "1M",
+    "len27",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=3",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": true,
+   "smallest": 828.2608925623439,
+   "largest": 870.5564263513958,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "1M",
+    "len27",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=3",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": false,
+   "smallest": 614.062401985454,
+   "largest": 708.4420994212294,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "1M",
+    "len27",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8 k=3",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": true,
+   "smallest": 614.062401985454,
+   "largest": 708.4420994212294,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "1M",
+    "len27",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "FP32",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": false,
+   "smallest": 1732.629797132961,
+   "largest": 2046.5371789399137,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "FP32",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": true,
+   "smallest": "none",
+   "largest": "none",
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "k30",
+    "k50",
+    "k100",
+    "L2",
+    "L4",
+    "L9",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "FP32",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": false,
+   "smallest": 1653.5134442894196,
+   "largest": 1808.8444300326657,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "FP32",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": true,
+   "smallest": "none",
+   "largest": "none",
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "k30",
+    "k50",
+    "k100",
+    "L2",
+    "L4",
+    "L9",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "FP32",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": false,
+   "smallest": 1605.661587468422,
+   "largest": 1677.995667950605,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "FP32",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": true,
+   "smallest": "none",
+   "largest": "none",
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "k30",
+    "k50",
+    "k100",
+    "L2",
+    "L4",
+    "L9",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "FP32",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": false,
+   "smallest": 1320.7265760363975,
+   "largest": 1497.7331713746064,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "FP32",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": true,
+   "smallest": "none",
+   "largest": "none",
+   "states_without_a_split_below_device_only": [
+    "base",
+    "k7.5",
+    "k30",
+    "k50",
+    "k100",
+    "L2",
+    "L4",
+    "L9",
+    "1M",
+    "len27",
+    "tx-8",
+    "coded-k30",
+    "coded-k30-len27",
+    "1M-k30"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=2",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": false,
+   "smallest": 821.6592744802667,
+   "largest": 898.5245785289976,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=2",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": true,
+   "smallest": 821.6592744802667,
+   "largest": 898.5245785289976,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=2",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": false,
+   "smallest": 583.9665255730187,
+   "largest": 809.7317157933654,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=2",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": true,
+   "smallest": 583.9665255730187,
+   "largest": 809.7317157933654,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=2",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": false,
+   "smallest": 440.2030812369035,
+   "largest": 758.0257225488904,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=2",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": true,
+   "smallest": 440.2030812369035,
+   "largest": 758.0257225488904,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=2",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": false,
+   "smallest": 95.8486715767505,
+   "largest": 634.1751368745173,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=2",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": true,
+   "smallest": 95.8486715767505,
+   "largest": 634.1751368745173,
+   "states_without_a_split_below_device_only": [
+    "k7.5",
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=3",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": false,
+   "smallest": 1196.833474261368,
+   "largest": 1328.7209392390828,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=3",
+   "baseline": "jpeg75_mean",
+   "head_must_fit_ram": true,
+   "smallest": 1196.833474261368,
+   "largest": 1328.7209392390828,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=3",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": false,
+   "smallest": 1077.7229770739827,
+   "largest": 1191.1004852159085,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=3",
+   "baseline": "jpeg75_p95",
+   "head_must_fit_ram": true,
+   "smallest": 1077.7229770739827,
+   "largest": 1191.1004852159085,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=3",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": false,
+   "smallest": 933.9595327378676,
+   "largest": 1119.8044645644652,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=3",
+   "baseline": "jpeg90_mean",
+   "head_must_fit_ram": true,
+   "smallest": 933.9595327378676,
+   "largest": 1119.8044645644652,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=3",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": false,
+   "smallest": 589.6051230777146,
+   "largest": 961.9368485030134,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8 k=3",
+   "baseline": "jpeg90_p95",
+   "head_must_fit_ram": true,
+   "smallest": 589.6051230777146,
+   "largest": 961.9368485030134,
+   "states_without_a_split_below_device_only": [
+    "coded-k30",
+    "coded-k30-len27"
+   ]
+  }
+ ],
+ "sensitivity_changes": [
+  {
+   "sensitivity": "byte_rule_per_channel",
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 138
+  },
+  {
+   "sensitivity": "byte_rule_per_channel",
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "byte_rule_per_channel",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 27
+  },
+  {
+   "sensitivity": "byte_rule_per_channel",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "byte_rule_per_tensor",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 56
+  },
+  {
+   "sensitivity": "byte_rule_per_tensor",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 130
+  },
+  {
+   "sensitivity": "byte_rule_per_tensor",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "byte_rule_per_tensor",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_mean",
+   "main": "no win",
+   "changed_to": "depends_on_both",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "byte_rule_per_tensor",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 21
+  },
+  {
+   "sensitivity": "byte_rule_per_tensor",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 16
+  },
+  {
+   "sensitivity": "byte_rule_per_tensor",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 33
+  },
+  {
+   "sensitivity": "byte_rule_per_tensor",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 152
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 14
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 12
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 16
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 5
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 8
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 12
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "main": "depends_on_connection",
+   "changed_to": "depends_on_both",
+   "combinations": 3
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 9
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 1
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 18
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 7
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 3
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 12
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 9
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 3
+  },
+  {
+   "sensitivity": "eps_against_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 289
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 9
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 23
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 12
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 41
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 14
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 16
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 48
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "main": "depends_on_both",
+   "changed_to": "depends_on_connection",
+   "combinations": 1
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_p95",
+   "main": "no win",
+   "changed_to": "depends_on_jpeg_cost",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 8
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 8
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "eps_for_split",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 19
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 41
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 3
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 26
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 71
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 3
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 26
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 74
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 3
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 20
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 12
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 12
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 14
+  },
+  {
+   "sensitivity": "int8_no_quant",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 16
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 144
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 9
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 26
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 74
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 29
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 101
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 16
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 38
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 117
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_mean",
+   "main": "no win",
+   "changed_to": "depends_on_both",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 20
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "main": "depends_on_both",
+   "changed_to": "depends_on_connection",
+   "combinations": 3
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "main": "no win",
+   "changed_to": "depends_on_both",
+   "combinations": 1
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 30
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 31
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_p95",
+   "main": "depends_on_jpeg_cost",
+   "changed_to": "no win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 31
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 11
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 12
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 36
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 22
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 18
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 13
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 32
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 12
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 1
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 19
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 10
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 20
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 32
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "sv1_payload_form",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 148
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 9
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "jpeg90_p95",
+   "main": "depends_on_both",
+   "changed_to": "no win",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 18
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 59
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 5
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 7
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 22
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 87
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 16
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 1
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 31
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 102
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 5
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_mean",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "main": "depends_on_both",
+   "changed_to": "depends_on_connection",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "main": "no win",
+   "changed_to": "depends_on_both",
+   "combinations": 1
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg75_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 1
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_mean",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_p95",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_p95",
+   "main": "depends_on_jpeg_cost",
+   "changed_to": "no win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "jpeg90_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 2
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 13
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 7
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 7
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 6
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 24
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 20
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 8
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 3
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 12
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 20
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "no win",
+   "combinations": 12
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "depends_on_connection",
+   "changed_to": "win",
+   "combinations": 15
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "depends_on_connection",
+   "combinations": 3
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "no win",
+   "changed_to": "win",
+   "combinations": 4
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "depends_on_connection",
+   "combinations": 1
+  },
+  {
+   "sensitivity": "tc5_level",
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "main": "win",
+   "changed_to": "no win",
+   "combinations": 6
+  }
+ ],
+ "version2_at_c_ref": [
+  {
+   "model": "MLPerfTiny-AD-FC-AE",
+   "baseline": "raw",
+   "head": "FP32",
+   "combinations": 2
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "head": "FP32",
+   "combinations": 6
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "head": "INT8/2",
+   "combinations": 22
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_mean",
+   "head": "INT8/4",
+   "combinations": 2
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "head": "FP32",
+   "combinations": 16
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "head": "INT8/2",
+   "combinations": 22
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "png_p95",
+   "head": "INT8/4",
+   "combinations": 2
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "head": "FP32",
+   "combinations": 32
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "head": "INT8/2",
+   "combinations": 22
+  },
+  {
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "baseline": "raw",
+   "head": "INT8/4",
+   "combinations": 2
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "head": "INT8/2",
+   "combinations": 22
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_mean",
+   "head": "INT8/4",
+   "combinations": 32
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "head": "FP32",
+   "combinations": 6
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "head": "INT8/2",
+   "combinations": 32
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "png_p95",
+   "head": "INT8/4",
+   "combinations": 32
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "head": "FP32",
+   "combinations": 16
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "head": "INT8/2",
+   "combinations": 36
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "baseline": "raw",
+   "head": "INT8/4",
+   "combinations": 32
+  }
+ ],
+ "axis_against_projection": {
+  "compared": 924,
+  "different_split_sets": 102,
+  "rows": [
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k7.5",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     4,
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [
+     1,
+     2,
+     4,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "1M",
+    "axis": [
+     4,
+     8,
+     12,
+     13,
+     14
+    ],
+    "projection": [
+     4,
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "tx-8",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "1M-k30",
+    "axis": [
+     4,
+     8,
+     12,
+     13,
+     14
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k7.5",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     4,
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [
+     1,
+     2,
+     4,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "1M",
+    "axis": [
+     4,
+     8,
+     12,
+     13,
+     14
+    ],
+    "projection": [
+     4,
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "tx-8",
+    "axis": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "projection": [
+     1,
+     2,
+     4,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "1M-k30",
+    "axis": [
+     4,
+     8,
+     12,
+     13,
+     14
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [],
+    "projection": [
+     4,
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [],
+    "projection": [
+     4,
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k7.5",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": []
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "1M",
+    "axis": [
+     8,
+     12
+    ],
+    "projection": []
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k7.5",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": []
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [
+     4,
+     8,
+     12
+    ],
+    "projection": [
+     4,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "1M",
+    "axis": [
+     8,
+     12
+    ],
+    "projection": []
+   },
+   {
+    "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "1M-k30",
+    "axis": [
+     12
+    ],
+    "projection": [
+     8,
+     12
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "tx-8",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "1M-k30",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "tx-8",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "FP32",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "1M-k30",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k7.5",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": []
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "1M",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "projection": [
+     3,
+     5,
+     6,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "1M-k30",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k7.5",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": []
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "1M",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "projection": [
+     3,
+     5,
+     6,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "len27",
+    "axis": [
+     5,
+     6,
+     8,
+     9,
+     10,
+     11
+    ],
+    "projection": [
+     5,
+     6,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=2",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "1M-k30",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k7.5",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     20
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "1M",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "7.4",
+    "baseline": "raw",
+    "state": "1M-k30",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k7.5",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k30",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k50",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "k100",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L2",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L4",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "L9",
+    "axis": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     20
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "1M",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "model": "MobileNetV2-0.35-96",
+    "head": "INT8 k=3",
+    "t_edge_ms": "99.5",
+    "baseline": "raw",
+    "state": "1M-k30",
+    "axis": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "projection": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   }
+  ]
+ },
+ "c5_check": [
+  {
+   "split": 0,
+   "frame_B": 436,
+   "measured_E_cycle_uJ": 299.49,
+   "model_E_cycle_uJ": 289.21346495223594,
+   "error_pct": -3.4313449690353837,
+   "version2_error_pct": -4.218440225588772,
+   "E_ctrl_not_modelled_uJ": 5.712440000000015,
+   "eps_uJ": 4.383348754719833
+  },
+  {
+   "split": 1,
+   "frame_B": 5956,
+   "measured_E_cycle_uJ": 1891.63,
+   "model_E_cycle_uJ": 1849.9526208328552,
+   "error_pct": -2.2032521776005276,
+   "version2_error_pct": -2.718227712410092,
+   "E_ctrl_not_modelled_uJ": 6.331000000000131,
+   "eps_uJ": 26.566115470906425
+  },
+  {
+   "split": 2,
+   "frame_B": 3076,
+   "measured_E_cycle_uJ": 1705.93,
+   "model_E_cycle_uJ": 1647.9734793630446,
+   "error_pct": -3.397356318076092,
+   "version2_error_pct": -3.700552623175322,
+   "E_ctrl_not_modelled_uJ": 6.205000000000041,
+   "eps_uJ": 0.5546819941353078
+  },
+  {
+   "split": 3,
+   "frame_B": 6084,
+   "measured_E_cycle_uJ": 3053.31,
+   "model_E_cycle_uJ": 2980.0184488843183,
+   "error_pct": -2.4003966552915235,
+   "version2_error_pct": -2.142432433547977,
+   "E_ctrl_not_modelled_uJ": 6.305000000000064,
+   "eps_uJ": 31.24233000929189
+  },
+  {
+   "split": 4,
+   "frame_B": 3204,
+   "measured_E_cycle_uJ": 3284.68,
+   "model_E_cycle_uJ": 3317.020854131742,
+   "error_pct": 0.9845967988279578,
+   "version2_error_pct": 0.3197089705889847,
+   "E_ctrl_not_modelled_uJ": 6.217999999999847,
+   "eps_uJ": -20.649777260595783
+  },
+  {
+   "split": 5,
+   "frame_B": 4772,
+   "measured_E_cycle_uJ": 4458.85,
+   "model_E_cycle_uJ": 4555.3065668951285,
+   "error_pct": 2.163261085148147,
+   "version2_error_pct": 1.4988343017800967,
+   "E_ctrl_not_modelled_uJ": 6.4350000000006276,
+   "eps_uJ": -15.46022478397117
+  },
+  {
+   "split": 6,
+   "frame_B": 2612,
+   "measured_E_cycle_uJ": 5133.68,
+   "model_E_cycle_uJ": 5236.35406194836,
+   "error_pct": 2.0000089983863396,
+   "version2_error_pct": 1.318015087916206,
+   "E_ctrl_not_modelled_uJ": 6.394000000000233,
+   "eps_uJ": -26.52483328050164
+  },
+  {
+   "split": 7,
+   "frame_B": 3460,
+   "measured_E_cycle_uJ": 6253.66,
+   "model_E_cycle_uJ": 6278.921904256915,
+   "error_pct": 0.40395391269936215,
+   "version2_error_pct": 0.02550412098873422,
+   "E_ctrl_not_modelled_uJ": 6.203000000000202,
+   "eps_uJ": -10.868437032926977
+  },
+  {
+   "split": 8,
+   "frame_B": 1988,
+   "measured_E_cycle_uJ": 7059.39,
+   "model_E_cycle_uJ": 6996.218860987703,
+   "error_pct": -0.8948526574151211,
+   "version2_error_pct": -1.720896695300356,
+   "E_ctrl_not_modelled_uJ": 6.252000000000635,
+   "eps_uJ": -51.43983371968989
+  },
+  {
+   "split": 9,
+   "frame_B": 356,
+   "measured_E_cycle_uJ": 6738.05,
+   "model_E_cycle_uJ": 6541.149169143294,
+   "error_pct": -2.9222227626198425,
+   "version2_error_pct": -2.8132928233258125,
+   "E_ctrl_not_modelled_uJ": 5.53640000000027,
+   "eps_uJ": -5.434811740687138
+  },
+  {
+   "split": 10,
+   "frame_B": 0,
+   "measured_E_cycle_uJ": 6545.73,
+   "model_E_cycle_uJ": 6362.19936,
+   "error_pct": -2.803822339143227,
+   "version2_error_pct": -2.803822339143227,
+   "E_ctrl_not_modelled_uJ": 4.119999999999891,
+   "eps_uJ": ""
+  }
+ ],
+ "c5_check_max_abs_error_pct": 3.4313449690353837,
+ "interpolation_check": {
+  "base": {
+   "max_abs_error_pct": 19.03265867255539,
+   "at_frame_B": 233,
+   "error_uJ_there": 17.018730541966917,
+   "max_abs_error_uJ": 41.878178290850656,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 73.30956575865473,
+     "error_uJ": -1.9091784986235467,
+     "error_pct": -2.604269277639466
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 73.00655522723753,
+     "error_uJ": 1.385981369898829,
+     "error_pct": 1.8984341414067192
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 76.55847827409961,
+     "error_uJ": -3.3123651233204328,
+     "error_pct": -4.326581716346672
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 73.27605789122188,
+     "error_uJ": 3.527374443335674,
+     "error_pct": 4.813815787650657
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 89.41856644814156,
+     "error_uJ": 17.018730541966917,
+     "error_pct": 19.03265867255539
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 113.84223387626763,
+     "error_uJ": -17.56476376251409,
+     "error_pct": -15.429039965611363
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 149.9558466272386,
+     "error_uJ": 8.118478478508848,
+     "error_pct": 5.413912602347426
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 176.7500969581945,
+     "error_uJ": -7.976165045521952,
+     "error_pct": -4.512679304163834
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 295.5484012040169,
+     "error_uJ": 12.285334885083273,
+     "error_pct": 4.156792875561087
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 570.0010143509115,
+     "error_uJ": -41.878178290850656,
+     "error_pct": -7.3470357484432585
+    }
+   ]
+  },
+  "k7.5": {
+   "max_abs_error_pct": 15.477230046170261,
+   "at_frame_B": 233,
+   "error_uJ_there": 14.102851756425778,
+   "max_abs_error_uJ": 14.102851756425778,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 67.13456056088661,
+     "error_uJ": 3.006587345246203,
+     "error_pct": 4.4784494307063
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 71.71383327333875,
+     "error_uJ": -2.5316358231405474,
+     "error_pct": -3.530191746257888
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 73.27747122882137,
+     "error_uJ": 2.8350532383878573,
+     "error_pct": 3.868928868376095
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 76.66236086644304,
+     "error_uJ": -3.045031978942319,
+     "error_pct": -3.9720039202121713
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 91.11999830948714,
+     "error_uJ": 14.102851756425778,
+     "error_pct": 15.477230046170261
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 111.60043503278484,
+     "error_uJ": -14.09053223470238,
+     "error_pct": -12.625875724017568
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 147.517850969698,
+     "error_uJ": 7.346914208188565,
+     "error_pct": 4.980356044976355
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 173.13192679470728,
+     "error_uJ": -9.827569706824818,
+     "error_pct": -5.676347447156841
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 269.6555561998621,
+     "error_uJ": 13.201811966495256,
+     "error_pct": 4.895805653902565
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 502.3082509096574,
+     "error_uJ": -8.326277645717084,
+     "error_pct": -1.6576032009505268
+    }
+   ]
+  },
+  "k30": {
+   "max_abs_error_pct": 8.340915130502115,
+   "at_frame_B": 512,
+   "error_uJ_there": -15.713447161720381,
+   "max_abs_error_uJ": 15.713447161720381,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 70.69180029094989,
+     "error_uJ": 0.25049771247029184,
+     "error_pct": 0.35435186462829565
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 72.02148796615661,
+     "error_uJ": 0.26706509459206984,
+     "error_pct": 0.37081307556095694
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 75.48205860034629,
+     "error_uJ": 0.29623172101646844,
+     "error_pct": 0.3924531557690047
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 76.24789061576352,
+     "error_uJ": -0.3135236312904226,
+     "error_pct": -0.4111899080203598
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 99.22824876700406,
+     "error_uJ": 6.721285236055905,
+     "error_pct": 6.7735602709648
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 112.58193980799024,
+     "error_uJ": -7.005726079690476,
+     "error_pct": -6.2227796853019415
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 155.25593951235314,
+     "error_uJ": 10.628518570935341,
+     "error_pct": 6.845804807415867
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 188.38996579952553,
+     "error_uJ": -15.713447161720381,
+     "error_pct": -8.340915130502115
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 290.0362095882187,
+     "error_uJ": 15.259561593350611,
+     "error_pct": 5.261260866364065
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 539.1073819456568,
+     "error_uJ": -14.850069176605984,
+     "error_pct": -2.7545660983182203
+    }
+   ]
+  },
+  "k50": {
+   "max_abs_error_pct": 26.210803079100703,
+   "at_frame_B": 233,
+   "error_uJ_there": 23.45613054012233,
+   "max_abs_error_uJ": 25.412580893514033,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 70.76999575762933,
+     "error_uJ": -2.9397376094156016,
+     "error_pct": -4.153932154360324
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 68.38097495113594,
+     "error_uJ": 3.637149276860825,
+     "error_pct": 5.318949136744364
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 74.51438116873163,
+     "error_uJ": -0.026959551469701637,
+     "error_pct": -0.0361803333086186
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 75.25072745052768,
+     "error_uJ": -0.45109037745044134,
+     "error_pct": -0.5994498561452487
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 89.49031614687601,
+     "error_uJ": 23.45613054012233,
+     "error_pct": 26.210803079100703
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 121.36393739028792,
+     "error_uJ": -25.412580893514033,
+     "error_pct": -20.939153293775437
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 146.51602010467033,
+     "error_uJ": 8.35812511236503,
+     "error_pct": 5.704581046082215
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 169.02289963277317,
+     "error_uJ": -3.263316354732325,
+     "error_pct": -1.9306948122546437
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 295.40042991969494,
+     "error_uJ": -10.0555427437763,
+     "error_pct": -3.404037951640732
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 517.9888622622096,
+     "error_uJ": -2.0094943040143107,
+     "error_pct": -0.3879416046202728
+    }
+   ]
+  },
+  "k100": {
+   "max_abs_error_pct": 14.95421529655513,
+   "at_frame_B": 233,
+   "error_uJ_there": 15.428801359526915,
+   "max_abs_error_uJ": 22.966317389748042,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 81.92619264302799,
+     "error_uJ": 4.8724230346819155,
+     "error_pct": 5.947332443376476
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 88.49812615748141,
+     "error_uJ": -4.13360655069981,
+     "error_pct": -4.670840762598864
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 89.24117353428882,
+     "error_uJ": 4.0352056969855425,
+     "error_pct": 4.521686052722188
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 93.87366086549848,
+     "error_uJ": -4.367107895859874,
+     "error_pct": -4.652112057414098
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 103.1735938901529,
+     "error_uJ": 15.428801359526915,
+     "error_pct": 14.95421529655513
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 124.12434564614749,
+     "error_uJ": -14.338427588877849,
+     "error_pct": -11.551664191450163
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 161.53454197383547,
+     "error_uJ": 6.651057907715881,
+     "error_pct": 4.1174214669164595
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 186.7892405587219,
+     "error_uJ": -7.387939025916353,
+     "error_pct": -3.955227294579512
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 299.76683961428824,
+     "error_uJ": 8.842946714368907,
+     "error_pct": 2.949941603196397
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 552.2508778685277,
+     "error_uJ": -22.966317389748042,
+     "error_pct": -4.158674673074136
+    }
+   ]
+  },
+  "L2": {
+   "max_abs_error_pct": 23.29691796771349,
+   "at_frame_B": 233,
+   "error_uJ_there": 27.678393797043626,
+   "max_abs_error_uJ": 27.980206776713388,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 98.86859177022501,
+     "error_uJ": 1.9353429752176226,
+     "error_pct": 1.9574901802135964
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 102.6847649830342,
+     "error_uJ": -2.941395072104683,
+     "error_pct": -2.864490241167389
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 101.49292619233852,
+     "error_uJ": 9.115441694237987,
+     "error_pct": 8.981356668112394
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 111.59881824951928,
+     "error_uJ": -9.776098174690333,
+     "error_pct": -8.760037362431877
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 118.8071050230863,
+     "error_uJ": 27.678393797043626,
+     "error_pct": 23.29691796771349
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 154.27572846211092,
+     "error_uJ": -27.980206776713388,
+     "error_pct": -18.136493054113267
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 184.90052165131158,
+     "error_uJ": 3.784480573919211,
+     "error_pct": 2.04676576362291
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 203.21336225854807,
+     "error_uJ": -0.33891150849106566,
+     "error_pct": -0.16677619263041818
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 323.96197309949986,
+     "error_uJ": -1.6259878594324277,
+     "error_pct": -0.5019070120717628
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 560.5812312031061,
+     "error_uJ": -2.644899097321513,
+     "error_pct": -0.47181370871891193
+    }
+   ]
+  },
+  "L4": {
+   "max_abs_error_pct": 12.271923437820702,
+   "at_frame_B": 436,
+   "error_uJ_there": 20.972845005745768,
+   "max_abs_error_uJ": 24.64733580705723,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 98.73889306811827,
+     "error_uJ": -0.28686412591410715,
+     "error_pct": -0.2905279945929761
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 100.22734987534676,
+     "error_uJ": -0.3458483105257244,
+     "error_pct": -0.3450638083874887
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 102.16671855822658,
+     "error_uJ": 3.106744743589502,
+     "error_pct": 3.0408579109046303
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 105.90422748012475,
+     "error_uJ": -3.1704762590309343,
+     "error_pct": -2.993720207841508
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 131.93593335875627,
+     "error_uJ": 1.530162725226262,
+     "error_pct": 1.159777087463723
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 139.62068810231972,
+     "error_uJ": -3.2699887610477276,
+     "error_pct": -2.3420517442596664
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 170.90104181313416,
+     "error_uJ": 20.972845005745768,
+     "error_pct": 12.271923437820702
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 213.93634849920534,
+     "error_uJ": -24.64733580705723,
+     "error_pct": -11.520873371898645
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 313.165869140242,
+     "error_uJ": 16.463549092528922,
+     "error_pct": 5.257133907257375
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 561.0155576999022,
+     "error_uJ": -9.428618413599793,
+     "error_pct": -1.6806340366488266
+    }
+   ]
+  },
+  "L9": {
+   "max_abs_error_pct": 5.9867901917114885,
+   "at_frame_B": 233,
+   "error_uJ_there": -8.696731649000782,
+   "max_abs_error_uJ": 18.4987438382675,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 108.72117354932284,
+     "error_uJ": -1.370972496930392,
+     "error_pct": -1.2609986189198295
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 108.57375871376996,
+     "error_uJ": -0.16266051634644896,
+     "error_pct": -0.1498156813151016
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 107.79094749362487,
+     "error_uJ": 1.5176789731202547,
+     "error_pct": 1.4079837021657273
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 109.40048493586703,
+     "error_uJ": -0.895739323683884,
+     "error_pct": -0.8187708895522594
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 145.2653487179343,
+     "error_uJ": -8.696731649000782,
+     "error_pct": -5.9867901917114885
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 142.63528735107457,
+     "error_uJ": 7.745793362625307,
+     "error_pct": 5.430488840787512
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 190.41724415882186,
+     "error_uJ": 4.310342519107394,
+     "error_pct": 2.26363034406288
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 216.72211306037903,
+     "error_uJ": -4.803220202861269,
+     "error_pct": -2.2163036964867016
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 356.77210514346916,
+     "error_uJ": -15.914005412417168,
+     "error_pct": -4.460552039520481
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 589.130073072398,
+     "error_uJ": 18.4987438382675,
+     "error_pct": 3.1400101070709043
+    }
+   ]
+  },
+  "1M": {
+   "max_abs_error_pct": 10.385930652191904,
+   "at_frame_B": 233,
+   "error_uJ_there": 15.03435407916922,
+   "max_abs_error_uJ": 16.5113578850287,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 101.30110425042663,
+     "error_uJ": 1.0425632763384982,
+     "error_pct": 1.0291726670236248
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 104.42106286561413,
+     "error_uJ": 0.973292310959522,
+     "error_pct": 0.9320842790233915
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 113.5808570288677,
+     "error_uJ": -1.532534751467665,
+     "error_pct": -1.3492896528137275
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 113.00172970387327,
+     "error_uJ": 1.1729572341041603,
+     "error_pct": 1.0379993626451152
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 144.75692725712824,
+     "error_uJ": 15.03435407916922,
+     "error_pct": 10.385930652191904
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 170.23943364256692,
+     "error_uJ": -16.5113578850287,
+     "error_pct": -9.698903204586424
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 223.93706402161638,
+     "error_uJ": 13.445252139228728,
+     "error_pct": 6.004031622889757
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 265.7315332241181,
+     "error_uJ": -11.966049617780357,
+     "error_pct": -4.503059713161021
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 454.7148365981448,
+     "error_uJ": -0.3385361294255631,
+     "error_pct": -0.07445020531070666
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 831.6658349579217,
+     "error_uJ": -13.317193567125855,
+     "error_pct": -1.6012673609226284
+    }
+   ]
+  },
+  "len27": {
+   "max_abs_error_pct": 11.212185799226987,
+   "at_frame_B": 233,
+   "error_uJ_there": 22.07533903345862,
+   "max_abs_error_uJ": 24.55818436028204,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 132.09607796984938,
+     "error_uJ": -1.3279126984987784,
+     "error_pct": -1.0052627745706966
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 136.03413415100823,
+     "error_uJ": 1.9078019586866901,
+     "error_pct": 1.4024435635903596
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 149.63365238938601,
+     "error_uJ": -2.718271244736826,
+     "error_pct": -1.8166175865728194
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 148.2755370188543,
+     "error_uJ": 2.2581796066376967,
+     "error_pct": 1.522961677994498
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 196.88702478494943,
+     "error_uJ": 22.07533903345862,
+     "error_pct": 11.212185799226987
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 234.7468008707356,
+     "error_uJ": -23.972237815156802,
+     "error_pct": -10.21195506232148
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 319.4596451735477,
+     "error_uJ": 22.636077287822275,
+     "error_pct": 7.085739194233793
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 387.4208226885267,
+     "error_uJ": -24.55818436028204,
+     "error_pct": -6.338891180360224
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 655.2617501072558,
+     "error_uJ": 10.424156664515408,
+     "error_pct": 1.5908385714272413
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 1222.2160749382601,
+     "error_uJ": 14.33013104096699,
+     "error_pct": 1.1724711640444487
+    }
+   ]
+  },
+  "tx-8": {
+   "max_abs_error_pct": 19.6174727029525,
+   "at_frame_B": 233,
+   "error_uJ_there": 19.194086588934937,
+   "max_abs_error_uJ": 20.95966938789644,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 81.67197529127083,
+     "error_uJ": -7.941222815435069,
+     "error_pct": -9.723314254508834
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 74.82710461287557,
+     "error_uJ": 7.926916209439312,
+     "error_pct": 10.593642838981799
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 84.91811188440302,
+     "error_uJ": -7.244204991865686,
+     "error_pct": -8.530812604179244
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 78.02975717749506,
+     "error_uJ": 7.134520018291241,
+     "error_pct": 9.14333233417897
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 97.84179073202512,
+     "error_uJ": 19.194086588934937,
+     "error_pct": 19.6174727029525
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 125.74598181901536,
+     "error_uJ": -20.95966938789644,
+     "error_pct": -16.668261748565
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 159.13474311967906,
+     "error_uJ": 14.579335087271147,
+     "error_pct": 9.161629196401565
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 193.9672744596338,
+     "error_uJ": -15.928814207100373,
+     "error_pct": -8.212114260756543
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 305.38981777913136,
+     "error_uJ": 2.0518180584091965,
+     "error_pct": 0.6718685230995958
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 534.3903585933541,
+     "error_uJ": -4.4026855234072855,
+     "error_pct": -0.8238706878986792
+    }
+   ]
+  },
+  "coded-k30": {
+   "max_abs_error_pct": 8.052214002987883,
+   "at_frame_B": 233,
+   "error_uJ_there": 77.60637880628508,
+   "max_abs_error_uJ": 98.69684038212154,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 533.6697495240312,
+     "error_uJ": -23.91045029295333,
+     "error_pct": -4.480383292153725
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 541.3206447851695,
+     "error_uJ": 20.751824552262065,
+     "error_pct": 3.833554983017082
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 618.8779089642325,
+     "error_uJ": -8.707718662973093,
+     "error_pct": -1.4070172059536785
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 618.7763834907706,
+     "error_uJ": 6.67126668854894,
+     "error_pct": 1.0781385435096271
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 963.7893227563026,
+     "error_uJ": 77.60637880628508,
+     "error_pct": 8.052214002987883
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 1135.7670055980418,
+     "error_uJ": -83.56021497219467,
+     "error_pct": -7.357161685481061
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 1744.1695826483708,
+     "error_uJ": 97.71556228292388,
+     "error_pct": 5.60241178696347
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 2140.0239148720016,
+     "error_uJ": -98.69684038212154,
+     "error_pct": -4.611950347668183
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 4043.230177422153,
+     "error_uJ": 42.76924465738557,
+     "error_pct": 1.057798907819144
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 7977.9504364946115,
+     "error_uJ": -36.026173449718044,
+     "error_pct": -0.4515717882241869
+    }
+   ]
+  },
+  "coded-k30-len27": {
+   "max_abs_error_pct": 7.065224720895187,
+   "at_frame_B": 233,
+   "error_uJ_there": 75.05621296132745,
+   "max_abs_error_uJ": 130.50613947647525,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 611.795392420997,
+     "error_uJ": 0.7951629045990103,
+     "error_pct": 0.12997203222672066
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 646.832566923042,
+     "error_uJ": -4.187172450329967,
+     "error_pct": -0.6473348227112602
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 704.3453985761422,
+     "error_uJ": -1.2741040099216434,
+     "error_pct": -0.1808919334884969
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 710.1011355216178,
+     "error_uJ": 1.0630743018455178,
+     "error_pct": 0.14970744992044224
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 1062.3329890605035,
+     "error_uJ": 75.05621296132745,
+     "error_pct": 7.065224720895187
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 1232.8030421141113,
+     "error_uJ": -82.21171922107578,
+     "error_pct": -6.668682377688849
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 1841.3087181041567,
+     "error_uJ": 129.3448286470923,
+     "error_pct": 7.024613926787246
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 2282.1904264869295,
+     "error_uJ": -130.50613947647525,
+     "error_pct": -5.7184596851266605
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 4242.635488063405,
+     "error_uJ": 11.727723095901638,
+     "error_pct": 0.2764254230394626
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 8198.708780504063,
+     "error_uJ": -37.745551116981005,
+     "error_pct": -0.4603840937336035
+    }
+   ]
+  },
+  "1M-k30": {
+   "max_abs_error_pct": 15.942853794500312,
+   "at_frame_B": 233,
+   "error_uJ_there": 20.73516497498838,
+   "max_abs_error_uJ": 20.73516497498838,
+   "points": [
+    {
+     "frame_B": 104,
+     "measured_uJ": 95.54563606437868,
+     "error_uJ": -0.3622682866714939,
+     "error_pct": -0.3791573342265443
+    },
+    {
+     "frame_B": 112,
+     "measured_uJ": 97.90609008311674,
+     "error_uJ": 0.2241335147036665,
+     "error_pct": 0.2289270407115531
+    },
+    {
+     "frame_B": 128,
+     "measured_uJ": 103.29939866470384,
+     "error_uJ": -1.0330727742234416,
+     "error_pct": -1.0000762710891076
+    },
+    {
+     "frame_B": 130,
+     "measured_uJ": 102.81135536640086,
+     "error_uJ": 0.997755815781332,
+     "error_pct": 0.9704723882157889
+    },
+    {
+     "frame_B": 233,
+     "measured_uJ": 130.0593058323174,
+     "error_uJ": 20.73516497498838,
+     "error_pct": 15.942853794500312
+    },
+    {
+     "frame_B": 256,
+     "measured_uJ": 161.5091470708088,
+     "error_uJ": -20.663609364494846,
+     "error_pct": -12.794079926281519
+    },
+    {
+     "frame_B": 436,
+     "measured_uJ": 225.25952628541748,
+     "error_uJ": 6.65955744272739,
+     "error_pct": 2.9563932556127845
+    },
+    {
+     "frame_B": 512,
+     "measured_uJ": 261.6477236501312,
+     "error_uJ": -7.485446848698672,
+     "error_pct": -2.860887434552278
+    },
+    {
+     "frame_B": 1024,
+     "measured_uJ": 448.875543435639,
+     "error_uJ": 6.661754522558908,
+     "error_pct": 1.484098347522043
+    },
+    {
+     "frame_B": 2048,
+     "measured_uJ": 843.3164465743312,
+     "error_uJ": -18.386986241237082,
+     "error_pct": -2.1803187066880505
+    }
+   ]
+  }
+ },
+ "notes": [
+  "Every value is a projection; only C5 with the FP32 head at the measured t_edge in state base uses measured link energy (week 10)",
+  "1.21 nJ per MAC is measured on the FP32 1-D convolutions of C5; depthwise convolutions may cost a different amount per MAC",
+  "INT8 heads at 2 and 3 cycles per MAC are a band, not measured; the measured s10 INT8 value of SV1 is added next to it when it exists",
+  "Accuracy on decoded JPEG images is not measured; camera, PNG encoding and edge decoding outside the t_edge band are not included",
+  "E_ctrl of the C5 cycle (4 to 6 uJ) is not modelled"
+ ]
+}

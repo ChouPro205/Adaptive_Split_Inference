@@ -1,0 +1,14 @@
+round: DS2 quality round H12 (2026-12-10)
+authorization: ml/provenance/m1-sv1-evidence-20261210/m1_ds2_quality_authorization.json sha256 9ea4efb297d3106fc808100c2b97be715974cd74ed0b22a0a120f83c881336d8
+script: ml/scripts/evaluate_ds2_quality_v2.py sha256 013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124
+command (run from ml/scripts): python -B evaluate_ds2_quality_v2.py ds2 --authorization <authorization above>
+machine: Windows 11 Pro, Intel Core i5-12400F, CPU only (the script sets CPU), 1 thread, deterministic; python 3.11.9, torch 2.14.0+cu130, threads 1, batch 256
+start: 2026-12-10T16:21:43+07:00; end: 2026-12-10T16:28:32+07:00; exit code: 0
+HEAD at run: d15f537935a393a24b4a03dda060a644e09e4707; git status --short before the run: (clean)
+result: "DS2_QUALITY_EVALUATED_ONCE"; DS2 output ml/data/ds2-m1-quality
+outputs kept under ignored ml/data, not committed:
+  5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78 *summary.json (52849 bytes)
+  dc691039b1f22b9ef2faae80cd738e024801653487c7afcbe7432131eb13607e *predictions.csv (107066096 bytes)
+  0f81a125d1b34e187921d2f39dd7b1d723d2dae062e1074bb908ed9bd2bffcee *s0c_stream.csv (8345308 bytes)
+copied here: summary.json (same SHA-256 as above), console.txt (stdout and stderr of the run)
+numbers: numbers.txt (macro-F1 N, S, V, F with patient bootstrap CI95; gate 19/20). The DPU path of SV2 is scored separately with the score mode of the same script

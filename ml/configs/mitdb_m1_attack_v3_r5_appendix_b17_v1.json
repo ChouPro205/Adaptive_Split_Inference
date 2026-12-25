@@ -1,0 +1,274 @@
+{
+ "schema_version": 1,
+ "appendix_id": "mitdb-m1-attack-v3-r5-appendix-b17",
+ "version": 1,
+ "status": "CANDIDATE_FOR_SV1_SIGNATURE_NOT_AUTHORIZED",
+ "title": "B_composite from the four splits that attack protocol v3 r5 left unmeasured (s1, s3, s6, s7): 17 pairs on DS1, inference only",
+ "prepared_by": "SV3",
+ "prepared_on": "2026-12-24",
+ "decision_authority": "SV1, delegated by GVHD",
+ "request": "SV1, reply of 2026-12-20, section 5 item 2: s1, s3, s6, s7 become sources of B_composite, first on DS1, in a separate appendix because r5 is locked; SV1 signs before the run. Reminded in the replies of 2026-12-21 and 2026-12-24. This replaces the decision of 2026-12-03 to leave the four splits empty on DS1",
+ "relation_to_r5": {
+  "protocol": {
+   "path": "ml/configs/mitdb_m1_attack_protocol_v3_r5.json",
+   "sha256": "9235b795ec53b9d4c79e90cad4f1114c260e05b8070c67a62fc23be656ca82fb"
+  },
+  "protocol_lock": {
+   "path": "ml/provenance/m1-attack-v3-r5-lock-20261126/m1_attack_v3_r5_protocol_lock.json",
+   "sha256": "b3a89cbb07c23ca05671c3d8e95435a2de86d810775e80ec0d077c94d0eafff3"
+  },
+  "v3_plan_manifest": {
+   "path": "ml/manifests/mitdb-attack-m1-v3/plan-manifest.json",
+   "sha256": "96e24da7d24dfc5b2885fd093be33337e6866afa256b2bedcc6cb3725048d7c0"
+  },
+  "checkpoint_lock": {
+   "path": "ml/provenance/m1-v4-checkpoint-lock-20261105/m1_baseline_v4_checkpoint_lock.json",
+   "sha256": "6848b08dc1f4f55d7d66a4e36b719d55c92eabf37b0c6edbbfdd6b921047d0bc"
+  },
+  "rule": "r5 is not edited. Everything not written here is r5 and, through it, v2: threat model, observed tensor, frozen ops, registry v2 quantization, attackers, seeds, time split, metrics, bootstrap. The r5 sentence \"s1, s3, s6, s7 are not evaluated; no Pi is stated for them\" stays true for the r5 runs; Pi at the four splits is stated only from this appendix"
+ },
+ "known_when_written": {
+  "seen": [
+   "Every DS1 number of attack v2 (2026-11-13) and of v3 parts a, b, c, d (2026-11-27), including the 27 composites of r5",
+   "The DS2 quality results of checkpoint A (CPU and DPU macro-F1)"
+  ],
+  "not_existing": [
+   "Any Pi, Adv or k-beat number at s1, s3, s6 or s7",
+   "Any privacy number on DS2"
+  ],
+  "consequence": "The result is largely predictable from r5 (section reading_declared_before_run). It fills a gap in the table; it is not an independent test of the composite argument"
+ },
+ "item_b": {
+  "name": "b: 17 B_composite pairs under rho0 (checkpoint A)",
+  "pairs": {
+   "s1": [
+    2,
+    4,
+    5,
+    8,
+    9,
+    10
+   ],
+   "s3": [
+    4,
+    5,
+    8,
+    9,
+    10
+   ],
+   "s6": [
+    8,
+    9,
+    10
+   ],
+   "s7": [
+    8,
+    9,
+    10
+   ]
+  },
+  "n_pairs": 17,
+  "source_tensor": "u_s = v2 observed_tensor at s in {1, 3, 6, 7}: z_s of checkpoint A, INT8 per beat and channel with FP16 scale (registry v2), dequantized; the raw I1 payload of the action",
+  "computation": "r5 part_b_B_composite.computation, unchanged: frozen ops from s to s' on CPU (batched for s' <= 8, one beat at a time for s' >= 9), re-quantized and dequantized at s', standardized with the attacker-train statistics of the genuine tensor at s', then the three saved B_naive attackers of (s', rho0)",
+  "training": "None. No attacker is trained at s1, s3, s6 or s7",
+  "metric": "Per seed bacc and Adv on the DS1 test part; Adv(s -> s') = mean over the 3 seeds; Pi_upper(s) = 1 - max over s' of Adv(s -> s'); CI95 = v2 block bootstrap on the winning pair"
+ },
+ "item_k": {
+  "name": "k: k-beat vote for the same four sources (r5 part d computation)",
+  "why": "The I3 LUT carries Pi and Pi_k10 for every action that sends data, and both are missing at the four splits (ml/results/i3-ds1-rows/gaps.json). SV1 asked for the 17 pairs only, so this item is separate: the authorization names the items it allows, and item b runs alone if k is struck out",
+  "computation": "r5 k_beat_vote, unchanged, on the 17 composite attackers of item b: k in {1, 2, 5, 10, 20, 50, 100}, consecutive and scattered blocks, aggregators hard, soft, mean; no naive attacker exists at the source",
+  "pair_keys": {
+   "s1": 101,
+   "s3": 103,
+   "s6": 106,
+   "s7": 107
+  },
+  "pair_key_rule": "100 + s. Keys 0-7 are used by part d and keys from 8 upwards by part c, so no scattered draw is shared with an earlier run",
+  "status": "Discussion metric under rho0, as in r5; never a decision rule"
+ },
+ "seeds": {
+  "attackers_B_naive": [
+   20261030,
+   20261031,
+   20261101
+  ],
+  "bootstrap": 20261105,
+  "bootstrap_resamples": 2000,
+  "bootstrap_block_beats": 10,
+  "scattered_draws": "numpy SeedSequence([20261120, 4, pair_key, k]), 200 draws per patient",
+  "new_random_streams": "Only the four pair keys of item k"
+ },
+ "data": {
+  "dataset": "DS1 only, N = 22, r5 time split (v2 trial_week11): 19,861 attacker-train, 4,978 attacker-validation, 24,475 test beats",
+  "arrays": "ml/data/processed/mitdb-ds1ds2-m1-v3-r2, train and val files only, SHA-256 in the v3 plan manifest",
+  "allow_DS2": false
+ },
+ "saved_attackers": {
+  "receipts": {
+   "v2": {
+    "path": "ml/provenance/m1-attack-v2-trial-20261113/receipt.json",
+    "sha256": "b2861c71cbf4a39007a202ca37156d9c047b4cf217f36a197defda2082d900ed"
+   },
+   "v3": {
+    "path": "ml/provenance/m1-attack-v3-abd-run-20261127/receipt.json",
+    "sha256": "e3996a01b843ebbaca696b57f4cb167d600c6ee5e396a9ef13a8e428f0cc730c"
+   }
+  },
+  "targets": {
+   "s2": {
+    "attackers": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s2-rho0-attackers.pt",
+     "sha256": "6f70a5746501477603f13ae0398aa85bec3503c087627e3b227ae2de2fbb072c"
+    },
+    "test_predictions": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s2-rho0-arrays.npz",
+     "sha256": "bc213b69d8ce300ff700e2ba180fab11731fe2d62fda0d06514c787a8138cdfb"
+    },
+    "result": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s2-rho0.json",
+     "sha256": "62f6336e4740799f901e45aa510409a1c814f25cba6801ca4868753304670993"
+    },
+    "receipt": "v2"
+   },
+   "s4": {
+    "attackers": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s4-rho0-attackers.pt",
+     "sha256": "55ffc95bd33378925f85d965aba73e5bed74b699326426ff2bc202d313432e00"
+    },
+    "test_predictions": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s4-rho0-arrays.npz",
+     "sha256": "9916611f8ff17bf71d622541b5adddd30ba721edb3e2987dd97dad9719ea9fea"
+    },
+    "result": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s4-rho0.json",
+     "sha256": "b3819f0ecc0f0f0f56f1c14f52b75651455632eccdcd1288712d78566a56ab3e"
+    },
+    "receipt": "v2"
+   },
+   "s5": {
+    "attackers": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s5-rho0-attackers.pt",
+     "sha256": "90ce26c111f0ba2a8530a754d2e78b2f88c1c6b30b96b173f36453b80166f856"
+    },
+    "test_predictions": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s5-rho0-arrays.npz",
+     "sha256": "b48da21cf3e28e1e4efbffb2d6817f735bf6958761b774ccedd76725b70e8401"
+    },
+    "result": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s5-rho0.json",
+     "sha256": "14de8ec517cd6db386198ba3cb4fa220c5d90094e3ec5b06340f735cf3d1e7c1"
+    },
+    "receipt": "v2"
+   },
+   "s8": {
+    "attackers": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s8-rho0-attackers.pt",
+     "sha256": "538a293ca6da4e7b03ef9cb5f924c62db468fd82308c0fd47c5769307008af40"
+    },
+    "test_predictions": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s8-rho0-arrays.npz",
+     "sha256": "f0b64e020655e526f6c18d7439ace147b395574b9b1b24ef0d63682c824ef474"
+    },
+    "result": {
+     "path": "ml/data/runs/attack-m1-v2-trial-20261113/s8-rho0.json",
+     "sha256": "47a29d3806332ec1852d98d453d5fb44f33e168109f3f31c2dd6c22b619d435c"
+    },
+    "receipt": "v2"
+   },
+   "s9": {
+    "attackers": {
+     "path": "ml/data/runs/attack-m1-v3-abd-20261127/s9-rho0-attackers.pt",
+     "sha256": "4a8426dba8c32f90d7f94555b98db7771952d4573eaad0bf38614a2cd87edd96"
+    },
+    "test_predictions": {
+     "path": "ml/data/runs/attack-m1-v3-abd-20261127/s9-rho0-arrays.npz",
+     "sha256": "92bb5cab267aabaf9d7c76e5914f0ff425dbf15268d346d6f5423ec6c6f9a9af"
+    },
+    "result": {
+     "path": "ml/data/runs/attack-m1-v3-abd-20261127/s9-rho0.json",
+     "sha256": "4bfc1c1e639242908bb7557548e8257d57a5adedf5494b6688e7d01c72fdb307"
+    },
+    "receipt": "v3"
+   },
+   "s10": {
+    "attackers": {
+     "path": "ml/data/runs/attack-m1-v3-abd-20261127/s10-rho0-attackers.pt",
+     "sha256": "de0ba679a6f8ec3bc95ef7fc17ff6a6a899245ca063b9d14ea8109c0f9ce855a"
+    },
+    "test_predictions": {
+     "path": "ml/data/runs/attack-m1-v3-abd-20261127/s10-rho0-arrays.npz",
+     "sha256": "ee778f3f86af82695a6ef3b2425068c883452d1a6f1eb98c5f1b6cc2df103fa3"
+    },
+    "result": {
+     "path": "ml/data/runs/attack-m1-v3-abd-20261127/s10-rho0.json",
+     "sha256": "c94de04f150db3ceead8ed86b4388e8f1e476660055040327d89b7b12225de03"
+    },
+    "receipt": "v3"
+   }
+  },
+  "rule": "Read only. Every file must equal the SHA-256 written here and in its receipt before it is loaded"
+ },
+ "checks_before_any_new_number": [
+  "Authorization, appendix, plan, sources and saved files equal their SHA-256; DS1 time-split counts equal the protocol",
+  "z_s1, z_s3, z_s6, z_s7 of the 20 package A golden beats equal golden/z_s<s>.npy bit for bit",
+  "r5 reproduction gate: for each of the 6 targets, the loaded attackers reproduce the saved test predictions element for element",
+  "Path check: six composites of the r5 run (one per target) are recomputed by this runner and must equal the saved predictions element for element. They are compared only; no r5 number is replaced",
+  "Any difference stops the run before a new number is written, and is reported to SV1"
+ ],
+ "path_check_composites": {
+  "s0-to-s2": {
+   "path": "ml/data/runs/attack-m1-v3-abd-20261127/composite-s0-to-s2.npz",
+   "sha256": "2b8cc70766fd86a6c5e8339f34b025c124a769b857425a0919b1551250b57b69"
+  },
+  "s2-to-s4": {
+   "path": "ml/data/runs/attack-m1-v3-abd-20261127/composite-s2-to-s4.npz",
+   "sha256": "01f741fd4bf8481956518c3aca92e8d7da8132abeec2d3018371e9085f94a854"
+  },
+  "s4-to-s5": {
+   "path": "ml/data/runs/attack-m1-v3-abd-20261127/composite-s4-to-s5.npz",
+   "sha256": "f715f33ae9c4baa5cce0cda127361873400bf75db47bc84891e96d9b31aa7f8f"
+  },
+  "s5-to-s8": {
+   "path": "ml/data/runs/attack-m1-v3-abd-20261127/composite-s5-to-s8.npz",
+   "sha256": "8f5e7dad3aca0dc7e52554deb42be3e639cd6e7b27c71fbf767c8e1242a83d24"
+  },
+  "s8-to-s9": {
+   "path": "ml/data/runs/attack-m1-v3-abd-20261127/composite-s8-to-s9.npz",
+   "sha256": "9bc537ec2016b0ee835b4e8ecd6a0f02275e5efc6df8bef1d2ffaf038e2570d6"
+  },
+  "s9-to-s10": {
+   "path": "ml/data/runs/attack-m1-v3-abd-20261127/composite-s9-to-s10.npz",
+   "sha256": "07726c47793520e417358459b9855de0cf58e381d4891bdf380c3a5ceaa18851"
+  }
+ },
+ "bound": {
+  "statement": "Pi_upper(s) is an upper bound of Pi_v3(s): r5 takes the max of Adv over B_naive at s and every composite, and here B_naive at s does not exist. A missing variant can only leave Adv lower and Pi higher",
+  "use": "A value below Pi_min = 0.5 is enough to say that the split does not reach Pi_min. A value at or above 0.5 would say nothing in favour of the split and is reported to SV1 as undecided",
+  "label": "Every table and LUT row at s1, s3, s6, s7 carries \"upper bound, no attacker trained at this split\""
+ },
+ "reading_declared_before_run": {
+  "expectation": "The four sources lie between s0 and s8, whose Pi_v3 on DS1 is 0.068 with the attacker at s8 in every case, so values near 0.068 with target s8 are expected",
+  "as_expected": "Report the four values as upper bounds next to the r5 values; the r5 conclusion (no measured split under rho0 reaches Pi_min) then covers s1 to s9",
+  "different": "A clearly higher value at one source is reported as it is, with the per-target Adv. No attacker is added and nothing is rerun to change it",
+  "no_decision": "No threshold, action, parameter or configuration is chosen from these numbers"
+ },
+ "use_of_results": {
+  "LUT": "DS1 rows Pi (item b) and Pi_k10 (item k) for s1-int8, s3-int8, s6-int8, s7-int8 in a new revision of the DS1 rows, path INT8_ref; gaps.json then loses the four entries",
+  "DS2": "The DS1 side of the DS1-DS2 difference table of the DS2 privacy round. The same 17 pairs on DS2 belong to the plan of that round and need their own authorization",
+  "action_set": "s1 and s3 already left the G5-final action set through the DS2 quality gate (DPU path); their values here are descriptive",
+  "paper": "DS1 numbers stay development numbers and do not enter the main results"
+ },
+ "outputs": "One new directory under ml/data/runs (ignored by Git): composite-<s>-to-s<t>.npz (17), b17-result.json, k17-result.json, run-identity.json, run-result.json. The aggregated JSON files, the receipt and logs are committed; per-beat files stay local, their SHA-256 are in the receipt",
+ "fault_rule": "If the run stops part way, its directory and logs are kept as they are and SV1 is told the cause before any rerun, which uses a new directory. A completed run is final",
+ "not_covered": [
+  "DS2, in any form",
+  "rho1, rho2 and C0c",
+  "Training of any attacker or decoder, A1 reconstruction at the four splits",
+  "Any code change after the SHA-256 in the authorization"
+ ],
+ "limitations": [
+  "r5 limitations apply (same-session closed set, trial beats of 18 records seen by the head in training)",
+  "KV260 INT8 tails are not attacked; the composite uses the FP32 tail"
+ ],
+ "change_control": "Never edited after SV1 signs; a change is a new version with its reason and SHA-256"
+}

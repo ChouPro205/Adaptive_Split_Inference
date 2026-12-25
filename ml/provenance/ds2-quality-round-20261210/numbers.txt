@@ -1,0 +1,18 @@
+rows: test_main (main), test_aux22
+path | role | test_main: macro-F1 [CI95 low, high] | test_aux22: macro-F1 [CI95 low, high]
+fp32_A | deployment | 0.3863 [0.3126, 0.4603] (n beats 47552) | 0.3880 [0.3118, 0.4607] (n beats 49687)
+fp32_seed20261030 | seed_of_selected_configuration | 0.4377 [0.3672, 0.5026] (n beats 47552) | 0.4404 [0.3721, 0.5029] (n beats 49687)
+fp32_seed20261031 | seed_of_selected_configuration | 0.5121 [0.4475, 0.5508] (n beats 47552) | 0.5133 [0.4475, 0.5499] (n beats 49687)
+int8_s0 | deployment | 0.3864 [0.3130, 0.4602] (n beats 47552) | 0.3882 [0.3116, 0.4608] (n beats 49687)
+int8_s1 | deployment | 0.3865 [0.3128, 0.4604] (n beats 47552) | 0.3882 [0.3119, 0.4610] (n beats 49687)
+int8_s2 | deployment | 0.3861 [0.3124, 0.4604] (n beats 47552) | 0.3878 [0.3114, 0.4608] (n beats 49687)
+int8_s3 | deployment | 0.3862 [0.3128, 0.4601] (n beats 47552) | 0.3879 [0.3115, 0.4607] (n beats 49687)
+int8_s4 | deployment | 0.3863 [0.3127, 0.4601] (n beats 47552) | 0.3880 [0.3117, 0.4608] (n beats 49687)
+int8_s5 | deployment | 0.3861 [0.3125, 0.4602] (n beats 47552) | 0.3879 [0.3115, 0.4608] (n beats 49687)
+int8_s6 | deployment | 0.3862 [0.3127, 0.4603] (n beats 47552) | 0.3880 [0.3118, 0.4608] (n beats 49687)
+int8_s7 | deployment | 0.3864 [0.3129, 0.4602] (n beats 47552) | 0.3881 [0.3117, 0.4608] (n beats 49687)
+int8_s8 | deployment | 0.3862 [0.3124, 0.4602] (n beats 47552) | 0.3880 [0.3117, 0.4609] (n beats 49687)
+int8_s9 | deployment | 0.3864 [0.3127, 0.4604] (n beats 47552) | 0.3881 [0.3118, 0.4608] (n beats 49687)
+s0c | deployment | 0.3637 [0.2912, 0.4448] (n beats 47552) | 0.3653 [0.2919, 0.4479] (n beats 49687)
+gate: macro_f1_NSVF_fixed4(path) >= 19/20 x macro_f1_NSVF_fixed4(A, FP32), exact fractions, row test_main; threshold 0.36694 (4785141311126511/13040530639568560); 10/11 paths pass; fail: s0c
+CI95 method: patient bootstrap, percentile, 2000 resamples, seed 20261210, 21 patients

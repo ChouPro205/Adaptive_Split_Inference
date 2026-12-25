@@ -1,0 +1,51 @@
+{
+ "type": "S10_INT8_PTQ_AUTHORIZATION",
+ "status": "ISSUED by SV1 on 2026-12-24. Planned for 2026-12-22 evening, right after the protocol lock; sent two days late by SV1",
+ "approved_by": "Le Hai Chau (SV1)",
+ "date": "2026-12-24",
+ "allow_DS2": false,
+ "dataset": "DS1 only: DS1 train for calibration and golden beats, DS1 validation for macro-F1 and the gate, as written in the locked plan. No DS2 file is opened",
+ "scope": "One run of `ml/scripts/build_s10_int8.py build --authorization <this file>`, including the plan's fallback if it applies, then its `check` mode and the C8 check on the built package",
+ "gate": "Protocol G5 v2 section 3.1 and the locked plan. The result is reported whether it passes or not. The only second attempt allowed is the plan's own fallback (percentile calibration, at most once, only if min-max fails the gate); the delivery rule of the plan applies",
+ "delivery": "C8 must pass on the real package before delivery; one different byte means no delivery. Deadline 2026-12-27",
+ "fault_rule": "A technical failure (crash, I/O error) before the package is written may be rerun once, after the cause is recorded and SV1 is told. A run that writes the package is final",
+ "bindings": {
+  "plan": {
+   "path": "ml/configs/s10_int8_ptq_plan_v1.json",
+   "sha256": "fe4a33f94357a160bd26b9e1ba715c0c9908e2ea75b0705c22270b4946d44480"
+  },
+  "build_script": {
+   "path": "ml/scripts/build_s10_int8.py",
+   "sha256": "43654383d29d3af384636cfadae38861ce5ae1479baf614f9c0497e754574124"
+  },
+  "reference": {
+   "path": "ml/scripts/s10_int8_ref.py",
+   "sha256": "663e848926ec3f4d2d7b813effebb6b2d877bc9e55cb39ff5e8f15b196ce41f2"
+  },
+  "tests": {
+   "path": "ml/scripts/test_s10_int8.py",
+   "sha256": "65bacb052b994e79c3e1dcfb9ae811e4e8ecd76382d0309b9c0dd6623499dfde"
+  },
+  "checkpoint_lock": {
+   "path": "ml/provenance/m1-v4-checkpoint-lock-20261105/m1_baseline_v4_checkpoint_lock.json",
+   "sha256": "6848b08dc1f4f55d7d66a4e36b719d55c92eabf37b0c6edbbfdd6b921047d0bc"
+  },
+  "protocol_g5_v2": {
+   "path": "experiments/g5_sim/protocol_v2.md",
+   "sha256": "e3a3295331f4ab6ca2fa6e948f42a529afbed745c3f9baa1c59b41479012ae64",
+   "commit": "71346f81212b08dc7f9d08bec3cfa64d27b7e20d"
+  }
+ },
+ "also_pinned": {
+  "cmsis_nn_check": {
+   "path": "ml/scripts/check_s10_int8_cmsis_nn.py",
+   "sha256": "0b63886aa270b1bcb82e61d79000a14e0bddfe83dfd49a35aa77d03176b6c644"
+  },
+  "note": "C8 script; its SHA-256 is in the locked plan, the build script does not check this entry"
+ },
+ "not_covered": [
+  "Any DS2 read, including macro-F1 of s10 INT8 on DS2 (KA6, separate authorization)",
+  "INT8 for s0-s9",
+  "Any change to the pinned files"
+ ]
+}

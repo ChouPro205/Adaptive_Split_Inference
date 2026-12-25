@@ -1,0 +1,55 @@
+{
+  "schema": "s10-int8-package/1",
+  "status": "BUILT_ON_DS1_DS2_NOT_OPENED",
+  "plan": {
+    "path": "ml/configs/s10_int8_ptq_plan_v1.json",
+    "sha256": "fe4a33f94357a160bd26b9e1ba715c0c9908e2ea75b0705c22270b4946d44480"
+  },
+  "scripts": {
+    "ml/scripts/build_s10_int8.py": "43654383d29d3af384636cfadae38861ce5ae1479baf614f9c0497e754574124",
+    "ml/scripts/s10_int8_ref.py": "663e848926ec3f4d2d7b813effebb6b2d877bc9e55cb39ff5e8f15b196ce41f2",
+    "ml/scripts/test_s10_int8.py": "65bacb052b994e79c3e1dcfb9ae811e4e8ecd76382d0309b9c0dd6623499dfde"
+  },
+  "files": {
+    "head_int8_parameters.h": "a0cad431d49925a0369438ceb7b841781e3b541335bca4db7ad9d959ff1c9c11",
+    "quality.json": "cacd1c85b84da593e379b5b59a27f72f454a7be5691ff56c273c3ebfd97b4bc7",
+    "s10_int8_golden20.json": "ba9bcf1d57ef1ed47e7399daa33110bf4ad3eaa1178949cde044180c41ee407b",
+    "s10_int8_golden20.npz": "c18f6a9f122666f9768f35c8f9acdac84c93f55692e628bc37126eb4e90a0459",
+    "s10_int8_params.npz": "6fa369a2f1f18e04a9a4982830fb60e2b7a6ad71a0c9b230daa8a5271f3624f4",
+    "s10_int8_ref.py": "663e848926ec3f4d2d7b813effebb6b2d877bc9e55cb39ff5e8f15b196ce41f2"
+  },
+  "data_files_not_committed": {
+    "params_minmax.npz": "6fa369a2f1f18e04a9a4982830fb60e2b7a6ad71a0c9b230daa8a5271f3624f4",
+    "predictions_minmax.npy": "f00ea990ba7686547ffa17e86bdd0713147cba3e8a6cde394cebe4550cdb8dd8"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.14.0+cu130",
+    "numpy": "2.4.6"
+  },
+  "generated_utc": "2026-12-24T08:12:03+00:00",
+  "authorization": {
+    "path": "ml/provenance/s10-int8-ptq-auth-20261224/s10_int8_ptq_authorization.json",
+    "sha256": "3b846e255593f54ad5312fb320823ed0eb03c0c46fb68912a2c55553a81701e4",
+    "approved_by": "Le Hai Chau (SV1)",
+    "protocol_g5_v2": {
+      "path": "experiments/g5_sim/protocol_v2.md",
+      "sha256": "e3a3295331f4ab6ca2fa6e948f42a529afbed745c3f9baa1c59b41479012ae64",
+      "commit": "71346f81212b08dc7f9d08bec3cfa64d27b7e20d"
+    }
+  },
+  "checkpoint": {
+    "path": "ml/data/runs/mitdb-baseline-v4-20261103/C5-seed20261101/attempt-1/checkpoint-epoch-004.pt",
+    "sha256": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c"
+  },
+  "arrays": {
+    "train_X.npy": "de7be152afcd01ae453ddc1e42655c21bd05bc6e46c633893095cd9a342393b9",
+    "train_y.npy": "702ca2f0f1b6a7129b0b7ac6c7bba90f73e48b75e18a8247b24e068a2df191fe",
+    "train_metadata.csv": "da94f4bb273305c957798049e0f9a09799ae4c03f4bd467a8262fc0f9147737b",
+    "val_X.npy": "b4a38f6a428d335328eaf859107bf1c3cf6d3936d908d17aa87f2de7430734d1",
+    "val_y.npy": "414634166bf41859cb20ca55a07a5bebd70930cd2f6af5c4c53328fa343ad437",
+    "val_metadata.csv": "ed6218bf715617d96235347196e2bd87c6f34beb9adb2d2fe0f2a64b08626c94"
+  },
+  "ds2_opened": false,
+  "source_commit": "5137e5c17b6b2e639c919c3dfd7b21cbc20c1d1f"
+}

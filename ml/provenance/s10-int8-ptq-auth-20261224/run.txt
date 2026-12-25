@@ -1,0 +1,23 @@
+Authorization of the single s10 INT8 build (KA4), checks before the run, 2026-12-24 (SV3).
+No MITDB data was read for these checks; the build had not been run when this file was written.
+
+s10_int8_ptq_authorization.json: byte copy of the file issued by SV1 on 2026-12-24,
+  sha256 3b846e255593f54ad5312fb320823ed0eb03c0c46fb68912a2c55553a81701e4 (equal to the value in SV1's message).
+  Scope: DS1 only (train for calibration and golden, validation for macro-F1 and the gate), allow_DS2 false,
+  one run of build_s10_int8.py including the plan's fallback, then check and C8. Delivery deadline 2026-12-27.
+
+Environment: Python 3.11.9 (ml/.venv), torch 2.14.0+cu130, numpy 2.4.6, Windows 11. HEAD 4afdcac, after git fetch origin.
+
+Gate (build_s10_int8.verify_authorization), plain and -O, 15:10 +07:00:
+  signed file: accepted
+  9 negative controls, one field changed in a temporary copy, all rejected in both modes: type, allow_DS2 true,
+  empty approved_by, and the SHA-256 of plan, build_script, reference, tests, checkpoint_lock, protocol_g5_v2
+  protocol: git show 71346f81212b08dc7f9d08bec3cfa64d27b7e20d:experiments/g5_sim/protocol_v2.md
+  -> sha256 e3a3295331f4ab6ca2fa6e948f42a529afbed745c3f9baa1c59b41479012ae64
+
+Tests: python -B ml/scripts/test_s10_int8.py -> 21 tests OK; with -O -> 21 tests OK.
+
+Rehearsal on random beats (smoke mode, default sizes 2,048 and 1,024, output outside the repository): build, check and
+  C8 (20 golden, 50 random, 5 edge beats) all exit 0. Smoke numbers choose nothing.
+
+Next: python -B ml/scripts/build_s10_int8.py build --authorization ml/provenance/s10-int8-ptq-auth-20261224/s10_int8_ptq_authorization.json

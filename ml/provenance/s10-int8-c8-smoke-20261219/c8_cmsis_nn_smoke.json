@@ -1,0 +1,97 @@
+{
+  "check": "C8 of ml/configs/s10_int8_ptq_plan_v1.json: CMSIS-NN host C path vs s10_int8_ref.py",
+  "package": {
+    "s10_int8_params.npz": "d719787361ca81db03b5cffb94a4f3e90b206403bb4ea790788786a801c26b3a",
+    "s10_int8_golden20.npz": "086012835e6c8a5a7065f6f8f6d9487d8110ac8bbcaf26ade38f252021245de8",
+    "s10_int8_golden20.json": "599b76b06e8dd213270072475d976a889d5eb5777b6e4c54701b077064277d6b"
+  },
+  "reference_sha256": "663e848926ec3f4d2d7b813effebb6b2d877bc9e55cb39ff5e8f15b196ce41f2",
+  "cmsis_nn": {
+    "path_name": "cmsis-nn-d20117c9e88cf9018d6fa06744dddac700c3e3a1",
+    "expected_commit": "d20117c9e88cf9018d6fa06744dddac700c3e3a1"
+  },
+  "shim": {
+    "source": "4b56fad:device/week14/host_test/cmsis_nn_shim.c",
+    "sha256": "e6efef9d56c35a16143840efea6077a533dad87e437d7ae434cf81fa8be18a5a"
+  },
+  "input_step_c_sha256": "a85974cd08dd170007e9a28daafd53e78a8041bdd35b443e886d19da3f10cb9f",
+  "toolchain": {
+    "compiler": "gcc (Rev8, Built by MSYS2 project) 15.2.0",
+    "flags": [
+      "-O2",
+      "-w",
+      "-static-libgcc",
+      "-shared"
+    ],
+    "sources": 50
+  },
+  "seed": 20261219,
+  "tie_values": 472,
+  "sets": {
+    "golden": {
+      "beats": 20,
+      "beats_byte_equal": 20,
+      "layers_byte_equal": {
+        "q_in": 20,
+        "conv1": 20,
+        "conv2": 20,
+        "pool1": 20,
+        "conv3": 20,
+        "conv4": 20,
+        "pool2": 20,
+        "conv5": 20,
+        "conv6": 20,
+        "pool3": 20,
+        "conv7": 20,
+        "conv8": 20,
+        "pool4": 20,
+        "fc1": 20,
+        "fc2": 20
+      }
+    },
+    "random": {
+      "beats": 500,
+      "beats_byte_equal": 500,
+      "layers_byte_equal": {
+        "q_in": 500,
+        "conv1": 500,
+        "conv2": 500,
+        "pool1": 500,
+        "conv3": 500,
+        "conv4": 500,
+        "pool2": 500,
+        "conv5": 500,
+        "conv6": 500,
+        "pool3": 500,
+        "conv7": 500,
+        "conv8": 500,
+        "pool4": 500,
+        "fc1": 500,
+        "fc2": 500
+      }
+    },
+    "edge": {
+      "beats": 5,
+      "beats_byte_equal": 5,
+      "layers_byte_equal": {
+        "q_in": 5,
+        "conv1": 5,
+        "conv2": 5,
+        "pool1": 5,
+        "conv3": 5,
+        "conv4": 5,
+        "pool2": 5,
+        "conv5": 5,
+        "conv6": 5,
+        "pool3": 5,
+        "conv7": 5,
+        "conv8": 5,
+        "pool4": 5,
+        "fc1": 5,
+        "fc2": 5
+      }
+    }
+  },
+  "failures": [],
+  "result": "PASS"
+}

@@ -1,0 +1,76 @@
+Kỳ Anh ơi, mình đã đọc tin 09/12 của bạn. Mình cũng tự kiểm lại gói dry-run của Trung bằng một script riêng, viết độc lập với script của bạn, so với dry-run 03/12 của mình (predictions.csv d662cca5…). Kết quả khớp hết với bảng của bạn trên cả 11 đường: 0 dòng lệch thứ tự, 0 lỗi argmax, macro-F1 chính và macro-F1 đủ 9.523 nhịp, số nhịp khớp nhãn với đường CPU và với fp32_A, số nhịp bị chặn logit (99–273), xc_match = 1 trên 9.523/9.523 nhịp. Câu trả lời ngắn: bạn làm đúng hướng. Mình đồng ý gửi file cho Trung theo thứ tự ở mục D5 dưới đây. Chi tiết từng mục như sau.
+
+A. HAI FILE DS2 GỬI TRUNG TỪ 07/12
+
+- Cảm ơn bạn đã tự báo. Mình chốt theo đề xuất của bạn:
+  + Mình đã nhắn Trung trả lời bằng văn bản: từ 07/12 đến lúc mình ký, Trung đã làm gì với hai file.
+  + Nếu Trung chưa chạy suy luận nào trên DS2 thì mốc khóa đường DPU tính từ lúc mình ký. Câu trả lời của Trung được lưu vào ml/provenance/m1-sv1-evidence-20261210/ và trích trong inputs_from_SV3.
+  + Nếu Trung đã chạy suy luận trên DS2 thì đường DPU không vào lần ký này. Khi đó đường DPU sang một file cho phép riêng, có ghi lại sự việc, và bài báo sẽ ghi đúng như vậy.
+- Thêm một chốt: lượt DS2 phải chạy đúng từng byte bộ script và binary của dry-run 09/12 (run_ds2_dpu.py cb62055c…, chuẩn bị head/I1 7a19c355…, asi-cache-worker 2ce046ae…, cộng thư viện op CPU, xem E1). Chỉ được đổi file đầu vào và đường --lock. Dry-run đã đạt nên Trung không cần sửa gì. Vì vậy câu "được sửa runner trước khi ký" trong C5 không còn dùng nữa.
+- Bạn gửi mình giờ gửi chính xác chiều 07/12 để điền vào <giờ>.
+
+B, C. FILE KHÓA XMODEL VÀ REGISTRY R3
+
+- B: mình ghi ml_SV3 = CORRECT, ngày 2026-12-09. Đủ ba xác nhận. Hôm nay mình đưa bản CONFIRMED lên main (dự kiến trước 17:00) rồi gửi bạn và Trung commit + SHA. Bạn kiểm bằng script như mục B của bạn rồi mới chạy verify.
+- C: 5 dòng đúng, cảm ơn bạn. Hai góp ý nhỏ mình nhận và sửa vào bản nháp r3:
+  + thêm sender_scope.model_profile_id = 1296651265 vào unchanged_on_purpose;
+  + trường "to" của checkpoint_sha256 chỉ còn 64 ký tự hex, phần chữ chuyển sang "note".
+  r3 chỉ CONFIRMED sau G2 r3 (phần B, sau 23/12), nên việc này không chặn lượt DS2.
+
+D. KHỐI dpu_path: NHẬN CẢ 5 GÓP Ý
+
+- D1, D2, D3: nhận nguyên văn.
+- D4: trước khi ký mình sẽ tìm cả "TODO" lẫn ký tự "<" trong toàn file, kể cả các trường lồng nhau.
+- D5: đồng ý gửi Trung summary.json và predictions.csv của lượt CPU, thêm một điều kiện về thứ tự:
+  1. Ngay sau lượt CPU: bạn gửi riêng Trung s0c_stream.csv kèm SHA (theo files_sha256 trong summary.json).
+  2. Trung chạy xong 11 đường DPU trên DS2 và gửi SHA256SUMS của 11 file cho bạn và mình.
+  3. Sau bước 2 bạn mới gửi Trung summary.json và predictions.csv để Trung tính T4.
+  Lý do: kết quả DPU đã có SHA trước khi Trung thấy số của đường CPU. Làm vậy không tốn thêm thời gian, vì Trung chỉ cần hai file này cho T4.
+
+Bản dpu_path mình định điền khi ký (chỗ <…> chờ Trung, chuỗi hash viết tắt ở đây sẽ ghi đủ 64 ký tự trong file):
+
+"dpu_path": {
+ "run_by": "SV2 on the KV260, same round",
+ "inputs_from_SV3": "ml/data/processed/mitdb-ds1ds2-m1-v3-r2/test_aux22_X.npy (sha256 00681688…) and test_aux22_metadata.csv (sha256 6bf4963a…), pinned by processed-manifest.json (sha256 7de30a1c…): sent privately by SV3 to SV2 on 2026-12-07 <hh:mm>, before signing, by mistake of SV3; SV2 states on 2026-12-10 that before signing the files were only <…> (ml/provenance/m1-sv1-evidence-20261210/<file>, sha256 <…>). For dpu_s0c: s0c_stream.csv of this round, sent privately by SV3 to SV2 right after the CPU run, with its sha256 from summary.json files_sha256. For T4: summary.json and predictions.csv of the CPU round, sent privately by SV3 to SV2 only after SV2 has sent the SHA256SUMS of the 11 DPU files to SV1 and SV3. Nothing is published",
+ "frozen": "the DS2 run uses the scripts and binaries of the DS1 validation dry run of 2026-12-09 byte for byte (runner below); only the input files and --lock (the CONFIRMED xmodel lock on main) change",
+ "definition": "dpu_sN: FP32 head of checkpoint A computed by SV2 on PC/WSL, I1 INT8 + FP16 scale (registry v2 quantization_scheme), dequantized, tail_sN.xmodel of the xmodel lock run by asi-cache-worker on the KV260 (Vitis AI 2.5, DPUCZDX8G_ISA1_B4096, 300 MHz; <layers on the DPU / layers as CPU custom operators, as stated by SV2>); dpu_s0c: contracts/s0c_v1_ref/s0c_v1_ref.py (sha256 323ffaba…) on s0c_stream.csv, then tail_s0.xmodel; a beat whose x_c SHA-256 differs is kept, flagged xc_match = 0 and handled as G5 v2 section 14.1",
+ "runner": "head/I1 preparation <path> (sha256 7a19c355…); edge/server/week12/run_ds2_dpu.py (sha256 cb62055c…); asi-cache-worker (sha256 2ce046ae…) built from <commit>; CPU custom operators <files, sha256> built from <commit>; sources in commit <hash> of dev/edge-sv2",
+ "dry_run": "DS1 validation, 9,523 beats, 11 files (ds1val_dpu_kv260.zip sha256 f461362e…), run 2026-12-09 07:56-09:30 UTC, received 16:50 +07:00, after the 12:00 deadline; checked by SV3 with ml/scripts/check_dpu_predictions.py (sha256 263eebc5…, commit b25b722; report check_dpu_val.json 796efc58…, commit fe7e9bf) and re-checked independently by SV1 on 2026-12-10: all blocking conditions met",
+ "output": "one CSV per path (dpu_s0 ... dpu_s9, dpu_s0c), 49,687 rows in test_aux22 order: row_index, record_id, patient_id, r_peak_sample, true_class, predicted_class, logit_N ... logit_Q (+ xc_match on dpu_s0c); scored with the score mode of ml/scripts/evaluate_ds2_quality_v2.py (sha256 013b86eb…)",
+ "t4": "SV2 computes tiers 1 and 2 (N_test = 47,552), SV3 cross-checks with check_dpu_predictions.py --mode ds2; label agreement and logit error (DPU logits are multiples of 1/8, clipped at 127/8) are descriptive, matched by row_index with a script committed before the numbers are reported; no retry after DS2 is read; one rerun only for a technical failure before the result file is complete"
+}
+
+E. DRY-RUN DPU: ĐẠT. MÌNH VẪN ĐƯA KHỐI dpu_path VÀO LẦN KÝ NÀY
+
+- Đúng là Trung gửi trễ hạn 12:00 và bạn chấm xong sau hạn 15:00. Nhưng mình đặt hạn 15:00 chỉ để đường DPU không làm chậm lượt CPU. Thực tế phía mình cũng chưa ký được hôm 09/12, nên chờ thêm đến tối nay không làm chậm gì. Mình chốt như sau:
+  + Trung gửi đủ các mục ở E1 (dưới) trước 19:00 hôm nay 10/12;
+  + mình ký trước 21:00. Có đủ mục và SHA khớp receipt thì ký kèm dpu_path. Thiếu thì ký không có dpu_path, lượt CPU của bạn vẫn chạy, đường DPU sang file cho phép riêng như C5.
+- Bốn điểm của bạn:
+  1. Runner chưa có commit: mình đã nhắn Trung push. Mình thêm một mục bạn chưa nêu: thư viện op CPU (cpu_ops_build, gồm conv1d, ReLU, maxpool1d trong worker.log) chưa có SHA trong receipt. Theo worker.log, mọi lớp conv của tail s0–s7 chạy bằng các op này, nên chúng là một phần của runner và phải được ghim.
+  2. Lock: lượt DS2 trỏ --lock vào bản CONFIRMED trên main, receipt phải ghi SHA bản đó.
+  3. Decoder: ghi contracts/s0c_v1_ref/s0c_v1_ref.py, 323ffaba… (đã đưa vào definition ở trên).
+  4. Thời gian 8 giờ: Trung chạy s0–s9 ngay sau khi mình ký (qua đêm), dpu_s0c sau khi nhận s0c_stream.csv.
+- Câu "tail on its DPU" trong bài: bạn nói đúng. Mình đã hỏi Trung lớp nào chạy trên DPU, lớp nào trên CPU ARM, dạng số của op CPU, rồi sẽ sửa mục 3.1 và câu K4 theo câu trả lời.
+
+F. PHẦN VIẾT BÀI
+
+- Cảm ơn bạn đã gom đủ số liệu và trang/mục, phần này giúp mình nhiều. Mình viết mục 2, 3.2 và refs.bib theo ghi chú F1–F3 của bạn.
+- F3: bạn gửi mình bản bib đã kiểm DOI nhé. Mình sẽ ghi [1] theo bản TBCAS 2024 (DOI 10.1109/TBCAS.2024.3401858) và [6] ghi rõ arXiv v5.
+- F4: mục 5 bản hiện tại đã tách hai ý như bạn đề xuất: [6] có so với stream BLE và tính phần tăng trên rail core; [1] chỉ báo 0,09 mJ trên GAP9, không so với truyền. Câu ghi "[6,1] … core-rail" trong khung v3 không còn. Nếu mục 3.2 dùng [1] thì mình ghi rõ [1] là intra-patient.
+- F5: bạn vẫn đọc chéo bản v1 như kế hoạch: mình gửi tối 16/12, bạn nhận xét trước 21:00 ngày 18/12.
+- F6 (bản tạp chí: Section II, phần riêng tư, chương đồ án): mình quyết khi lập lại lịch ngày 24/12. Trước đó bạn chưa cần làm.
+- K4: bạn gửi số và đường dẫn receipt trước 15/12 như bạn viết; mình viết câu.
+
+G. ĐƠN VỊ
+
+- Trong bài mình ghi tiếng Anh theo tên chính thức: "School of Electrical and Electronic Engineering, Hanoi University of Science and Technology, Hanoi, Vietnam". Bạn xác nhận giúp mình, kèm email sẽ in trong bài.
+
+H. LỊCH HÔM NAY VÀ MAI (thay mục H của bạn)
+
+- 10/12, trước 17:00: mình đưa file khóa xmodel CONFIRMED lên main, gửi commit + SHA.
+- 10/12, trước 19:00: Trung gửi các mục E1 và câu trả lời mục A.
+- 10/12, trước 21:00: mình ký, chạy verify ở chế độ thường và -O, gửi bạn và Trung file đã ký kèm SHA.
+- Sau đó: bạn merge main, kiểm file khóa và file cho phép, verify, preflight, rồi chạy lượt CPU. Bạn chạy ngay tối 10/12 nếu kịp, chậm nhất 09:00 ngày 11/12. Chạy xong: gửi mình receipt, gửi Trung s0c_stream.csv (D5 bước 1).
+- Khi Trung gửi SHA256SUMS của 11 file DPU: bạn gửi Trung summary.json và predictions.csv (D5 bước 3), rồi đối chiếu T4 bằng --mode ds2.
+
+Cảm ơn bạn!

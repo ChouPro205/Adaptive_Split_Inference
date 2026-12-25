@@ -1,0 +1,28 @@
+{
+  "type": "G5_STATS_SPEC",
+  "version": 1,
+  "status": "DRAFT 2026-12-19 by SV3 (KA7): role labels must match the method column written by SV1's simulator; main.s10_config is set per protocol §3.1 on 2027-01-10",
+  "source": "protocol G5 v2 draft 5 (dev/device-sv1 c9d135c, protocol_v2.md sha256 4152dbfe…) §14.3 and §15, which keeps v1.1 §14",
+  "main": {
+    "s10_config": "SET_ON_2027-01-10: s10-int8 if the four conditions of §3.1 hold, else s10-fp32",
+    "p": "0.25"
+  },
+  "roles": {
+    "dpp": "DPP",
+    "static_best": "static-best",
+    "no_radio": "no-radio",
+    "oracle": "oracle",
+    "non_hindsight": ["edge-only", "neurosurgeon", "neurosurgeon-e", "heuristic"],
+    "reference_only": ["oracle"]
+  },
+  "n1": {
+    "scenario": "K1",
+    "threshold": 0.10,
+    "y_tolerance": 0.005,
+    "max_late_rate": 0.05
+  },
+  "r1": {
+    "scenarios": ["K1", "K5"],
+    "threshold": 0.05
+  }
+}

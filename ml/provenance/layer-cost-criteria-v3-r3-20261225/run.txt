@@ -1,0 +1,11 @@
+basis: SV1 review of r2 on 2026-12-25 (r2 accepted with two additions, to be committed before computing); protocol amendments v2.1, v2.2 and v2.3 read on the same day, none changes an input or a formula of the cost table
+timing: written on 2026-12-25 before any number of version 3 of the per-layer cost table. ml/results holds only layer-cost-v1, -v2 and -v2-r1; ml/scripts holds no version 3 script
+file: ml/configs/layer_cost_model_criteria_v3_r3.json sha256 0a59cddcf6693b233825a3d0c555421638f15cf35de7fbdbce4484ce419ac361
+revision of: ml/configs/layer_cost_model_criteria_v3_r2.json sha256 5601c561fc6b2592a82c46405439ba8f7d49c46a0144192327c8708e7cc8a4b5, kept unchanged. Diff: diff_v3_r2_to_r3.diff
+changes:
+  win rule: a split must cost less than the input baseline and less than device-only with the radio off. A split that beats only device-only with the connection kept is labelled depends_on_connection and reported apart, not as a win. The same condition is used by the projection (D2), the beta axis (D3) and the set of splits of X (D4)
+  JPEG: the main number is the break-even encoding cost in cycles per pixel (X_cpp); the band of 0 to 200 cycles per pixel is an illustration. A row won only at 200 is labelled depends_on_jpeg_cost, not a win
+  clarified, not changed: the general intersection of the two conditions on the beta axis; where the C1 byte-rule sensitivity of version 2 is computed
+verify: python -I -B ml/provenance/layer-cost-criteria-v3-r3-20261225/verify_criteria_v3_r3.py, run from the repository root: exit 0, 14 PASS, 0 FAIL, identical output (verify_output.txt, stored with LF) on Python 3.11.9 normal and -O and on Python 3.12.3. It checks that exactly the ten declared rules differ from r2, that device-only with the radio off is the cheaper form in all 14 states, and runs the r2 script unchanged (35 PASS)
+not done: no entry of version 3 of the per-layer cost table is computed; no MITDB data read; DS2 not opened
+HEAD at run: ddaf116 (dev/ml-sv3); new files not yet committed
