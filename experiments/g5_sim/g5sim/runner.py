@@ -7,6 +7,11 @@ Chính sách được mô tả bằng tuple (picklable) để chạy song song n
     ("heur", action, radio, r_fill)     heuristic chỉnh
     ("gc", radio)                       tham lam có bộ đếm (v2.1 §10.2)
     ("dpp", V, opts)                    DPP; opts là tuple các cặp (tên, giá trị) của DPP.__init__; luật mặc định là v2.1
+K5 (Scenario.holter, chạy bằng `holter.HolterSim`):
+    ("h-static", action, radio, r, n, off, block)      static-best, edge-only
+    ("h-heur", action, radio, r_fill, n, off)          heuristic chỉnh
+    ("h-device",)                                      device-only
+    ("h-adaptive", opts)                               DPP và mọi phương pháp thích nghi; opts của HolterAdaptive.__init__
 """
 from __future__ import annotations
 
@@ -22,6 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import holter, holter_oracle
 from . import lut as lut_mod
 from . import policies as P
 from . import oracle, sim, traces
@@ -52,6 +58,7 @@ class Scenario:
     W: int = 50
     s10: str = "s10-fp32"
     rice: bool = True                     # False: bỏ payload `rice` khỏi M, chỉ báo (§3.1; nhãn cấu hình ở v2.1 §15)
+    holter: bool = False                  # K5: D là D_r, có gom nhịp và `off`, trace lặp tới khi hết pin
 
     @property
     def s10_config(self) -> str:
@@ -116,6 +123,14 @@ def build_policy(spec: tuple, scn: Scenario):
         return P.GreedyCount(spec[1], scn.p)
     if kind == "dpp":
         return P.DPP(spec[1], scn.p, **dict(spec[2]))
+    if kind == "h-static":
+        return holter.HolterStatic(spec[1], spec[2], Fraction(spec[3]), spec[4], spec[5], block=spec[6])
+    if kind == "h-heur":
+        return holter.HolterStatic(spec[1], spec[2], Fraction(spec[3]), spec[4], spec[5], late_check=True)
+    if kind == "h-device":
+        return holter.HolterDevice()
+    if kind == "h-adaptive":
+        return holter.HolterAdaptive(scn.p, **dict(spec[1]))
     raise ValueError(spec)
 
 
@@ -144,7 +159,7 @@ def summarize(r: sim.Result) -> dict:
             "n_f_empty": r.n_f_empty, "n_y_guard": r.n_y_guard, "q_y_end": float(r.q_y_end), "n_radio_changes": r.n_radio_changes,
             "n_phy_fail": r.n_phy_fail, "action_counts": r.action_counts, "radio_beats": r.radio_beats,
             "n_late": r.n_late, "n_local": r.n_local, "n_timeout": r.n_timeout, "n_phy_requests": r.n_phy_requests,
-            "n_frames_extrapolated": r.n_frames_extrapolated, "t_end_ms": r.t_end_ms,
+            "n_frames_extrapolated": r.n_frames_extrapolated, "t_end_ms": r.t_end_ms, "batch_counts": r.batch_counts,
             "T_mean_ms": math.fsum(r.T_ms) / len(r.T_ms) if r.T_ms else math.nan,
             "T_p95_ms": float(np.percentile(r.T_ms, 95)) if r.T_ms else math.nan,
             "T_p99_ms": float(np.percentile(r.T_ms, 99)) if r.T_ms else math.nan}
@@ -154,9 +169,13 @@ def run_one(job: tuple) -> dict:
     scn, spec, seed, battery, actions = job
     beats, load, chan = _traces(scn, seed)
     cfg = sim.Config(seed=seed, D=scn.D, p=scn.p, W=scn.W, K=scn.K, battery_uJ=battery, actions=actions)
+    if spec[0] != "oracle" and scn.holter != spec[0].startswith("h-") and math.isfinite(battery):      # Ē_ref (§7.1) chạy bằng `Sim`, pin vô hạn
+        raise ValueError(f"chính sách {spec[0]} không dùng cho kịch bản {scn.name}")
     if spec[0] == "oracle":
-        res, info = oracle.solve(_MODEL, beats, load, chan, cfg)
+        res, info = (holter_oracle if scn.holter else oracle).solve(_MODEL, beats, load, chan, cfg)
         out = {**summarize(res), "oracle": info}
+    elif spec[0].startswith("h-"):
+        out = summarize(holter.HolterSim(_MODEL, beats, load, chan, cfg, build_policy(spec, scn)).run())
     else:
         out = summarize(sim.Sim(_MODEL, beats, load, chan, cfg, build_policy(spec, scn)).run())
     out["spec"] = spec
@@ -167,7 +186,8 @@ def trace_digest(job: tuple) -> dict:
     """SHA-256 của ba trace của một seed (manifest trace, §18); số thực ghi bằng repr nên đúng từng bit."""
     scn, seed = job
     beats, load, chan = _traces(scn, seed)
-    text = json.dumps([beats.t_ms, beats.label, load.arrival_ms, load.service_ms, chan.slot_ms, chan.g])
+    loop = [beats.period_ms, load.period_ms] if scn.holter else []
+    text = json.dumps([beats.t_ms, beats.label, load.arrival_ms, load.service_ms, chan.slot_ms, chan.g, *loop])
     return {"seed": seed, "n_beats": len(beats.t_ms), "n_jobs": len(load.arrival_ms), "beats": beats.name,
             "load": load.name, "channel": chan.name, "sha256": hashlib.sha256(text.encode()).hexdigest()}
 
@@ -230,11 +250,11 @@ def aggregate(runs: list[dict], p: Fraction) -> dict[tuple, Agg]:
 
 
 def best_static(aggs: list[Agg], model: lut_mod.Model, radio_order: list[str]) -> Agg:
-    """N_ok lớn nhất, hòa thì Ē nhỏ hơn, rồi s nông hơn (§10.2); còn hòa: khung nhỏ hơn, thứ tự radio, r nhỏ hơn."""
+    """N_ok lớn nhất, hòa thì Ē nhỏ hơn, rồi s nông hơn (§10.2); còn hòa: khung nhỏ hơn, thứ tự radio, r nhỏ hơn (K5: rồi n, `off`, khối)."""
     def key(g: Agg):
-        _, a, c, r = g.spec
+        _, a, c, r, *batch = g.spec
         act = model.actions[a]
-        return (-g.n_ok_sum, g.e_mean, act.s, act.frame_B, radio_order.index(c), Fraction(r))
+        return (-g.n_ok_sum, g.e_mean, act.s, act.frame_B, radio_order.index(c), Fraction(r), batch)
     return min(aggs, key=key)
 
 
@@ -306,7 +326,83 @@ def select_no_radio(pool, scn, seeds, bat, actions, radios, order, opts: tuple =
     return {"radio": c_best, "V": feasible[c_best]["V"], "spec": feasible[c_best]["spec"], "per_radio": per_c}
 
 
+def select_dev_k5(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS, log=print) -> dict:
+    """§13 cho K5 (v2.2). Trả manifest cùng dạng `select_dev`."""
+    actions, f1_report = action_set(model, scn)
+    connected = sorted(r for r, rad in model.radios.items() if rad.connected)
+    send = [a for a in actions if model.actions[a].sends_data]
+    s0 = [a for a in send if model.actions[a].s == 0]
+    bat = batteries(pool, scn, seeds, actions)
+    p, blocks = scn.p, [b for b in holter.BLOCKS if b and 0 < scn.p < 1]
+    out: dict = {"scenario": {k: (str(v) if isinstance(v, Fraction) else v) for k, v in asdict(scn).items()},
+                 "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "dev_seeds": list(seeds),
+                 "actions": list(actions), "utility_filter": f1_report, "b0_uJ": bat}
+
+    def run(specs) -> list[Agg]:
+        return list(aggregate(_runs(pool, scn, specs, seeds, bat, actions), p).values())
+
+    def brief(g: Agg) -> dict:
+        return {"spec": g.spec, "n_ok_mean": g.n_ok_mean, "e_mean": g.e_mean, "y_ok": g.y_ok, "late_ok": g.late_ok}
+
+    # static-best: vét (s, m, c, n, giữ/`off`) ở r = p; rồi vét r và độ dài khối quanh tổ hợp tốt nhất
+    grid = [("h-static", a, c, p, n, off, 0) for a in s0 for c in connected if model.usable(a, c) for n in holter.N_GRID for off in (False, True)]
+    grid += [("h-static", a, c, p, 1, False, 0) for a in send if a not in s0 for c in connected if model.usable(a, c)]
+    log(f"static-best K5: {len(grid)} tổ hợp × {len(seeds)} seed")
+    aggs = run(grid)
+    eo = best_static([g for g in aggs if model.actions[g.spec[1]].s == 0], model, connected)
+    top = best_static(aggs, model, connected).spec
+    more = [(*top[:3], r, *top[4:]) for r in P.r_grid(p) if r != p]
+    more += [(*eo.spec[:3], r, eo.spec[4], False, b) for b in blocks for r in P.r_grid(p) if r < 1]
+    aggs += run(more)
+    sb = best_static(aggs, model, connected)
+    _, _, c, _, n, off, _ = sb.spec
+    out["static_best"] = {**brief(sb), "n_candidates": len(aggs), "top20": [brief(g) for g in sorted(aggs, key=lambda g: (-g.n_ok_sum, g.e_mean))[:20]]}
+    out["edge_only"] = {**brief(eo), "n_candidates": len(grid)}
+    base = (("radio", c), ("name", "neurosurgeon"), ("count", False))
+    out["neurosurgeon"] = {"spec": ("h-adaptive", (*base, ("objective", "T")))}
+    out["neurosurgeon_e"] = {"spec": ("h-adaptive", (("radio", c), ("name", "neurosurgeon-e"), ("count", False)))}
+    out["greedy_count"] = {"spec": ("h-adaptive", (("radio", c), ("name", "greedy-count")))}
+    h = min(run([("h-heur", eo.spec[1], c, r, n, off) for r in P.r_grid(p)]), key=lambda g: (-g.n_ok_sum, g.e_mean, Fraction(g.spec[3])))
+    out["heuristic"] = brief(h)
+
+    def pick(specs, tie, what: str) -> dict:
+        """Bước 1–2 của §13: trong các ứng viên thỏa Y và trễ hạn trên mọi seed dev, N_ok trung bình lớn nhất, hòa thì `tie`."""
+        gs = run(specs)
+        ok = [g for g in gs if g.y_ok and g.late_ok]
+        best = min(ok, key=lambda g: (-g.n_ok_sum, g.e_mean, tie(g.spec))) if ok else None
+        return {"V": None, "spec": best and best.spec, "table": [brief(g) for g in sorted(gs, key=lambda g: -g.n_ok_sum)[:20]],
+                "reason": f"{len(ok)}/{len(gs)} {what} thỏa Y và trễ hạn ≤ 5 % trên mọi seed dev"}
+
+    log("DPP K5: chọn độ dài khối")
+    out["dpp"] = pick([("h-adaptive", (("block", b),)) for b in (0, *blocks)], lambda sp: dict(sp[1])["block"], "độ dài khối")
+    block = dict(out["dpp"]["spec"][1])["block"] if out["dpp"]["spec"] else 0
+    out["dpp"]["block"] = block
+    out["ablations"] = {}
+    flags = {"two-cuts": ("two_cut", True), "no-q": ("q_zero", True), "no-channel": ("chan_nominal", True)}
+    for role, _ in ABLATIONS:
+        if role == "no-Z":
+            backup = ("h-adaptive", (("block", block), ("objective", "VQ"), ("V", 1.0), ("name", role)))
+            sel = select_V(pool, scn, seeds, bat, actions, lambda V: ("h-adaptive", (*backup[1][:2], ("V", V), backup[1][3])), role)
+        else:                                               # fixed-budget: E_b = b(0)/N_rem = 0 như DPP nên trùng DPP (v2.2)
+            backup = ("h-adaptive", (("block", block), *([flags[role]] if role in flags else []), ("name", role)))
+            sel = pick([backup], str, "ứng viên")
+        sel["meets_constraints_on_dev"] = sel["spec"] is not None
+        if sel["spec"] is None:                             # §10.3: vẫn chạy với tham số của DPP (V = 1 cho no-Z) và đánh dấu
+            sel["spec"] = backup
+        out["ablations"][role] = sel
+    log("không hành động radio K5: chọn (c, n, giữ/off)")
+    fixed = [("h-adaptive", (("radio", c), ("fixed", (n, off)), ("name", "no-radio"))) for c in connected
+             if any(model.usable(a, c) for a in s0) for n in range(1, holter.N_MAX + 1) for off in (False, True)]
+    out["no_radio_action"] = pick(fixed, lambda sp: (connected.index(dict(sp[1])["radio"]), dict(sp[1])["fixed"]), "(c, n, giữ/off)")
+    out["no_radio_action"]["radio"] = out["no_radio_action"]["spec"] and dict(out["no_radio_action"]["spec"][1])["radio"]
+    none = {"V": None, "radio": None, "spec": None, "reason": "luật v2 không định nghĩa đủ K5 để chạy (v2.2)"}
+    out["law_v2"] = {"dpp": none, "no_radio_action": none}
+    return out
+
+
 def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS, log=print) -> dict:
+    if scn.holter:
+        return select_dev_k5(pool, model, scn, seeds, log)
     actions, f1_report = action_set(model, scn)
     connected = sorted(r for r, rad in model.radios.items() if rad.connected)
     send = [a for a in actions if model.actions[a].sends_data]

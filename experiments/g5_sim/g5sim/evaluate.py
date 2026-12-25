@@ -23,7 +23,7 @@ from . import runner
 PLAN_SCHEMA = "g5-eval-plan/1"
 G5_DIR = Path(__file__).resolve().parents[1]
 PROTOCOL = G5_DIR / "protocol_v2.md"                             # bản LUT phải ghi SHA (v2.1 không đổi nội dung LUT)
-PROTOCOLS = (PROTOCOL, G5_DIR / "protocol_v2_1.md")              # các văn bản đang có hiệu lực, ghi vào kế hoạch
+PROTOCOLS = (PROTOCOL, G5_DIR / "protocol_v2_1.md", G5_DIR / "protocol_v2_2.md")      # các văn bản đang có hiệu lực, ghi vào kế hoạch
 # Nhãn vai trò ghi trong CSV (§15, v2.1 §3.8), theo thứ tự chạy.
 ROLES = ("DPP", "static-best", "no-radio", "edge-only", "device-only", "neurosurgeon", "neurosurgeon-e", "heuristic",
          "greedy-count", "fixed-budget", "two-cuts", "no-Z", "no-q", "no-channel", "oracle")
@@ -99,7 +99,7 @@ def specs_from(sel: dict) -> tuple[dict[str, tuple], dict[str, str]]:
     """(nhãn vai trò → chính sách, nhãn → ghi chú). Biến thể không có tham số nào hợp lệ trên dev thì không có chính sách."""
     abl = sel["ablations"]
     raw = {"DPP": sel["dpp"]["spec"], "static-best": sel["static_best"]["spec"], "no-radio": sel["no_radio_action"]["spec"],
-           "edge-only": sel["edge_only"]["spec"], "device-only": ("device",), "neurosurgeon": sel["neurosurgeon"]["spec"],
+           "edge-only": sel["edge_only"]["spec"], "device-only": ("h-device",) if sel["scenario"].get("holter") else ("device",), "neurosurgeon": sel["neurosurgeon"]["spec"],
            "neurosurgeon-e": sel["neurosurgeon_e"]["spec"], "heuristic": sel["heuristic"]["spec"],
            "greedy-count": sel["greedy_count"]["spec"],
            **{role: abl[role]["spec"] for role, _ in runner.ABLATIONS}, "oracle": ("oracle",)}
@@ -193,6 +193,7 @@ def _row(cell: dict, scn: runner.Scenario, role: str, r: dict, b0: float) -> dic
         out.setdefault(k, r.get(k))
     out.update({f"act[{a}]": c for a, c in r["action_counts"].items()})
     out.update({f"radio[{c}]": k for c, k in r["radio_beats"].items()})
+    out.update({f"batch[{n}]": k for n, k in r["batch_counts"].items()})
     return out
 
 
@@ -210,6 +211,7 @@ def want_keys(plan: dict, law_v2: bool = False) -> set[tuple]:
 def check_rows(rows: list[dict], plan: dict, law_v2: bool = False) -> list[str]:
     """Bất biến phải đúng ở mọi dòng trước khi ghi kết quả. Trả danh sách lỗi."""
     bad, seeds = [], set(plan["eval_seeds"])
+    loops = {c["scenario"]["name"] for c in plan["cells"] if c["scenario"].get("holter")}
     groups: dict[tuple, dict] = {}
     for r in rows:
         tag = "|".join(str(r[k]) for k in KEY)
@@ -228,7 +230,8 @@ def check_rows(rows: list[dict], plan: dict, law_v2: bool = False) -> list[str]:
         if set(g) != seeds:
             bad.append(f"{key}: thiếu hoặc thừa seed")
         ref = groups[(*key[:3], "DPP")]
-        if any((g[s]["n_arr"], g[s]["b0_uJ"]) != (ref[s]["n_arr"], ref[s]["b0_uJ"]) for s in g if s in ref):
+        cols = ("b0_uJ",) if key[0] in loops else ("n_arr", "b0_uJ")      # H = ∞: N_arr là số nhịp đến trước lúc hết pin (v2.2)
+        if any(g[s][k] != ref[s][k] for k in cols for s in g if s in ref):
             bad.append(f"{key}: khác trace hoặc khác pin ban đầu so với DPP")
     want = want_keys(plan, law_v2)
     if set(groups) != want:
@@ -293,7 +296,9 @@ def s7_failures(rows: list[dict]) -> list[dict]:
 
 def to_csv(rows: list[dict]) -> str:
     """CSV cho g5_stats.py: khóa, cột đếm, chỉ số, rồi số nhịp theo hành động và theo trạng thái radio. Số thực ghi repr."""
-    extra = sorted({k for r in rows for k in r if k.startswith("act[")}) + sorted({k for r in rows for k in r if k.startswith("radio[")})
+    names = {k for r in rows for k in r}
+    extra = [*sorted(k for k in names if k.startswith("act[")), *sorted(k for k in names if k.startswith("radio[")),
+             *sorted((k for k in names if k.startswith("batch[")), key=lambda k: int(k[6:-1]))]
     cols = [*KEY, *COUNTS, *METRICS, *extra]
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")

@@ -256,6 +256,14 @@ class TestSmall(unittest.TestCase):
         for role in ev.ROLES:
             self.assertIn(f"`{role}`", text)
 
+    def test_protocol_v22_binds_locked_files(self):
+        """v2.2 ghi đúng SHA-256 của v2, v2.1 và I3 v1; kế hoạch ghi cả ba văn bản."""
+        text = (G5 / "protocol_v2_2.md").read_text(encoding="utf-8")
+        for f in (G5 / "protocol_v2.md", G5 / "protocol_v2_1.md", G5.parents[1] / "contracts" / "i3_lut_v1.md"):
+            self.assertIn(ev.sha_text(f), text)
+        self.assertEqual(ev.sha_text(G5 / "protocol_v2_1.md"), "0f36e770820fde43b94455888b3ddd0458c6ba44d9ca52f836c348c5e7884983")
+        self.assertEqual(set(ev.protocol_shas()), {"protocol_v2.md", "protocol_v2_1.md", "protocol_v2_2.md"})
+
     def test_violations(self):
         row = {"scenario": "K1", "s10_config": "x", "p": "0.25", "method": "DPP", "seed": 101, "n_srv": 100, "n_local": 20, "n_late": 6}
         self.assertEqual(ev.violations([{**row, "y_ok": 1, "late_ok": 1}]), [])

@@ -16,6 +16,7 @@ class BeatTrace:
     t_ms: list[float]                 # thời điểm đến τ_n
     label: list[str] | None = None    # lớp thật N/S/V/F/Q (chỉ trace thật có)
     name: str = "synthetic"
+    period_ms: float | None = None    # độ dài một vòng khi lặp trace (K5, H = ∞)
 
 
 def synthetic_beats(seed: int, n: int, rr_ms: float = 800.0, p_premature: float = 0.05) -> BeatTrace:
@@ -31,7 +32,7 @@ def synthetic_beats(seed: int, n: int, rr_ms: float = 800.0, p_premature: float 
             k += 2
             continue
         t += rr; out.append(t); k += 1
-    return BeatTrace(out[:n], None, f"synthetic-seed{seed}")
+    return BeatTrace(out[:n], None, f"synthetic-seed{seed}", out[n - 1] + rr_ms if n else None)
 
 
 @dataclass
@@ -39,6 +40,7 @@ class LoadTrace:
     arrival_ms: list[float]
     service_ms: list[float]
     name: str = "lburst"
+    period_ms: float | None = None    # độ dài một vòng khi lặp trace (K5)
 
 
 def lburst_load(seed: int, horizon_ms: float, svc_mean_ms: float, phi: float = 0.2, lam_off: float = 5.0,
@@ -68,7 +70,7 @@ def lburst_load(seed: int, horizon_ms: float, svc_mean_ms: float, phi: float = 0
         t0 += d
         if t0 >= horizon_ms:
             break
-    return LoadTrace(arr, svc, f"lburst-phi{phi}")
+    return LoadTrace(arr, svc, f"lburst-phi{phi}", horizon_ms)
 
 
 @dataclass

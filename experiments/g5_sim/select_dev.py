@@ -1,5 +1,5 @@
 """Chọn tham số trên 10 seed dev (protocol G5 v2 §13): static-best, edge-only, heuristic, radio của Neurosurgeon,
-V của DPP, (c, V) của biến thể "không hành động radio". Ghi manifest JSON để commit TRƯỚC lượt eval (§13, §18).
+V của DPP (K5: độ dài khối tại chỗ), (c, V) của biến thể "không hành động radio". Ghi manifest JSON để commit TRƯỚC lượt eval (§13, §18).
 
     python -B experiments/g5_sim/select_dev.py --lut experiments/g5_sim/fake/lut_fake_r0.json --out <file.json>
 
@@ -42,12 +42,14 @@ def main(argv=None) -> int:
     ap.add_argument("--phi", type=float, default=0.2)
     ap.add_argument("--p", default="1/4")
     ap.add_argument("--s10", default="s10-fp32")
+    ap.add_argument("--dr-s", type=float, default=10.0, help="hạn D_r (giây), chỉ dùng khi --scenario K5")
     ap.add_argument("--no-rice", action="store_true", help="bỏ payload rice (cấu hình `…-norice`, chỉ báo)")
     ap.add_argument("--workers", type=int, default=15)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     model = lut.load(a.lut, a.dataset)
-    scn = runner.Scenario(name=a.scenario, n_beats=a.n_beats, phi=a.phi, p=Fraction(a.p), s10=a.s10, rice=not a.no_rice)
+    scn = runner.Scenario(name=a.scenario, n_beats=a.n_beats, phi=a.phi, p=Fraction(a.p), s10=a.s10, rice=not a.no_rice,
+                          holter=a.scenario == "K5", D=1000.0 * a.dr_s if a.scenario == "K5" else 500.0)
     t0 = time.time()
     pool = runner.Pool(a.lut, a.dataset, a.workers)
     try:

@@ -14,6 +14,9 @@ draft5 trên số đã commit: `python -B experiments/g5_sim/draft5_energy_check
 [Protocol v2.1](g5_sim/protocol_v2_1.md) (25/12/2026): bản sửa đổi, đọc kèm v2. Sửa ngưỡng vào `off`, thêm chốt đếm cho ràng buộc riêng tư,
 thêm baseline `greedy-count`, báo kết quả của cả luật v2. Không đổi nội dung LUT nên I3 v1 và các file ghi SHA của v2 giữ nguyên.
 
+[Protocol v2.2](g5_sim/protocol_v2_2.md) (25/12/2026): chỉ định nghĩa đủ kịch bản K5 (Holter): hẹn giờ gửi, lượt gom, khối nhịp tại chỗ với radio tắt,
+baseline và Oracle ở K5. K1–K3 không đổi. Mã: `g5sim/holter.py`, `g5sim/holter_oracle.py`.
+
 ## SV2 tuần 5–6
 
 Cấu hình thực thi: [configs/sv2_edge_week6.json](configs/sv2_edge_week6.json).

@@ -79,6 +79,7 @@ class Result:
     time_ledger: dict = field(default_factory=dict)
     action_counts: dict = field(default_factory=dict)
     radio_beats: dict = field(default_factory=dict)
+    batch_counts: dict = field(default_factory=dict)      # K5: cỡ lượt gom -> số lượt
     n_radio_changes: int = 0
     n_phy_requests: int = 0
     n_phy_fail: int = 0
@@ -247,11 +248,9 @@ class Sim:
         return None
 
     # ------------------------------------------------------------------ chạy
-    def run(self) -> Result:
-        cfg, m, pol = self.cfg, self.m, self.policy
-        taus = self.beats.t_ms
-        N = len(taus)
-        self.res = Result(pol.name, cfg.seed, N)
+    def _start(self) -> None:
+        cfg, pol = self.cfg, self.policy
+        self.res = Result(pol.name, cfg.seed, len(self.beats.t_ms))
         self.b0 = cfg.battery_uJ
         self.b = self.b0
         self.t_acc = 0.0
@@ -264,11 +263,17 @@ class Sim:
         self.pkey = pol.start_radio
         if self.radio != "off":
             self._set_connected(self.radio, 0.0)
-        if any((r.latency + 1) * r.k_ms >= cfg.status_period_ms for r in m.radios.values() if r.connected):
+        if any((r.latency + 1) * r.k_ms >= cfg.status_period_ms for r in self.m.radios.values() if r.connected):
             raise ValueError("trễ gói trạng thái có thể vượt chu kỳ gửi: _last_periodic không còn đúng")
         self.link_done = math.inf
-        dev_free, delta_bar, r_hat = 0.0, cfg.delta0_ms, 1.0
         pol.bind(self)
+
+    def run(self) -> Result:
+        cfg, m, pol = self.cfg, self.m, self.policy
+        taus = self.beats.t_ms
+        N = len(taus)
+        self._start()
+        dev_free, delta_bar, r_hat = 0.0, cfg.delta0_ms, 1.0
         res = self.res
         for n, tau in enumerate(taus):
             now = max(tau, dev_free)
