@@ -1,0 +1,41 @@
+purpose: SV3 cross-check of SV2's T4 on the DS2 DPU path (11 paths dpu_s0 ... dpu_s9, dpu_s0c, 49,687 beats each), dpu_path block of the DS2 quality authorization of 2026-12-10 ("SV3 cross-checks with check_dpu_predictions.py --mode ds2"); SV1's message of 2026-12-20 asks SV3 to score independently and send the JSON report
+received: ds2_csv.zip from SV2 (file time 2026-12-20 22:18 +07:00), sha256 e2b88fb24d68a777097db8bf6d9137263502609ce1ca48265e2eab78c8b6ba15 (equal to the value in SV1's message of 2026-12-20), 7,078,285 bytes, 12 entries, no unsafe path; extracted into a new directory under ignored ml/data/ds2-dpu-kv260-20261220/kv260 (not committed)
+SV2 files (not committed):
+  SHA256SUMS.txt of the 11 CSV: copied here as sv2_SHA256SUMS_11_csv.txt (ccb90524...); sha256sum -c: 11/11 OK
+  dpu_s0 ... dpu_s9 are byte-identical to the 10 files of ds2_raw_csv.zip received 2026-12-19 (sha256 93f0c744...)
+  every file: 49,687 rows + header, LF; dpu_s0c has the extra column xc_match (= 1 on all 49,687 rows)
+  ho_so_SHA_DS2_va_DS1.zip (receipts, DS1 validation rerun; sha256 76f70cbf... per SV1's message) not received at the time of this check
+reference: CPU round of 2026-12-10, ml/data/ds2-m1-quality: summary.json 5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78 (receipt), predictions.csv dc691039b1f22b9ef2faae80cd738e024801653487c7afcbe7432131eb13607e (bound by summary.json)
+
+command (from ml/scripts, ml/.venv of the main checkout, Python 3.11.9, Windows 11):
+  python -B check_dpu_predictions.py check --mode ds2 --dpu-dir ../data/ds2-dpu-kv260-20261220/kv260 --sha256sums ../data/ds2-dpu-kv260-20261220/kv260/SHA256SUMS.txt --expect-summary-sha256 5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78 --output ../data/ds2-dpu-kv260-20261220/check_dpu_ds2.json
+  -> exit 0, 40 s (2026-12-21 00:03:50 to 00:04:30 +07:00); same command with -O into a new file -> exit 0, report byte-identical
+checker: ml/scripts/check_dpu_predictions.py sha256 263eebc5f02c60c96e18153326775ebffaac954897b246fe23fcef5547e83f62 (commit b25b722, pushed 2026-12-08); scorer evaluate_ds2_quality_v2.py 013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124
+report: check_dpu_ds2.json (this directory) sha256 b41de04b6c8bd7c20c8bb892c738d0e6a2d7772fb9acbd4def3c321c9198bd94
+
+blocking conditions (SV1 C5), all 11 files: present; required columns (xc_match on dpu_s0c); 49,687 rows; row identity and order of fp32_A; 0 error rows; SHA256SUMS of SV2 -> all met
+
+reported only (main row test_main, 47,552 beats, 21 records, record 202 excluded; fp32_A macro-F1 0.38626; gate 19/20 x fp32_A = 0.366944, exact Fraction in the report):
+path     | macro-F1 test_main [CI95]  | test_aux22 | gate | tier 1 diff vs ref (<= 237) | tier-2 warnings (drop > 0.02) | labels = CPU path (of 49,687)
+dpu_s0   | 0.3600 [0.2845, 0.4514]    | 0.3616     | fail | 1375 (fp32_A)  fail         | P_V                           | 46,698 (93.98 %) vs int8_s0
+dpu_s1   | 0.3649 [0.2908, 0.4512]    | 0.3663     | fail | 1140           fail         | P_V                           | 47,003 (94.60 %)
+dpu_s2   | 0.3658 [0.2913, 0.4524]    | 0.3672     | fail | 1076           fail         | P_V                           | 47,044 (94.68 %)
+dpu_s3   | 0.3669 [0.2860, 0.4518]    | 0.3689     | fail | 425            fail         | Se_V, P_V                     | 48,035 (96.68 %)
+dpu_s4   | 0.3684 [0.2877, 0.4525]    | 0.3704     | pass | 360            fail         | Se_V, P_V                     | 48,102 (96.81 %)
+dpu_s5   | 0.3679 [0.2874, 0.4524]    | 0.3699     | pass | 347            fail         | Se_V, P_V                     | 48,124 (96.85 %)
+dpu_s6   | 0.3692 [0.2883, 0.4531]    | 0.3713     | pass | 251            fail         | Se_V, P_V                     | 48,155 (96.92 %)
+dpu_s7   | 0.3751 [0.2974, 0.4556]    | 0.3772     | pass | 234            pass         | Se_V                          | 48,498 (97.61 %)
+dpu_s8   | 0.3862 [0.3121, 0.4574]    | 0.3880     | pass | -285           pass         | Se_V                          | 48,850 (98.32 %)
+dpu_s9   | 0.3854 [0.3116, 0.4571]    | 0.3872     | pass | -193           pass         | Se_V                          | 48,970 (98.56 %)
+dpu_s0c  | 0.3549 [0.2807, 0.4450]    | 0.3559     | fail | 429 (s0c CPU)  fail         | P_V                           | 47,681 (95.96 %) vs s0c
+CI95: patient bootstrap, percentile, 2000 resamples, seed 20261210, 21 patients (from the locked scorer)
+dpu_s3 misses the gate by 0.00006 (exact values in the report); dpu_s0c: 0 x_c mismatches
+max |logit error| against the CPU path: 31.9 to 32.5 on every path (DS1 validation dry run: about 14, explained there by clipping at 127/8); mean 0.09 (s9) to 0.43 (s0)
+
+not covered: no analysis beyond the committed checker (the DS2 authorization requires descriptive numbers to come from a script committed before they are reported), so the cause of the larger logit errors and of the lower label agreement than on DS1 validation is not analysed here; the runner, the head/I1 preparation and the decoder were not re-run or reviewed; SV2's receipts (ho_so_SHA_DS2_va_DS1.zip) were not checked
+committed: no (needs the user's approval and SV1's decision on publishing DS2 DPU numbers in the public repository)
+end: 2026-12-21T00:10+07:00
+
+---- added 2026-12-25 (the text above is the record of 2026-12-21, unchanged) ----
+T4 is closed in ../ds2-t4-crosscheck-20261221/run.txt (425 fields equal, 0 different)
+publication: SV1 agreed on 2026-12-24 to commit this directory in full, after the G5 v2 protocol was locked (71346f8, 2026-12-22). No per-beat file is committed

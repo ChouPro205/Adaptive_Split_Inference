@@ -71,3 +71,7 @@ results/week12/edge/sha256sum_export.txt text eol=lf
 
 # DS2 quality round of 2026-12-10: console.txt is hashed byte-exact with CRLF in SHA256SUMS.txt.
 ml/provenance/ds2-quality-round-20261210/console.txt -text whitespace=cr-at-eol
+
+# DS2 DPU check and T4 cross-check of 2026-12-21: reports are hashed byte-exact; the rerun JSON is CRLF.
+ml/provenance/ds2-dpu-check-20261221/** -text whitespace=cr-at-eol
+ml/provenance/ds2-t4-crosscheck-20261221/** -text whitespace=cr-at-eol
