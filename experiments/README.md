@@ -20,6 +20,10 @@ baseline và Oracle ở K5. K1–K3 không đổi. Mã: `g5sim/holter.py`, `g5si
 [Protocol v2.4](g5_sim/protocol_v2_4.md) (25/12/2026): năng lượng thật của mô phỏng lấy mẫu lại từ [chu kỳ đo theo phiên](g5_sim/cycles/README.md), controller chỉ thấy LUT gộp.
 Trace thật (nhịp MITDB, tải và kênh của SV2) đọc theo [bộ trace đã khóa SHA](g5_sim/traces/README.md); LUT thật không chạy được trên trace tổng hợp.
 
+Kiểm tra trước khi đọc kết quả của một LUT (protocol §16, S1–S11), chỉ dùng seed dev:
+`python -B experiments/g5_sim/check_sanity.py --lut <lut.json> --trace-set <set.json> --energy-cycles <cycles.json>`.
+Riêng S6 (phát lại chu kỳ đo): `python -B experiments/g5_sim/replay_s6.py`; [kết quả 25/12](../results/week15/device/s6-20261225/README.md).
+
 ## SV2 tuần 5–6
 
 Cấu hình thực thi: [configs/sv2_edge_week6.json](configs/sv2_edge_week6.json).
