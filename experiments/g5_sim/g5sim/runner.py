@@ -30,7 +30,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import holter, holter_oracle
+from . import energy, holter, holter_oracle
 from . import lut as lut_mod
 from . import policies as P
 from . import oracle, sim, tracefiles, traces
@@ -66,6 +66,7 @@ class Scenario:
     rice: bool = True                     # False: bỏ payload `rice` khỏi M, chỉ báo (§3.1; nhãn cấu hình ở v2.1 §15)
     holter: bool = False                  # K5: D là D_r, có gom nhịp và `off`, trace lặp tới khi hết pin
     traces: str = "synthetic"             # "synthetic", hoặc tên bộ trace thật ("early", "final") mà `Pool` đang mở
+    energy: str = "lut"                   # năng lượng thật: "lut" (bằng LUT, chỉ để thử mã), hoặc tên bộ chu kỳ đo mà `Pool` đang mở (v2.4)
 
     @property
     def s10_config(self) -> str:
@@ -144,12 +145,14 @@ def build_policy(spec: tuple, scn: Scenario):
 # ---------------------------------------------------------------------- tiến trình con
 _MODEL: lut_mod.Model | None = None
 _SET: tracefiles.TraceSet | None = None
+_CYCLES: energy.Cycles | None = None
 
 
-def _init(lut_path: str, dataset: str, trace_set: str | None = None) -> None:
-    global _MODEL, _SET
+def _init(lut_path: str, dataset: str, trace_set: str | None = None, cycles: str | None = None) -> None:
+    global _MODEL, _SET, _CYCLES
     _MODEL = lut_mod.load(lut_path, dataset)
     _SET = tracefiles.TraceSet.load(trace_set) if trace_set else None
+    _CYCLES = energy.Cycles.load(cycles) if cycles else None
     _traces.cache_clear()
 
 
@@ -193,19 +196,27 @@ def summarize(r: sim.Result) -> dict:
             "T_p99_ms": float(np.percentile(r.T_ms, 99)) if r.T_ms else math.nan}
 
 
+def _cycles(scn: Scenario) -> energy.Cycles | None:
+    if scn.energy == "lut":
+        return None
+    energy.need(_CYCLES is not None and _CYCLES.name == scn.energy, f"kịch bản cần bộ chu kỳ {scn.energy!r} nhưng chưa mở")
+    return _CYCLES
+
+
 def run_one(job: tuple) -> dict:
     scn, spec, seed, battery, actions = job
     beats, load, chan = _traces(scn, seed)
+    cyc = _cycles(scn)
     cfg = sim.Config(seed=seed, D=scn.D, p=scn.p, W=scn.W, K=scn.K, battery_uJ=battery, actions=actions)
     if spec[0] != "oracle" and scn.holter != spec[0].startswith("h-") and math.isfinite(battery):      # Ē_ref (§7.1) chạy bằng `Sim`, pin vô hạn
         raise ValueError(f"chính sách {spec[0]} không dùng cho kịch bản {scn.name}")
     if spec[0] == "oracle":
-        res, info = (holter_oracle if scn.holter else oracle).solve(_MODEL, beats, load, chan, cfg)
+        res, info = (holter_oracle if scn.holter else oracle).solve(_MODEL, beats, load, chan, cfg, cycles=cyc)
         out = {**summarize(res), "oracle": info}
     elif spec[0].startswith("h-"):
-        out = summarize(holter.HolterSim(_MODEL, beats, load, chan, cfg, build_policy(spec, scn)).run())
+        out = summarize(holter.HolterSim(_MODEL, beats, load, chan, cfg, build_policy(spec, scn), cyc).run())
     else:
-        out = summarize(sim.Sim(_MODEL, beats, load, chan, cfg, build_policy(spec, scn)).run())
+        out = summarize(sim.Sim(_MODEL, beats, load, chan, cfg, build_policy(spec, scn), cyc).run())
     out["spec"] = spec
     gc.collect()                             # `Sim` và chính sách trỏ vòng vào nhau: trả bộ nhớ của lượt này trước lượt sau
     return out
@@ -237,10 +248,12 @@ def load_property(job: tuple) -> dict:
 class Pool:
     """Chạy song song; workers = 0 chạy tuần tự trong tiến trình hiện tại (dùng cho test)."""
 
-    def __init__(self, lut_path: str | Path, dataset: str = "DS1_val", workers: int = 0, trace_set: str | Path | None = None):
+    def __init__(self, lut_path: str | Path, dataset: str = "DS1_val", workers: int = 0, trace_set: str | Path | None = None,
+                 cycles: str | Path | None = None):
         self.lut_path, self.dataset, self.workers = str(lut_path), dataset, workers
         self.trace_set = tracefiles.TraceSet.load(trace_set) if trace_set else None
-        args = (self.lut_path, dataset, str(trace_set) if trace_set else None)
+        self.cycles = energy.Cycles.load(cycles) if cycles else None
+        args = (self.lut_path, dataset, str(trace_set) if trace_set else None, str(cycles) if cycles else None)
         self._ex = None
         if workers > 0:
             pkg_root = str(Path(__file__).resolve().parents[1])
@@ -329,6 +342,18 @@ def trace_set_ref(pool: Pool) -> dict | None:
     return pool.trace_set and {"name": pool.trace_set.name, "sha256": pool.trace_set.sha256}
 
 
+def cycles_ref(pool: Pool) -> dict | None:
+    """Tên và SHA-256 của bộ chu kỳ đo đang dùng làm năng lượng thật."""
+    return pool.cycles and {"name": pool.cycles.name, "sha256": pool.cycles.sha256}
+
+
+def check_cycles(pool: Pool, model: lut_mod.Model, scn: Scenario, actions) -> None:
+    """Bộ chu kỳ phải là bộ đã dựng LUT và đủ mọi cấu hình dùng được, kiểm trước khi chạy."""
+    if scn.energy != "lut":
+        energy.need(pool.cycles is not None and pool.cycles.name == scn.energy, f"kịch bản cần bộ chu kỳ {scn.energy!r}")
+        pool.cycles.check(model, actions)
+
+
 def _runs(pool, scn, specs, seeds, bat, actions):
     return pool.map([(scn, sp, s, bat[s], actions) for sp in specs for s in seeds])
 
@@ -384,7 +409,7 @@ def select_dev_k5(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEE
     bat = batteries(pool, scn, seeds, actions)
     p, blocks = scn.p, [b for b in holter.BLOCKS if b and 0 < scn.p < 1]
     out: dict = {"scenario": {k: (str(v) if isinstance(v, Fraction) else v) for k, v in asdict(scn).items()},
-                 "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "trace_set": trace_set_ref(pool), "dev_seeds": list(seeds),
+                 "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "trace_set": trace_set_ref(pool), "energy_cycles": cycles_ref(pool), "dev_seeds": list(seeds),
                  "actions": list(actions), "utility_filter": f1_report, "b0_uJ": bat}
 
     def run(specs) -> list[Agg]:
@@ -450,6 +475,7 @@ def select_dev_k5(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEE
 
 
 def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS, log=print) -> dict:
+    check_cycles(pool, model, scn, action_set(model, scn)[0])
     if scn.holter:
         return select_dev_k5(pool, model, scn, seeds, log)
     actions, f1_report = action_set(model, scn)
@@ -458,7 +484,7 @@ def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS,
     radios = [c for c in connected if model.usable("s0-raw", c)]
     bat = batteries(pool, scn, seeds, actions)
     out: dict = {"scenario": {k: (str(v) if isinstance(v, Fraction) else v) for k, v in asdict(scn).items()},
-                 "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "trace_set": trace_set_ref(pool), "dev_seeds": list(seeds),
+                 "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "trace_set": trace_set_ref(pool), "energy_cycles": cycles_ref(pool), "dev_seeds": list(seeds),
                  "actions": list(actions), "utility_filter": f1_report, "b0_uJ": bat}
 
     if scn.name == "K1":                                     # kiểm trên seed dev, không dùng để lọc seed eval (§12)

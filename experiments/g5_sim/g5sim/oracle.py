@@ -79,7 +79,7 @@ class OraclePolicy(Policy):
             late_at = self.late_at["off" if ctx.radio == "connecting" else ctx.radio]
             best = math.inf
             for x in ctx.allowed:
-                t_done, e = self.sim.peek(x, ctx.now)
+                t_done, e = self.sim.peek(x, ctx.now, n)
                 T = t_done - ctx.tau
                 bad = (T > ctx.D) + max(bisect.bisect_left(late_at, t_done) - (n + 1), 0)
                 cost = M * bad + T + mu * e
@@ -92,8 +92,9 @@ class OraclePolicy(Policy):
 class Table:
     """T, E theo bảng của mọi (nhịp, radio, hành động) và chi phí đổi trạng thái."""
 
-    def __init__(self, model, beats, load, chan, cfg):
-        s = sim_mod.Sim(model, beats, load, chan, cfg, Policy())
+    def __init__(self, model, beats, load, chan, cfg, cycles=None):
+        s = sim_mod.Sim(model, beats, load, chan, cfg, Policy(), cycles)
+        src, true = s.src, s.true                                    # năng lượng thật: LUT, hoặc chu kỳ đo của seed (v2.4)
         self.m, self.cfg, m = model, cfg, model
         self.tau = tau = np.asarray(beats.t_ms)
         self.N, self.W = N, W = len(tau), cfg.W
@@ -101,7 +102,7 @@ class Table:
         self.send = [a for a in s.order if m.actions[a].sends_data]
         self.loc = next(a for a in s.order if not m.actions[a].sends_data)
         self.first = np.arange(0, N, W)
-        self.P = np.array([m.P_base(c) for c in self.radios])
+        self.P = np.array([s.P(c) for c in self.radios])
         self.dt = np.append(np.diff(tau), 0.0)
         nc = len(self.radios)
         arr = np.asarray(load.arrival_ms)
@@ -119,7 +120,7 @@ class Table:
         idle = {}
         for ci, c in enumerate(self.radios):
             t_win, e_win, _, _ = s._win_terms(self.loc, c)
-            T_l[:, ci], E_l[:, ci] = t_win, e_win
+            T_l[:, ci], E_l[:, ci] = t_win, e_win if true is None else e_win + true.array("win", self.loc, c, N)
             idle[c] = t_win
             for ai, a in enumerate(self.send):
                 if a not in s._usable[c]:
@@ -141,7 +142,10 @@ class Table:
                 over = back > lim
                 part = np.where(never, 0.0, np.where(fail, (lim - held) / tx, 1.0))
                 T_s[:, ci, ai] = np.where(fail, t1 + lim, t_req + np.where(over, lim, back)) - tau
-                E_s[:, ci, ai] = (e_win + np.array([m.C(a, c, fb / x) for x in gs])[inv] * part + s.pred.delta_w * np.where(
+                frame = np.array([m.C(a, c, fb / x) for x in gs])[inv]
+                if true is not None:
+                    e_win, frame = e_win + true.array("win", a, c, N), frame + true.array("comm", a, c, N)
+                E_s[:, ci, ai] = (e_win + frame * part + s.pred.delta_w * np.where(
                     never, lim, np.where(fail, held, held + np.where(over, np.minimum(wait, lim), wait))))
                 for lost, ret in chan.losses:                       # mất kết nối: chỉ còn s10
                     T_s[(tau >= lost) & (tau < ret + (0.0 if c == "base" else m.t_sw(c))), ci, ai] = np.inf
@@ -156,13 +160,13 @@ class Table:
                                for ci in range(nc)], axis=1)
         ground = self.P * self.dt[:, None]                          # nền tới nhịp kế tiếp
         end = np.append(tau, tau[-1])
-        p_link = m.E_link() / m.t_link()
+        p_link = src.E_link() / m.t_link()
         for ci, c in enumerate(self.radios[:-1]):
             for lost, ret in chan.losses:                           # mất kết nối: nền là E_link/t_link, rồi đổi về trạng thái cũ
                 over = lambda a, b: np.maximum(np.minimum(end[1:], b) - np.maximum(end[:-1], a), 0.0)      # noqa: E731
                 ground[:, ci] += (p_link - self.P[ci]) * over(lost, ret)
                 if c != "base" and math.isfinite(ret):
-                    ground[:, ci] += (m.E_sw(c) / m.t_sw(c) - self.P[ci]) * over(ret, ret + m.t_sw(c))
+                    ground[:, ci] += (src.E_sw(c) / m.t_sw(c) - self.P[ci]) * over(ret, ret + m.t_sw(c))
         self.E_l = E_l + ground
         self.E_s = E_s + ground[:, :, None]
         # đổi trạng thái: năng lượng thêm so với nền của trạng thái đích, số nhịp trễ vì thiết bị bận t_sw, khoảng chỉ chạy s10
@@ -177,9 +181,9 @@ class Table:
                 if c1 == off:
                     extra = r != "base"
                     self.link_ms[c2] = m.t_link() + (t_sw if extra else 0.0)
-                    self.dE[c1, c2] = m.E_link() + (m.E_sw(r) if extra else 0.0) - self.P[off] * self.link_ms[c2]
+                    self.dE[c1, c2] = src.E_link() + (src.E_sw(r) if extra else 0.0) - self.P[off] * self.link_ms[c2]
                 else:
-                    self.dE[c1, c2] = m.E_sw(r) - self.P[c2] * t_sw
+                    self.dE[c1, c2] = src.E_sw(r) - self.P[c2] * t_sw
             self.dbad[:, c2] = np.maximum(np.searchsorted(late_at[c2], tau[self.first] + t_sw) - self.first, 0)
         since = tau - tau[self.first][np.arange(N) // W]
         ready = tau[self.first] + m.t_link()
@@ -191,7 +195,7 @@ class Table:
         self.asks = np.array([[a is not None and b is not None and a != b for b in phy] for a in phy])
         self.risky = np.array([[a == "1M" and b == "2M" for b in phy] for a in phy])
         self.fail = np.array([False] + [hash_uniform(cfg.seed, "phy", j) < cfg.p_fail for j in range(1, PHY_LAYERS)] + [False])
-        self.dE_fail = np.array([[0.0 if c == "off" else m.E_sw(c) - p * m.t_sw(c) for c in self.radios] for p in self.P])
+        self.dE_fail = np.array([[0.0 if c == "off" else src.E_sw(c) - p * m.t_sw(c) for c in self.radios] for p in self.P])
         self.layers, self._cached = 1, None
 
     # ------------------------------------------------------------------ một cặp (μ theo epoch, ν)
@@ -375,14 +379,14 @@ def search(tab: Table, y_min: float, b0: float) -> list[Plan]:
     return out
 
 
-def solve(model, beats, load, chan, cfg, n_exec: int = 3, rounds: int = 5) -> tuple[sim_mod.Result, dict]:
+def solve(model, beats, load, chan, cfg, n_exec: int = 3, rounds: int = 5, cycles=None) -> tuple[sim_mod.Result, dict]:
     """Oracle cho một trace. Trả kết quả mô phỏng thật và thông tin lời giải.
 
     Bảng thiếu tải của chính thiết bị nên năng lượng thật lệch bảng cỡ 1 %. Nếu lượt thật hết pin sớm hơn bảng hoặc hụt Y thì chỉnh
     ngân sách theo tỉ lệ lệch đo được rồi tìm lại từ đầu, kể cả μ (chỉ giải lại ở μ cũ thì kẹt sát mép pin)."""
     if not beats.t_ms:
         raise ValueError("trace rỗng")
-    tab = Table(model, beats, load, chan, cfg)
+    tab = Table(model, beats, load, chan, cfg, cycles)
     y_min = max(float(cfg.p) - Y_TOL, 0.0)
     b, y, done, seen, n_solved = cfg.battery_uJ, y_min, [], set(), 0
     for _ in range(rounds):
@@ -398,7 +402,7 @@ def solve(model, beats, load, chan, cfg, n_exec: int = 3, rounds: int = 5) -> tu
             if sig in seen:
                 continue
             seen.add(sig)
-            r = sim_mod.Sim(model, beats, load, chan, cfg, OraclePolicy(pl, tab.t_min)).run()
+            r = sim_mod.Sim(model, beats, load, chan, cfg, OraclePolicy(pl, tab.t_min), cycles).run()
             done.append((r.local_frac >= y_min, r.n_ok, -math.fsum(r.T_ms) / max(len(r.T_ms), 1), -len(done), pl, r))
             lead = lead or (pl, r)
             picked += 1

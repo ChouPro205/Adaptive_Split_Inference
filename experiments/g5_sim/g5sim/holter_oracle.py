@@ -62,8 +62,9 @@ class OracleK5(HolterAdaptive):
 
 
 class Tables:
-    def __init__(self, model, beats, load, chan, cfg, N: int, theta: float):
-        s = HolterSim(model, beats, load, chan, cfg, HolterAdaptive(cfg.p))
+    def __init__(self, model, beats, load, chan, cfg, N: int, theta: float, cycles=None):
+        s = HolterSim(model, beats, load, chan, cfg, HolterAdaptive(cfg.p), cycles)
+        src, true = s.src, s.true                                # năng lượng thật: LUT, hoặc chu kỳ đo của seed (v2.4)
         if chan.g:
             raise ValueError("Oracle K5 mới có cho kênh đứng yên")
         self.s, self.cfg, self.N, m = s, cfg, N, model
@@ -78,14 +79,18 @@ class Tables:
             fin[i + 1] = free
         self.conn = conn = [c for c in s.connected if any(m.actions[a].s == 0 for a in s._usable[c])]
         C, n = len(conn), np.arange(1, N_MAX + 1)
-        self.P = np.array([m.P_base(c) for c in conn])
-        self.Po = m.P_base("off")
-        self.w_l = np.array([s._win_terms(s.loc, c)[1] for c in conn])
-        self.w_lo = s._win_terms(s.loc, "off")[1]
-        self.E_sw = np.array([m.E_sw(c) for c in conn])
+        self.P = np.array([s.P(c) for c in conn])
+        self.Po = s.P("off")
+        states = [*conn, "off"]
+        w = np.array([s._win_terms(s.loc, c)[1] for c in states])
+        self.w, self.top = np.tile(w, (N, 1)), float(w.max())    # một nhịp s10 trên nền: [nhịp, trạng thái]; mức lớn nhất, để đặt khoảng tìm ν
+        if true is not None:
+            self.w += np.stack([true.array("win", s.loc, c, N) for c in states], axis=1)
+            self.top = float(self.w.mean(axis=0).max())
+        self.E_sw, self.E_off = np.array([src.E_sw(c) for c in conn]), src.E_sw("off")
         self.link = np.array([s.link_ms(c) for c in conn])
-        self.E_on = np.array([m.E_link() + (0.0 if c == "base" else m.E_sw(c)) for c in conn])
-        self.act = np.empty((2, N_MAX, C), dtype=object)
+        self.E_on = np.array([src.E_link() + (0.0 if c == "base" else src.E_sw(c)) for c in conn])
+        self.act, self._cum = np.empty((2, N_MAX, C), dtype=object), {}
         self.K_on, self.K_off = np.full((N, N_MAX, C), np.inf), np.full((N, N_MAX, C), np.inf)
         self.K_stay = np.full((N, N_MAX, C), np.inf)              # như K_off nhưng gửi xong ở lại c, tính theo thế P·τ của `solve`
         self.t_rc = np.zeros((N, N_MAX, C))
@@ -103,9 +108,11 @@ class Tables:
                             t_win, e_win, _, t_edge = s._win_terms(a, "off" if off else c)
                             tx, edge, air, Cc = s.send_terms(a, c, int(n[ni]))
                             cost = n[ni] * e_win + Cc + dw * (sw + edge - t_edge)
-                            if best is None or cost < best[0]:
-                                best = (cost, a, t_win, tx, edge + air + sw)
-                    cost, self.act[off, ni, ci], t_win, tx, rest = best
+                            if true is not None:
+                                cost = cost + self._shift(true, a, "off" if off else c, c, ni + 1)
+                            if best is None or np.mean(cost) < best[0]:
+                                best = (np.mean(cost), cost, a, t_win, tx, edge + air + sw)
+                    _, cost, self.act[off, ni, ci], t_win, tx, rest = best
                     start = last + t_win
                     if off:
                         rc = np.maximum(t0 + t_win, last + t_win - self.link[ci])
@@ -121,10 +128,17 @@ class Tables:
                         ok &= start <= nxt
                         self.K_stay[:, ni, ci] = np.where(ok, val + self.E_on[ci] - (self.P[ci] - self.Po) * rc - self.P[ci] * self.link[ci], np.inf)
                         busy = tx + back
-                        val = val + self.E_on[ci] + m.E_sw("off") + self.P[ci] * busy - self.Po * (self.link[ci] + busy + m.t_sw("off"))
+                        val = val + self.E_on[ci] + self.E_off + self.P[ci] * busy - self.Po * (self.link[ci] + busy + m.t_sw("off"))
                     (self.K_off if off else self.K_on)[:, ni, ci] = np.where(ok, val, np.inf)
         self.K_off_c = np.argmin(self.K_off, axis=2)
         self.K_off = np.take_along_axis(self.K_off, self.K_off_c[:, :, None], 2)[:, :, 0]
+
+    def _shift(self, true, a: str, rad: str, c: str, k: int) -> np.ndarray:
+        """Phần lệch của lượt k nhịp bắt đầu ở mỗi nhịp i < N: cửa sổ của k nhịp ở trạng thái `rad` và một khung gửi ở c."""
+        if (a, rad) not in self._cum:
+            self._cum[a, rad] = np.append(0.0, np.cumsum(true.array("win", a, rad, self.N + N_MAX)))
+        cum = self._cum[a, rad]
+        return cum[k: self.N + k] - cum[: self.N] + true.array("comm", a, c, self.N)
 
     def solve(self, nus: np.ndarray):
         """Quy hoạch động ngược cho nhiều ν: (bước, chuyển) theo (nhịp, ν, trạng thái), trạng thái cuối là `off`; và bước nối lại tốt nhất.
@@ -136,14 +150,13 @@ class Tables:
         code, jump = np.zeros((N, K, C + 1), dtype=np.int16), np.full((N, K, C + 1), -1, dtype=np.int8)
         rejoin = np.zeros((N, K), dtype=np.int16)
         nu_n = np.arange(1, N_MAX + 1)[:, None] * nus[None, :]
-        E_off = self.s.m.E_sw("off")
+        E_off = self.E_off
         dP = self.P - self.Po
         P_diff = self.P[:, None] - self.P[None, :]                # [đang ở, đích]
         eye = np.eye(C, dtype=bool)
-        loc = np.append(self.w_l, self.w_lo)
         for i in range(N - 1, -1, -1):
             nxt = U[i + 1: i + 1 + N_MAX]
-            u = nxt[0] + loc
+            u = nxt[0] + self.w[i]
             h = self.K_on[i][:, None, :] + nu_n[:, :, None] + nxt[:, :, :C]
             k = h.argmin(axis=0)
             v = np.take_along_axis(h, k[None], 0)[0]
@@ -223,7 +236,7 @@ class Tables:
     def best_plan(self, y: float, near: float | None = None):
         """Kế hoạch có số nhịp tại chỗ nhỏ nhất mà vẫn ≥ y·N, và ν đã dùng. near: ν của lần giải trước, để bắt đầu từ khoảng hẹp."""
         need = math.ceil(y * self.N - 1e-9)
-        top = float(max(self.w_l.max(), self.w_lo))
+        top = self.top
         full, narrow = (-top, 2.0 * top, NU_ROUNDS), near is not None
         lo, hi, left = (near - top / 100, near + top / 100, NU_ROUNDS - 2) if narrow else full
         while True:
@@ -251,20 +264,20 @@ class Tables:
         return min((x for x in near_b if x[1] >= need), key=lambda x: x[1])[0], hi
 
 
-def solve(model, beats, load, chan, cfg, rounds: int = 5) -> tuple[Result, dict]:
+def solve(model, beats, load, chan, cfg, rounds: int = 5, cycles=None) -> tuple[Result, dict]:
     """Oracle K5 cho một trace: giải với tầm nhìn N, chạy thật, chỉnh N để hết kế hoạch đúng lúc hết pin (nhịp tại chỗ xếp ở đầu nên lệch
     tầm nhìn là phí phần làm trước). Lấy lượt có N_ok lớn nhất trong các lượt thỏa Y."""
     if not math.isfinite(cfg.battery_uJ):
         raise ValueError("Oracle K5 cần pin hữu hạn")
     N, done, p = None, [], float(cfg.p)
-    N = max(int(HolterSim(model, beats, load, chan, cfg, HolterAdaptive(cfg.p, block=0)).run().n_arr * 1.03), N_MAX)
+    N = max(int(HolterSim(model, beats, load, chan, cfg, HolterAdaptive(cfg.p, block=0), cycles).run().n_arr * 1.03), N_MAX)
     theta = cfg.battery_uJ / N
     e_loc = model.E_dev(next(a for a in model.actions if a in (cfg.actions or model.actions) and not model.actions[a].sends_data), "off")
     nu = None
     for _ in range(rounds):
-        plan, nu = Tables(model, beats, load, chan, cfg, N, theta).best_plan(p, nu)
+        plan, nu = Tables(model, beats, load, chan, cfg, N, theta, cycles).best_plan(p, nu)
         pol = OracleK5(cfg.p, plan)
-        r = HolterSim(model, beats, load, chan, cfg, pol).run()
+        r = HolterSim(model, beats, load, chan, cfg, pol, cycles).run()
         done.append((r.n_local >= math.floor(p * r.n_srv), r.n_ok, -len(done), r, N))
         if pol.b_left is not None:                              # còn pin sau kế hoạch: nới theo năng lượng mỗi nhịp của chính kế hoạch
             nxt = int(N * cfg.battery_uJ / (cfg.battery_uJ - pol.b_left)) if pol.b_left < 0.9 * cfg.battery_uJ else 4 * N

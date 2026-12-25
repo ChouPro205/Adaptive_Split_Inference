@@ -24,6 +24,7 @@ from g5sim import tracefiles as tf  # noqa: E402
 from tests.test_evaluate import selection  # noqa: E402
 
 FAKE = HERE.parent / "fake" / "lut_fake_r0.json"
+FAKE_CYCLES = HERE.parent / "fake" / "cycles_fake_r0.json"
 REC_MS = tf.RECORD_SAMPLES * 1000.0 / tf.FS_HZ
 RECORDS = (11, 12, 13, 14)
 HORIZON = 2 * REC_MS + tf.TAIL_MS
@@ -223,14 +224,16 @@ class TestPipeline(Base):
         only = self.write_set({**self.doc, "load": None}, "no-load.json")
         with self.assertRaisesRegex(ev.PlanError, "bộ trace thật"):
             ev.make_plan([], path, "x", runner.Pool(path, workers=0, trace_set=only))
-        pool = runner.Pool(path, workers=0, trace_set=self.path)
-        ok = {"trace_set": runner.trace_set_ref(pool), "k1_property": {"ok": True}}
-        for scn in (replace(self.SCN, traces="synthetic"), self.SCN):
+        cycles = self.write({**json.loads(FAKE_CYCLES.read_text(encoding="utf-8")), "name": "early-r0"}, "cycles.json")
+        pool = runner.Pool(path, workers=0, trace_set=self.path, cycles=cycles)
+        full = replace(self.SCN, n_beats=0, energy="early-r0")
+        ok = {"trace_set": runner.trace_set_ref(pool), "energy_cycles": runner.cycles_ref(pool), "k1_property": {"ok": True}}
+        for scn in (replace(full, traces="synthetic"), replace(full, n_beats=300)):
             with self.assertRaisesRegex(ev.PlanError, "cả trace nhịp"):
                 ev.make_plan([self.write(selection(m, scn, **ok), "s.json")], path, "x", pool, seeds=(101,))
-        ev.make_plan([self.write(selection(m, replace(self.SCN, n_beats=0), **ok), "s.json")], path, "x", pool, seeds=(101,))
-        no_chan = runner.Pool(path, workers=0, trace_set=self.write_set({**self.doc, "channel": None}, "no-chan.json"))
-        k2 = selection(m, replace(self.SCN, n_beats=0, name="K2", channel="away"), trace_set=runner.trace_set_ref(no_chan))
+        ev.make_plan([self.write(selection(m, full, **ok), "s.json")], path, "x", pool, seeds=(101,))
+        no_chan = runner.Pool(path, workers=0, trace_set=self.write_set({**self.doc, "channel": None}, "no-chan.json"), cycles=cycles)
+        k2 = selection(m, replace(full, name="K2", channel="away"), trace_set=runner.trace_set_ref(no_chan), energy_cycles=runner.cycles_ref(no_chan))
         with self.assertRaisesRegex(ev.PlanError, "K2 chưa có trace kênh"):
             ev.make_plan([self.write(k2, "s.json")], path, "x", no_chan, seeds=(101,))
 

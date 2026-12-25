@@ -5,6 +5,9 @@ tắt, E_link/t_link lúc kết nối lại, E_sw/t_sw lúc đổi trạng thái
     cửa sổ thiết bị: E_ctrl + E_dev(s, c) + E_enc(m) − P_nền(c)·(t_ctrl + t_dev + t_enc)
     gửi và chờ:      C(a, c; B/g) + δ_w·(t_q + t_switch)
 Khi không có chồng lấn, tổng này đúng bằng công thức §5.2 (E_n + P_conn × thời gian ngoài cửa sổ ctrl, head, enc).
+
+`cycles` (§5.3, v2.4): sổ năng lượng và pin dùng chu kỳ đo lấy mẫu lại theo seed; mọi thứ chính sách thấy vẫn là LUT. Không có `cycles` thì năng
+lượng thật bằng LUT.
 """
 from __future__ import annotations
 
@@ -14,6 +17,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 
 from .edge import Edge
+from .energy import Cycles, SeedEnergy
 from .lut import Model
 from .predict import EdgeView, Predictor
 from .rng import hash_uniform
@@ -105,9 +109,12 @@ class Result:
 
 
 class Sim:
-    def __init__(self, model: Model, beats: BeatTrace, load: LoadTrace, channel: ChannelTrace, cfg: Config, policy):
+    def __init__(self, model: Model, beats: BeatTrace, load: LoadTrace, channel: ChannelTrace, cfg: Config, policy,
+                 cycles: Cycles | None = None):
         self.m, self.beats, self.channel, self.cfg, self.policy = model, beats, channel, cfg, policy
         self.pred = Predictor(model)
+        self.true = SeedEnergy(cycles, model, cfg.seed, self.pred.t_ctrl) if cycles is not None else None
+        self.src = self.true or model            # nơi lấy E_sw, E_link thật
         self.edge = Edge(load, model.t_svc_nominal())
         self.connected = sorted(r for r, rad in model.radios.items() if rad.connected)
         acts = model.actions if cfg.actions is None else {a: model.actions[a] for a in cfg.actions}
@@ -117,6 +124,7 @@ class Sim:
         self.order = sorted(acts, key=lambda a: (acts[a].s, acts[a].frame_B))
         self._terms: dict = {}
         self._air: dict = {}
+        self._watt: dict = {}
         self._usable = {r: [a for a in self.order if model.usable(a, r)] for r in list(model.radios) + ["connecting"]
                         if r != "connecting"}
         self._usable["connecting"] = self._usable["off"]
@@ -125,10 +133,14 @@ class Sim:
     def _power(self, key: str) -> float:
         kind, _, arg = key.partition(":")
         if kind == "sw":
-            return self.m.E_sw(arg) / self.m.t_sw(arg)
+            return self.src.E_sw(arg) / self.m.t_sw(arg)
         if kind == "link":
-            return self.m.E_link() / self.m.t_link()
-        return self.m.P_base(key)
+            return self.src.E_link() / self.m.t_link()
+        return self.P(key)
+
+    def P(self, c: str) -> float:
+        """Công suất nền thật của trạng thái c."""
+        return self.true.P(c) if self.true else self.m.P_base(c)
 
     def _accrue(self, t: float) -> None:
         while self.trans and self.trans[0][0] <= t:
@@ -142,7 +154,10 @@ class Sim:
         if dt < 0:
             raise ValueError("thời gian lùi trong hạch toán nền")
         if dt > 0:
-            e = self._power(self.pkey) * dt
+            p = self._watt.get(self.pkey)
+            if p is None:
+                p = self._watt[self.pkey] = self._power(self.pkey)
+            e = p * dt
             self._spend(f"base:{self.pkey}", e)
             self.res.time_ledger[self.pkey] = self.res.time_ledger.get(self.pkey, 0.0) + dt
             self.t_acc = t
@@ -330,7 +345,10 @@ class Sim:
             ctx = self._ctx(n, now, tau, delta_bar, self.r_hat, N)
             a, e_hat = pol.choose(ctx)
             act, radio = m.actions[a], self.radio
-            t_win, e_win, t_dev_a, t_edge_a = self._win_terms(a, "off" if radio in ("off", "connecting") else radio)
+            rad = "off" if radio in ("off", "connecting") else radio
+            t_win, e_win, t_dev_a, t_edge_a = self._win_terms(a, rad)
+            if self.true:
+                e_win += self.true.win(a, rad, n)
             timeout = False
             if not act.sends_data:
                 t_done = now + t_win
@@ -345,7 +363,7 @@ class Sim:
                 g = self.channel.at(t1)
                 self.r_hat = max(g if self.r_expired else (1 - cfg.ema) * self.r_hat + cfg.ema * g, cfg.r_floor)
                 self.r_expired, self.n_unsent = False, 0
-                t_req, t_res, t_done, timeout, B, e_comm, waited_extra = self._exchange(a, radio, t1, t_edge_a, self.edge.submit)
+                t_req, t_res, t_done, timeout, B, e_comm, waited_extra = self._exchange(a, radio, t1, t_edge_a, self.edge.submit, n)
                 if m.frame_out_of_range(B, radio):
                     res.n_frames_extrapolated += 1
                 if t_res is None:
@@ -388,8 +406,8 @@ class Sim:
         res.q_y_end = getattr(pol, "QY", 0.0)
         return res
 
-    def _exchange(self, a: str, radio: str, t1: float, t_edge: float, ask):
-        """Gửi khung của a từ lúc t1 rồi chờ kết quả; `ask` là `Edge.submit` (chạy thật) hoặc `Edge.peek` (Oracle hỏi trước).
+    def _exchange(self, a: str, radio: str, t1: float, t_edge: float, ask, n: int):
+        """Gửi khung của a (nhịp n) từ lúc t1 rồi chờ kết quả; `ask` là `Edge.submit` (chạy thật) hoặc `Edge.peek` (Oracle hỏi trước).
         Trả (t_req, t_res, t_done, lỗi, B/g, năng lượng khung, thời gian chờ tính δ_w); t_res = None khi khung không tới edge.
 
         Kênh (§5.2, v2.3 G1): khung bắt đầu lúc kênh có g > 0 và tính như B/g byte với g của ô đó; tính từ t1 quá 5 s chưa gửi xong thì
@@ -402,28 +420,33 @@ class Sim:
         v = self._air.get((a, radio, B))
         if v is None:
             v = self._air[a, radio, B] = (self.m.t_tx(a, radio, B), self.m.t_air(a, radio), self.m.C(a, radio, B))
-        t_req, held = s + v[0], s - t1
+        t_req, held, e_frame = s + v[0], s - t1, v[2]
+        if self.true:
+            e_frame += self.true.comm(a, radio, n)
         if t_req - t1 > lim:
-            return t1 + lim, None, t1 + lim, True, B, v[2] * (lim - held) / v[0], held
+            return t1 + lim, None, t1 + lim, True, B, e_frame * (lim - held) / v[0], held
         st, sw, t_res = ask(t_req, str(self.m.actions[a].s), t_edge, self.pred.t_switch)
         t_rx = self.channel.up(t_res)
         t_done, extra = t_rx + v[1], (st - t_req) + sw + (t_rx - t_res)
         late = t_done - t_req > lim
         if late:
             t_done, extra = t_req + lim, min(extra, lim)
-        return t_req, t_res, t_done, late, B, v[2], extra + held
+        return t_req, t_res, t_done, late, B, e_frame, extra + held
 
-    def peek(self, a: str, now: float) -> tuple[float, float]:
-        """(t_done, năng lượng trên nền) thật nếu chạy hành động a lúc `now`, không đổi trạng thái. Chỉ Oracle được gọi;
+    def peek(self, a: str, now: float, n: int) -> tuple[float, float]:
+        """(t_done, năng lượng trên nền) thật nếu chạy hành động a cho nhịp n lúc `now`, không đổi trạng thái. Chỉ Oracle được gọi;
         phải khớp từng số với nhánh thực thi trong `run` (có test)."""
         rad = "off" if self.radio in ("off", "connecting") else self.radio
         t_win, e_win, _, t_edge_a = self._win_terms(a, rad)
+        if self.true:
+            e_win += self.true.win(a, rad, n)
         if not self.m.actions[a].sends_data:
             return now + t_win, e_win
-        _, _, t_done, _, _, e_comm, extra = self._exchange(a, self.radio, now + t_win, t_edge_a, self.edge.peek)
+        _, _, t_done, _, _, e_comm, extra = self._exchange(a, self.radio, now + t_win, t_edge_a, self.edge.peek, n)
         return t_done, e_win + e_comm + self.pred.delta_w * extra
 
     def _win_terms(self, a: str, rad: str):
+        """Theo LUT: chính sách cũng đọc, nên không chứa phần lệch của năng lượng thật."""
         key = (a, rad)
         v = self._terms.get(key)
         if v is None:

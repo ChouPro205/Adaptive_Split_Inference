@@ -22,9 +22,10 @@ sys.path.insert(0, str(G5))
 
 import run_eval  # noqa: E402
 from g5sim import evaluate as ev  # noqa: E402
-from g5sim import lut, runner, sim  # noqa: E402
+from g5sim import energy, lut, runner, sim  # noqa: E402
 
 FAKE = G5 / "fake" / "lut_fake_r0.json"
+FAKE_CYCLES = G5 / "fake" / "cycles_fake_r0.json"
 SEEDS = (101, 102, 103)
 
 
@@ -215,9 +216,20 @@ class TestRefusals(Base):
         with self.assertRaisesRegex(ev.PlanError, "bộ trace thật"):
             ev.make_plan([], path, "x", self.pool)
         # lượt đạt hết các điều kiện nằm ở test_tracefiles; tải K1 phải có tính chất của §12 trên seed dev (v2.3 G7)
-        pool = SimpleNamespace(dataset="DS1_val", trace_set=SimpleNamespace(name="early", sha256="0", doc={"load": {"root": "x"}, "channel": None}))
+        cycles = energy.Cycles({**json.loads(FAKE_CYCLES.read_text(encoding="utf-8")), "name": "early-r0"}, "1")
+        pool = SimpleNamespace(dataset="DS1_val", trace_set=SimpleNamespace(name="early", sha256="0", doc={"load": {"root": "x"}, "channel": None}), cycles=None)
+        with self.assertRaisesRegex(ev.PlanError, "bộ chu kỳ đo"):                # v2.4 H9
+            ev.make_plan([], path, "x", pool)
+        pool.cycles = SimpleNamespace(name="fake-r0")
+        with self.assertRaisesRegex(ev.PlanError, "bộ chu kỳ đo"):
+            ev.make_plan([], path, "x", pool)
+        pool.cycles = cycles
+        ref = {"trace_set": {"name": "early", "sha256": "0"}, "energy_cycles": {"name": "early-r0", "sha256": "1"}}
+        sel = self.write(selection(m, runner.Scenario(n_beats=0, traces="early"), **ref))
+        with self.assertRaisesRegex(ev.PlanError, "chưa lấy mẫu lại"):
+            ev.make_plan([sel], path, "x", pool)
         for over, pattern in (({"code_commit": "abc+dirty"}, "chưa commit"), ({"dev_seeds": [1, 2]}, "10 seed dev"), ({"k1_property": {"ok": False}}, "tính chất")):
-            sel = self.write(selection(m, runner.Scenario(n_beats=0, traces="early"), trace_set={"name": "early", "sha256": "0"}, **over))
+            sel = self.write(selection(m, runner.Scenario(n_beats=0, traces="early", energy="early-r0"), **ref, **over))
             with self.assertRaisesRegex(ev.PlanError, pattern):
                 ev.make_plan([sel], path, "x", pool)
         with self.assertRaises(ev.PlanError):
@@ -290,13 +302,20 @@ class TestSmall(unittest.TestCase):
         self.assertEqual(ev.sha_text(G5 / "protocol_v2_1.md"), "0f36e770820fde43b94455888b3ddd0458c6ba44d9ca52f836c348c5e7884983")
 
     def test_protocol_v23_binds_locked_files(self):
-        """v2.3 ghi đúng SHA-256 của v2, v2.1, v2.2 và I3 v1; kế hoạch ghi cả bốn văn bản."""
+        """v2.3 ghi đúng SHA-256 của v2, v2.1, v2.2 và I3 v1."""
         text = (G5 / "protocol_v2_3.md").read_text(encoding="utf-8")
         for f in (G5 / "protocol_v2.md", G5 / "protocol_v2_1.md", G5 / "protocol_v2_2.md", G5.parents[1] / "contracts" / "i3_lut_v1.md"):
             self.assertIn(ev.sha_text(f), text)
         self.assertEqual(ev.sha_text(G5 / "protocol_v2_2.md"), "54d4fb8319b54d7c9abb89858524b249123b8fc5424acb2034fe2129545f2779")
         self.assertIn(ev.S9["name"], text)
-        self.assertEqual(set(ev.protocol_shas()), {"protocol_v2.md", "protocol_v2_1.md", "protocol_v2_2.md", "protocol_v2_3.md"})
+
+    def test_protocol_v24_binds_locked_files(self):
+        """v2.4 ghi đúng SHA-256 của bốn bản trước và I3 v1; kế hoạch ghi cả năm văn bản."""
+        text = (G5 / "protocol_v2_4.md").read_text(encoding="utf-8")
+        for f in (*(G5 / f"protocol_{v}.md" for v in ("v2", "v2_1", "v2_2", "v2_3")), G5.parents[1] / "contracts" / "i3_lut_v1.md"):
+            self.assertIn(ev.sha_text(f), text)
+        self.assertEqual(ev.sha_text(G5 / "protocol_v2_3.md"), "96b58120e1946e28afd1a761bdb762aceebf518ec39ab603ebdfbe5bef0ce54d")
+        self.assertEqual(set(ev.protocol_shas()), {f"protocol_{v}.md" for v in ("v2", "v2_1", "v2_2", "v2_3", "v2_4")})
 
     def test_violations(self):
         row = {"scenario": "K1", "s10_config": "x", "p": "0.25", "method": "DPP", "seed": 101, "n_srv": 100, "n_local": 20, "n_late": 6}

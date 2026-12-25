@@ -33,9 +33,9 @@ class Spy(P.StaticMix):
         a = ctx.allowed[ctx.n % len(ctx.allowed)]
         before = (self.sim.edge.next_bg, self.sim.edge.free_at, self.sim.edge.last_xmodel)
         for x in ctx.allowed:
-            self.sim.peek(x, ctx.now)
+            self.sim.peek(x, ctx.now, ctx.n)
         assert before == (self.sim.edge.next_bg, self.sim.edge.free_at, self.sim.edge.last_xmodel)
-        t_done, e = self.sim.peek(a, ctx.now)
+        t_done, e = self.sim.peek(a, ctx.now, ctx.n)
         self.seen.append((t_done - ctx.tau, e))
         return a, 0.0
 

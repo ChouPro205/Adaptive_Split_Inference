@@ -63,8 +63,8 @@ class HolterCtx(Ctx):
 
 
 class HolterSim(Sim):
-    def __init__(self, model, beats, load, channel, cfg, policy):
-        super().__init__(model, beats, load, channel, cfg, policy)
+    def __init__(self, model, beats, load, channel, cfg, policy, cycles=None):
+        super().__init__(model, beats, load, channel, cfg, policy, cycles)
         if beats.period_ms is None or beats.t_ms[-1] >= beats.period_ms:
             raise ValueError("K5 cần độ dài một vòng của trace nhịp")
         self.edge = LoopEdge(load, model.t_svc_nominal())
@@ -141,7 +141,8 @@ class HolterSim(Sim):
             else:
                 k = min(len(self.buf), N_MAX)
                 group, self.buf = self.buf[:k], self.buf[k:]
-                self._send(t, self.batch.a, group)
+                first, self.buf_n = self.buf_n[0], self.buf_n[k:]
+                self._send(t, self.batch.a, group, first)
                 if not self.buf:
                     self.drain = False
                     if self.batch.off:
@@ -150,8 +151,8 @@ class HolterSim(Sim):
                 return False
         return True
 
-    def _send(self, t: float, a: str, taus: list[float]) -> None:
-        """Gửi một khung k nhịp từ lúc t và chờ kết quả; k = 1 đúng bằng nhánh gửi của `Sim.run`."""
+    def _send(self, t: float, a: str, taus: list[float], n: int) -> None:
+        """Gửi một khung k nhịp (nhịp đầu là nhịp thứ n) từ lúc t và chờ kết quả; k = 1 đúng bằng nhánh gửi của `Sim.run`."""
         m, cfg, res, k = self.m, self.cfg, self.res, len(taus)
         self._accrue(t)
         g = self.channel.at(t)
@@ -159,6 +160,8 @@ class HolterSim(Sim):
         B = self.frame(a, k) / g
         res.n_frames_extrapolated += m.frame_out_of_range(B, self.radio)
         tx, edge, air, C = self.send_terms(a, self.radio, k, g)
+        if self.true:
+            C += self.true.comm(a, self.radio, n)
         t_req = t + tx
         st, sw, t_res = self.edge.submit(t_req, str(m.actions[a].s), edge, self.pred.t_switch)
         t_done = t_res + air
@@ -208,6 +211,7 @@ class HolterSim(Sim):
         self._start()
         res = self.res
         self.buf: list[float] = []
+        self.buf_n: list[int] = []                              # số thứ tự của từng nhịp trong bộ đệm
         self.batch: Batch | None = None
         self.batches = res.batch_counts
         self.drain, self.dev_free, self.r_hat = False, 0.0, 1.0
@@ -233,7 +237,10 @@ class HolterSim(Sim):
             ctx = self._hctx(n, now, tau, delta_bar)
             a, e_hat = pol.choose(ctx)
             buffer = m.actions[a].s == 0
-            t_win, e_win, _, _ = self._win_terms(a, "off" if self.radio in ("off", "connecting") else self.radio)
+            rad = "off" if self.radio in ("off", "connecting") else self.radio
+            t_win, e_win, _, _ = self._win_terms(a, rad)
+            if self.true:
+                e_win += self.true.win(a, rad, n)
             self._accrue(now + t_win)
             self._spend("window", e_win)
             if not self._alive(now + t_win):
@@ -246,9 +253,10 @@ class HolterSim(Sim):
                     if self.batch.off and self.radio in self.connected:
                         self.dev_free = self._change_radio("off", self.dev_free)
                 self.buf.append(tau)
+                self.buf_n.append(n)
                 self._set_timer(ctx)
             elif m.actions[a].sends_data:
-                self._send(self.dev_free, a, [tau])
+                self._send(self.dev_free, a, [tau], n)
                 if not self._alive(self.dev_free):
                     break
             else:

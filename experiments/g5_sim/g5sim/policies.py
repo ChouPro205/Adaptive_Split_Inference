@@ -21,9 +21,10 @@ class LocalGen:
 
     def __init__(self, r: Fraction):
         self.r = Fraction(r)
+        self.num, self.den = self.r.numerator, self.r.denominator
 
     def is_local(self, n: int) -> bool:
-        return math.floor((n + 1) * self.r) > math.floor(n * self.r)
+        return (n + 1) * self.num // self.den > n * self.num // self.den
 
 
 def must_stay_local(p: Fraction, n_srv: int, n_local: int) -> bool:
@@ -210,23 +211,32 @@ class DPP(Policy):
     def _local_only(self, allowed: list[str]) -> list[str]:
         return [a for a in allowed if not self.m.actions[a].sends_data]
 
-    def _pick(self, allowed, radio, ctx, Z, QY, t_wait):
-        f = self.f
+    def _options(self, allowed, radio, ctx, t_wait):
+        """Phần của §8.2 không đổi theo Z̃, Q_Y: (F rỗng, các hành động còn xét (a, Ê, T̂ > D, V·T̂/D, Ê theo kiểu số của controller, 1[gửi])).
+        F rỗng thì chỉ còn một hành động: argmin T̂, bỏ qua Q_Y."""
+        f, actions = self.f, self.m.actions
         D, V = f(ctx.D), f(self.V)
-        inv_eb = f(0.0) if (self.z_zero or math.isinf(self.Eb) or self.Eb <= 0) else f(1.0 / self.Eb)
         te = [(a, *self.pred.T_E(a, radio, t_wait, ctx.ev, ctx.delta_bar, ctx.r_hat)) for a in allowed]
         feas = [x for x in te if x[1] <= ctx.D]
-        if not feas:                                       # F rỗng: argmin T̂, bỏ qua Q_Y (§8.2)
-            a, T, E = min(te, key=lambda x: x[1])
-            return a, E, True
-        Zt = f(0.0) if self.z_zero else Z
+        empty = not feas
+        if empty:
+            feas = [min(te, key=lambda x: x[1])]
+        return empty, [(a, E, T > ctx.D, V * f(T) / D, f(E), f(1.0) if actions[a].sends_data else f(0.0)) for a, T, E in feas]
+
+    def _inv_budget(self):
+        return self.f(0.0) if (self.z_zero or math.isinf(self.Eb) or self.Eb <= 0) else self.f(1.0 / self.Eb)
+
+    def _argmin(self, opts, Z, QY, inv_eb):
+        """argmin V·T̂/D + Z̃·Ê/E_b + Q_Y·1[gửi]; hòa thì phần tử đầu thắng."""
+        if len(opts) == 1:
+            return opts[0]
+        Zt = self.f(0.0) if self.z_zero else Z
         best = best_obj = None
-        for a, T, E in feas:
-            sends = f(1.0) if self.m.actions[a].sends_data else f(0.0)
-            obj = V * f(T) / D + Zt * f(E) * inv_eb + QY * sends
+        for x in opts:
+            obj = x[3] + Zt * x[4] * inv_eb + QY * x[5]
             if best is None or obj < best_obj:
-                best, best_obj, best_e = a, obj, E
-        return best, best_e, False
+                best, best_obj = x, obj
+        return best
 
     def choose(self, ctx):
         self._refresh_budget(ctx)
@@ -236,10 +246,10 @@ class DPP(Policy):
             local = self._local_only(allowed)
             self.sim.res.n_y_guard += len(local) < len(allowed)
             allowed = local
-        a, e, f_empty = self._pick(allowed, ctx.radio, ctx, self.Z, self.QY, ctx.t_wait_dev)
+        f_empty, opts = self._options(allowed, ctx.radio, ctx, ctx.t_wait_dev)
         if f_empty:
             self.sim.res.n_f_empty += 1
-        return a, e
+        return self._argmin(opts, self.Z, self.QY, self._inv_budget())[:2]
 
     def update(self, ctx, a, sent, e_hat):
         f = self.f
@@ -258,22 +268,26 @@ class DPP(Policy):
             return math.inf, 1.0, True
         f = self.f
         Z, QY = self.Z, self.QY
-        n_srv, n_local, local = self.n_srv, self.n_local, self._local_only(allowed)
+        n_srv, n_local = self.n_srv, self.n_local
+        free = self._options(allowed, radio, ctx, 0.0)         # q̂, r̂, Δ̄ giữ nguyên nên T̂, Ê không đổi suốt W nhịp
+        local = self._options(self._local_only(allowed), radio, ctx, 0.0)
+        inv_eb, zero, y_step = self._inv_budget(), f(0.0), f(1.0 - self.p)
+        no_z = self.z_zero or math.isinf(self.Eb) or self.Eb <= 0
+        Eb = None if no_z else f(self.Eb)
         tot, miss, all_local = 0.0, 0, True
         W = self.cfg.W
         for _ in range(W):
-            forced = self._must_stay_local(n_srv, n_local)
-            a, e, f_empty = self._pick(local if forced else allowed, radio, ctx, Z, QY, 0.0)
-            T, _ = self.pred.T_E(a, radio, 0.0, ctx.ev, ctx.delta_bar, ctx.r_hat)
+            f_empty, opts = local if self._must_stay_local(n_srv, n_local) else free
+            _, e, late, _, fe, sends = self._argmin(opts, Z, QY, inv_eb)
             tot += e
-            miss += (f_empty or T > ctx.D)
-            sent = self.m.actions[a].sends_data
+            miss += (f_empty or late)
+            sent = bool(sends)
             all_local &= not sent
             n_srv += 1
             n_local += not sent
-            if not (self.z_zero or math.isinf(self.Eb) or self.Eb <= 0):
-                Z = max(Z + f(e) / f(self.Eb) - f(1.0), f(0.0))
-            QY = max(QY + (f(1.0) if sent else f(0.0)) - f(1.0 - self.p), f(0.0))
+            if not no_z:
+                Z = max(Z + fe / Eb - f(1.0), zero)
+            QY = max(QY + sends - y_step, zero)
         return tot / W, miss / W, all_local
 
     def _switch_cost(self, cur: str, c: str) -> float:

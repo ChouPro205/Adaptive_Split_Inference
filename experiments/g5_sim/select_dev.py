@@ -39,6 +39,7 @@ def main(argv=None) -> int:
     ap.add_argument("--dataset", default="DS1_val")
     ap.add_argument("--scenario", default="K1", choices=("K1", "K2", "K5"))
     ap.add_argument("--trace-set", type=Path, help="bộ trace thật (make_trace_set.py); không có thì dùng bộ sinh tổng hợp")
+    ap.add_argument("--energy-cycles", type=Path, help="bộ chu kỳ đo (make_energy_cycles.py); không có thì năng lượng thật bằng LUT, chỉ để thử mã")
     ap.add_argument("--n-beats", type=int, help="mặc định: cả trace thật, hoặc 4500 nhịp tổng hợp")
     ap.add_argument("--phi", type=float, default=0.2)
     ap.add_argument("--p", default="1/4")
@@ -50,9 +51,9 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     model = lut.load(a.lut, a.dataset)
-    pool = runner.Pool(a.lut, a.dataset, a.workers, a.trace_set)
+    pool = runner.Pool(a.lut, a.dataset, a.workers, a.trace_set, a.energy_cycles)
     real = pool.trace_set is not None
-    scn = runner.Scenario(name=a.scenario, traces=pool.trace_set.name if real else "synthetic",
+    scn = runner.Scenario(name=a.scenario, traces=pool.trace_set.name if real else "synthetic", energy=pool.cycles.name if pool.cycles else "lut",
                           n_beats=a.n_beats if a.n_beats is not None else 0 if real else 4500, phi=a.phi, p=Fraction(a.p), s10=a.s10, rice=not a.no_rice,
                           channel=a.k2_channel if a.scenario == "K2" else "static", holter=a.scenario == "K5", D=1000.0 * a.dr_s if a.scenario == "K5" else 500.0)
     t0 = time.time()

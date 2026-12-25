@@ -142,7 +142,8 @@ class TestS(Base):
         pol.Eb = 1000.0
         ctx = sim.Ctx(0, 0.0, 0.0, 0.0, "base", s._usable["base"], EdgeView(2.0, True, 40.0, 0.0), 800.0, 1.0,
                       1e6, 1e6, 100, 500.0)
-        a, e, f_empty = pol._pick(ctx.allowed, "base", ctx, 5.0, 0.0, 0.0)
+        f_empty, opts = pol._options(ctx.allowed, "base", ctx, 0.0)
+        a = pol._argmin(opts, 5.0, 0.0, pol._inv_budget())[0]
         te = {x: s.pred.T_E(x, "base", 0.0, ctx.ev, 800.0, 1.0) for x in ctx.allowed}
         want = min((x for x in ctx.allowed if te[x][0] <= 500.0), key=lambda x: te[x][1])
         self.assertFalse(f_empty)
