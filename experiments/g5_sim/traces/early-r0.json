@@ -1,0 +1,64 @@
+{
+ "beats": {
+  "dev": {
+   "files": [
+    {
+     "path": "ml/data/processed/mitdb-ds1ds2-m1-v3-r2/train_metadata.csv",
+     "sha256": "da94f4bb273305c957798049e0f9a09799ae4c03f4bd467a8262fc0f9147737b"
+    },
+    {
+     "path": "ml/data/processed/mitdb-ds1ds2-m1-v3-r2/val_metadata.csv",
+     "sha256": "ed6218bf715617d96235347196e2bd87c6f34beb9adb2d2fe0f2a64b08626c94"
+    }
+   ],
+   "n_beats": 25522,
+   "records": [
+    106,
+    109,
+    114,
+    115,
+    124,
+    205,
+    208,
+    209,
+    220,
+    223,
+    230
+   ]
+  },
+  "eval": {
+   "files": [
+    {
+     "path": "ml/data/processed/mitdb-ds1ds2-m1-v3-r2/train_metadata.csv",
+     "sha256": "da94f4bb273305c957798049e0f9a09799ae4c03f4bd467a8262fc0f9147737b"
+    },
+    {
+     "path": "ml/data/processed/mitdb-ds1ds2-m1-v3-r2/val_metadata.csv",
+     "sha256": "ed6218bf715617d96235347196e2bd87c6f34beb9adb2d2fe0f2a64b08626c94"
+    }
+   ],
+   "n_beats": 25473,
+   "records": [
+    101,
+    108,
+    112,
+    116,
+    118,
+    119,
+    122,
+    201,
+    203,
+    207,
+    215
+   ]
+  },
+  "fs_hz": 360,
+  "record_samples": 650000,
+  "split_seed": 20261113,
+  "split_stream": "ds1-split"
+ },
+ "channel": null,
+ "load": null,
+ "name": "early",
+ "schema": "g5-trace-set/1"
+}

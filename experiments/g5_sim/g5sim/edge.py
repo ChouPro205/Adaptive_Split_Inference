@@ -27,15 +27,21 @@ class Edge:
         self.horizon = 0.0          # mọi job nền đến ≤ horizon đã được xếp lịch
 
     def advance(self, t: float) -> None:
-        while self.next_bg < len(self.bg_arr) and self.bg_arr[self.next_bg] <= t:
-            a, svc = self.bg_arr[self.next_bg], self.bg_svc[self.next_bg]
-            st = max(self.free_at, a)
-            self._append(a, st, st + svc)
-            self.bg_end.append(st + svc)
-            self.bg_svc_cum.append(self.bg_svc_cum[-1] + svc)
-            self.last_xmodel = "bg"
-            self.next_bg += 1
-        self.horizon = max(self.horizon, t)
+        i, bg_arr = self.next_bg, self.bg_arr
+        if i < len(bg_arr) and bg_arr[i] <= t:
+            bg_svc, n, free, cum = self.bg_svc, len(bg_arr), self.free_at, self.bg_svc_cum[-1]
+            while i < n and bg_arr[i] <= t:
+                a, svc = bg_arr[i], bg_svc[i]
+                st = free if free >= a else a
+                free = st + svc
+                cum += svc
+                self.arr.append(a); self.start.append(st); self.end.append(free)
+                self.bg_end.append(free)
+                self.bg_svc_cum.append(cum)
+                i += 1
+            self.next_bg, self.free_at, self.last_xmodel = i, free, "bg"
+        if t > self.horizon:
+            self.horizon = t
 
     def _append(self, a: float, st: float, en: float) -> None:
         self.arr.append(a); self.start.append(st); self.end.append(en)
@@ -52,6 +58,17 @@ class Edge:
         self._append(t_req, st, en)
         self.last_xmodel = xmodel
         return st, sw, en
+
+    def peek(self, t_req: float, xmodel: str, t_edge: float, t_switch: float) -> tuple[float, float, float]:
+        """Như `submit` nhưng không đổi trạng thái: Oracle biết trước tải nên hỏi được nhiều hành động cho một nhịp."""
+        i, free, last = self.next_bg, self.free_at, self.last_xmodel
+        while i < len(self.bg_arr) and self.bg_arr[i] <= t_req:
+            free = max(free, self.bg_arr[i]) + self.bg_svc[i]
+            last = "bg"
+            i += 1
+        st = max(free, t_req)
+        sw = t_switch if last != xmodel else 0.0
+        return st, sw, st + sw + t_edge
 
     def snapshot(self, g: float) -> tuple[int, bool, float]:
         """(q, có job đang chạy, t_svc) tại thời điểm g ≤ thời điểm hiện tại của mô phỏng."""

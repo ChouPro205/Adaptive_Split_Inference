@@ -1,12 +1,12 @@
 """Lượt eval 30 seed (101–130) của G5 v2: hai bước, khóa trước rồi mới chạy (protocol §13, §18).
 
     # 1) Kế hoạch: SHA của LUT, mã, trace, tham số đã chọn. Commit file này cùng LUT và manifest TRƯỚC bước 2.
-    python -B experiments/g5_sim/run_eval.py plan --lut <lut.json> --select <select_K1.json> [--select ...] [--k3] \
+    python -B experiments/g5_sim/run_eval.py plan --lut <lut.json> --select <select_K1.json> [--select ...] [--k3] [--s9] \
         --out-dir results/g5_sim/<lượt> --plan <plan.json>
     # 2) Chạy một lần. Từ chối nếu SHA lệch, file chưa commit hoặc thư mục kết quả đã có.
     python -B experiments/g5_sim/run_eval.py run --lut <lut.json> --select <...> --plan <plan.json>
 
-Kết quả: runs.csv (đầu vào của ml/scripts/g5_stats.py), run.json, SHA256SUMS.txt. LUT giả chỉ để thử code: bỏ qua kiểm commit và không
+Kết quả: runs.csv (đầu vào của ml/scripts/g5_stats.py), runs_law_v2.csv (cùng dạng, DPP và no-radio theo luật v2, §18), run.json, SHA256SUMS.txt. LUT giả chỉ để thử code: bỏ qua kiểm commit và không
 được ghi vào results/.
 """
 from __future__ import annotations
@@ -25,7 +25,7 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 from g5sim import evaluate as ev  # noqa: E402
-from g5sim import lut, runner  # noqa: E402
+from g5sim import energy, lut, runner, tracefiles  # noqa: E402
 
 
 def git(*args) -> str:
@@ -55,10 +55,11 @@ def cmd_plan(a) -> None:
     fake = ev.is_fake(lut.load(a.lut, a.dataset).lut_id)
     out_path(a.out_dir, fake)
     if not fake:
-        require_committed([a.lut, *a.select])
-    pool = runner.Pool(a.lut, a.dataset, a.workers)
+        ev.need(a.trace_set is not None and a.energy_cycles is not None, "LUT thật cần --trace-set và --energy-cycles")
+        require_committed([a.lut, *a.select, a.trace_set, a.energy_cycles])
+    pool = runner.Pool(a.lut, a.dataset, a.workers, a.trace_set, a.energy_cycles)
     try:
-        plan = ev.make_plan(a.select, a.lut, a.out_dir, pool, a.k3)
+        plan = ev.make_plan(a.select, a.lut, a.out_dir, pool, a.k3, s9=a.s9)
     finally:
         pool.close()
     text = ev.dump(plan)
@@ -66,7 +67,7 @@ def cmd_plan(a) -> None:
     print(f"ghi {a.plan} (sha256 {hashlib.sha256(text.encode()).hexdigest()})")
     for c in plan["cells"]:
         s = c["scenario"]
-        print(f"  {s['name']} p = {s['p']} {s['s10']}: {len(c['specs'])} phương pháp × {len(plan['eval_seeds'])} seed; ghi chú {c['notes'] or 'không'}")
+        print(f"  {s['name']} p = {s['p']} {ev.scenario_from(s).s10_config}: {len(c['specs'])} phương pháp × {len(plan['eval_seeds'])} seed; ghi chú {c['notes'] or 'không'}")
     print("LUT GIẢ: chỉ để thử code" if fake else "Commit file kế hoạch rồi mới chạy bước run.")
 
 
@@ -74,30 +75,40 @@ def cmd_run(a) -> None:
     plan_bytes = a.plan.read_bytes().replace(b"\r\n", b"\n")
     plan = json.loads(plan_bytes)
     model = lut.load(a.lut, plan["dataset"])
-    ev.verify_plan(plan, a.select, model)
+    ts = tracefiles.TraceSet.load(a.trace_set) if a.trace_set else None
+    cy = energy.Cycles.load(a.energy_cycles) if a.energy_cycles else None
+    ev.verify_plan(plan, a.select, model, ts and {"name": ts.name, "sha256": ts.sha256}, cy and {"name": cy.name, "sha256": cy.sha256})
     out = out_path(plan["out_dir"], plan["trial_fake_lut"])
-    head = None if plan["trial_fake_lut"] else require_committed([a.lut, *a.select, a.plan])
+    head = None if plan["trial_fake_lut"] else require_committed([a.lut, *a.select, a.plan, a.trace_set, a.energy_cycles])
     t0 = time.time()
-    pool = runner.Pool(a.lut, plan["dataset"], a.workers)
+    pool = runner.Pool(a.lut, plan["dataset"], a.workers, a.trace_set, a.energy_cycles)
     try:
-        rows = ev.run_plan(plan, pool, log=lambda s: print(f"[{time.time() - t0:7.1f} s] {s}", flush=True))
+        def log(s):
+            print(f"[{time.time() - t0:7.1f} s] {s}", flush=True)
+        rows = ev.run_plan(plan, pool, log)
+        rows_v2 = ev.run_law_v2(plan, pool, rows, log)
     finally:
         pool.close()
-    bad = ev.check_rows(rows, plan)
+    bad = ev.check_rows(rows, plan) + ev.check_rows(rows_v2, plan, law_v2=True)
     ev.need(not bad, "kết quả sai bất biến, không ghi:\n" + "\n".join(bad[:20]))
-    viol = ev.violations(rows)
-    files = {"runs.csv": ev.to_csv(rows),
+    viol, s7 = ev.violations(rows), ev.s7_failures(rows)
+    only_v2 = [r for r in rows_v2 if r["method"] in ev.LAW_V2_ROLES]
+    label = {id(c): "|".join((c["scenario"]["name"], ev.scenario_from(c["scenario"]).s10_config, c["scenario"]["p"])) for c in plan["cells"]}
+    files = {"runs.csv": ev.to_csv(rows), "runs_law_v2.csv": ev.to_csv(rows_v2),
              "run.json": ev.dump({"schema": "g5-eval-run/1", "trial_fake_lut": plan["trial_fake_lut"], "commit": head,
                                   "plan": a.plan.name, "plan_sha256": hashlib.sha256(plan_bytes).hexdigest(), "rows": len(rows),
-                                  "constraint_violations": viol, "roles_not_available": plan["roles_not_available"],
-                                  "notes": {f"{c['scenario']['name']}|{c['scenario']['p']}": c["notes"] for c in plan["cells"]}})}
+                                  "constraint_violations": viol, "s7_failures": s7,
+                                  "notes": {label[id(c)]: c["notes"] for c in plan["cells"]},
+                                  "law_v2": {"rows": len(rows_v2), "constraint_violations": ev.violations(only_v2),
+                                             "s7_failures": ev.s7_failures(only_v2),
+                                             "notes": {label[id(c)]: c["law_v2"]["notes"] for c in plan["cells"]}}})}
     files["SHA256SUMS.txt"] = "".join(f"{hashlib.sha256(t.encode()).hexdigest()}  {n}\n" for n, t in sorted(files.items()))
     tmp = out.with_name(out.name + ".partial")
     tmp.mkdir(parents=True)
     for name, text in files.items():
         (tmp / name).write_text(text, encoding="utf-8", newline="\n")
     os.replace(tmp, out)
-    print(f"{len(rows)} dòng, {len(viol)} dòng trượt Y hoặc trễ hạn > 5 % -> {out} sau {time.time() - t0:.1f} s")
+    print(f"{len(rows)} dòng, {len(viol)} dòng trượt Y hoặc trễ hạn > 5 %, {len(s7)} dòng vượt Oracle (S7) -> {out} sau {time.time() - t0:.1f} s")
 
 
 def main(argv=None) -> int:
@@ -109,16 +120,19 @@ def main(argv=None) -> int:
         p.add_argument("--lut", type=Path, required=True)
         p.add_argument("--select", type=Path, action="append", required=True, help="manifest của select_dev.py, lặp lại được")
         p.add_argument("--plan", type=Path, required=True)
+        p.add_argument("--trace-set", type=Path, help="bộ trace thật (make_trace_set.py); bắt buộc với LUT thật")
+        p.add_argument("--energy-cycles", type=Path, help="bộ chu kỳ đo (make_energy_cycles.py) để lấy mẫu lại năng lượng thật; bắt buộc với LUT thật")
         p.add_argument("--workers", type=int, default=12)
         p.set_defaults(fn=fn)
         if name == "plan":
             p.add_argument("--dataset", default="DS1_val")
             p.add_argument("--out-dir", required=True, help="thư mục kết quả, tính từ gốc repo")
             p.add_argument("--k3", action="store_true", help="thêm K3-phi0.10 và K3-phi0.35 với tham số chọn ở K1")
+            p.add_argument("--s9", action="store_true", help="thêm S9-phi0.00 (không tắc nghẽn) với tham số chọn ở K1")
     a = ap.parse_args(argv)
     try:
         a.fn(a)
-    except ev.PlanError as e:
+    except (ev.PlanError, tracefiles.TraceError, energy.EnergyError) as e:
         print(f"TỪ CHỐI: {e}")
         return 2
     return 0

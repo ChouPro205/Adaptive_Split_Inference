@@ -16,6 +16,7 @@
 | 12 | [Lab trạng thái BLE H4 + H5, nháp protocol G5 v2 và I3 v1](sv1_device_week12_report.md) | [`results/week12/device`](../../results/week12/device/) |
 | 13 | [Head gói A, lượt DS2, G2 r3, D0(b), khóa protocol G5 v2](sv1_device_week13_report.md) | [`results/week13/device`](../../results/week13/device/) |
 | 14 | [Sửa mô hình năng lượng G5, đặc tả I1 v2 r1, khung mô phỏng và controller](sv1_device_week14_report.md) | không có phiên đo; lab A và ước lượng k100 ở [`results/week13/device`](../../results/week13/device/) |
+| 15 | [Hoàn thiện bộ mô phỏng G5, protocol v2.1–v2.5, đặc tả controller kèm định lý](sv1_device_week15_report.md) | [`results/week15/device`](../../results/week15/device/); lab B và D0(b) ở [`results/week13/device`](../../results/week13/device/) |
 
 Tiêu chí, quyết định và runbook của mỗi tuần nằm ở phụ lục báo cáo tuần đó.
 
