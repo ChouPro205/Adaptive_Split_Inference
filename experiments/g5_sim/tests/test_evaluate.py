@@ -14,6 +14,7 @@ import tempfile
 import unittest
 from fractions import Fraction
 from pathlib import Path
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 G5 = HERE.parent
@@ -211,16 +212,14 @@ class TestRefusals(Base):
         doc["protocol"]["sha256"] = ev.sha_text(ev.PROTOCOL)
         path = self.write(doc, "lut.json")
         m = lut.load(path)
-        with self.assertRaisesRegex(ev.PlanError, "chưa commit"):
-            ev.make_plan([self.write(selection(m, code_commit="abc+dirty"))], path, "x", self.pool)
-        with self.assertRaisesRegex(ev.PlanError, "10 seed dev"):
-            ev.make_plan([self.write(selection(m, dev_seeds=[1, 2]))], path, "x", self.pool)
-        for ok in (False, True):                              # tải K1 phải có tính chất của §12 trên seed dev (v2.3 G7)
-            sel = self.write(selection(m, k1_property={"ok": ok}))
-            if ok:
-                ev.make_plan([sel], path, "x", self.pool, seeds=(101,))
-            else:
-                self.assertRaisesRegex(ev.PlanError, "tính chất", ev.make_plan, [sel], path, "x", self.pool)
+        with self.assertRaisesRegex(ev.PlanError, "bộ trace thật"):
+            ev.make_plan([], path, "x", self.pool)
+        # lượt đạt hết các điều kiện nằm ở test_tracefiles; tải K1 phải có tính chất của §12 trên seed dev (v2.3 G7)
+        pool = SimpleNamespace(dataset="DS1_val", trace_set=SimpleNamespace(name="early", sha256="0", doc={"load": {"root": "x"}, "channel": None}))
+        for over, pattern in (({"code_commit": "abc+dirty"}, "chưa commit"), ({"dev_seeds": [1, 2]}, "10 seed dev"), ({"k1_property": {"ok": False}}, "tính chất")):
+            sel = self.write(selection(m, runner.Scenario(n_beats=0, traces="early"), trace_set={"name": "early", "sha256": "0"}, **over))
+            with self.assertRaisesRegex(ev.PlanError, pattern):
+                ev.make_plan([sel], path, "x", pool)
         with self.assertRaises(ev.PlanError):
             run_eval.require_committed([path])
 

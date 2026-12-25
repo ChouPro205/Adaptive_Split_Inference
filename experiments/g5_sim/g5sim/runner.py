@@ -16,10 +16,12 @@ K5 (Scenario.holter, chạy bằng `holter.HolterSim`):
 from __future__ import annotations
 
 import bisect
+import gc
 import hashlib
 import json
 import math
 import os
+from array import array
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass, field
 from fractions import Fraction
@@ -31,7 +33,7 @@ import numpy as np
 from . import holter, holter_oracle
 from . import lut as lut_mod
 from . import policies as P
-from . import oracle, sim, traces
+from . import oracle, sim, tracefiles, traces
 
 DEV_SEEDS = tuple(range(1, 11))          # §13
 EVAL_SEEDS = tuple(range(101, 131))      # §14.3
@@ -50,7 +52,7 @@ LAW_V2 = (("law", "v2"),)                # luật v2, chạy để báo cả hai
 @dataclass(frozen=True)
 class Scenario:
     name: str = "K1"
-    n_beats: int = 4500
+    n_beats: int = 4500                   # 0: cả trace nhịp (chỉ khi có bộ trace thật)
     phi: float = 0.2
     channel: str = "static"               # "static", "ge", hoặc "away" (K2, kênh xa dần tới mất kết nối)
     rr_ms: float | None = None            # nhịp cách đều (S9: 800 ms); None: trace nhịp
@@ -63,6 +65,7 @@ class Scenario:
     s10: str = "s10-fp32"
     rice: bool = True                     # False: bỏ payload `rice` khỏi M, chỉ báo (§3.1; nhãn cấu hình ở v2.1 §15)
     holter: bool = False                  # K5: D là D_r, có gom nhịp và `off`, trace lặp tới khi hết pin
+    traces: str = "synthetic"             # "synthetic", hoặc tên bộ trace thật ("early", "final") mà `Pool` đang mở
 
     @property
     def s10_config(self) -> str:
@@ -140,19 +143,40 @@ def build_policy(spec: tuple, scn: Scenario):
 
 # ---------------------------------------------------------------------- tiến trình con
 _MODEL: lut_mod.Model | None = None
+_SET: tracefiles.TraceSet | None = None
 
 
-def _init(lut_path: str, dataset: str) -> None:
-    global _MODEL
+def _init(lut_path: str, dataset: str, trace_set: str | None = None) -> None:
+    global _MODEL, _SET
     _MODEL = lut_mod.load(lut_path, dataset)
+    _SET = tracefiles.TraceSet.load(trace_set) if trace_set else None
+    _traces.cache_clear()
 
 
-@lru_cache(maxsize=64)
+@lru_cache(maxsize=16)                       # một trace thật cỡ 10 MB, mỗi tiến trình giữ riêng
 def _traces(scn: Scenario, seed: int):
-    beats = traces.synthetic_beats(seed, scn.n_beats) if scn.rr_ms is None else traces.even_beats(scn.n_beats, scn.rr_ms)
-    horizon = beats.t_ms[-1] + 60_000.0
-    load = traces.lburst_load(seed, horizon, _MODEL.t_svc_nominal(), phi=scn.phi)
-    chan = traces.static_channel() if scn.channel == "static" else CHANNELS[scn.channel](seed, horizon)
+    """(nhịp, tải, kênh) của một seed. Phần nào bộ trace thật chưa có (tải, kênh) thì dùng bộ sinh; tên trong digest ghi rõ nguồn."""
+    if scn.traces == "synthetic":
+        real, n = None, scn.n_beats
+        tracefiles.need(n > 0, "trace tổng hợp cần số nhịp > 0")
+    else:
+        tracefiles.need(_SET is not None and _SET.name == scn.traces, f"kịch bản cần bộ trace {scn.traces!r} nhưng chưa mở")
+        real, H = _SET, _SET.length_ms(seed)
+        n = scn.n_beats or int(H // (scn.rr_ms or H))
+    if scn.rr_ms is not None:
+        beats = traces.even_beats(n, scn.rr_ms)
+    else:
+        beats = real.beats(seed, scn.n_beats) if real else traces.synthetic_beats(seed, n)
+    horizon = (H if real and not scn.n_beats else beats.t_ms[-1]) + tracefiles.TAIL_MS
+    if real and real.doc["load"]:
+        load = real.load_trace(seed, scn.phi, None if scn.holter else horizon)
+    else:
+        load = traces.lburst_load(seed, horizon, _MODEL.t_svc_nominal(), phi=scn.phi)
+        load.arrival_ms, load.service_ms = array("d", load.arrival_ms), array("d", load.service_ms)      # gọn bộ nhớ, cùng giá trị
+    if scn.channel == "away" and real and real.doc["channel"]:
+        chan = real.channel(seed, horizon)
+    else:
+        chan = traces.static_channel() if scn.channel == "static" else CHANNELS[scn.channel](seed, horizon)
     return beats, load, chan
 
 
@@ -183,6 +207,7 @@ def run_one(job: tuple) -> dict:
     else:
         out = summarize(sim.Sim(_MODEL, beats, load, chan, cfg, build_policy(spec, scn)).run())
     out["spec"] = spec
+    gc.collect()                             # `Sim` và chính sách trỏ vòng vào nhau: trả bộ nhớ của lượt này trước lượt sau
     return out
 
 
@@ -191,7 +216,7 @@ def trace_digest(job: tuple) -> dict:
     scn, seed = job
     beats, load, chan = _traces(scn, seed)
     loop = [beats.period_ms, load.period_ms] if scn.holter else []
-    text = json.dumps([beats.t_ms, beats.label, load.arrival_ms, load.service_ms, chan.slot_ms, chan.g, *loop])
+    text = json.dumps([beats.t_ms, beats.label, list(load.arrival_ms), list(load.service_ms), chan.slot_ms, chan.g, *loop])
     return {"seed": seed, "n_beats": len(beats.t_ms), "n_jobs": len(load.arrival_ms), "beats": beats.name,
             "load": load.name, "channel": chan.name, "sha256": hashlib.sha256(text.encode()).hexdigest()}
 
@@ -212,15 +237,17 @@ def load_property(job: tuple) -> dict:
 class Pool:
     """Chạy song song; workers = 0 chạy tuần tự trong tiến trình hiện tại (dùng cho test)."""
 
-    def __init__(self, lut_path: str | Path, dataset: str = "DS1_val", workers: int = 0):
+    def __init__(self, lut_path: str | Path, dataset: str = "DS1_val", workers: int = 0, trace_set: str | Path | None = None):
         self.lut_path, self.dataset, self.workers = str(lut_path), dataset, workers
+        self.trace_set = tracefiles.TraceSet.load(trace_set) if trace_set else None
+        args = (self.lut_path, dataset, str(trace_set) if trace_set else None)
         self._ex = None
         if workers > 0:
             pkg_root = str(Path(__file__).resolve().parents[1])
             os.environ["PYTHONPATH"] = pkg_root + os.pathsep + os.environ.get("PYTHONPATH", "")
-            self._ex = ProcessPoolExecutor(workers, initializer=_init, initargs=(self.lut_path, dataset))
+            self._ex = ProcessPoolExecutor(workers, initializer=_init, initargs=args)
         else:
-            _init(self.lut_path, dataset)
+            _init(*args)
 
     def map(self, jobs: list[tuple], fn=run_one) -> list:
         if self._ex is None:
@@ -297,6 +324,11 @@ def edge_extension(V: float, exps: list[float]) -> list[float]:
 
 
 # ---------------------------------------------------------------------- chọn trên dev
+def trace_set_ref(pool: Pool) -> dict | None:
+    """Tên và SHA-256 của bộ trace thật đang dùng, ghi vào manifest và kế hoạch."""
+    return pool.trace_set and {"name": pool.trace_set.name, "sha256": pool.trace_set.sha256}
+
+
 def _runs(pool, scn, specs, seeds, bat, actions):
     return pool.map([(scn, sp, s, bat[s], actions) for sp in specs for s in seeds])
 
@@ -352,7 +384,7 @@ def select_dev_k5(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEE
     bat = batteries(pool, scn, seeds, actions)
     p, blocks = scn.p, [b for b in holter.BLOCKS if b and 0 < scn.p < 1]
     out: dict = {"scenario": {k: (str(v) if isinstance(v, Fraction) else v) for k, v in asdict(scn).items()},
-                 "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "dev_seeds": list(seeds),
+                 "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "trace_set": trace_set_ref(pool), "dev_seeds": list(seeds),
                  "actions": list(actions), "utility_filter": f1_report, "b0_uJ": bat}
 
     def run(specs) -> list[Agg]:
@@ -426,7 +458,7 @@ def select_dev(pool: Pool, model: lut_mod.Model, scn: Scenario, seeds=DEV_SEEDS,
     radios = [c for c in connected if model.usable("s0-raw", c)]
     bat = batteries(pool, scn, seeds, actions)
     out: dict = {"scenario": {k: (str(v) if isinstance(v, Fraction) else v) for k, v in asdict(scn).items()},
-                 "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "dev_seeds": list(seeds),
+                 "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "trace_set": trace_set_ref(pool), "dev_seeds": list(seeds),
                  "actions": list(actions), "utility_filter": f1_report, "b0_uJ": bat}
 
     if scn.name == "K1":                                     # kiểm trên seed dev, không dùng để lọc seed eval (§12)

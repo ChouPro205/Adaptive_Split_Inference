@@ -38,20 +38,24 @@ def main(argv=None) -> int:
     ap.add_argument("--lut", required=True)
     ap.add_argument("--dataset", default="DS1_val")
     ap.add_argument("--scenario", default="K1", choices=("K1", "K2", "K5"))
-    ap.add_argument("--n-beats", type=int, default=4500)
+    ap.add_argument("--trace-set", type=Path, help="bộ trace thật (make_trace_set.py); không có thì dùng bộ sinh tổng hợp")
+    ap.add_argument("--n-beats", type=int, help="mặc định: cả trace thật, hoặc 4500 nhịp tổng hợp")
     ap.add_argument("--phi", type=float, default=0.2)
     ap.add_argument("--p", default="1/4")
     ap.add_argument("--s10", default="s10-fp32")
+    ap.add_argument("--k2-channel", default="away", choices=("away", "ge"), help="kênh của K2: trace xa dần, hoặc Gilbert–Elliott khi chưa có trace đo (v2.3 §3.5)")
     ap.add_argument("--dr-s", type=float, default=10.0, help="hạn D_r (giây), chỉ dùng khi --scenario K5")
     ap.add_argument("--no-rice", action="store_true", help="bỏ payload rice (cấu hình `…-norice`, chỉ báo)")
     ap.add_argument("--workers", type=int, default=15)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     model = lut.load(a.lut, a.dataset)
-    scn = runner.Scenario(name=a.scenario, n_beats=a.n_beats, phi=a.phi, p=Fraction(a.p), s10=a.s10, rice=not a.no_rice,
-                          channel="away" if a.scenario == "K2" else "static", holter=a.scenario == "K5", D=1000.0 * a.dr_s if a.scenario == "K5" else 500.0)
+    pool = runner.Pool(a.lut, a.dataset, a.workers, a.trace_set)
+    real = pool.trace_set is not None
+    scn = runner.Scenario(name=a.scenario, traces=pool.trace_set.name if real else "synthetic",
+                          n_beats=a.n_beats if a.n_beats is not None else 0 if real else 4500, phi=a.phi, p=Fraction(a.p), s10=a.s10, rice=not a.no_rice,
+                          channel=a.k2_channel if a.scenario == "K2" else "static", holter=a.scenario == "K5", D=1000.0 * a.dr_s if a.scenario == "K5" else 500.0)
     t0 = time.time()
-    pool = runner.Pool(a.lut, a.dataset, a.workers)
     try:
         out = runner.select_dev(pool, model, scn, log=lambda s: print(f"[{time.time() - t0:7.1f} s] {s}", flush=True))
     finally:

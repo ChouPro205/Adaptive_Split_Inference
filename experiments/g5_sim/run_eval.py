@@ -25,7 +25,7 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 from g5sim import evaluate as ev  # noqa: E402
-from g5sim import lut, runner  # noqa: E402
+from g5sim import lut, runner, tracefiles  # noqa: E402
 
 
 def git(*args) -> str:
@@ -55,8 +55,9 @@ def cmd_plan(a) -> None:
     fake = ev.is_fake(lut.load(a.lut, a.dataset).lut_id)
     out_path(a.out_dir, fake)
     if not fake:
-        require_committed([a.lut, *a.select])
-    pool = runner.Pool(a.lut, a.dataset, a.workers)
+        ev.need(a.trace_set is not None, "LUT thật cần --trace-set")
+        require_committed([a.lut, *a.select, a.trace_set])
+    pool = runner.Pool(a.lut, a.dataset, a.workers, a.trace_set)
     try:
         plan = ev.make_plan(a.select, a.lut, a.out_dir, pool, a.k3, s9=a.s9)
     finally:
@@ -74,11 +75,12 @@ def cmd_run(a) -> None:
     plan_bytes = a.plan.read_bytes().replace(b"\r\n", b"\n")
     plan = json.loads(plan_bytes)
     model = lut.load(a.lut, plan["dataset"])
-    ev.verify_plan(plan, a.select, model)
+    ts = tracefiles.TraceSet.load(a.trace_set) if a.trace_set else None
+    ev.verify_plan(plan, a.select, model, ts and {"name": ts.name, "sha256": ts.sha256})
     out = out_path(plan["out_dir"], plan["trial_fake_lut"])
-    head = None if plan["trial_fake_lut"] else require_committed([a.lut, *a.select, a.plan])
+    head = None if plan["trial_fake_lut"] else require_committed([a.lut, *a.select, a.plan, a.trace_set])
     t0 = time.time()
-    pool = runner.Pool(a.lut, plan["dataset"], a.workers)
+    pool = runner.Pool(a.lut, plan["dataset"], a.workers, a.trace_set)
     try:
         def log(s):
             print(f"[{time.time() - t0:7.1f} s] {s}", flush=True)
@@ -117,6 +119,7 @@ def main(argv=None) -> int:
         p.add_argument("--lut", type=Path, required=True)
         p.add_argument("--select", type=Path, action="append", required=True, help="manifest của select_dev.py, lặp lại được")
         p.add_argument("--plan", type=Path, required=True)
+        p.add_argument("--trace-set", type=Path, help="bộ trace thật (make_trace_set.py); bắt buộc với LUT thật")
         p.add_argument("--workers", type=int, default=12)
         p.set_defaults(fn=fn)
         if name == "plan":
@@ -127,7 +130,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     try:
         a.fn(a)
-    except ev.PlanError as e:
+    except (ev.PlanError, tracefiles.TraceError) as e:
         print(f"TỪ CHỐI: {e}")
         return 2
     return 0

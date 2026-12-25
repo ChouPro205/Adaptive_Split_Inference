@@ -133,6 +133,8 @@ def make_plan(selections: list[Path], lut_path: Path, out_dir: str, pool: runner
     fake = is_fake(model.lut_id)
     if not fake:
         need(doc["protocol"]["sha256"] == sha_text(PROTOCOL), "LUT ghi SHA-256 protocol khác bản protocol_v2.md đang có")
+        ts = pool.trace_set
+        need(ts is not None and ts.doc["load"], "LUT thật chỉ chạy trên bộ trace thật có nhịp và tải (§9)")
     need(len(set(seeds)) == len(seeds), "seed eval bị lặp")
     cells, sel_info, seen = [], [], set()
     for path in selections:
@@ -141,7 +143,10 @@ def make_plan(selections: list[Path], lut_path: Path, out_dir: str, pool: runner
         need(not set(sel["dev_seeds"]) & set(seeds), f"{path}: seed dev trùng seed eval (§9)")
         need(fake or tuple(sel["dev_seeds"]) == runner.DEV_SEEDS, f"{path}: không dùng đủ 10 seed dev 1–10 (§13)")
         need(fake or "+dirty" not in sel["code_commit"], f"{path}: chọn tham số bằng mã chưa commit")
+        need(sel.get("trace_set") == runner.trace_set_ref(pool), f"{path}: chọn tham số trên bộ trace khác")
         base = scenario_from(sel["scenario"])
+        need(fake or (base.traces != "synthetic" and base.n_beats == 0), f"{path}: không chạy trên cả trace nhịp thật")
+        need(fake or base.channel != "away" or pool.trace_set.doc["channel"], f"{path}: K2 chưa có trace kênh đo (v2.3 §3.5)")
         actions, f1 = runner.action_set(model, base)
         need(list(actions) == sel["actions"], f"{path}: tập hành động khác lúc chọn tham số")
         specs, notes = specs_from(sel)
@@ -163,15 +168,16 @@ def make_plan(selections: list[Path], lut_path: Path, out_dir: str, pool: runner
                           "traces": pool.map([(scn, s) for s in seeds], runner.trace_digest)})
     need(not (k3 or s9) or len(cells) > len(sel_info), "K3 và S9 cần manifest K1 ở p = 0,25")
     return {"schema": PLAN_SCHEMA, "trial_fake_lut": fake, "out_dir": out_dir, "eval_seeds": list(seeds),
-            "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "lut_status": doc["status"], "dataset": pool.dataset,
+            "trace_set": runner.trace_set_ref(pool), "lut_id": model.lut_id, "lut_sha256": model.lut_sha256, "lut_status": doc["status"], "dataset": pool.dataset,
             "protocol_sha256": protocol_shas(), "code_sha256": code_sha(), "selections": sel_info, "cells": cells}
 
 
 # ---------------------------------------------------------------------- bước 2: chạy
-def verify_plan(plan: dict, selections: list[Path], model: lut_mod.Model) -> None:
+def verify_plan(plan: dict, selections: list[Path], model: lut_mod.Model, trace_set: dict | None = None) -> None:
     need(plan["schema"] == PLAN_SCHEMA, "sai schema kế hoạch")
     need(plan["lut_sha256"] == model.lut_sha256, "LUT khác bản trong kế hoạch")
     need(plan["trial_fake_lut"] == is_fake(model.lut_id), "nhãn LUT giả không khớp")
+    need(plan["trace_set"] == trace_set, "bộ trace khác bản trong kế hoạch")
     need(plan["protocol_sha256"] == protocol_shas(), "protocol khác bản trong kế hoạch")
     now = code_sha()
     diff = sorted(f for f in set(now) | set(plan["code_sha256"]) if now.get(f) != plan["code_sha256"].get(f))
