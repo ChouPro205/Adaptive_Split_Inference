@@ -4,7 +4,7 @@ Mã tài liệu: `ASI-G5-CONTROLLER v1`. Người lập: SV1 (Lê Hải Châu), 
 
 - Tài liệu gom luật của controller vào một chỗ, chứng minh những gì luật đó bảo đảm, và quy định bản C chạy trên nRF52840.
 - Luật gốc nằm ở [protocol v2](protocol_v2.md) §8 và các bản sửa [v2.1](protocol_v2_1.md), [v2.2](protocol_v2_2.md), [v2.3](protocol_v2_3.md),
-  [v2.5](protocol_v2_5.md). Chỗ nào tài liệu này khác protocol thì theo protocol. Mã tham chiếu: `g5sim/policies.py` (lớp `DPP`), `g5sim/predict.py`, `g5sim/holter.py`.
+  [v2.5](protocol_v2_5.md), [v2.6](protocol_v2_6.md). Chỗ nào tài liệu này khác protocol thì theo protocol. Mã tham chiếu: `g5sim/policies.py` (lớp `DPP`), `g5sim/predict.py`, `g5sim/holter.py`.
 - Mọi mệnh đề (M) và định lý (D) được kiểm bằng số trên từng lượt chạy: `python -B experiments/g5_sim/check_theory.py --lut <lut.json>`.
 
 ## 1. Bài toán
@@ -44,6 +44,7 @@ thái kết nối dùng gần nhất.
 2. n mod K = 0:        E_b ← b̂ / N_rem                        # b̂ đọc 0 thì lấy 0,005·b(0)
 3. n mod W = 0:        chọn trạng thái radio (mục 3.2)
    ngược lại, đang `off`, Q_Y = 0 và q̂ cũ hơn W·Δ̄: kết nối lại về trạng thái dùng gần nhất
+   n mod K = 0 và radio vừa đổi: tính lại E_b của bước 2      # năng lượng đổi trạng thái đã trừ vào pin
 4. A ← hành động dùng được ở trạng thái c                      # `off`, đang kết nối lại, mất kết nối: chỉ s10
    nếu n_loc < ⌊p·(n + 1)⌋: A ← {s10}                          # chốt đếm của Y
 5. với mỗi a ∈ A: tính T̂(a), Ê(a)                              # mục 3.3
@@ -257,10 +258,13 @@ void          ctrl_init  (ctrl_t *c, const ctrl_lut_t *lut, const ctrl_cfg_t *cf
 uint8_t       ctrl_epoch (ctrl_t *c, const ctrl_obs_t *o);     /* bước 1–3: trạng thái radio cần có; gọi ở mọi nhịp */
 ctrl_action_t ctrl_select(ctrl_t *c, const ctrl_obs_t *o);     /* bước 4–6, trong pha CTRL, marker D4 */
 void          ctrl_commit(ctrl_t *c, const ctrl_result_t *r);  /* bước 8 */
+void          ctrl_charge(ctrl_t *c, float uJ);                /* năng lượng ngoài nhịp: đổi trạng thái, kết nối lại */
 ```
 
 - `ctrl_obs_t`: τ_n và lúc bắt đầu (ms, `uint32_t`), q, bận, t_svc, tuổi của gói trạng thái, trạng thái kết nối thật (đang dùng, đang kết nối lại, đã mất).
-- `ctrl_result_t`: đã gửi hay không, mẫu goodput của lần gửi (0,01 đến 1), năng lượng đổi trạng thái và kết nối lại tính từ LUT kể từ lần trước.
+- `ctrl_result_t`: đã gửi hay không, mẫu goodput của lần gửi (0,01 đến 1).
+- `ctrl_charge`: gọi ngay sau khi radio đổi trạng thái hoặc kết nối lại xong, với năng lượng lấy từ LUT, trước `ctrl_select` của nhịp đó. Bộ mô phỏng tính lại E_b sau khi trừ
+  phần này; bỏ qua thì E_b của 100 nhịp đầu lệch 1 % và số nhịp trùng tụt xuống 99,3 % ở V nhỏ, pin thiếu.
 - `ctrl_cfg_t`: V, p (tử và mẫu, số nguyên), D, H, b(0), tập trạng thái được phép.
 - Controller không gọi radio, timer hay flash, không cấp phát động. Firmware đọc số đo và thực thi; `ctrl_epoch` chỉ trả trạng thái mong muốn, `ctrl_select` dùng trạng thái
   kết nối thật do firmware báo lại.
@@ -280,15 +284,15 @@ Sinh tự động từ `lut.json` (I3 v1), không chép tay, sau khi bỏ hành 
 
 | Giới hạn | Giá trị | Ước lượng hiện tại |
 |---|---|---|
-| Flash của bảng | < 4 KB | ≈ 1,8 KB |
-| RAM tĩnh | < 512 B | < 100 B |
-| Mã nguồn | < 300 dòng | |
+| Flash của bảng | < 4 KB | ≈ 2,4 KB (LUT `g5-early-r0`: 13 trạng thái, 40 dòng) |
+| RAM tĩnh | < 512 B | 104 B |
+| Mã nguồn | < 300 dòng | 258 |
 | Chi phí | < 1 % năng lượng và thời gian của nhịp, đo bằng marker D4 | một lần xét epoch ≈ 2.000 lần tính hàm mục tiêu mỗi 50 nhịp |
 
 ### 7.4 Nghiệm thu bản C
 
 1. Python ghi lại đầu vào và quyết định của bản float32 trên trace dev (K1, K2, K3); bản C biên dịch trên máy tính phát lại đúng đầu vào đó: ≥ 99,9 % nhịp trùng cả
-   hành động và trạng thái radio.
+   hành động và trạng thái radio, và Z̃, Q_Y của hai bản lệch không quá 1 % (tuyệt đối khi giá trị dưới 1).
 2. Cùng tệp đó chạy trên dongle: trùng 100 % với bản C trên máy tính.
 3. Chốt đếm: không nhịp nào có n_loc < ⌊p·n⌋ trong mọi lượt phát lại.
 4. Ca biên: q̂ chưa nhận lần nào, r̂ hết hạn, b̂ đọc 0, F rỗng, mất kết nối, đổi PHY thất bại, bộ đếm thời gian tràn 32 bit.
