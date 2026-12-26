@@ -6,7 +6,8 @@ Chạy trọn plan của lab C bằng image có console USB, trước khi đo b�
 |---|---|---|---|
 | `bench`, không radio | `lab-20261226-bench` | 303/303 | đạt 9/9 kiểm |
 | `c2`, bốn trạng thái radio | `lab-20261226-c2` | 881/881 | đạt 10/10 kiểm; 760 nhịp đúng, 40 nhịp bị bỏ do hai lần rớt kết nối |
-| `c3`, mã hóa bật/tắt | `lab-20261227-c3` | 461/461 | **trượt 3/10 kiểm** vì 3 lần nối lại không thành; 384/384 nhịp đúng, 192/192 nhịp cần mã hóa được mã hóa |
+| `c3`, mã hóa bật/tắt, firmware cũ | `lab-20261227-c3` | 461/461 | **trượt 3/10 kiểm** vì 3 lần nối lại không thành; 384/384 nhịp đúng, 192/192 nhịp cần mã hóa được mã hóa |
+| `c3`, mã hóa bật/tắt, firmware đã sửa | `lab-20261227-c3-new` | 461/461 | **trượt 3/10 kiểm** vì 1 lần nối lại quá giờ do laptop; 384/384 nhịp đúng, 192/192 nhịp cần mã hóa được mã hóa |
 
 Trước mỗi phiên, lệnh `VERIFY` chạy cả 50 nhịp qua cả năm hành động: 250/250 khung hoặc logits trùng SHA-256 với bản tham chiếu.
 
@@ -30,16 +31,21 @@ Phiên `c2` bắt đầu khi Bluetooth của laptop đang tắt; dongle chờ �
 
 ## Phiên có mã hóa (`c3`)
 
-Mã hóa là LE Secure Connections, Just Works, không lưu khóa. Sáu trong 12 kết nối được mã hóa theo plan, cả sáu đều thành công ở lượt 27/12. Bộ kiểm đòi từng nhịp phải có mã hóa hoặc không, đúng như plan.
+Mã hóa là LE Secure Connections, Just Works, không lưu khóa; 6 trong 12 kết nối được mã hóa theo plan. Bộ kiểm đòi từng nhịp phải có mã hóa hoặc không, đúng như plan. Đã chạy ba lượt, **chưa lượt nào đạt đủ luật kiểm**; luật không được nới.
 
-Ba thao tác không đạt đều là lúc nối ở kết nối không mã hóa, nên phiên bị tính là trượt:
+| Lượt | Firmware | Rớt mã `0x23` lúc nối | Nối lại quá 30 s | Nhịp đúng chế độ mã hóa |
+|---|---|---|---|---|
+| 26/12 (`lab-20261227-c3/check_labc_first_run.json`) | `b4d7ed6` | 2 | 0 | 224/384 |
+| 27/12, `lab-20261227-c3` | `b4d7ed6` | 2 | 1 | 384/384 |
+| 27/12, `lab-20261227-c3-new` | `45bd1a2` | 0 | 1 | 384/384 |
 
-- Hai lần rớt kết nối mã `0x23` (LL Procedure Collision): dongle xin đổi PHY ngay khi laptop còn đang đổi interval của kết nối mới. Firmware sau lượt này chờ 0,5 s rồi mới xin; bản đó **chưa chạy trên dongle**.
-- Một lần Windows chỉ cho gỡ ghép đôi sau 39 s, trong khi dongle chờ kết nối lại tối đa 30 s. Đây là giới hạn của laptop đóng vai edge.
+- **Lượt đầu:** Windows giữ mỗi lần ghép đôi 60 s, nên kết nối cần mã hóa ngay sau đó không ghép được và số thứ tự kết nối của laptop lệch khỏi plan. 128 trong 192 nhịp cần mã hóa đã chạy không mã hóa, 32 nhịp không cần thì lại có mã hóa. Sau lượt này, firmware bỏ nhịp khi plan đòi mã hóa mà kết nối không có.
+- **Thử luật bỏ nhịp** (`lab-20261227-c3-nopair2`, firmware `45bd1a2`, 77 thao tác đầu, laptop cố ý không ghép đôi): xin mã hóa bị từ chối sau 30 s, kết nối và trạng thái radio vẫn được cấp, và cả 32 nhịp của kết nối đó bị bỏ, không gửi byte nào; 32 nhịp của kết nối thường trả lời đúng. Bộ kiểm báo trượt là đúng dự kiến, vì phiên cố ý thiếu mã hóa.
+- **Rớt mã `0x23`** (LL Procedure Collision): dongle xin đổi PHY ngay khi laptop còn đang đổi interval của kết nối mới. Firmware `45bd1a2` chờ 0,5 s rồi mới xin, và không rớt lần nào trong 12 lần nối.
+- **Nối lại quá 30 s:** có lúc Windows chỉ cho gỡ ghép đôi cũ sau 39 đến 42 s, trong khi dongle chờ tối đa 30 s. Đây là giới hạn của laptop đóng vai edge. Dongle báo từ chối đúng luật rồi nối lại được; các nhịp sau đó đều đúng.
+- **Lý do ngắt `0x13`** (một lần ở lượt cuối): laptop tự ngắt rồi nối lại khi kết nối chưa sẵn sàng, không mất thao tác nào. Bộ kiểm vẫn tính vì ngoài danh sách chấp nhận.
 
-Lượt đầu ngày 26/12 (`check_labc_first_run.json`) cũng trượt. Windows giữ mỗi lần ghép đôi 60 s, nên kết nối cần mã hóa ngay sau đó không ghép được và số thứ tự kết nối của laptop lệch khỏi plan: 128 trong 192 nhịp cần mã hóa đã chạy không mã hóa, 32 nhịp không cần thì lại có mã hóa. Từ lượt đó, firmware được sửa để bỏ nhịp khi plan đòi mã hóa mà kết nối không có; bản này cũng chưa chạy trên dongle.
-
-Cần chạy lại `c3` với firmware mới trước khi đo phiên này bằng PPK2; phiên `bench` không bị ảnh hưởng. Chưa thử ghép đôi với KV260.
+Chưa thử ghép đôi với KV260; đó là điều kiện để đo phiên này bằng PPK2. Phiên `bench` không bị ảnh hưởng.
 
 ## Tệp
 

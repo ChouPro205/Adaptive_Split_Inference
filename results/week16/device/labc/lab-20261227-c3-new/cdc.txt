@@ -1,0 +1,919 @@
+14435843	#HOST CDC_OPEN port=COM7
+14435843	#HOST SEND STACK
+14435968	READY LABC build=45bd1a2f7bf5-week16-labc-c3-usb-plan23c6ab0e-ram-20261226T171951Z variant=labc-c3-usb session=c3 entries=461 beats=50 radio=1 secure=1 want_state=1 int8_params=RAM head_int8_ram=34048 beats_sha256=c8b5515ef9097136b2b8d5b2c309904ac9e3dc6cd0021080619c37428af0b2a7 plan_sha256=23c6ab0e1c3d161f98d59388d8aea4dbc5dc79971d0e92834f1f356fca3d2dda plan_device_sha256=23c6ab0e1c3d161f98d59388d8aea4dbc5dc79971d0e92834f1f356fca3d2dda plan_ok=1
+14435968	#HOST SEND VERIFY
+14435984	COMMANDS STATUS | VERIFY | MARKERS | STACK | REBOOT | SESSION [first] [count] | OP <op 0..6> <state> <arg> <beat> <value>
+14435984	
+14435984	STACK i1_tx used=272 size=2048
+14435984	STACK bt_tx_processor used=288 size=768
+14435984	STACK usbd used=448 size=1024
+14435984	STACK BT LW WQ used=188 size=1920
+14435984	STACK udc_nrfx used=320 size=512
+14435984	STACK sysworkq used=360 size=2048
+14435984	STACK MPSL Work used=288 size=1024
+14435984	STACK idle used=64 size=384
+14435984	STACK main used=1112 size=8192
+14435984	STACK END
+14435984	
+14436015	VO action=s0-raw beat=0 status=0 label=255 body=0 len=436 head_us=550 sha256=f9d5b4a0bd077811276264ee3f5f345d0848474332fa9218960de3025702ba85
+14436015	VO action=s0-raw beat=1 status=0 label=255 body=0 len=436 head_us=517 sha256=222f9da18ab9d7c97028cc74095fb536461e10ab27904601968ee1e55d35d400
+14436015	VO action=s0-raw beat=2 status=0 label=255 body=0 len=436 head_us=550 sha256=0d14ecff2a6ea384c2d7a1724c4f60070f34336d6c42b6e9ce32e56b8ad61f73
+14436015	VO action=s0-raw beat=3 status=0 label=255 body=0 len=436 head_us=550 sha256=521078bd792096926db2dc3b6d8df09edc5732da7b0f92f358aa570daf08bf73
+14436031	VO action=s0-raw beat=4 status=0 label=255 body=0 len=436 head_us=551 sha256=28527ce7d92636e82278478db3b5317b49028cc86cd4ac35c8cb5d15780565e7
+14436031	VO action=s0-raw beat=5 status=0 label=255 body=0 len=436 head_us=527 sha256=a45d8553127dbf513a87cbc5608e61101ed60714ce7e1e97b5cec1e0eda5afaa
+14436031	VO action=s0-raw beat=6 status=0 label=255 body=0 len=436 head_us=551 sha256=d1aab078e365850eaf79d4b389dfc06421e31d230c4724bb1d739d62a66ef02c
+14436046	VO action=s0-raw beat=7 status=0 label=255 body=0 len=436 head_us=521 sha256=142a922280b3395d881c9958098e89ad485242e57735fd93d240f7ef9c2057ac
+14436046	VO action=s0-raw beat=8 status=0 label=255 body=0 len=436 head_us=522 sha256=d5463c1853a1efe3882396270407738df396c4f335f79de77a992a3d73682963
+14436046	VO action=s0-raw beat=9 status=0 label=255 body=0 len=436 head_us=512 sha256=29287c97a1cc1fe792dd0fbc3e0d1eadd1b9bac77f5ffc50dd45d946ee741570
+14436046	VO action=s0-raw beat=10 status=0 label=255 body=0 len=436 head_us=551 sha256=4277bfff1008b66259251b2fa1ca0bf0ec9d48b04afcfa5036e2f1a1800a4941
+14436062	VO action=s0-raw beat=11 status=0 label=255 body=0 len=436 head_us=520 sha256=4558d92d0d3d51388e79c4c4e3bf70c90d381de7300de9cc97197578e85a228e
+14436062	VO action=s0-raw beat=12 status=0 label=255 body=0 len=436 head_us=548 sha256=d7ec2922b8af9027e5d306fb893bce139254e6d0473ebb55231f06d4aa953862
+14436062	VO action=s0-raw beat=13 status=0 label=255 body=0 len=436 head_us=551 sha256=f69dfadd7c5ed51dec58c66e48a7a5e95fffe0058617eb52fd527cb7f739c2c8
+14436093	VO action=s0-raw beat=14 status=0 label=255 body=0 len=436 head_us=517 sha256=0bf04d8be1ca0483800062d50d89e5a89319a537eac2d1cefe05f94878945307
+14436093	VO action=s0-raw beat=15 status=0 label=255 body=0 len=436 head_us=534 sha256=fb1cb7d4707432b2151482f2a546c630ca2c2a6b90f683289a6ff82a87a4d2cf
+14436093	VO action=s0-raw beat=16 status=0 label=255 body=0 len=436 head_us=536 sha256=07f35391759ca823acbf96a9d2d6ce138b5c5f25af1bf802fe5f04fcd8c8d1b8
+14436093	VO action=s0-raw beat=17 status=0 label=255 body=0 len=436 head_us=526 sha256=a705647f9564470e939957a93636a6c6e00dc7855671f5b8c5700482b736346b
+14436109	VO action=s0-raw beat=18 status=0 label=255 body=0 len=436 head_us=548 sha256=020dabc5f651b6fa043c6902c7bf41a9a4b07ce271204e60ad0598e3069a15db
+14436109	VO action=s0-raw beat=19 status=0 label=255 body=0 len=436 head_us=545 sha256=581e43c5356acce9c31c2fb013578b339972fb265f66704a16587e0ae8411a6f
+14436109	VO action=s0-raw beat=20 status=0 label=255 body=0 len=436 head_us=549 sha256=26ff370052d99f21d47dc267e4fa7a084d76be8b2d3b0f41897b758c7b830a2e
+14436109	VO action=s0-raw beat=21 status=0 label=255 body=0 len=436 head_us=550 sha256=7e1d1aff5b02d2e8d2788decd76f0058ad6d3087af663ecb6e999ff3e2ccafba
+14436125	VO action=s0-raw beat=22 status=0 label=255 body=0 len=436 head_us=529 sha256=0dec3fda51361395c5b97dd0dab0a137acd46c20c9dc60411a46661b2a0ef8f0
+14436125	VO action=s0-raw beat=23 status=0 label=255 body=0 len=436 head_us=523 sha256=70c7e7632c130d5fc6d1145bc0b617fb90eef7ab602695edeb575ad01c32c009
+14436125	VO action=s0-raw beat=24 status=0 label=255 body=0 len=436 head_us=525 sha256=c8532d537323d95a4eff38c792ed62cf68b0e4c77b03d2205800cf9b876c5e7c
+14436156	VO action=s0-raw beat=25 status=0 label=255 body=0 len=436 head_us=551 sha256=2eae75e04df6667b21b4ffe852b3eddff5de6c93a64ce23afbb3bc451285852b
+14436156	VO action=s0-raw beat=26 status=0 label=255 body=0 len=436 head_us=547 sha256=875b50bfa8ee2eaaa17f1919de575edbccbcbeb9af704cc5d3566b400575db0d
+14436156	VO action=s0-raw beat=27 status=0 label=255 body=0 len=436 head_us=521 sha256=11522507e2be12615e826f80a6747d6149ddc2ee766abedd402647ed6e20da30
+14436156	VO action=s0-raw beat=28 status=0 label=255 body=0 len=436 head_us=517 sha256=8e8ab13f33f629eefc31a2a9128430ad67b0fbaf1f05550b8d251e876e0a1fef
+14436171	VO action=s0-raw beat=29 status=0 label=255 body=0 len=436 head_us=551 sha256=13b97a49b40befa8c574ce59904f539be897d6ae81b68fa5255196e589f04586
+14436171	VO action=s0-raw beat=30 status=0 label=255 body=0 len=436 head_us=551 sha256=616c3254f9479d97b470980b816bff4eba5fffbec5c893636985307afad22ea4
+14436171	VO action=s0-raw beat=31 status=0 label=255 body=0 len=436 head_us=527 sha256=cbec8eaa0707aa3165ba5e2e4e363ef446245c5e6e3ed252357b57e574df05c6
+14436187	VO action=s0-raw beat=32 status=0 label=255 body=0 len=436 head_us=521 sha256=660b157811da25fe70e6213e8ba5eec0a147ba9073c3abb919f685f6a3a73e2c
+14436187	VO action=s0-raw beat=33 status=0 label=255 body=0 len=436 head_us=529 sha256=9aee255e2d7b3f76a90b82f81eee5dfbe3b9846877afc5af2b7be13eb3fbb8cc
+14436187	VO action=s0-raw beat=34 status=0 label=255 body=0 len=436 head_us=514 sha256=d98f206474142f395af5888bbecd2f44c1dfded3b160a2c0b520011d1804cc3d
+14436187	VO action=s0-raw beat=35 status=0 label=255 body=0 len=436 head_us=536 sha256=8abafb20250b54ff28d580500475e6a93a6d0bf1c6a78dddf668301abc6b9000
+14436203	VO action=s0-raw beat=36 status=0 label=255 body=0 len=436 head_us=534 sha256=f80f28538a5eeeb5345ba3bd20aa419221274c75aef341d748d6ce4d277675d7
+14436203	VO action=s0-raw beat=37 status=0 label=255 body=0 len=436 head_us=536 sha256=1969d9794399194cb8858b6dd2b6148b054ac6ff74f763614d1e6354404ea576
+14436203	VO action=s0-raw beat=38 status=0 label=255 body=0 len=436 head_us=550 sha256=f3e4df2f8c1597fbc8dbcc70f68577e5f37030d8fd5d6dbb6440c4b3cf4206f3
+14436234	VO action=s0-raw beat=39 status=0 label=255 body=0 len=436 head_us=529 sha256=683905105f11de8156b225f1f722c7420af58902c92edc8660dab67555666bc5
+14436234	VO action=s0-raw beat=40 status=0 label=255 body=0 len=436 head_us=517 sha256=40bd92aceb8359d1135d60493f92afe1a275dea90b00854b78b667ffee88b219
+14436234	VO action=s0-raw beat=41 status=0 label=255 body=0 len=436 head_us=522 sha256=144eb10448a6588099e27575f06542f1808d58099b0cc445802a92ed65e72406
+14436234	VO action=s0-raw beat=42 status=0 label=255 body=0 len=436 head_us=548 sha256=e1744367d1261bb549f972623ead646331e18a6028a86225ebb77f8be38df8f8
+14436250	VO action=s0-raw beat=43 status=0 label=255 body=0 len=436 head_us=550 sha256=b7580ded1612931a34cf2391463fd36af10d758292b824383e201ff3c6b1030c
+14436250	VO action=s0-raw beat=44 status=0 label=255 body=0 len=436 head_us=537 sha256=9bd05bae10b8b054a9a381c54bb258ddf25e3168755bb8cecd602bbaa0ff36ac
+14436250	VO action=s0-raw beat=45 status=0 label=255 body=0 len=436 head_us=550 sha256=f5a81a7d0ef3aac6bf34ce6220a1e6b4708c09eb014a6d006ae8fa627f798da8
+14436265	VO action=s0-raw beat=46 status=0 label=255 body=0 len=436 head_us=517 sha256=d4647054060b565f483b8f71fc8cafa44579fca34dc2978c1fd26c0416c230d1
+14436265	VO action=s0-raw beat=47 status=0 label=255 body=0 len=436 head_us=515 sha256=99cc12e6d3c71399c06022f9708b419abe321a04917702cfefdf9e5bbc349109
+14436265	VO action=s0-raw beat=48 status=0 label=255 body=0 len=436 head_us=520 sha256=457f12e81e0a31423375e260eb6e837b62f6e6a632e59a4a9505216d09f14a12
+14436265	VO action=s0-raw beat=49 status=0 label=255 body=0 len=436 head_us=524 sha256=42bba5eca55bb00688d59eb0ca4fdf292ce2226cdd227700f70d1d4e994cb0d8
+14436281	VO action=s0-rice beat=0 status=0 label=255 body=220 len=296 head_us=550 sha256=27515d05ce6e1b973b0ff084c9d94f3e93066356ead5e1286564494636716500
+14436281	VO action=s0-rice beat=1 status=0 label=255 body=134 len=210 head_us=517 sha256=36b7d0fe2e4c75d47768d4b6c9c503a6178efd2d4bbec3c77ad35ef924f290e0
+14436281	VO action=s0-rice beat=2 status=0 label=255 body=160 len=236 head_us=550 sha256=ed35adcc51b74837cb7e13479b8e98444db34c1eae8a09a15e4f07f5d0f5c71e
+14436312	VO action=s0-rice beat=3 status=0 label=255 body=162 len=238 head_us=550 sha256=a8d021282aacb30a0baa3389d0885f6c21be4ec138c654992fb87461f6a674b7
+14436312	VO action=s0-rice beat=4 status=0 label=255 body=158 len=234 head_us=551 sha256=b29070e6c210805181cae14d44a35627d161403cffbac56b846d37fa6cc90c16
+14436312	VO action=s0-rice beat=5 status=0 label=255 body=149 len=225 head_us=527 sha256=a50c9fb2a9beda02a4d5eb292fe25e4f1e3b8fd737e748efba648995c395f22c
+14436312	VO action=s0-rice beat=6 status=0 label=255 body=172 len=248 head_us=551 sha256=ab9af73e709872fe54fc6a030fd38f49e97c01ed2a9b0ae3c44b67194f2a8a51
+14436328	VO action=s0-rice beat=7 status=0 label=255 body=141 len=217 head_us=521 sha256=41f0f01ce735e9dc75544f8059d07ad5ec320a0060681b66045a75439c6465e4
+14436328	VO action=s0-rice beat=8 status=0 label=255 body=138 len=214 head_us=522 sha256=ad53e23d7fb70ba7ef1cc45a5775cc64d4174cd0337a255690ab4a889f357869
+14436328	VO action=s0-rice beat=9 status=0 label=255 body=142 len=218 head_us=512 sha256=854846f56345164d158084408dd575606f164ced7f0506c4f12bebcc729eed4e
+14436359	VO action=s0-rice beat=10 status=0 label=255 body=160 len=236 head_us=551 sha256=3a8dc859edb8d065b1f69bf7af56703c8bea9573ba7740bef3f3cf3e3e0c2545
+14436359	VO action=s0-rice beat=11 status=0 label=255 body=144 len=220 head_us=520 sha256=d51798a54ebd3a732ea77ab0d878a05081a258fe85ab65b7b001f87ada7b5444
+14436359	VO action=s0-rice beat=12 status=0 label=255 body=159 len=235 head_us=548 sha256=d86382a0903bb44c457f79734da909330d95ad70f09f9d1ff5789cd504d329ad
+14436359	VO action=s0-rice beat=13 status=0 label=255 body=164 len=240 head_us=551 sha256=3b5dd98fff74ed1dfc544cb9325ae161d030ee3e7f93aefd4c3ed65a43471025
+14436375	VO action=s0-rice beat=14 status=0 label=255 body=167 len=243 head_us=517 sha256=09ede58754ed95411573558bf50cbdc1d641ed41431d320e6ab37a5712c12104
+14436375	VO action=s0-rice beat=15 status=0 label=255 body=150 len=226 head_us=534 sha256=f4d183602e740298880694b68e2ae6c18c9d08f4b00b0e94739c750e7fccf768
+14436375	VO action=s0-rice beat=16 status=0 label=255 body=147 len=223 head_us=536 sha256=0a1045ee32b38f3a3da9ecf8032f868c8de6c58564dbe9e351674774c8864632
+14436390	VO action=s0-rice beat=17 status=0 label=255 body=162 len=238 head_us=526 sha256=cb9d6457cf6bddb13897588eb090b77fa51b9cc4216a5ba43a7bd46b6db031f4
+14436390	VO action=s0-rice beat=18 status=0 label=255 body=143 len=219 head_us=548 sha256=25eab3958b0ca629dbf9dbbf74f385997a0708734ebf3b2ca8a5970b6cd5c32e
+14436390	VO action=s0-rice beat=19 status=0 label=255 body=142 len=218 head_us=545 sha256=c5b553517625cd5a4ec934c0c97c04c62cb91e18ed1833211745ac81ca9cef40
+14436390	VO action=s0-rice beat=20 status=0 label=255 body=154 len=230 head_us=549 sha256=e22fe961b0d573c4a62bd34fde7c318202aecf89822a0e2cd1499dbece22b633
+14436406	VO action=s0-rice beat=21 status=0 label=255 body=156 len=232 head_us=550 sha256=f4d8f3af648320b55e66c62ad363df157765866367ada038da798490483793f4
+14436406	VO action=s0-rice beat=22 status=0 label=255 body=140 len=216 head_us=529 sha256=38c5285b4a089e47dbca3347013e83d05fee043d14b93791a4dd56f071683560
+14436406	VO action=s0-rice beat=23 status=0 label=255 body=203 len=279 head_us=523 sha256=e2991f2df63f6b4376db40678946b2f80f261b1e57a57b1cc1711c0bf19a435f
+14436437	VO action=s0-rice beat=24 status=0 label=255 body=160 len=236 head_us=525 sha256=afa4e3a6066b86de554bb12db7ad120674df2485b827426cad5e7b51b0c602b1
+14436437	VO action=s0-rice beat=25 status=0 label=255 body=176 len=252 head_us=551 sha256=b06cf73f498d808b9e58691163a2390dda70dded287084e34b331f3b4c8ba48b
+14436437	VO action=s0-rice beat=26 status=0 label=255 body=141 len=217 head_us=547 sha256=fc2358c1153b6801e69e6fad5244e7be29e82d521c8e87b5870512fe1f3d7fa2
+14436437	VO action=s0-rice beat=27 status=0 label=255 body=141 len=217 head_us=521 sha256=5635dff4f2bbea2d123ec6e7ff74b16e26a711864749710df533995d33e45718
+14436453	VO action=s0-rice beat=28 status=0 label=255 body=132 len=208 head_us=517 sha256=c866904f53f343cc0f13257973b4779117f3cdedc68dc87121977fc6a7de0868
+14436453	VO action=s0-rice beat=29 status=0 label=255 body=169 len=245 head_us=551 sha256=439ec4c187867eb78bd6d646da3d0724e795b79aabd6d870269707e4b4f0a24d
+14436453	VO action=s0-rice beat=30 status=0 label=255 body=155 len=231 head_us=551 sha256=db00595e045de446a26457697e3e70a0ac75edba817521b9bb1aebd1093ccddc
+14436468	VO action=s0-rice beat=31 status=0 label=255 body=143 len=219 head_us=527 sha256=be38da0a71632497cd19f4ff17eb848a018842a49236c935df4eca2256d848f2
+14436468	VO action=s0-rice beat=32 status=0 label=255 body=170 len=246 head_us=521 sha256=f8109610d4c7dfa992748d00a7e2e65a3be760a542cfa0fcaf8019e4e90e70ac
+14436468	VO action=s0-rice beat=33 status=0 label=255 body=152 len=228 head_us=529 sha256=389f5014b74e25087ed70dd4d7e37371d6526d6aca7366d651871e0d1ec4740f
+14436500	VO action=s0-rice beat=34 status=0 label=255 body=140 len=216 head_us=514 sha256=b98553e543f9820832a9a8606a64ee0190f73c35451f70dea43706a5d9928180
+14436500	VO action=s0-rice beat=35 status=0 label=255 body=159 len=235 head_us=536 sha256=e2df8cc9d6a04f67d9bb2f68041703d1e896c39ce4cb3af0ff17c0f60df39bab
+14436500	VO action=s0-rice beat=36 status=0 label=255 body=150 len=226 head_us=534 sha256=6edc9fe27891926169fa0660acd05fd3a54ab73f0351fda0a72e07c908304cf7
+14436500	VO action=s0-rice beat=37 status=0 label=255 body=146 len=222 head_us=536 sha256=375695bb1984d1c6f8fa87e88e915afe751b863fdd92b3bf109055c196ce1028
+14436515	VO action=s0-rice beat=38 status=0 label=255 body=156 len=232 head_us=550 sha256=60f9f8625c20513d3bf9688a906ab218381c38fa268e053b1697b3a07bf5f2fd
+14436515	VO action=s0-rice beat=39 status=0 label=255 body=151 len=227 head_us=529 sha256=26c929d3ffb98597a0b5abe2067bc1eabb112e1daa3f263908e313ed01fb28ba
+14436515	VO action=s0-rice beat=40 status=0 label=255 body=175 len=251 head_us=517 sha256=3facd17c346debe288a924757db723fbd3907321ed7d654896ad65c79df1d01f
+14436531	VO action=s0-rice beat=41 status=0 label=255 body=168 len=244 head_us=522 sha256=ae571a1c4816f45cf64ff8eea4ccf01a2efdf048b3b36c179210c066cef6b512
+14436531	VO action=s0-rice beat=42 status=0 label=255 body=153 len=229 head_us=548 sha256=8ee344134e61f204ae2627cbec7035b758e1307de201da55ef1d6ace6bda3f29
+14436531	VO action=s0-rice beat=43 status=0 label=255 body=144 len=220 head_us=550 sha256=7b99b58cbbcbac134e639691e24292a3a0f97312ab5552d60b89decbf4aee86b
+14436531	VO action=s0-rice beat=44 status=0 label=255 body=164 len=240 head_us=537 sha256=3199199d1b17da28a550cdcaa8eaaf66e6ed58c045edb0ecfad417b03dba0f05
+14436546	VO action=s0-rice beat=45 status=0 label=255 body=174 len=250 head_us=550 sha256=f1e3cc17062154584b93a7d705a8a9d54db4a85986dfe1dd3670fc936ce7b197
+14436546	VO action=s0-rice beat=46 status=0 label=255 body=128 len=204 head_us=517 sha256=4da6f45579fb1cccb16e22614e6d67410c0866e3304f353362ef116dee6a4003
+14436546	VO action=s0-rice beat=47 status=0 label=255 body=143 len=219 head_us=515 sha256=9681afed81eb228d752b578ff7c1d27121c6c845dca551e376e0834d63245114
+14436671	VO action=s0-rice beat=48 status=0 label=255 body=161 len=237 head_us=520 sha256=f73747c4772c682fbfdddf3b93b52a6ccfb82b0825ba9cef26fcc284a70554ee
+14436671	VO action=s0-rice beat=49 status=0 label=255 body=167 len=243 head_us=524 sha256=77de08507abefcd5cea277179d977a737a00e6618a0339c51671b4e7dfa72e3b
+14436671	VO action=s2-int8 beat=0 status=0 label=255 body=0 len=3076 head_us=37152 sha256=94542c5fb05bce99dca2be66f4c2aff16f58d38de7ab9183b8a9054082528354
+14436671	VO action=s2-int8 beat=1 status=0 label=255 body=0 len=3076 head_us=37124 sha256=0d6eae6854883a9ad3714e4fbafdb2ce02a13d419ab7a00d134d292aeb8f66b0
+14436781	VO action=s2-int8 beat=2 status=0 label=255 body=0 len=3076 head_us=37124 sha256=9450f9f409cc07856c63338ddc05df8ae68ad6f234a8dfefac849cca7ae7c5fb
+14436781	VO action=s2-int8 beat=3 status=0 label=255 body=0 len=3076 head_us=37156 sha256=e6207516e8f04c22ef018783b5a0773be83b8da4efc8b94840204c1f16c98b29
+14436890	VO action=s2-int8 beat=4 status=0 label=255 body=0 len=3076 head_us=37177 sha256=0a085511829c9148a72fcb8b875496b4bbda5437931c4b7e00af8cabbb5197c5
+14436890	VO action=s2-int8 beat=5 status=0 label=255 body=0 len=3076 head_us=37108 sha256=ecc856c96fe1b79037d79b95c496a2686cb1d3bca5d07b81f6152f061c2f9438
+14437000	VO action=s2-int8 beat=6 status=0 label=255 body=0 len=3076 head_us=37154 sha256=d2990b754dd9638707bc55afeb73d82114bc23e6f56942baa5dbf1e6cccb1a3c
+14437000	VO action=s2-int8 beat=7 status=0 label=255 body=0 len=3076 head_us=37125 sha256=c08df45e745bcb69e1db2f1624a27d8b74ce3729a1e130529bcd1062d36aed53
+14437000	VO action=s2-int8 beat=8 status=0 label=255 body=0 len=3076 head_us=37114 sha256=5e00ac53d3b90a4510faef236f31a4af9cf9add5580439baacf9c05360689a3b
+14437109	VO action=s2-int8 beat=9 status=0 label=255 body=0 len=3076 head_us=37120 sha256=05a1d5ed23d154f6b22c3b26915d9f351020f9c9a2f37bc405a87c40545480a6
+14437109	VO action=s2-int8 beat=10 status=0 label=255 body=0 len=3076 head_us=37129 sha256=70978c63d302c29480b0ac2111eb7b8874cae581b4aae663d31e7b2dcdd02296
+14437218	VO action=s2-int8 beat=11 status=0 label=255 body=0 len=3076 head_us=37116 sha256=a7365561f75fae3688c3cd5aaba3b7ecee75471a97bb4b7de262eb15a2a4dfd3
+14437218	VO action=s2-int8 beat=12 status=0 label=255 body=0 len=3076 head_us=37160 sha256=50dbe9d58a9c05817f6f215fe6edd63c8cd9a4ab65caba004bd50c5e6caa4f66
+14437328	VO action=s2-int8 beat=13 status=0 label=255 body=0 len=3076 head_us=37175 sha256=15581f44ffd237f6e890599236ed3ac01cdb271c26aea569d9f821a31e38d1ab
+14437328	VO action=s2-int8 beat=14 status=0 label=255 body=0 len=3076 head_us=37124 sha256=a39b0c7e83c6db5a389fbb2d6690d10ede94e1b907535daf386748ddc60bbef4
+14437437	VO action=s2-int8 beat=15 status=0 label=255 body=0 len=3076 head_us=37106 sha256=47a4cb2ce954f915f154ff0651faeebe6d3006487fcbbca89871c72e2bcbae4b
+14437437	VO action=s2-int8 beat=16 status=0 label=255 body=0 len=3076 head_us=37105 sha256=b6558887215b5fcb52b707c311a95ab80393ae07dd22fd678f9567a6a301876f
+14437437	VO action=s2-int8 beat=17 status=0 label=255 body=0 len=3076 head_us=37121 sha256=be95820a527b0dad48e0746c832aceaab4e473a7aa088331f6271c8b9c917888
+14437546	VO action=s2-int8 beat=18 status=0 label=255 body=0 len=3076 head_us=37107 sha256=6e5eb9fb0cf98aa1ef203736970bab2140c537bd507553ada68bad4a599e213f
+14437546	VO action=s2-int8 beat=19 status=0 label=255 body=0 len=3076 head_us=37099 sha256=bf494075cc87f444f66b6d535850720e2db5735f9a95478411c065b2858ffa0c
+14437656	VO action=s2-int8 beat=20 status=0 label=255 body=0 len=3076 head_us=37146 sha256=89036a26451bf7d81797f3a72c5bdc2aee039297d9f0c5ab96c0efbe87c22190
+14437656	VO action=s2-int8 beat=21 status=0 label=255 body=0 len=3076 head_us=37125 sha256=8cca798999da3bdb05430a00f2510ebaf806f1202314490b8f75421d6ef841a6
+14437765	VO action=s2-int8 beat=22 status=0 label=255 body=0 len=3076 head_us=37121 sha256=0cfe375f29db73bfc3001a7aea63f4a51e5ce50168b2441ea877047aa6abf6b3
+14437765	VO action=s2-int8 beat=23 status=0 label=255 body=0 len=3076 head_us=37119 sha256=aa0280dc9590bea78936b0331b3091760d1869a9a30662d4bb22be2ecf3f0610
+14437875	VO action=s2-int8 beat=24 status=0 label=255 body=0 len=3076 head_us=37115 sha256=1544817269ceef63704420a387bb787f130f0066bf0df796806b4dd010d3d439
+14437875	VO action=s2-int8 beat=25 status=0 label=255 body=0 len=3076 head_us=37158 sha256=5c153df1109324bdc3db95b0777f4563a26410a595c25e2c6842cd21e4f185e0
+14437875	VO action=s2-int8 beat=26 status=0 label=255 body=0 len=3076 head_us=37106 sha256=d160ed2597ef11e97ff40002ff745d4eac489867f5055e9e4aaec7989b1593b9
+14437984	VO action=s2-int8 beat=27 status=0 label=255 body=0 len=3076 head_us=37113 sha256=de3fbe66208cf7b60b7e996d1b8da21f2f3b1b8987a053a083722b5f949653ca
+14437984	VO action=s2-int8 beat=28 status=0 label=255 body=0 len=3076 head_us=37125 sha256=b9af734c30e7a763e642d4e98fa26ea6749d90e95ee59716e283041d8df3d8d7
+14438093	VO action=s2-int8 beat=29 status=0 label=255 body=0 len=3076 head_us=37149 sha256=9b5d747daf9a48f9114495350476972b8a5a22ea73fa3f0ef42a395133ca865e
+14438093	VO action=s2-int8 beat=30 status=0 label=255 body=0 len=3076 head_us=37131 sha256=66f5515741115a11f6fd48c921ca3771213aecc2195352edc992561b5f686bc2
+14438203	VO action=s2-int8 beat=31 status=0 label=255 body=0 len=3076 head_us=37114 sha256=17b50b62b73d16faee81455bed0b5674e12cfc768d130d40515f85ea670083a6
+14438203	VO action=s2-int8 beat=32 status=0 label=255 body=0 len=3076 head_us=37118 sha256=aed2c5c97c75839e7ae2d7cb077e18ff804d38d5b30c0d201022e44ac9efbcb4
+14438203	VO action=s2-int8 beat=33 status=0 label=255 body=0 len=3076 head_us=37112 sha256=9e664c7e105c692b3e0c83eab6e2b052d3f576f5a2b70ace3c2021c172161748
+14438312	VO action=s2-int8 beat=34 status=0 label=255 body=0 len=3076 head_us=37117 sha256=2a7f90caf0244c9d75d1e25e572be44b3c1ce9105d4d31ddbbbf9b74a411d94d
+14438312	VO action=s2-int8 beat=35 status=0 label=255 body=0 len=3076 head_us=37123 sha256=863f10428c9f51c19162225bc5c842bf3ba4bc3ca4db62f7f90ce34187cae397
+14438437	VO action=s2-int8 beat=36 status=0 label=255 body=0 len=3076 head_us=37121 sha256=11d4bfa78f1f2032970f12be3752110c02792c44e3b5d39f5a608ead7d5508a4
+14438437	VO action=s2-int8 beat=37 status=0 label=255 body=0 len=3076 head_us=37124 sha256=5998b94f910de813ac976fba21c1eecfa6b3a991d3931fc54931396745ea8853
+14438546	VO action=s2-int8 beat=38 status=0 label=255 body=0 len=3076 head_us=37147 sha256=58bd66594d344aafd31ae2343358ac5b35094c53567654d529f7d75569dbed52
+14438546	VO action=s2-int8 beat=39 status=0 label=255 body=0 len=3076 head_us=37115 sha256=3c3d566830ddc08496668717328a9183378b81f8be6f1c9caa9e1591bbe1ce3b
+14438656	VO action=s2-int8 beat=40 status=0 label=255 body=0 len=3076 head_us=37117 sha256=48b2e5af8c2f7f5221feedf021d6aa16f59865abda611786291fc9c6a5a85f24
+14438656	VO action=s2-int8 beat=41 status=0 label=255 body=0 len=3076 head_us=37101 sha256=f455dc2176efbe624377a36627dfc53269b226a4335662d270cde296e47109c5
+14438656	VO action=s2-int8 beat=42 status=0 label=255 body=0 len=3076 head_us=37129 sha256=086aba6a883a53740ef1d57732559cb87523fa7c73a86f4ce44f7111388fd85a
+14438750	VO action=s2-int8 beat=43 status=0 label=255 body=0 len=3076 head_us=37116 sha256=fd6334016bc0dc6019d0a452d8cb5cd1a06165b15e1b025b163a83359911c5c0
+14438750	VO action=s2-int8 beat=44 status=0 label=255 body=0 len=3076 head_us=37103 sha256=511793adf648a8a16907acf5d36935ad4cef5970a02bcd1423d1b8718618a467
+14438875	VO action=s2-int8 beat=45 status=0 label=255 body=0 len=3076 head_us=37157 sha256=1011c32dd219b1bf11391cd6a97455316940170830298115f75c0702fdffe3b5
+14438875	VO action=s2-int8 beat=46 status=0 label=255 body=0 len=3076 head_us=37116 sha256=dad78b946c619e93c9162e14d22700d5850b1dcc0289dd8bc8f1c5507ddbbe00
+14438984	VO action=s2-int8 beat=47 status=0 label=255 body=0 len=3076 head_us=37111 sha256=70a29fbe1aa0b559e95d2fc30a4dbec5f6852344716cfc2534fed93e94bcd5a6
+14438984	VO action=s2-int8 beat=48 status=0 label=255 body=0 len=3076 head_us=37116 sha256=40cb64c9336a4b002b12bcdfd02be2148e22ee5285d9a7be52960e1b321ba3e4
+14439093	VO action=s2-int8 beat=49 status=0 label=255 body=0 len=3076 head_us=37118 sha256=c7c693c06723f78a8c5cb92cf6caffbf61106972d5060c178f37bb151e01cec4
+14439421	VO action=s10-fp32 beat=0 status=0 label=0 body=0 len=0 head_us=378170 sha256=f04d43448dd8ce17a1b858bd81e3e84f1fe7f7fc5497c93844ea331c029a61a9
+14439750	VO action=s10-fp32 beat=1 status=0 label=0 body=0 len=0 head_us=378169 sha256=36159e08956994fed40781d717f9b72a19f6fb19ee948f8e111102229ab0100c
+14440187	VO action=s10-fp32 beat=2 status=0 label=0 body=0 len=0 head_us=378169 sha256=f894de0473080689da20e15e5038033d2edb54cf97dee077f3b4fc7461ade59c
+14440515	VO action=s10-fp32 beat=3 status=0 label=0 body=0 len=0 head_us=378170 sha256=170866f9143b5bfe5b6e2967f23c4627fb5e7c48a8f105f498724f76a17fcefa
+14440968	VO action=s10-fp32 beat=4 status=0 label=0 body=0 len=0 head_us=378169 sha256=d039d04f7d9ac14c3fcdc390d223f9d787b1d6d52aeb70519bdb57cfd8e11a3f
+14441296	VO action=s10-fp32 beat=5 status=0 label=0 body=0 len=0 head_us=378169 sha256=43ea7541e0c69dfa2fc6b4aea8191abd41dc93c0e3a99ba49742c665c8f2d28c
+14441734	VO action=s10-fp32 beat=6 status=0 label=0 body=0 len=0 head_us=378169 sha256=6bf77392fa974fba74bf072861be4e431668940147367bec50e820a21afaa64b
+14442062	VO action=s10-fp32 beat=7 status=0 label=0 body=0 len=0 head_us=378170 sha256=9bb44216a41883f1ca51fb7558f9d1df7779bcbfab9c4fb70600a7afecca57f9
+14442515	VO action=s10-fp32 beat=8 status=0 label=0 body=0 len=0 head_us=378170 sha256=9705c75d3c14e21feefc50804254f02391db9395fa4443574213ff149e951e6b
+14442843	VO action=s10-fp32 beat=9 status=0 label=0 body=0 len=0 head_us=378170 sha256=44a07d19052ff2e8ccc68ee7bc687a22c29d4f73a199bd44a7992514cce0ed03
+14443281	VO action=s10-fp32 beat=10 status=0 label=0 body=0 len=0 head_us=378169 sha256=cdcc7e77e1bb04664b35665a52770262c254e64e58512306881cfb697c310937
+14443609	VO action=s10-fp32 beat=11 status=0 label=0 body=0 len=0 head_us=378170 sha256=6d69af6174c5157243b43b5d288829c35542c6757dd306df22ff2cc8afafe5fd
+14444062	VO action=s10-fp32 beat=12 status=0 label=2 body=0 len=0 head_us=378170 sha256=874d40e58967d16e4b507be66531b9ff918e8ff48c514f8cb586cc0672c87007
+14444390	VO action=s10-fp32 beat=13 status=0 label=0 body=0 len=0 head_us=378169 sha256=484276b41e97881d64cb80ad14ead929c49038ec81875be921ff459925fe2f8e
+14444718	VO action=s10-fp32 beat=14 status=0 label=0 body=0 len=0 head_us=378170 sha256=5095d6043da6db4a89e81480c4a6125957f9da0efb16518829fcb36dc825318a
+14445171	VO action=s10-fp32 beat=15 status=0 label=0 body=0 len=0 head_us=378170 sha256=6722f40b895e5878ea32bfd95b7e738b17961f5fb6191f574529149fd4109ff3
+14445500	VO action=s10-fp32 beat=16 status=0 label=0 body=0 len=0 head_us=378170 sha256=448d06644e9531787f361b699ba891c6d8ab2e0941b0df289aa748d895f5769a
+14445937	VO action=s10-fp32 beat=17 status=0 label=2 body=0 len=0 head_us=378169 sha256=b2def584359d816e739f2dc7802540678e71fdb782223dcb813e95961d74098f
+14446265	VO action=s10-fp32 beat=18 status=0 label=0 body=0 len=0 head_us=378169 sha256=e6c0a37c52ec3495c16e607f7598d83347dffc85e5878f4e8a455deceb9ab62f
+14446718	VO action=s10-fp32 beat=19 status=0 label=0 body=0 len=0 head_us=378169 sha256=28782a73292513fc8397744cd319417887c1e635ce87f7ab711ff5ea0e9649b2
+14447046	VO action=s10-fp32 beat=20 status=0 label=0 body=0 len=0 head_us=378170 sha256=6fe80de3a3b63c0263f14f2881f742871f6032212eb93b75d103df90239f1a2e
+14447484	VO action=s10-fp32 beat=21 status=0 label=0 body=0 len=0 head_us=378170 sha256=25aa7df9d1d01642add4a8bad68f2704249c8c53e8e6295d2eeba0c86b8f9b01
+14447812	VO action=s10-fp32 beat=22 status=0 label=0 body=0 len=0 head_us=378170 sha256=44f23d395c6d02481c6c84bbbca0be05cd4b95da26244c0ed410de014d05928b
+14448265	VO action=s10-fp32 beat=23 status=0 label=0 body=0 len=0 head_us=378169 sha256=8c48c32f3659bd4af1581a9c21449ebfa265912c2a816ecb97deeaeb917563a3
+14448593	VO action=s10-fp32 beat=24 status=0 label=0 body=0 len=0 head_us=378170 sha256=c993f75eb87ac0d9930742cb450ba7415263ec83a6100a64d7c5b9bbf52707a6
+14448921	VO action=s10-fp32 beat=25 status=0 label=0 body=0 len=0 head_us=378170 sha256=df7d97eddfba1367fee388a8937ea2ae7cca5d3afe8618d76a8d1d7a010e73b8
+14449359	VO action=s10-fp32 beat=26 status=0 label=0 body=0 len=0 head_us=378170 sha256=d73ccfca7af725eaa8b3bcd546ec54d76a0332a44b38b8d02fe7116fed4e9b88
+14449687	VO action=s10-fp32 beat=27 status=0 label=0 body=0 len=0 head_us=378169 sha256=ebf8652f526fd03d3940807e826ebb684e0e3b12226ea5d58ac64f7b64145301
+14450140	VO action=s10-fp32 beat=28 status=0 label=0 body=0 len=0 head_us=378170 sha256=f35d0a8cc9b6ca8a787420957afaadc98be86caaf9c30db8b1f7678afc98bfa6
+14450468	VO action=s10-fp32 beat=29 status=0 label=0 body=0 len=0 head_us=378170 sha256=81629780160eadfc30feb79675d6a6457a4c22a23ee7b7ba71480fb8699ad7f5
+14450906	VO action=s10-fp32 beat=30 status=0 label=0 body=0 len=0 head_us=378169 sha256=21477218b766e2d6d3fd45186ec8e545fa9a2bd4e40d90d10906f1c5033aeca3
+14451234	VO action=s10-fp32 beat=31 status=0 label=0 body=0 len=0 head_us=378170 sha256=b89689d02281e7f5b439e9da104050fd9f78df796a1414052cd962dd65a44c5d
+14451687	VO action=s10-fp32 beat=32 status=0 label=2 body=0 len=0 head_us=378170 sha256=1d22c6f2b92a99b652ad4bbf48e83fa5fef568de5b56fa1cceae8814d7ecae50
+14452015	VO action=s10-fp32 beat=33 status=0 label=0 body=0 len=0 head_us=378169 sha256=cae64b07fcfb43b82c30f4c56b5afc19b0761a72d114190943688bc41eb2f264
+14452453	VO action=s10-fp32 beat=34 status=0 label=0 body=0 len=0 head_us=378169 sha256=cbc4a303f899aa05fc771717174479ea8cd58059561a61f7b24ca490264d98b3
+14452781	VO action=s10-fp32 beat=35 status=0 label=2 body=0 len=0 head_us=378170 sha256=c2a82ece3481d5b6f4302e8ee7d0fa1f00c2073cd8d2f2aab03fe322e3d1df51
+14453218	VO action=s10-fp32 beat=36 status=0 label=2 body=0 len=0 head_us=378169 sha256=a40db03bab4ddb87fbc1f2ca7666272374ba4ab0cf2dd45e416c55208aa703b0
+14453562	VO action=s10-fp32 beat=37 status=0 label=0 body=0 len=0 head_us=378170 sha256=b1934e67fa75abf9864e9022ed10ebc976acf96498fcd14f241e7f2a3a1112c8
+14453890	VO action=s10-fp32 beat=38 status=0 label=0 body=0 len=0 head_us=378170 sha256=5c1ff1d2c4044a9d22dbbe8f89a1bcdf001cf46300239d3e5295cc330c0ad131
+14454328	VO action=s10-fp32 beat=39 status=0 label=2 body=0 len=0 head_us=378170 sha256=c5463ec494ae5a12640962794b9aafddc9b0f7e413a660d48cbb9bc4af7dd25a
+14454671	VO action=s10-fp32 beat=40 status=0 label=0 body=0 len=0 head_us=378170 sha256=162e821f9c8db08d3f7367285b3a8263820c5f37a7955e8dc73b2eb76b13f073
+14455109	VO action=s10-fp32 beat=41 status=0 label=0 body=0 len=0 head_us=378170 sha256=a0e095a2789387a9b379f4c97fa269aaad37ca7bc54a99cdc766c7a4838ed5d5
+14455437	VO action=s10-fp32 beat=42 status=0 label=0 body=0 len=0 head_us=378169 sha256=62fc7601fcfa3f827cdbc30654c77bc973c6e76e7bce7f7748198dc023fe3495
+14455890	VO action=s10-fp32 beat=43 status=0 label=0 body=0 len=0 head_us=378170 sha256=3d8ea5394a9f515b9b0630a441edaa46fcfcb322e6738f18c9e3796fca5110e3
+14456218	VO action=s10-fp32 beat=44 status=0 label=0 body=0 len=0 head_us=378170 sha256=f9c7246eaa51ca33a8f677a58b9091606fde641d2ac3820f19f6620804007785
+14456656	VO action=s10-fp32 beat=45 status=0 label=0 body=0 len=0 head_us=378169 sha256=7d9c32fed10bd4414458171e462ca944753c4e3c8a141ad056f0a71eea4512c6
+14456984	VO action=s10-fp32 beat=46 status=0 label=0 body=0 len=0 head_us=378170 sha256=4969dfd69e05ec9b993d945e2825b86b9cae5e06ec50ceb7f79d42cd291ef181
+14457421	VO action=s10-fp32 beat=47 status=0 label=0 body=0 len=0 head_us=378170 sha256=ff4c7156d0fa0f14184c62a569d69875a873d0035be6953a255c54aa2f3c47ca
+14457765	VO action=s10-fp32 beat=48 status=0 label=0 body=0 len=0 head_us=378169 sha256=85127ff6e378f31ed5cc5ba4c47d15a95b2d41368771e1bc0ade5745f73eb137
+14458203	VO action=s10-fp32 beat=49 status=0 label=2 body=0 len=0 head_us=378170 sha256=5a4a83cb0ee0cc59ae3ccfb41978f3fa4e55569a9920b50898be3ab23c2c3a0a
+14458421	VO action=s10-int8 beat=0 status=0 label=0 body=0 len=0 head_us=234280 sha256=9e7ab0c6ba17f77a58fff6b8ced0488c917e68d8588a4ca71acc4d78725f5a5f
+14458640	VO action=s10-int8 beat=1 status=0 label=0 body=0 len=0 head_us=234281 sha256=e44d848e6fb5a2c7ab2c049b3b62eee596d638a063989b184cc8859d6eb24b3f
+14458859	VO action=s10-int8 beat=2 status=0 label=0 body=0 len=0 head_us=234281 sha256=f040109284391f37729fae1767e738f59dac73324d7a3eb6d55b69e03888106b
+14459093	VO action=s10-int8 beat=3 status=0 label=0 body=0 len=0 head_us=234280 sha256=5ecb09f31d355bc2f70fc438c10f74530a56fa594fc59245c219f2d03372dc00
+14459296	VO action=s10-int8 beat=4 status=0 label=0 body=0 len=0 head_us=234280 sha256=c36d7c291097dd85014f07b574d24d898f798a237d5df864111da2d4d3da0874
+14459531	VO action=s10-int8 beat=5 status=0 label=0 body=0 len=0 head_us=234278 sha256=b559bc56d86b85d68f804e0f110c8c9df3b7be21c9dcd44d7faf643136d68435
+14459859	VO action=s10-int8 beat=6 status=0 label=0 body=0 len=0 head_us=234281 sha256=d75b123fa9242e1b608bca27261a6ed477bd2aa44ea2a768d2e58ecd325a8e9c
+14460078	VO action=s10-int8 beat=7 status=0 label=0 body=0 len=0 head_us=234280 sha256=984239f4ecbf6c97f0e5d65c7d5ab74eab43699bad0a9ca89bbefafb292d5738
+14460296	VO action=s10-int8 beat=8 status=0 label=0 body=0 len=0 head_us=234235 sha256=3a20101314b8db4b66c877e8d565623b5a7b1e52ac45be1c6b02143eb9bf937d
+14460515	VO action=s10-int8 beat=9 status=0 label=0 body=0 len=0 head_us=234269 sha256=cf953d2677cd23c73ff40e80781304f1109ad4e9cd466725930e218b962999ef
+14460734	VO action=s10-int8 beat=10 status=0 label=0 body=0 len=0 head_us=234280 sha256=d06c753e6bb603b0ca8f923f8ab3ccf622cb753c81302fd026946c38fe1b7bb0
+14460968	VO action=s10-int8 beat=11 status=0 label=0 body=0 len=0 head_us=234264 sha256=7fd4fbb47f4ec46acfccd760a8322409f7288230406c47afbbf66df485ee8f7f
+14461296	VO action=s10-int8 beat=12 status=0 label=2 body=0 len=0 head_us=234281 sha256=a1f55c0b022a2c50a47345a5043fd4e3731b6a98398ac42f0ffce445bb50b36c
+14461515	VO action=s10-int8 beat=13 status=0 label=0 body=0 len=0 head_us=234280 sha256=74b15a6f9483acaf8caca40566c49d14a5b93c1e06197a0a0fa5fe86ae4d5391
+14461734	VO action=s10-int8 beat=14 status=0 label=0 body=0 len=0 head_us=234281 sha256=c8670e97c3b983f2ec74e23bf5540d0f5652289eb05dd3052d0df1bb5b39129c
+14461953	VO action=s10-int8 beat=15 status=0 label=0 body=0 len=0 head_us=234228 sha256=8ab383303995d5d432d6add798f90db74b8279c461e439a9566ddc8a813b5288
+14462171	VO action=s10-int8 beat=16 status=0 label=0 body=0 len=0 head_us=234263 sha256=3a8829d8a7a7e0e9103c02c932668a8300886c12b42be82bdf21b4f2a5962c5c
+14462390	VO action=s10-int8 beat=17 status=0 label=2 body=0 len=0 head_us=234260 sha256=e83c96e647985affb19a27c69a39cabf735009b2757005ac43a95c2d15df13e9
+14462718	VO action=s10-int8 beat=18 status=0 label=0 body=0 len=0 head_us=234274 sha256=aac6dad630fc660102c216825a9ad4c8caf871a3e0ebc4bcbab13959c003de31
+14462953	VO action=s10-int8 beat=19 status=0 label=0 body=0 len=0 head_us=234264 sha256=4eca9cf27117adf9c4b83d59821f1d9696e43a432cefd4be688819cd0ff0bbc7
+14463171	VO action=s10-int8 beat=20 status=0 label=0 body=0 len=0 head_us=234275 sha256=8034927e60e2f20612b6400abf650e0c2bba446e56c50176bd13d7fb56b8a4db
+14463390	VO action=s10-int8 beat=21 status=0 label=0 body=0 len=0 head_us=234281 sha256=9a381119b1b4935a1f86dfa276cb62c9095e0b469802158594e00f60593aa8e0
+14463609	VO action=s10-int8 beat=22 status=0 label=0 body=0 len=0 head_us=234267 sha256=8dd878612e0521d54cf6e816cee508b2065129e856375bdaad969c890b1431a3
+14463843	VO action=s10-int8 beat=23 status=0 label=0 body=0 len=0 head_us=234278 sha256=04d120a0d3ff89723583b5b725a01f42dcfce4149de33886838343193acef640
+14464062	VO action=s10-int8 beat=24 status=0 label=0 body=0 len=0 head_us=234246 sha256=40cb2ceeab4843f5a810f251505906e7729ecdce948f040136c066bf8a437655
+14464390	VO action=s10-int8 beat=25 status=0 label=0 body=0 len=0 head_us=234280 sha256=85967505540f0580061ff2c6726a71307dcc4fae5a902ce97dddcc4dc3eaa003
+14464609	VO action=s10-int8 beat=26 status=0 label=0 body=0 len=0 head_us=234274 sha256=29a0596dbbeddec1c0e32c0495d5bf4757ad26ed0cb98b1f36079e6985857ae5
+14464828	VO action=s10-int8 beat=27 status=0 label=0 body=0 len=0 head_us=234281 sha256=7591bc1f05a41d882e14926c9054d7b5419e960ed33a084a35a18c2aca33ce50
+14465046	VO action=s10-int8 beat=28 status=0 label=0 body=0 len=0 head_us=234281 sha256=2b448abb0cefcf634671e9c216f5996767f6f3a215fbc188a83e2ce910128afe
+14465281	VO action=s10-int8 beat=29 status=0 label=0 body=0 len=0 head_us=234281 sha256=7f316c33113e02400c09a7b537acf86a89f61919c5085c3b7c65a284a8c31306
+14465500	VO action=s10-int8 beat=30 status=0 label=0 body=0 len=0 head_us=234281 sha256=10badcb1b54120d44dd4aed01b10e1a542bf199f68cbfb305035f5f20b63d902
+14465828	VO action=s10-int8 beat=31 status=0 label=0 body=0 len=0 head_us=234217 sha256=3b38eedb83658e0c6ceebb584f64c05fb6c17fd41898bea31d01aa2758345c76
+14466046	VO action=s10-int8 beat=32 status=0 label=2 body=0 len=0 head_us=234266 sha256=4378647fa4ffa3f5b993ad202281fd9d5bbe2fc5bb13435cf8fa1d613736ac5f
+14466265	VO action=s10-int8 beat=33 status=0 label=0 body=0 len=0 head_us=234226 sha256=ed223db9107d79ca5bb9cfeac9ea4400be3fb59ca8a78152d283331dae6cc6dc
+14466484	VO action=s10-int8 beat=34 status=0 label=0 body=0 len=0 head_us=234269 sha256=def4181bfeda18d4fe7062a0b5f732046c16039fa9792442b7982c2b07bda6ec
+14466718	VO action=s10-int8 beat=35 status=0 label=2 body=0 len=0 head_us=234241 sha256=48da21afeb32db1bfe6f098320cc2752c981bea904e4765723c0c59fac6c487f
+14466937	VO action=s10-int8 beat=36 status=0 label=2 body=0 len=0 head_us=234265 sha256=1fbea9043d5d3f0775afcc40d105f87c95be843f4c0a549d72c2ac42ca5b5836
+14467156	VO action=s10-int8 beat=37 status=0 label=0 body=0 len=0 head_us=234256 sha256=166628b8de27abef40db1a0944f218d5d926931f11281119c53985a063a6f746
+14467484	VO action=s10-int8 beat=38 status=0 label=0 body=0 len=0 head_us=234273 sha256=cc0e9575f1f91dc0570e522de93c2ac2b23b780ad506edcffc321ba278e23abf
+14467703	VO action=s10-int8 beat=39 status=0 label=2 body=0 len=0 head_us=234252 sha256=77da4a7b5d95e995aacaaa41975e4be2066ae9bf4d0315409451b4da1114463c
+14467921	VO action=s10-int8 beat=40 status=0 label=0 body=0 len=0 head_us=234274 sha256=f3c1ae45bc7e03b91f999aad33116175f7ff6d3eba1d15ef71cb3918670a33b9
+14468140	VO action=s10-int8 beat=41 status=0 label=0 body=0 len=0 head_us=234266 sha256=6a34d6dd3cca94aae783cb1812eb25366b7dd86014620d7f3bc6166697db6d7c
+14468375	VO action=s10-int8 beat=42 status=0 label=0 body=0 len=0 head_us=234251 sha256=774e07e0bddae17b744952e6a535ec8a27002029fbf9e1b33d41f91da2c9358d
+14468593	VO action=s10-int8 beat=43 status=0 label=0 body=0 len=0 head_us=234273 sha256=5c8ef17f826767431c669ea14a8bc51eb06f246ad3e5efaede6aa62e0727f1fd
+14468921	VO action=s10-int8 beat=44 status=0 label=0 body=0 len=0 head_us=234249 sha256=cfc0a50efb7cac418bce048f8ad60446238fd99023f599f6da635b00a205acb7
+14469140	VO action=s10-int8 beat=45 status=0 label=0 body=0 len=0 head_us=234274 sha256=7cf30bc07b1652b5edfe1296aadccde76464804fa3e492a2a4ed519934f97478
+14469359	VO action=s10-int8 beat=46 status=0 label=0 body=0 len=0 head_us=234275 sha256=579c635551a6607def49f64c18991e9b0843ecb2ec6ceab34469b3c23c67c121
+14469578	VO action=s10-int8 beat=47 status=0 label=0 body=0 len=0 head_us=234275 sha256=907ef4b401b95592e44c09643d9892addbad473e4910c5e59fa66a5aeeeb1570
+14469796	VO action=s10-int8 beat=48 status=0 label=0 body=0 len=0 head_us=234266 sha256=ea96db8de6c5e735c66d63623f3e59bb7ebb812803ef2a76735045f16f0639c6
+14470031	VO action=s10-int8 beat=49 status=0 label=2 body=0 len=0 head_us=234273 sha256=15a3ff107de52ea694bfe50730cf970805c479e50224eb0e09b94fd3cf026233
+14470031	VERIFY END actions=5 beats=50 failed=0
+14470031	
+14470031	#HOST SEND SESSION 0 461
+14470140	SESSION BEGIN first=0 count=461 plan_sha256=23c6ab0e1c3d161f98d59388d8aea4dbc5dc79971d0e92834f1f356fca3d2dda
+14470140	EVT ADV_START err=0
+14470250	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14470250	EVT CONNECTED uatt_mtu=23 interval_1250us=12 latency=0 timeout_10ms=400
+14470250	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14470359	EVT DATA_LEN tx=251 rx=251
+14470578	EVT PHY tx=2 rx=2
+14470578	EVT TX_CCC notify=1
+14470578	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14472125	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14474109	OP i=0 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=2003 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14476093	OP i=1 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=236 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=1 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14480078	OP i=2 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=1 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14480296	OP i=3 op=BEAT state=0 arg=2 beat=11 value=19 res=OK label=255 late=0 ctrl_us=200 head_us=37587 enc_us=0 tx_us=13030 wait_us=1347 link_ms=0 rid=718337081 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bc6cc911 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14480968	OP i=4 op=BEAT state=0 arg=2 beat=43 value=53 res=OK label=255 late=0 ctrl_us=200 head_us=37807 enc_us=0 tx_us=11465 wait_us=1347 link_ms=0 rid=718337082 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=65bc7cc5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14481734	OP i=5 op=BEAT state=0 arg=0 beat=12 value=67 res=OK label=255 late=0 ctrl_us=200 head_us=549 enc_us=0 tx_us=1284 wait_us=1288 link_ms=0 rid=718337083 len=436 body=0 frags=2 enomem=0 invalid=0 logits=ef38cdd6 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14482625	OP i=6 op=BEAT state=0 arg=2 beat=29 value=64 res=OK label=255 late=0 ctrl_us=200 head_us=37667 enc_us=0 tx_us=11698 wait_us=1347 link_ms=0 rid=718337084 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f7975cba status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14483390	OP i=7 op=BEAT state=0 arg=0 beat=4 value=116 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1289 link_ms=0 rid=718337085 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b65bb735 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14484171	OP i=8 op=BEAT state=0 arg=2 beat=22 value=122 res=OK label=255 late=0 ctrl_us=200 head_us=37668 enc_us=0 tx_us=11634 wait_us=1347 link_ms=0 rid=718337086 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=8d6e8f88 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14484937	OP i=9 op=BEAT state=0 arg=0 beat=41 value=3 res=OK label=255 late=0 ctrl_us=200 head_us=523 enc_us=0 tx_us=1285 wait_us=1289 link_ms=0 rid=718337087 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e6df1e65 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14485703	OP i=10 op=BEAT state=0 arg=0 beat=17 value=106 res=OK label=255 late=0 ctrl_us=200 head_us=527 enc_us=0 tx_us=1285 wait_us=1283 link_ms=0 rid=718337088 len=436 body=0 frags=2 enomem=0 invalid=0 logits=0de58e90 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14486593	OP i=11 op=BEAT state=0 arg=2 beat=33 value=98 res=OK label=255 late=0 ctrl_us=200 head_us=37581 enc_us=0 tx_us=11707 wait_us=1347 link_ms=0 rid=718337089 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e7d15d05 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14487359	OP i=12 op=BEAT state=0 arg=2 beat=24 value=90 res=OK label=255 late=0 ctrl_us=200 head_us=37822 enc_us=0 tx_us=11464 wait_us=1347 link_ms=0 rid=718337090 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=1b13d91d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14488234	OP i=13 op=BEAT state=0 arg=2 beat=8 value=29 res=OK label=255 late=0 ctrl_us=200 head_us=37838 enc_us=0 tx_us=11683 wait_us=1347 link_ms=0 rid=718337091 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=94f9ecfb status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14488906	OP i=14 op=BEAT state=0 arg=0 beat=39 value=5 res=OK label=255 late=0 ctrl_us=200 head_us=530 enc_us=0 tx_us=1284 wait_us=1288 link_ms=0 rid=718337092 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7430497d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14489796	OP i=15 op=BEAT state=0 arg=0 beat=23 value=130 res=OK label=255 late=0 ctrl_us=200 head_us=545 enc_us=0 tx_us=1349 wait_us=1167 link_ms=0 rid=718337093 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7bfa1d44 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14490562	OP i=16 op=BEAT state=0 arg=2 beat=23 value=31 res=OK label=255 late=0 ctrl_us=200 head_us=37823 enc_us=0 tx_us=11465 wait_us=1348 link_ms=0 rid=718337094 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=45244451 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14491343	OP i=17 op=BEAT state=0 arg=0 beat=32 value=67 res=OK label=255 late=0 ctrl_us=200 head_us=522 enc_us=0 tx_us=1284 wait_us=1285 link_ms=0 rid=718337095 len=436 body=0 frags=2 enomem=0 invalid=0 logits=df7180db status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14492109	OP i=18 op=BEAT state=0 arg=0 beat=36 value=78 res=OK label=255 late=0 ctrl_us=200 head_us=535 enc_us=0 tx_us=1285 wait_us=1284 link_ms=0 rid=718337096 len=436 body=0 frags=2 enomem=0 invalid=0 logits=d9663339 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14492218	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+14494218	OP i=19 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=260 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=117 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14498218	OP i=20 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=302 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14498656	OP i=21 op=BEAT state=1 arg=2 beat=40 value=356 res=OK label=255 late=0 ctrl_us=200 head_us=37350 enc_us=0 tx_us=11755 wait_us=1439 link_ms=0 rid=718337097 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e266cbd2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14499203	OP i=22 op=BEAT state=1 arg=0 beat=36 value=227 res=OK label=255 late=0 ctrl_us=200 head_us=535 enc_us=0 tx_us=1285 wait_us=1470 link_ms=0 rid=718337098 len=436 body=0 frags=2 enomem=0 invalid=0 logits=d9663339 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14500093	OP i=23 op=BEAT state=1 arg=0 beat=38 value=981 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1470 link_ms=0 rid=718337099 len=436 body=0 frags=2 enomem=0 invalid=0 logits=35a58261 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14500875	OP i=24 op=BEAT state=1 arg=0 beat=44 value=407 res=OK label=255 late=0 ctrl_us=200 head_us=538 enc_us=0 tx_us=1285 wait_us=1561 link_ms=0 rid=718337100 len=436 body=0 frags=2 enomem=0 invalid=0 logits=9023ab0d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14501656	OP i=25 op=BEAT state=1 arg=0 beat=47 value=270 res=OK label=255 late=0 ctrl_us=200 head_us=516 enc_us=0 tx_us=1285 wait_us=1469 link_ms=0 rid=718337101 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7346e873 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14502531	OP i=26 op=BEAT state=1 arg=2 beat=24 value=17 res=OK label=255 late=0 ctrl_us=200 head_us=37254 enc_us=0 tx_us=11531 wait_us=1440 link_ms=0 rid=718337102 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=1b13d91d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14503312	OP i=27 op=BEAT state=1 arg=2 beat=11 value=634 res=OK label=255 late=0 ctrl_us=200 head_us=37118 enc_us=0 tx_us=11077 wait_us=1440 link_ms=0 rid=718337103 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bc6cc911 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14504078	OP i=28 op=BEAT state=1 arg=0 beat=29 value=928 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1470 link_ms=0 rid=718337104 len=436 body=0 frags=2 enomem=0 invalid=0 logits=5646463e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14505078	OP i=29 op=BEAT state=1 arg=2 beat=15 value=588 res=OK label=255 late=0 ctrl_us=200 head_us=37108 enc_us=0 tx_us=11781 wait_us=1435 link_ms=0 rid=718337105 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=0d3e7498 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14505625	OP i=30 op=BEAT state=1 arg=0 beat=14 value=68 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1285 wait_us=1470 link_ms=0 rid=718337106 len=436 body=0 frags=2 enomem=0 invalid=0 logits=f0ff9975 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14506515	OP i=31 op=BEAT state=1 arg=2 beat=0 value=819 res=OK label=255 late=0 ctrl_us=200 head_us=37154 enc_us=0 tx_us=11283 wait_us=1440 link_ms=0 rid=718337107 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9fafd5d0 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14507406	OP i=32 op=BEAT state=1 arg=2 beat=4 value=500 res=OK label=255 late=0 ctrl_us=200 head_us=37178 enc_us=0 tx_us=11865 wait_us=1440 link_ms=0 rid=718337108 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=62aa06f3 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14508078	OP i=33 op=BEAT state=1 arg=0 beat=1 value=423 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1285 wait_us=1560 link_ms=0 rid=718337109 len=436 body=0 frags=2 enomem=0 invalid=0 logits=66667709 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14508953	OP i=34 op=BEAT state=1 arg=2 beat=30 value=401 res=OK label=255 late=0 ctrl_us=200 head_us=37132 enc_us=0 tx_us=11361 wait_us=1439 link_ms=0 rid=718337110 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=4e984814 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14509734	OP i=35 op=BEAT state=1 arg=0 beat=21 value=870 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1284 wait_us=1552 link_ms=0 rid=718337111 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b430ffca status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14510515	OP i=36 op=BEAT state=1 arg=2 beat=34 value=795 res=OK label=255 late=0 ctrl_us=200 head_us=37119 enc_us=0 tx_us=11283 wait_us=1440 link_ms=0 rid=718337112 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f39f7b99 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14510734	EVT TX_CCC notify=0
+14510734	EVT DISCONNECTED reason=0x16
+14510734	EVT ADV_START err=0
+14510734	OP i=37 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=239 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=199 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14511281	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14511281	EVT CONNECTED uatt_mtu=23 interval_1250us=48 latency=0 timeout_10ms=960
+14511390	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14512281	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14512390	EVT TX_CCC notify=1
+14512390	EVT DATA_LEN tx=251 rx=251
+14512625	EVT PHY tx=2 rx=2
+14513718	EVT CONN_PARAM interval_1250us=36 latency=0 timeout_10ms=42
+14516703	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14518703	OP i=38 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=5942 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14520687	OP i=39 op=SECURE state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=294 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14522687	OP i=40 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=231 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=1 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14526671	OP i=41 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=316 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=9 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14526781	OP i=42 op=BEAT state=0 arg=2 beat=47 value=21 res=OK label=255 late=0 ctrl_us=200 head_us=37858 enc_us=0 tx_us=11668 wait_us=1402 link_ms=0 rid=718337113 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=2be44810 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14527562	OP i=43 op=BEAT state=0 arg=2 beat=23 value=84 res=OK label=255 late=0 ctrl_us=200 head_us=37623 enc_us=0 tx_us=11857 wait_us=1582 link_ms=0 rid=718337114 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=45244451 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14528328	OP i=44 op=BEAT state=0 arg=2 beat=9 value=114 res=OK label=255 late=0 ctrl_us=200 head_us=37857 enc_us=0 tx_us=11666 wait_us=1403 link_ms=0 rid=718337115 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e7cfcfa6 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14529109	OP i=45 op=BEAT state=0 arg=2 beat=18 value=56 res=OK label=255 late=0 ctrl_us=200 head_us=37851 enc_us=0 tx_us=11668 wait_us=1401 link_ms=0 rid=718337116 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=010ace89 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14529890	OP i=46 op=BEAT state=0 arg=0 beat=11 value=104 res=OK label=255 late=0 ctrl_us=200 head_us=521 enc_us=0 tx_us=1285 wait_us=1339 link_ms=0 rid=718337117 len=436 body=0 frags=2 enomem=0 invalid=0 logits=86c93b84 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14530765	OP i=47 op=BEAT state=0 arg=2 beat=45 value=10 res=OK label=255 late=0 ctrl_us=200 head_us=37663 enc_us=0 tx_us=11834 wait_us=1402 link_ms=0 rid=718337118 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=510d4f16 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14531437	OP i=48 op=BEAT state=0 arg=0 beat=31 value=11 res=OK label=255 late=0 ctrl_us=200 head_us=528 enc_us=0 tx_us=1285 wait_us=1339 link_ms=0 rid=718337119 len=436 body=0 frags=2 enomem=0 invalid=0 logits=c623586a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14532328	OP i=49 op=BEAT state=0 arg=2 beat=27 value=113 res=OK label=255 late=0 ctrl_us=200 head_us=37954 enc_us=0 tx_us=11665 wait_us=1402 link_ms=0 rid=718337120 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=2fe41d68 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14533093	OP i=50 op=BEAT state=0 arg=0 beat=25 value=14 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1284 wait_us=1342 link_ms=0 rid=718337121 len=436 body=0 frags=2 enomem=0 invalid=0 logits=abd123b7 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14533984	OP i=51 op=BEAT state=0 arg=2 beat=40 value=71 res=OK label=255 late=0 ctrl_us=200 head_us=37853 enc_us=0 tx_us=11668 wait_us=1402 link_ms=0 rid=718337122 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e266cbd2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14534656	OP i=52 op=BEAT state=0 arg=0 beat=37 value=137 res=OK label=255 late=0 ctrl_us=200 head_us=537 enc_us=0 tx_us=1285 wait_us=1338 link_ms=0 rid=718337123 len=436 body=0 frags=2 enomem=0 invalid=0 logits=17bfbd1c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14535546	OP i=53 op=BEAT state=0 arg=2 beat=29 value=42 res=OK label=255 late=0 ctrl_us=200 head_us=37691 enc_us=0 tx_us=11918 wait_us=1401 link_ms=0 rid=718337124 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f7975cba status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14536312	OP i=54 op=BEAT state=0 arg=0 beat=9 value=14 res=OK label=255 late=0 ctrl_us=200 head_us=513 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337125 len=436 body=0 frags=2 enomem=0 invalid=0 logits=31f2c461 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14537093	OP i=55 op=BEAT state=0 arg=0 beat=1 value=7 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1321 wait_us=1316 link_ms=0 rid=718337126 len=436 body=0 frags=2 enomem=0 invalid=0 logits=66667709 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14537875	OP i=56 op=BEAT state=0 arg=0 beat=43 value=9 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1284 wait_us=1343 link_ms=0 rid=718337127 len=436 body=0 frags=2 enomem=0 invalid=0 logits=f3e5f111 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14538656	OP i=57 op=BEAT state=0 arg=0 beat=8 value=35 res=OK label=255 late=0 ctrl_us=200 head_us=523 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337128 len=436 body=0 frags=2 enomem=0 invalid=0 logits=4ac30dfc status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14538765	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+14540859	OP i=58 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=222 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=117 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14544859	OP i=59 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=302 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14544968	OP i=60 op=BEAT state=1 arg=0 beat=36 value=164 res=OK label=255 late=0 ctrl_us=200 head_us=535 enc_us=0 tx_us=1285 wait_us=1616 link_ms=0 rid=718337129 len=436 body=0 frags=2 enomem=0 invalid=0 logits=d9663339 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14545843	OP i=61 op=BEAT state=1 arg=0 beat=24 value=920 res=OK label=255 late=0 ctrl_us=200 head_us=540 enc_us=0 tx_us=1360 wait_us=1388 link_ms=0 rid=718337130 len=436 body=0 frags=2 enomem=0 invalid=0 logits=def01502 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14546625	OP i=62 op=BEAT state=1 arg=0 beat=43 value=453 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1284 wait_us=1524 link_ms=0 rid=718337131 len=436 body=0 frags=2 enomem=0 invalid=0 logits=f3e5f111 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14547625	OP i=63 op=BEAT state=1 arg=2 beat=17 value=290 res=OK label=255 late=0 ctrl_us=200 head_us=37122 enc_us=0 tx_us=12239 wait_us=1494 link_ms=0 rid=718337132 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=ed5dd477 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14548281	OP i=64 op=BEAT state=1 arg=2 beat=24 value=585 res=OK label=255 late=0 ctrl_us=200 head_us=37367 enc_us=0 tx_us=11516 wait_us=1494 link_ms=0 rid=718337133 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=1b13d91d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14549062	OP i=65 op=BEAT state=1 arg=2 beat=36 value=179 res=OK label=255 late=0 ctrl_us=200 head_us=37123 enc_us=0 tx_us=11279 wait_us=1494 link_ms=0 rid=718337134 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=eac281bd status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14549828	OP i=66 op=BEAT state=1 arg=0 beat=11 value=402 res=OK label=255 late=0 ctrl_us=200 head_us=521 enc_us=0 tx_us=1285 wait_us=1616 link_ms=0 rid=718337135 len=436 body=0 frags=2 enomem=0 invalid=0 logits=86c93b84 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14550609	OP i=67 op=BEAT state=1 arg=0 beat=38 value=886 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1525 link_ms=0 rid=718337136 len=436 body=0 frags=2 enomem=0 invalid=0 logits=35a58261 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14551390	OP i=68 op=BEAT state=1 arg=0 beat=46 value=569 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1285 wait_us=1525 link_ms=0 rid=718337137 len=436 body=0 frags=2 enomem=0 invalid=0 logits=972dfed2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14552156	OP i=69 op=BEAT state=1 arg=0 beat=13 value=789 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1524 link_ms=0 rid=718337138 len=436 body=0 frags=2 enomem=0 invalid=0 logits=a44a0273 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14553156	OP i=70 op=BEAT state=1 arg=2 beat=40 value=933 res=OK label=255 late=0 ctrl_us=200 head_us=37354 enc_us=0 tx_us=11568 wait_us=1494 link_ms=0 rid=718337139 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e266cbd2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14553828	OP i=71 op=BEAT state=1 arg=2 beat=43 value=204 res=OK label=255 late=0 ctrl_us=200 head_us=37117 enc_us=0 tx_us=11206 wait_us=1494 link_ms=0 rid=718337140 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=65bc7cc5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14554609	OP i=72 op=BEAT state=1 arg=0 beat=19 value=40 res=OK label=255 late=0 ctrl_us=200 head_us=546 enc_us=0 tx_us=1285 wait_us=1615 link_ms=0 rid=718337141 len=436 body=0 frags=2 enomem=0 invalid=0 logits=09a855ce status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14555375	OP i=73 op=BEAT state=1 arg=2 beat=34 value=376 res=OK label=255 late=0 ctrl_us=200 head_us=37119 enc_us=0 tx_us=11484 wait_us=1490 link_ms=0 rid=718337142 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f39f7b99 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14556265	OP i=74 op=BEAT state=1 arg=2 beat=14 value=954 res=OK label=255 late=0 ctrl_us=200 head_us=37126 enc_us=0 tx_us=11566 wait_us=1494 link_ms=0 rid=718337143 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=04360f3b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14557046	OP i=75 op=BEAT state=1 arg=2 beat=11 value=488 res=OK label=255 late=0 ctrl_us=200 head_us=37118 enc_us=0 tx_us=11483 wait_us=1494 link_ms=0 rid=718337144 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bc6cc911 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14557265	EVT TX_CCC notify=0
+14557265	EVT DISCONNECTED reason=0x16
+14557265	EVT ADV_START err=0
+14557265	OP i=76 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=219 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=198 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14576843	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14576843	EVT CONNECTED uatt_mtu=23 interval_1250us=48 latency=0 timeout_10ms=960
+14576953	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14577062	EVT DATA_LEN tx=251 rx=251
+14577843	EVT PHY tx=2 rx=2
+14577843	EVT TX_CCC notify=1
+14578281	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14579265	EVT CONN_PARAM interval_1250us=36 latency=0 timeout_10ms=42
+14582156	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14584140	OP i=77 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=203 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=24918 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14586140	OP i=78 op=SECURE state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=287 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14586250	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+14588250	OP i=79 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=233 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=120 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14592250	OP i=80 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=302 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=8 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14592468	OP i=81 op=BEAT state=1 arg=0 beat=0 value=838 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1284 wait_us=1615 link_ms=0 rid=718337145 len=436 body=0 frags=2 enomem=0 invalid=0 logits=336d908c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14593234	OP i=82 op=BEAT state=1 arg=0 beat=31 value=124 res=OK label=255 late=0 ctrl_us=200 head_us=528 enc_us=0 tx_us=1285 wait_us=1520 link_ms=0 rid=718337146 len=436 body=0 frags=2 enomem=0 invalid=0 logits=c623586a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14594234	OP i=83 op=BEAT state=1 arg=2 beat=19 value=519 res=OK label=255 late=0 ctrl_us=200 head_us=37100 enc_us=0 tx_us=11965 wait_us=1502 link_ms=0 rid=718337147 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bfcb3a74 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14594796	OP i=84 op=BEAT state=1 arg=0 beat=27 value=157 res=OK label=255 late=0 ctrl_us=200 head_us=522 enc_us=0 tx_us=1286 wait_us=1523 link_ms=0 rid=718337148 len=436 body=0 frags=2 enomem=0 invalid=0 logits=d7a0f9ab status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14595687	OP i=85 op=BEAT state=1 arg=0 beat=1 value=788 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1285 wait_us=1616 link_ms=0 rid=718337149 len=436 body=0 frags=2 enomem=0 invalid=0 logits=66667709 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14596453	OP i=86 op=BEAT state=1 arg=2 beat=49 value=842 res=OK label=255 late=0 ctrl_us=200 head_us=37119 enc_us=0 tx_us=11346 wait_us=1494 link_ms=0 rid=718337150 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=24d48656 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14597453	OP i=87 op=BEAT state=1 arg=2 beat=42 value=613 res=OK label=255 late=0 ctrl_us=200 head_us=37130 enc_us=0 tx_us=11802 wait_us=1501 link_ms=0 rid=718337151 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=50a60f8f status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14598015	OP i=88 op=BEAT state=1 arg=0 beat=28 value=92 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1286 wait_us=1525 link_ms=0 rid=718337152 len=436 body=0 frags=2 enomem=0 invalid=0 logits=ecaf8e97 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14598890	OP i=89 op=BEAT state=1 arg=2 beat=44 value=405 res=OK label=255 late=0 ctrl_us=200 head_us=37355 enc_us=0 tx_us=11569 wait_us=1494 link_ms=0 rid=718337153 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=30f4979b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14599562	OP i=90 op=BEAT state=1 arg=0 beat=48 value=192 res=OK label=255 late=0 ctrl_us=200 head_us=520 enc_us=0 tx_us=1284 wait_us=1525 link_ms=0 rid=718337154 len=436 body=0 frags=2 enomem=0 invalid=0 logits=87b4c73c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14600562	OP i=91 op=BEAT state=1 arg=2 beat=18 value=115 res=OK label=255 late=0 ctrl_us=200 head_us=37123 enc_us=0 tx_us=12127 wait_us=1501 link_ms=0 rid=718337155 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=010ace89 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14601343	OP i=92 op=BEAT state=1 arg=0 beat=39 value=720 res=OK label=255 late=0 ctrl_us=200 head_us=530 enc_us=0 tx_us=1287 wait_us=1615 link_ms=0 rid=718337156 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7430497d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14602109	OP i=93 op=BEAT state=1 arg=2 beat=35 value=887 res=OK label=255 late=0 ctrl_us=200 head_us=37125 enc_us=0 tx_us=11479 wait_us=1490 link_ms=0 rid=718337157 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=19f14296 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14602890	OP i=94 op=BEAT state=1 arg=2 beat=41 value=414 res=OK label=255 late=0 ctrl_us=200 head_us=37354 enc_us=0 tx_us=11568 wait_us=1494 link_ms=0 rid=718337158 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=22ddf672 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14603781	OP i=95 op=BEAT state=1 arg=2 beat=3 value=636 res=OK label=255 late=0 ctrl_us=200 head_us=37158 enc_us=0 tx_us=11751 wait_us=1502 link_ms=0 rid=718337159 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f59b2b8a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14604546	OP i=96 op=BEAT state=1 arg=0 beat=21 value=780 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1286 wait_us=1614 link_ms=0 rid=718337160 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b430ffca status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14605328	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14607328	OP i=97 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=259 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=797 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14611312	OP i=98 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=290 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14611421	OP i=99 op=BEAT state=0 arg=2 beat=34 value=91 res=OK label=255 late=0 ctrl_us=200 head_us=37619 enc_us=0 tx_us=13305 wait_us=1402 link_ms=0 rid=718337161 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f39f7b99 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14612203	OP i=100 op=BEAT state=0 arg=2 beat=33 value=102 res=OK label=255 late=0 ctrl_us=200 head_us=37868 enc_us=0 tx_us=11664 wait_us=1402 link_ms=0 rid=718337162 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e7d15d05 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14612968	OP i=101 op=BEAT state=0 arg=0 beat=18 value=20 res=OK label=255 late=0 ctrl_us=200 head_us=549 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337163 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e3662860 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14613750	OP i=102 op=BEAT state=0 arg=2 beat=14 value=25 res=OK label=255 late=0 ctrl_us=200 head_us=37870 enc_us=0 tx_us=11667 wait_us=1402 link_ms=0 rid=718337164 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=04360f3b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14614515	OP i=103 op=BEAT state=0 arg=0 beat=29 value=85 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1342 link_ms=0 rid=718337165 len=436 body=0 frags=2 enomem=0 invalid=0 logits=5646463e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14615296	OP i=104 op=BEAT state=0 arg=0 beat=32 value=9 res=OK label=255 late=0 ctrl_us=200 head_us=522 enc_us=0 tx_us=1285 wait_us=1342 link_ms=0 rid=718337166 len=436 body=0 frags=2 enomem=0 invalid=0 logits=df7180db status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14616187	OP i=105 op=BEAT state=0 arg=2 beat=10 value=85 res=OK label=255 late=0 ctrl_us=200 head_us=37631 enc_us=0 tx_us=11931 wait_us=1403 link_ms=0 rid=718337167 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9ec773af status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14617078	OP i=106 op=BEAT state=0 arg=2 beat=3 value=98 res=OK label=255 late=0 ctrl_us=200 head_us=38026 enc_us=0 tx_us=11814 wait_us=1402 link_ms=0 rid=718337168 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f59b2b8a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14617734	OP i=107 op=BEAT state=0 arg=0 beat=49 value=143 res=OK label=255 late=0 ctrl_us=200 head_us=525 enc_us=0 tx_us=1285 wait_us=1342 link_ms=0 rid=718337169 len=436 body=0 frags=2 enomem=0 invalid=0 logits=5ee5f02e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14618515	OP i=108 op=BEAT state=0 arg=0 beat=40 value=94 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337170 len=436 body=0 frags=2 enomem=0 invalid=0 logits=091694d5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14619406	OP i=109 op=BEAT state=0 arg=0 beat=35 value=111 res=OK label=255 late=0 ctrl_us=200 head_us=536 enc_us=0 tx_us=1299 wait_us=1317 link_ms=0 rid=718337171 len=436 body=0 frags=2 enomem=0 invalid=0 logits=efb45ea9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14620171	OP i=110 op=BEAT state=0 arg=0 beat=19 value=23 res=OK label=255 late=0 ctrl_us=200 head_us=546 enc_us=0 tx_us=1285 wait_us=1335 link_ms=0 rid=718337172 len=436 body=0 frags=2 enomem=0 invalid=0 logits=09a855ce status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14620953	OP i=111 op=BEAT state=0 arg=0 beat=33 value=111 res=OK label=255 late=0 ctrl_us=200 head_us=530 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337173 len=436 body=0 frags=2 enomem=0 invalid=0 logits=bd794390 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14621828	OP i=112 op=BEAT state=0 arg=2 beat=1 value=44 res=OK label=255 late=0 ctrl_us=200 head_us=37627 enc_us=0 tx_us=11934 wait_us=1397 link_ms=0 rid=718337174 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=d0b96c96 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14622609	OP i=113 op=BEAT state=0 arg=2 beat=15 value=8 res=OK label=255 late=0 ctrl_us=200 head_us=37643 enc_us=0 tx_us=11920 wait_us=1402 link_ms=0 rid=718337175 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=0d3e7498 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14623375	OP i=114 op=BEAT state=0 arg=2 beat=30 value=130 res=OK label=255 late=0 ctrl_us=200 head_us=37940 enc_us=0 tx_us=11668 wait_us=1402 link_ms=0 rid=718337176 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=4e984814 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14623484	EVT TX_CCC notify=0
+14623484	EVT DISCONNECTED reason=0x16
+14623484	EVT ADV_START err=0
+14623484	OP i=115 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=220 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=28 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14641500	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14641500	EVT CONNECTED uatt_mtu=23 interval_1250us=12 latency=0 timeout_10ms=400
+14641500	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14641500	EVT DATA_LEN tx=251 rx=251
+14641718	EVT PHY tx=2 rx=2
+14641718	EVT TX_CCC notify=1
+14641828	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14643281	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14645265	OP i=116 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=204 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=19858 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14646593	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+14648578	OP i=117 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=212 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=1283 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14652578	OP i=118 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=288 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=8 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14652796	OP i=119 op=BEAT state=1 arg=2 beat=41 value=706 res=OK label=255 late=0 ctrl_us=200 head_us=37103 enc_us=0 tx_us=11281 wait_us=1442 link_ms=0 rid=718337177 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=22ddf672 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14653578	OP i=120 op=BEAT state=1 arg=2 beat=35 value=478 res=OK label=255 late=0 ctrl_us=200 head_us=37125 enc_us=0 tx_us=11007 wait_us=1441 link_ms=0 rid=718337178 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=19f14296 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14654453	OP i=121 op=BEAT state=1 arg=0 beat=34 value=791 res=OK label=255 late=0 ctrl_us=200 head_us=515 enc_us=0 tx_us=1285 wait_us=1472 link_ms=0 rid=718337179 len=436 body=0 frags=2 enomem=0 invalid=0 logits=fca84f9c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14655234	OP i=122 op=BEAT state=1 arg=0 beat=35 value=529 res=OK label=255 late=0 ctrl_us=200 head_us=536 enc_us=0 tx_us=1284 wait_us=1563 link_ms=0 rid=718337180 len=436 body=0 frags=2 enomem=0 invalid=0 logits=efb45ea9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14656000	OP i=123 op=BEAT state=1 arg=0 beat=27 value=322 res=OK label=255 late=0 ctrl_us=200 head_us=522 enc_us=0 tx_us=1285 wait_us=1563 link_ms=0 rid=718337181 len=436 body=0 frags=2 enomem=0 invalid=0 logits=d7a0f9ab status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14656781	OP i=124 op=BEAT state=1 arg=2 beat=5 value=247 res=OK label=255 late=0 ctrl_us=200 head_us=37109 enc_us=0 tx_us=11366 wait_us=1441 link_ms=0 rid=718337182 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=12986b12 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14657656	OP i=125 op=BEAT state=1 arg=0 beat=4 value=920 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1472 link_ms=0 rid=718337183 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b65bb735 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14658437	OP i=126 op=BEAT state=1 arg=2 beat=49 value=550 res=OK label=255 late=0 ctrl_us=200 head_us=37119 enc_us=0 tx_us=11165 wait_us=1441 link_ms=0 rid=718337184 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=24d48656 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14659421	OP i=127 op=BEAT state=1 arg=2 beat=7 value=644 res=OK label=255 late=0 ctrl_us=200 head_us=37126 enc_us=0 tx_us=11670 wait_us=1850 link_ms=0 rid=718337185 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=7f6f49f2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14659875	OP i=128 op=BEAT state=1 arg=0 beat=32 value=46 res=OK label=255 late=0 ctrl_us=200 head_us=522 enc_us=0 tx_us=1286 wait_us=1472 link_ms=0 rid=718337186 len=436 body=0 frags=2 enomem=0 invalid=0 logits=df7180db status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14660750	OP i=129 op=BEAT state=1 arg=2 beat=6 value=235 res=OK label=255 late=0 ctrl_us=200 head_us=37156 enc_us=0 tx_us=11367 wait_us=1441 link_ms=0 rid=718337187 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=a2011794 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14661531	OP i=130 op=BEAT state=1 arg=0 beat=8 value=46 res=OK label=255 late=0 ctrl_us=200 head_us=523 enc_us=0 tx_us=1285 wait_us=1473 link_ms=0 rid=718337188 len=436 body=0 frags=2 enomem=0 invalid=0 logits=4ac30dfc status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14662421	OP i=131 op=BEAT state=1 arg=2 beat=17 value=702 res=OK label=255 late=0 ctrl_us=200 head_us=37122 enc_us=0 tx_us=11280 wait_us=1442 link_ms=0 rid=718337189 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=ed5dd477 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14663187	OP i=132 op=BEAT state=1 arg=2 beat=27 value=571 res=OK label=255 late=0 ctrl_us=200 head_us=37114 enc_us=0 tx_us=11244 wait_us=1441 link_ms=0 rid=718337190 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=2fe41d68 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14663968	OP i=133 op=BEAT state=1 arg=0 beat=12 value=875 res=OK label=255 late=0 ctrl_us=200 head_us=549 enc_us=0 tx_us=1285 wait_us=1473 link_ms=0 rid=718337191 len=436 body=0 frags=2 enomem=0 invalid=0 logits=ef38cdd6 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14664859	OP i=134 op=BEAT state=1 arg=0 beat=0 value=912 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1284 wait_us=1473 link_ms=0 rid=718337192 len=436 body=0 frags=2 enomem=0 invalid=0 logits=336d908c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14665625	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14667625	OP i=135 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=227 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=798 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14671609	OP i=136 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=281 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14671828	OP i=137 op=BEAT state=0 arg=2 beat=10 value=102 res=OK label=255 late=0 ctrl_us=200 head_us=37616 enc_us=0 tx_us=12962 wait_us=1349 link_ms=0 rid=718337193 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9ec773af status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14672484	OP i=138 op=BEAT state=0 arg=0 beat=13 value=69 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1288 link_ms=0 rid=718337194 len=436 body=0 frags=2 enomem=0 invalid=0 logits=a44a0273 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14673265	OP i=139 op=BEAT state=0 arg=2 beat=25 value=19 res=OK label=255 late=0 ctrl_us=200 head_us=37794 enc_us=0 tx_us=11563 wait_us=1349 link_ms=0 rid=718337195 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=b2531aa4 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14674046	OP i=140 op=BEAT state=0 arg=0 beat=40 value=111 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1284 wait_us=1290 link_ms=0 rid=718337196 len=436 body=0 frags=2 enomem=0 invalid=0 logits=091694d5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14674921	OP i=141 op=BEAT state=0 arg=2 beat=31 value=9 res=OK label=255 late=0 ctrl_us=200 head_us=37587 enc_us=0 tx_us=11452 wait_us=1348 link_ms=0 rid=718337197 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e4def062 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14675703	OP i=142 op=BEAT state=0 arg=0 beat=25 value=95 res=OK label=255 late=0 ctrl_us=273 head_us=645 enc_us=0 tx_us=1286 wait_us=1291 link_ms=0 rid=718337198 len=436 body=0 frags=2 enomem=0 invalid=0 logits=abd123b7 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14676484	OP i=143 op=BEAT state=0 arg=0 beat=18 value=28 res=OK label=255 late=0 ctrl_us=200 head_us=562 enc_us=0 tx_us=1426 wait_us=1095 link_ms=0 rid=718337199 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e3662860 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14677250	OP i=144 op=BEAT state=0 arg=2 beat=20 value=57 res=OK label=255 late=0 ctrl_us=200 head_us=37632 enc_us=0 tx_us=11699 wait_us=1349 link_ms=0 rid=718337200 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=4870fbac status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14678031	OP i=145 op=BEAT state=0 arg=0 beat=5 value=82 res=OK label=255 late=0 ctrl_us=200 head_us=527 enc_us=0 tx_us=1520 wait_us=1290 link_ms=0 rid=718337201 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b7cb00e1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14678812	OP i=146 op=BEAT state=0 arg=0 beat=47 value=63 res=OK label=255 late=0 ctrl_us=200 head_us=516 enc_us=0 tx_us=1284 wait_us=1290 link_ms=0 rid=718337202 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7346e873 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14679687	OP i=147 op=BEAT state=0 arg=0 beat=38 value=84 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1291 link_ms=0 rid=718337203 len=436 body=0 frags=2 enomem=0 invalid=0 logits=35a58261 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14680468	OP i=148 op=BEAT state=0 arg=0 beat=22 value=52 res=OK label=255 late=0 ctrl_us=200 head_us=530 enc_us=0 tx_us=1285 wait_us=1510 link_ms=0 rid=718337204 len=436 body=0 frags=2 enomem=0 invalid=0 logits=3bfca3bc status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14681343	OP i=149 op=BEAT state=0 arg=2 beat=30 value=2 res=OK label=255 late=0 ctrl_us=200 head_us=37975 enc_us=0 tx_us=11463 wait_us=1348 link_ms=0 rid=718337205 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=4e984814 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14682125	OP i=150 op=BEAT state=0 arg=2 beat=0 value=89 res=OK label=255 late=0 ctrl_us=200 head_us=37939 enc_us=0 tx_us=11465 wait_us=1349 link_ms=0 rid=718337206 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9fafd5d0 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14682906	OP i=151 op=BEAT state=0 arg=2 beat=26 value=122 res=OK label=255 late=0 ctrl_us=200 head_us=37576 enc_us=0 tx_us=11447 wait_us=1568 link_ms=0 rid=718337207 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=a3966691 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14683671	OP i=152 op=BEAT state=0 arg=2 beat=21 value=49 res=OK label=255 late=0 ctrl_us=200 head_us=37673 enc_us=0 tx_us=11451 wait_us=1349 link_ms=0 rid=718337208 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=7b656120 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14683671	EVT TX_CCC notify=0
+14683671	EVT DISCONNECTED reason=0x16
+14683671	EVT ADV_START err=0
+14683765	OP i=153 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=265 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=28 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14684656	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14684656	EVT CONNECTED uatt_mtu=23 interval_1250us=12 latency=0 timeout_10ms=400
+14684656	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14684765	EVT DATA_LEN tx=251 rx=251
+14684875	EVT PHY tx=2 rx=2
+14684875	EVT TX_CCC notify=1
+14684984	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14686531	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14688531	OP i=154 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=2757 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14690531	OP i=155 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=222 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=2 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14694468	OP i=156 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=239 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=9 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14694578	OP i=157 op=BEAT state=0 arg=0 beat=35 value=68 res=OK label=255 late=0 ctrl_us=200 head_us=536 enc_us=0 tx_us=1285 wait_us=1291 link_ms=0 rid=718337209 len=436 body=0 frags=2 enomem=0 invalid=0 logits=efb45ea9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14695343	OP i=158 op=BEAT state=0 arg=0 beat=0 value=101 res=OK label=255 late=0 ctrl_us=200 head_us=615 enc_us=0 tx_us=1456 wait_us=1286 link_ms=0 rid=718337210 len=436 body=0 frags=2 enomem=0 invalid=0 logits=336d908c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14696234	OP i=159 op=BEAT state=0 arg=2 beat=49 value=63 res=OK label=255 late=0 ctrl_us=200 head_us=37591 enc_us=0 tx_us=11751 wait_us=1349 link_ms=0 rid=718337211 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=24d48656 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14696906	OP i=160 op=BEAT state=0 arg=0 beat=42 value=81 res=OK label=255 late=0 ctrl_us=200 head_us=549 enc_us=0 tx_us=1285 wait_us=1290 link_ms=0 rid=718337212 len=436 body=0 frags=2 enomem=0 invalid=0 logits=66adc87a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14697796	OP i=161 op=BEAT state=0 arg=0 beat=3 value=37 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1508 link_ms=0 rid=718337213 len=436 body=0 frags=2 enomem=0 invalid=0 logits=3d05203f status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14698562	OP i=162 op=BEAT state=0 arg=2 beat=6 value=58 res=OK label=255 late=0 ctrl_us=200 head_us=37778 enc_us=0 tx_us=11465 wait_us=1348 link_ms=0 rid=718337214 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=a2011794 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14699343	OP i=163 op=BEAT state=0 arg=0 beat=46 value=125 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1299 wait_us=1264 link_ms=0 rid=718337215 len=436 body=0 frags=2 enomem=0 invalid=0 logits=972dfed2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14700218	OP i=164 op=BEAT state=0 arg=2 beat=4 value=81 res=OK label=255 late=0 ctrl_us=200 head_us=37872 enc_us=0 tx_us=11464 wait_us=1350 link_ms=0 rid=718337216 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=62aa06f3 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14700890	OP i=165 op=BEAT state=0 arg=0 beat=2 value=42 res=OK label=255 late=0 ctrl_us=200 head_us=565 enc_us=0 tx_us=1425 wait_us=1095 link_ms=0 rid=718337217 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e029f423 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14701765	OP i=166 op=BEAT state=0 arg=2 beat=3 value=138 res=OK label=255 late=0 ctrl_us=200 head_us=37853 enc_us=0 tx_us=11465 wait_us=1349 link_ms=0 rid=718337218 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f59b2b8a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14702546	OP i=167 op=BEAT state=0 arg=2 beat=17 value=71 res=OK label=255 late=0 ctrl_us=200 head_us=37820 enc_us=0 tx_us=11466 wait_us=1349 link_ms=0 rid=718337219 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=ed5dd477 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14703328	OP i=168 op=BEAT state=0 arg=2 beat=39 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=37827 enc_us=0 tx_us=11466 wait_us=1350 link_ms=0 rid=718337220 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=51419bc1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14704218	OP i=169 op=BEAT state=0 arg=2 beat=40 value=33 res=OK label=255 late=0 ctrl_us=200 head_us=37590 enc_us=0 tx_us=11666 wait_us=1349 link_ms=0 rid=718337221 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e266cbd2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14704984	OP i=170 op=BEAT state=0 arg=2 beat=36 value=83 res=OK label=255 late=0 ctrl_us=200 head_us=37821 enc_us=0 tx_us=11466 wait_us=1345 link_ms=0 rid=718337222 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=eac281bd status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14705765	OP i=171 op=BEAT state=0 arg=0 beat=21 value=92 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1284 wait_us=1291 link_ms=0 rid=718337223 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b430ffca status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14706546	OP i=172 op=BEAT state=0 arg=0 beat=43 value=86 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1291 link_ms=0 rid=718337224 len=436 body=0 frags=2 enomem=0 invalid=0 logits=f3e5f111 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14706656	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+14708656	OP i=173 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=238 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=117 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14712640	OP i=174 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=295 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=7 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14712859	OP i=175 op=BEAT state=1 arg=2 beat=20 value=21 res=OK label=255 late=0 ctrl_us=200 head_us=37147 enc_us=0 tx_us=11282 wait_us=1441 link_ms=0 rid=718337225 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=4870fbac status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14713750	OP i=176 op=BEAT state=1 arg=0 beat=45 value=746 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1562 link_ms=0 rid=718337226 len=436 body=0 frags=2 enomem=0 invalid=0 logits=af3376d1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14714531	OP i=177 op=BEAT state=1 arg=0 beat=42 value=851 res=OK label=255 late=0 ctrl_us=200 head_us=549 enc_us=0 tx_us=1285 wait_us=1563 link_ms=0 rid=718337227 len=436 body=0 frags=2 enomem=0 invalid=0 logits=66adc87a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14715296	OP i=178 op=BEAT state=1 arg=0 beat=49 value=764 res=OK label=255 late=0 ctrl_us=200 head_us=525 enc_us=0 tx_us=1285 wait_us=1562 link_ms=0 rid=718337228 len=436 body=0 frags=2 enomem=0 invalid=0 logits=5ee5f02e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14716078	OP i=179 op=BEAT state=1 arg=0 beat=23 value=896 res=OK label=255 late=0 ctrl_us=200 head_us=524 enc_us=0 tx_us=1285 wait_us=1563 link_ms=0 rid=718337229 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7bfa1d44 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14716859	OP i=180 op=BEAT state=1 arg=2 beat=42 value=151 res=OK label=255 late=0 ctrl_us=200 head_us=37130 enc_us=0 tx_us=11268 wait_us=1442 link_ms=0 rid=718337230 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=50a60f8f status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14717734	OP i=181 op=BEAT state=1 arg=2 beat=37 value=831 res=OK label=255 late=0 ctrl_us=200 head_us=37125 enc_us=0 tx_us=11079 wait_us=1441 link_ms=0 rid=718337231 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bb12762e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14718406	OP i=182 op=BEAT state=1 arg=2 beat=26 value=159 res=OK label=255 late=0 ctrl_us=200 head_us=37108 enc_us=0 tx_us=11268 wait_us=1442 link_ms=0 rid=718337232 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=a3966691 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14719296	OP i=183 op=BEAT state=1 arg=0 beat=17 value=881 res=OK label=255 late=0 ctrl_us=200 head_us=527 enc_us=0 tx_us=1284 wait_us=1557 link_ms=0 rid=718337233 len=436 body=0 frags=2 enomem=0 invalid=0 logits=0de58e90 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14720062	OP i=184 op=BEAT state=1 arg=2 beat=9 value=312 res=OK label=255 late=0 ctrl_us=200 head_us=37356 enc_us=0 tx_us=11160 wait_us=1441 link_ms=0 rid=718337234 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e7cfcfa6 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14720953	OP i=185 op=BEAT state=1 arg=2 beat=46 value=303 res=OK label=255 late=0 ctrl_us=200 head_us=37353 enc_us=0 tx_us=11162 wait_us=1442 link_ms=0 rid=718337235 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=77af346b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14721734	OP i=186 op=BEAT state=1 arg=0 beat=2 value=932 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1284 wait_us=1563 link_ms=0 rid=718337236 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e029f423 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14722390	OP i=187 op=BEAT state=1 arg=0 beat=33 value=36 res=OK label=255 late=0 ctrl_us=200 head_us=530 enc_us=0 tx_us=1285 wait_us=1559 link_ms=0 rid=718337237 len=436 body=0 frags=2 enomem=0 invalid=0 logits=bd794390 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14723171	OP i=188 op=BEAT state=1 arg=2 beat=2 value=136 res=OK label=255 late=0 ctrl_us=200 head_us=37126 enc_us=0 tx_us=11282 wait_us=1441 link_ms=0 rid=718337238 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9e92ac93 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14724062	OP i=189 op=BEAT state=1 arg=0 beat=7 value=271 res=OK label=255 late=0 ctrl_us=200 head_us=522 enc_us=0 tx_us=1285 wait_us=1466 link_ms=0 rid=718337239 len=436 body=0 frags=2 enomem=0 invalid=0 logits=57f6add1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14724937	OP i=190 op=BEAT state=1 arg=2 beat=19 value=398 res=OK label=255 late=0 ctrl_us=200 head_us=37337 enc_us=0 tx_us=11111 wait_us=1440 link_ms=0 rid=718337240 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bfcb3a74 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14725171	EVT TX_CCC notify=0
+14725171	EVT DISCONNECTED reason=0x16
+14725171	EVT ADV_START err=0
+14725171	OP i=191 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=252 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=198 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14725390	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14725390	EVT CONNECTED uatt_mtu=23 interval_1250us=48 latency=0 timeout_10ms=960
+14725500	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14725609	EVT DATA_LEN tx=251 rx=251
+14726390	EVT TX_CCC notify=1
+14726609	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14726828	EVT PHY tx=2 rx=2
+14727828	EVT CONN_PARAM interval_1250us=36 latency=0 timeout_10ms=42
+14730703	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14732703	OP i=192 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=5607 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14734687	OP i=193 op=SECURE state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=288 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14736687	OP i=194 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=225 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=1 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14740765	OP i=195 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=308 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14740859	OP i=196 op=BEAT state=0 arg=0 beat=28 value=65 res=OK label=255 late=0 ctrl_us=200 head_us=531 enc_us=0 tx_us=1441 wait_us=2429 link_ms=0 rid=718337241 len=436 body=0 frags=2 enomem=0 invalid=0 logits=ecaf8e97 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14741640	OP i=197 op=BEAT state=0 arg=2 beat=20 value=50 res=OK label=255 late=0 ctrl_us=200 head_us=37653 enc_us=0 tx_us=11628 wait_us=1402 link_ms=0 rid=718337242 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=4870fbac status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14742406	OP i=198 op=BEAT state=0 arg=2 beat=46 value=127 res=OK label=255 late=0 ctrl_us=200 head_us=37857 enc_us=0 tx_us=11667 wait_us=1630 link_ms=0 rid=718337243 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=77af346b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14743187	OP i=199 op=BEAT state=0 arg=0 beat=48 value=131 res=OK label=255 late=0 ctrl_us=200 head_us=520 enc_us=0 tx_us=1285 wait_us=1344 link_ms=0 rid=718337244 len=436 body=0 frags=2 enomem=0 invalid=0 logits=87b4c73c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14743968	OP i=200 op=BEAT state=0 arg=0 beat=24 value=44 res=OK label=255 late=0 ctrl_us=200 head_us=526 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337245 len=436 body=0 frags=2 enomem=0 invalid=0 logits=def01502 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14744734	OP i=201 op=BEAT state=0 arg=0 beat=46 value=70 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1284 wait_us=1343 link_ms=0 rid=718337246 len=436 body=0 frags=2 enomem=0 invalid=0 logits=972dfed2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14745625	OP i=202 op=BEAT state=0 arg=2 beat=39 value=137 res=OK label=255 late=0 ctrl_us=200 head_us=37621 enc_us=0 tx_us=11931 wait_us=1402 link_ms=0 rid=718337247 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=51419bc1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14746406	OP i=203 op=BEAT state=0 arg=2 beat=5 value=27 res=OK label=255 late=0 ctrl_us=200 head_us=37837 enc_us=0 tx_us=11669 wait_us=1402 link_ms=0 rid=718337248 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=12986b12 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14747171	OP i=204 op=BEAT state=0 arg=0 beat=26 value=44 res=OK label=255 late=0 ctrl_us=200 head_us=548 enc_us=0 tx_us=1284 wait_us=1343 link_ms=0 rid=718337249 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e51eefb5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14748062	OP i=205 op=BEAT state=0 arg=2 beat=19 value=44 res=OK label=255 late=0 ctrl_us=200 head_us=37850 enc_us=0 tx_us=11664 wait_us=1401 link_ms=0 rid=718337250 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bfcb3a74 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14748828	OP i=206 op=BEAT state=0 arg=2 beat=49 value=23 res=OK label=255 late=0 ctrl_us=200 head_us=37855 enc_us=0 tx_us=11669 wait_us=1401 link_ms=0 rid=718337251 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=24d48656 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14749609	OP i=207 op=BEAT state=0 arg=2 beat=4 value=38 res=OK label=255 late=0 ctrl_us=200 head_us=37682 enc_us=0 tx_us=11929 wait_us=1402 link_ms=0 rid=718337252 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=62aa06f3 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14750375	OP i=208 op=BEAT state=0 arg=0 beat=36 value=53 res=OK label=255 late=0 ctrl_us=200 head_us=535 enc_us=0 tx_us=1298 wait_us=1315 link_ms=0 rid=718337253 len=436 body=0 frags=2 enomem=0 invalid=0 logits=d9663339 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14751156	OP i=209 op=BEAT state=0 arg=0 beat=12 value=138 res=OK label=255 late=0 ctrl_us=200 head_us=549 enc_us=0 tx_us=1285 wait_us=1342 link_ms=0 rid=718337254 len=436 body=0 frags=2 enomem=0 invalid=0 logits=ef38cdd6 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14752046	OP i=210 op=BEAT state=0 arg=2 beat=11 value=32 res=OK label=255 late=0 ctrl_us=200 head_us=37620 enc_us=0 tx_us=11931 wait_us=1402 link_ms=0 rid=718337255 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bc6cc911 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14752828	OP i=211 op=BEAT state=0 arg=0 beat=0 value=121 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1344 link_ms=0 rid=718337256 len=436 body=0 frags=2 enomem=0 invalid=0 logits=336d908c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14752937	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+14754921	OP i=212 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=234 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=117 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14758906	OP i=213 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=295 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=8 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14759125	OP i=214 op=BEAT state=1 arg=2 beat=28 value=631 res=OK label=255 late=0 ctrl_us=200 head_us=37126 enc_us=0 tx_us=11483 wait_us=1493 link_ms=0 rid=718337257 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bb8416c9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14759890	OP i=215 op=BEAT state=1 arg=0 beat=41 value=297 res=OK label=255 late=0 ctrl_us=200 head_us=523 enc_us=0 tx_us=1285 wait_us=1611 link_ms=0 rid=718337258 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e6df1e65 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14760781	OP i=216 op=BEAT state=1 arg=2 beat=47 value=961 res=OK label=255 late=0 ctrl_us=200 head_us=37365 enc_us=0 tx_us=11366 wait_us=1493 link_ms=0 rid=718337259 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=2be44810 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14761562	OP i=217 op=BEAT state=1 arg=0 beat=26 value=582 res=OK label=255 late=0 ctrl_us=200 head_us=548 enc_us=0 tx_us=1285 wait_us=1614 link_ms=0 rid=718337260 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e51eefb5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14762437	OP i=218 op=BEAT state=1 arg=2 beat=20 value=36 res=OK label=255 late=0 ctrl_us=200 head_us=37398 enc_us=0 tx_us=11967 wait_us=1494 link_ms=0 rid=718337261 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=4870fbac status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14763109	OP i=219 op=BEAT state=1 arg=0 beat=35 value=356 res=OK label=255 late=0 ctrl_us=200 head_us=536 enc_us=0 tx_us=1285 wait_us=1611 link_ms=0 rid=718337262 len=436 body=0 frags=2 enomem=0 invalid=0 logits=efb45ea9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14764000	OP i=220 op=BEAT state=1 arg=2 beat=4 value=930 res=OK label=255 late=0 ctrl_us=200 head_us=37426 enc_us=0 tx_us=11293 wait_us=1494 link_ms=0 rid=718337263 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=62aa06f3 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14764656	OP i=221 op=BEAT state=1 arg=0 beat=29 value=481 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1615 link_ms=0 rid=718337264 len=436 body=0 frags=2 enomem=0 invalid=0 logits=5646463e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14765546	OP i=222 op=BEAT state=1 arg=0 beat=25 value=411 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1284 wait_us=1614 link_ms=0 rid=718337265 len=436 body=0 frags=2 enomem=0 invalid=0 logits=abd123b7 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14766218	OP i=223 op=BEAT state=1 arg=0 beat=20 value=41 res=OK label=255 late=0 ctrl_us=200 head_us=550 enc_us=0 tx_us=1285 wait_us=1521 link_ms=0 rid=718337266 len=436 body=0 frags=2 enomem=0 invalid=0 logits=beda7345 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14767093	OP i=224 op=BEAT state=1 arg=0 beat=3 value=625 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1522 link_ms=0 rid=718337267 len=436 body=0 frags=2 enomem=0 invalid=0 logits=3d05203f status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14767875	OP i=225 op=BEAT state=1 arg=0 beat=4 value=537 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1286 wait_us=1615 link_ms=0 rid=718337268 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b65bb735 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14768765	OP i=226 op=BEAT state=1 arg=2 beat=37 value=313 res=OK label=255 late=0 ctrl_us=200 head_us=37125 enc_us=0 tx_us=11359 wait_us=1490 link_ms=0 rid=718337269 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bb12762e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14769640	OP i=227 op=BEAT state=1 arg=2 beat=25 value=461 res=OK label=255 late=0 ctrl_us=200 head_us=37160 enc_us=0 tx_us=11246 wait_us=1905 link_ms=0 rid=718337270 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=b2531aa4 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14770312	OP i=228 op=BEAT state=1 arg=2 beat=12 value=550 res=OK label=255 late=0 ctrl_us=200 head_us=37161 enc_us=0 tx_us=11483 wait_us=1494 link_ms=0 rid=718337271 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f0c78297 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14771093	OP i=229 op=BEAT state=1 arg=2 beat=8 value=224 res=OK label=255 late=0 ctrl_us=200 head_us=37116 enc_us=0 tx_us=11568 wait_us=1494 link_ms=0 rid=718337272 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=94f9ecfb status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14771312	EVT TX_CCC notify=0
+14771312	EVT DISCONNECTED reason=0x16
+14771312	EVT ADV_START err=0
+14771312	OP i=230 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=244 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=198 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14790906	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14790906	EVT CONNECTED uatt_mtu=23 interval_1250us=48 latency=0 timeout_10ms=960
+14791015	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14791140	EVT DATA_LEN tx=251 rx=251
+14791906	EVT PHY tx=2 rx=2
+14791906	EVT TX_CCC notify=1
+14792359	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14793359	EVT CONN_PARAM interval_1250us=36 latency=0 timeout_10ms=42
+14796234	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14798234	OP i=231 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=24928 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14800234	OP i=232 op=SECURE state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=279 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14800453	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+14802453	OP i=233 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=180 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14806453	OP i=234 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=294 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=9 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14806562	OP i=235 op=BEAT state=1 arg=0 beat=14 value=722 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1284 wait_us=1525 link_ms=0 rid=718337273 len=436 body=0 frags=2 enomem=0 invalid=0 logits=f0ff9975 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14807453	OP i=236 op=BEAT state=1 arg=2 beat=38 value=178 res=OK label=255 late=0 ctrl_us=200 head_us=37149 enc_us=0 tx_us=11444 wait_us=1494 link_ms=0 rid=718337274 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=11186bd4 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14808218	OP i=237 op=BEAT state=1 arg=0 beat=9 value=67 res=OK label=255 late=0 ctrl_us=200 head_us=513 enc_us=0 tx_us=1285 wait_us=1614 link_ms=0 rid=718337275 len=436 body=0 frags=2 enomem=0 invalid=0 logits=31f2c461 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14809000	OP i=238 op=BEAT state=1 arg=0 beat=5 value=454 res=OK label=255 late=0 ctrl_us=200 head_us=527 enc_us=0 tx_us=1285 wait_us=1525 link_ms=0 rid=718337276 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b7cb00e1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14809781	OP i=239 op=BEAT state=1 arg=2 beat=45 value=96 res=OK label=255 late=0 ctrl_us=200 head_us=37158 enc_us=0 tx_us=11207 wait_us=1494 link_ms=0 rid=718337277 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=510d4f16 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14810562	OP i=240 op=BEAT state=1 arg=2 beat=7 value=371 res=OK label=255 late=0 ctrl_us=200 head_us=37126 enc_us=0 tx_us=11466 wait_us=1494 link_ms=0 rid=718337278 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=7f6f49f2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14811562	OP i=241 op=BEAT state=1 arg=2 beat=21 value=863 res=OK label=255 late=0 ctrl_us=200 head_us=37126 enc_us=0 tx_us=11554 wait_us=1494 link_ms=0 rid=718337279 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=7b656120 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14812328	OP i=242 op=BEAT state=1 arg=2 beat=9 value=937 res=OK label=255 late=0 ctrl_us=200 head_us=37121 enc_us=0 tx_us=11426 wait_us=1493 link_ms=0 rid=718337280 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e7cfcfa6 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14813109	OP i=243 op=BEAT state=1 arg=0 beat=45 value=941 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1614 link_ms=0 rid=718337281 len=436 body=0 frags=2 enomem=0 invalid=0 logits=af3376d1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14813765	OP i=244 op=BEAT state=1 arg=0 beat=34 value=149 res=OK label=255 late=0 ctrl_us=200 head_us=515 enc_us=0 tx_us=1285 wait_us=1614 link_ms=0 rid=718337282 len=436 body=0 frags=2 enomem=0 invalid=0 logits=fca84f9c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14814656	OP i=245 op=BEAT state=1 arg=0 beat=37 value=885 res=OK label=255 late=0 ctrl_us=200 head_us=537 enc_us=0 tx_us=1285 wait_us=1615 link_ms=0 rid=718337283 len=436 body=0 frags=2 enomem=0 invalid=0 logits=17bfbd1c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14815546	OP i=246 op=BEAT state=1 arg=2 beat=30 value=990 res=OK label=255 late=0 ctrl_us=200 head_us=37132 enc_us=0 tx_us=11281 wait_us=1494 link_ms=0 rid=718337284 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=4e984814 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14816328	OP i=247 op=BEAT state=1 arg=2 beat=23 value=980 res=OK label=255 late=0 ctrl_us=200 head_us=37120 enc_us=0 tx_us=11318 wait_us=1494 link_ms=0 rid=718337285 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=45244451 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14816984	OP i=248 op=BEAT state=1 arg=0 beat=16 value=612 res=OK label=255 late=0 ctrl_us=200 head_us=537 enc_us=0 tx_us=1285 wait_us=1521 link_ms=0 rid=718337286 len=436 body=0 frags=2 enomem=0 invalid=0 logits=69922633 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14817765	OP i=249 op=BEAT state=1 arg=0 beat=49 value=740 res=OK label=255 late=0 ctrl_us=200 head_us=525 enc_us=0 tx_us=1285 wait_us=1525 link_ms=0 rid=718337287 len=436 body=0 frags=2 enomem=0 invalid=0 logits=5ee5f02e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14818765	OP i=250 op=BEAT state=1 arg=2 beat=27 value=948 res=OK label=255 late=0 ctrl_us=200 head_us=37114 enc_us=0 tx_us=11397 wait_us=1494 link_ms=0 rid=718337288 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=2fe41d68 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14819546	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14821531	OP i=251 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=238 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=797 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14825515	OP i=252 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=280 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=9 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14825625	OP i=253 op=BEAT state=0 arg=2 beat=37 value=24 res=OK label=255 late=0 ctrl_us=200 head_us=37870 enc_us=0 tx_us=11667 wait_us=1398 link_ms=0 rid=718337289 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bb12762e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14826296	OP i=254 op=BEAT state=0 arg=0 beat=3 value=95 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337290 len=436 body=0 frags=2 enomem=0 invalid=0 logits=3d05203f status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14827187	OP i=255 op=BEAT state=0 arg=0 beat=30 value=82 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1444 wait_us=1316 link_ms=0 rid=718337291 len=436 body=0 frags=2 enomem=0 invalid=0 logits=462d7e3b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14827953	OP i=256 op=BEAT state=0 arg=0 beat=10 value=12 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337292 len=436 body=0 frags=2 enomem=0 invalid=0 logits=9d460aa0 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14828734	OP i=257 op=BEAT state=0 arg=0 beat=6 value=128 res=OK label=255 late=0 ctrl_us=200 head_us=576 enc_us=0 tx_us=1358 wait_us=1217 link_ms=0 rid=718337293 len=436 body=0 frags=2 enomem=0 invalid=0 logits=738303e4 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14829515	OP i=258 op=BEAT state=0 arg=0 beat=38 value=3 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1342 link_ms=0 rid=718337294 len=436 body=0 frags=2 enomem=0 invalid=0 logits=35a58261 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14830390	OP i=259 op=BEAT state=0 arg=2 beat=2 value=110 res=OK label=255 late=0 ctrl_us=200 head_us=37660 enc_us=0 tx_us=11914 wait_us=1402 link_ms=0 rid=718337295 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9e92ac93 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14831171	OP i=260 op=BEAT state=0 arg=2 beat=7 value=48 res=OK label=255 late=0 ctrl_us=200 head_us=37624 enc_us=0 tx_us=11934 wait_us=1402 link_ms=0 rid=718337296 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=7f6f49f2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14832062	OP i=261 op=BEAT state=0 arg=2 beat=26 value=27 res=OK label=255 late=0 ctrl_us=200 head_us=37866 enc_us=0 tx_us=11893 wait_us=1402 link_ms=0 rid=718337297 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=a3966691 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14832718	OP i=262 op=BEAT state=0 arg=0 beat=13 value=104 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1284 wait_us=1342 link_ms=0 rid=718337298 len=436 body=0 frags=2 enomem=0 invalid=0 logits=a44a0273 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14833500	OP i=263 op=BEAT state=0 arg=0 beat=42 value=14 res=OK label=255 late=0 ctrl_us=200 head_us=549 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337299 len=436 body=0 frags=2 enomem=0 invalid=0 logits=66adc87a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14834375	OP i=264 op=BEAT state=0 arg=0 beat=41 value=98 res=OK label=255 late=0 ctrl_us=209 head_us=687 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337300 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e6df1e65 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14835265	OP i=265 op=BEAT state=0 arg=2 beat=42 value=118 res=OK label=255 late=0 ctrl_us=200 head_us=37650 enc_us=0 tx_us=11917 wait_us=1402 link_ms=0 rid=718337301 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=50a60f8f status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14836046	OP i=266 op=BEAT state=0 arg=2 beat=28 value=88 res=OK label=255 late=0 ctrl_us=200 head_us=37993 enc_us=0 tx_us=11667 wait_us=1402 link_ms=0 rid=718337302 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bb8416c9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14836812	OP i=267 op=BEAT state=0 arg=2 beat=25 value=127 res=OK label=255 late=0 ctrl_us=200 head_us=37662 enc_us=0 tx_us=11650 wait_us=1402 link_ms=0 rid=718337303 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=b2531aa4 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14837578	OP i=268 op=BEAT state=0 arg=2 beat=41 value=1 res=OK label=255 late=0 ctrl_us=200 head_us=37970 enc_us=0 tx_us=11666 wait_us=1402 link_ms=0 rid=718337304 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=22ddf672 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14837578	EVT TX_CCC notify=0
+14837578	EVT DISCONNECTED reason=0x16
+14837578	EVT ADV_START err=0
+14837687	OP i=269 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=255 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=29 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14855734	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14855734	EVT CONNECTED uatt_mtu=23 interval_1250us=12 latency=0 timeout_10ms=400
+14855734	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14855734	EVT DATA_LEN tx=251 rx=251
+14855953	EVT PHY tx=2 rx=2
+14855953	EVT TX_CCC notify=1
+14856062	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14857500	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14859500	OP i=270 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=208 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=19903 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14860828	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+14862828	OP i=271 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=213 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=1343 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14866921	OP i=272 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=287 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=9 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14867140	OP i=273 op=BEAT state=1 arg=2 beat=13 value=700 res=OK label=255 late=0 ctrl_us=200 head_us=37176 enc_us=0 tx_us=11281 wait_us=1442 link_ms=0 rid=718337305 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=75d692a9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14867812	OP i=274 op=BEAT state=1 arg=0 beat=9 value=122 res=OK label=255 late=0 ctrl_us=200 head_us=513 enc_us=0 tx_us=1285 wait_us=1471 link_ms=0 rid=718337306 len=436 body=0 frags=2 enomem=0 invalid=0 logits=31f2c461 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14868703	OP i=275 op=BEAT state=1 arg=0 beat=15 value=386 res=OK label=255 late=0 ctrl_us=200 head_us=535 enc_us=0 tx_us=1285 wait_us=1561 link_ms=0 rid=718337307 len=436 body=0 frags=2 enomem=0 invalid=0 logits=563c3de5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14869468	OP i=276 op=BEAT state=1 arg=2 beat=14 value=134 res=OK label=255 late=0 ctrl_us=200 head_us=37362 enc_us=0 tx_us=11208 wait_us=1437 link_ms=0 rid=718337308 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=04360f3b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14870234	OP i=277 op=BEAT state=1 arg=0 beat=30 value=222 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1472 link_ms=0 rid=718337309 len=436 body=0 frags=2 enomem=0 invalid=0 logits=462d7e3b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14871015	OP i=278 op=BEAT state=1 arg=0 beat=22 value=97 res=OK label=255 late=0 ctrl_us=200 head_us=530 enc_us=0 tx_us=1285 wait_us=1473 link_ms=0 rid=718337310 len=436 body=0 frags=2 enomem=0 invalid=0 logits=3bfca3bc status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14871890	OP i=279 op=BEAT state=1 arg=2 beat=31 value=131 res=OK label=255 late=0 ctrl_us=200 head_us=37350 enc_us=0 tx_us=11207 wait_us=1441 link_ms=0 rid=718337311 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e4def062 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14872671	OP i=280 op=BEAT state=1 arg=0 beat=11 value=934 res=OK label=255 late=0 ctrl_us=200 head_us=521 enc_us=0 tx_us=1285 wait_us=1473 link_ms=0 rid=718337312 len=436 body=0 frags=2 enomem=0 invalid=0 logits=86c93b84 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14873546	OP i=281 op=BEAT state=1 arg=2 beat=25 value=736 res=OK label=255 late=0 ctrl_us=200 head_us=37160 enc_us=0 tx_us=11282 wait_us=1441 link_ms=0 rid=718337313 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=b2531aa4 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14874328	OP i=282 op=BEAT state=1 arg=2 beat=1 value=408 res=OK label=255 late=0 ctrl_us=200 head_us=37125 enc_us=0 tx_us=11312 wait_us=1440 link_ms=0 rid=718337314 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=d0b96c96 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14875093	OP i=283 op=BEAT state=1 arg=0 beat=24 value=411 res=OK label=255 late=0 ctrl_us=200 head_us=526 enc_us=0 tx_us=1285 wait_us=1559 link_ms=0 rid=718337315 len=436 body=0 frags=2 enomem=0 invalid=0 logits=def01502 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14875875	OP i=284 op=BEAT state=1 arg=0 beat=20 value=688 res=OK label=255 late=0 ctrl_us=200 head_us=550 enc_us=0 tx_us=1285 wait_us=1562 link_ms=0 rid=718337316 len=436 body=0 frags=2 enomem=0 invalid=0 logits=beda7345 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14876640	OP i=285 op=BEAT state=1 arg=0 beat=6 value=90 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1473 link_ms=0 rid=718337317 len=436 body=0 frags=2 enomem=0 invalid=0 logits=738303e4 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14877515	OP i=286 op=BEAT state=1 arg=2 beat=45 value=82 res=OK label=255 late=0 ctrl_us=200 head_us=37390 enc_us=0 tx_us=11086 wait_us=1441 link_ms=0 rid=718337318 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=510d4f16 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14878296	OP i=287 op=BEAT state=1 arg=2 beat=8 value=524 res=OK label=255 late=0 ctrl_us=200 head_us=37116 enc_us=0 tx_us=11079 wait_us=1440 link_ms=0 rid=718337319 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=94f9ecfb status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14879078	OP i=288 op=BEAT state=1 arg=2 beat=47 value=309 res=OK label=255 late=0 ctrl_us=200 head_us=37112 enc_us=0 tx_us=11365 wait_us=1442 link_ms=0 rid=718337320 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=2be44810 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14879953	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14881953	OP i=289 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=235 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=797 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14885906	OP i=290 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=294 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=9 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14886015	OP i=291 op=BEAT state=0 arg=0 beat=24 value=104 res=OK label=255 late=0 ctrl_us=200 head_us=526 enc_us=0 tx_us=1284 wait_us=1291 link_ms=0 rid=718337321 len=436 body=0 frags=2 enomem=0 invalid=0 logits=def01502 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14886781	OP i=292 op=BEAT state=0 arg=2 beat=12 value=25 res=OK label=255 late=0 ctrl_us=200 head_us=37846 enc_us=0 tx_us=11464 wait_us=1349 link_ms=0 rid=718337322 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f0c78297 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14887562	OP i=293 op=BEAT state=0 arg=2 beat=44 value=122 res=OK label=255 late=0 ctrl_us=200 head_us=37784 enc_us=0 tx_us=11465 wait_us=1349 link_ms=0 rid=718337323 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=30f4979b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14888328	OP i=294 op=BEAT state=0 arg=0 beat=10 value=108 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1284 wait_us=1290 link_ms=0 rid=718337324 len=436 body=0 frags=2 enomem=0 invalid=0 logits=9d460aa0 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14889218	OP i=295 op=BEAT state=0 arg=2 beat=19 value=2 res=OK label=255 late=0 ctrl_us=200 head_us=37799 enc_us=0 tx_us=11465 wait_us=1349 link_ms=0 rid=718337325 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bfcb3a74 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14889984	OP i=296 op=BEAT state=0 arg=2 beat=18 value=26 res=OK label=255 late=0 ctrl_us=200 head_us=37581 enc_us=0 tx_us=11717 wait_us=1349 link_ms=0 rid=718337326 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=010ace89 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14890765	OP i=297 op=BEAT state=0 arg=0 beat=45 value=68 res=OK label=255 late=0 ctrl_us=200 head_us=570 enc_us=0 tx_us=1284 wait_us=1239 link_ms=0 rid=718337327 len=436 body=0 frags=2 enomem=0 invalid=0 logits=af3376d1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14891640	OP i=298 op=BEAT state=0 arg=2 beat=42 value=67 res=OK label=255 late=0 ctrl_us=200 head_us=37602 enc_us=0 tx_us=11448 wait_us=1350 link_ms=0 rid=718337328 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=50a60f8f status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14892421	OP i=299 op=BEAT state=0 arg=2 beat=47 value=34 res=OK label=255 late=0 ctrl_us=200 head_us=37579 enc_us=0 tx_us=11710 wait_us=1348 link_ms=0 rid=718337329 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=2be44810 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14893203	OP i=300 op=BEAT state=0 arg=0 beat=44 value=149 res=OK label=255 late=0 ctrl_us=200 head_us=538 enc_us=0 tx_us=1284 wait_us=1291 link_ms=0 rid=718337330 len=436 body=0 frags=2 enomem=0 invalid=0 logits=9023ab0d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14893968	OP i=301 op=BEAT state=0 arg=0 beat=30 value=29 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1522 wait_us=1290 link_ms=0 rid=718337331 len=436 body=0 frags=2 enomem=0 invalid=0 logits=462d7e3b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14894859	OP i=302 op=BEAT state=0 arg=2 beat=16 value=57 res=OK label=255 late=0 ctrl_us=200 head_us=37629 enc_us=0 tx_us=11699 wait_us=1348 link_ms=0 rid=718337332 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=96e698da status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14895515	OP i=303 op=BEAT state=0 arg=0 beat=7 value=70 res=OK label=255 late=0 ctrl_us=200 head_us=535 enc_us=0 tx_us=1285 wait_us=1238 link_ms=0 rid=718337333 len=436 body=0 frags=2 enomem=0 invalid=0 logits=57f6add1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14896390	OP i=304 op=BEAT state=0 arg=0 beat=11 value=43 res=OK label=255 late=0 ctrl_us=200 head_us=597 enc_us=0 tx_us=1285 wait_us=1291 link_ms=0 rid=718337334 len=436 body=0 frags=2 enomem=0 invalid=0 logits=86c93b84 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14897171	OP i=305 op=BEAT state=0 arg=2 beat=32 value=63 res=OK label=255 late=0 ctrl_us=200 head_us=37722 enc_us=0 tx_us=11636 wait_us=1348 link_ms=0 rid=718337335 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=306b7385 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14897921	OP i=306 op=BEAT state=0 arg=0 beat=16 value=45 res=OK label=255 late=0 ctrl_us=200 head_us=537 enc_us=0 tx_us=1284 wait_us=1290 link_ms=0 rid=718337336 len=436 body=0 frags=2 enomem=0 invalid=0 logits=69922633 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14897921	EVT TX_CCC notify=0
+14897921	EVT DISCONNECTED reason=0x16
+14897921	EVT ADV_START err=0
+14898015	OP i=307 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=29 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14898359	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14898359	EVT CONNECTED uatt_mtu=23 interval_1250us=12 latency=0 timeout_10ms=400
+14898359	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14898468	EVT DATA_LEN tx=251 rx=251
+14898687	EVT PHY tx=2 rx=2
+14898687	EVT TX_CCC notify=1
+14898796	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14900234	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14902218	OP i=308 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=2232 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14904218	OP i=309 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=220 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=1 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14908218	OP i=310 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=266 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14908328	OP i=311 op=BEAT state=0 arg=0 beat=20 value=115 res=OK label=255 late=0 ctrl_us=200 head_us=550 enc_us=0 tx_us=1285 wait_us=2516 link_ms=0 rid=718337337 len=436 body=0 frags=2 enomem=0 invalid=0 logits=beda7345 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14909093	OP i=312 op=BEAT state=0 arg=0 beat=49 value=110 res=OK label=255 late=0 ctrl_us=200 head_us=525 enc_us=0 tx_us=1285 wait_us=1507 link_ms=0 rid=718337338 len=436 body=0 frags=2 enomem=0 invalid=0 logits=5ee5f02e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14909875	OP i=313 op=BEAT state=0 arg=2 beat=15 value=4 res=OK label=255 late=0 ctrl_us=200 head_us=37916 enc_us=0 tx_us=11462 wait_us=1349 link_ms=0 rid=718337339 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=0d3e7498 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14910750	OP i=314 op=BEAT state=0 arg=2 beat=35 value=10 res=OK label=255 late=0 ctrl_us=200 head_us=37593 enc_us=0 tx_us=11672 wait_us=1349 link_ms=0 rid=718337340 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=19f14296 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14911531	OP i=315 op=BEAT state=0 arg=2 beat=9 value=121 res=OK label=255 late=0 ctrl_us=200 head_us=37594 enc_us=0 tx_us=11427 wait_us=1349 link_ms=0 rid=718337341 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e7cfcfa6 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14912203	OP i=316 op=BEAT state=0 arg=0 beat=19 value=15 res=OK label=255 late=0 ctrl_us=200 head_us=546 enc_us=0 tx_us=1285 wait_us=1290 link_ms=0 rid=718337342 len=436 body=0 frags=2 enomem=0 invalid=0 logits=09a855ce status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14913078	OP i=317 op=BEAT state=0 arg=2 beat=48 value=56 res=OK label=255 late=0 ctrl_us=200 head_us=37587 enc_us=0 tx_us=11928 wait_us=1350 link_ms=0 rid=718337343 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9d6e22e2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14913843	OP i=318 op=BEAT state=0 arg=0 beat=31 value=58 res=OK label=255 late=0 ctrl_us=200 head_us=528 enc_us=0 tx_us=1285 wait_us=1290 link_ms=0 rid=718337344 len=436 body=0 frags=2 enomem=0 invalid=0 logits=c623586a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14914734	OP i=319 op=BEAT state=0 arg=2 beat=1 value=49 res=OK label=255 late=0 ctrl_us=200 head_us=37810 enc_us=0 tx_us=11684 wait_us=1349 link_ms=0 rid=718337345 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=d0b96c96 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14915500	OP i=320 op=BEAT state=0 arg=0 beat=14 value=24 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1285 wait_us=1290 link_ms=0 rid=718337346 len=436 body=0 frags=2 enomem=0 invalid=0 logits=f0ff9975 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14916281	OP i=321 op=BEAT state=0 arg=0 beat=9 value=115 res=OK label=255 late=0 ctrl_us=200 head_us=513 enc_us=0 tx_us=1285 wait_us=1290 link_ms=0 rid=718337347 len=436 body=0 frags=2 enomem=0 invalid=0 logits=31f2c461 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14917046	OP i=322 op=BEAT state=0 arg=0 beat=8 value=118 res=OK label=255 late=0 ctrl_us=200 head_us=523 enc_us=0 tx_us=1285 wait_us=1290 link_ms=0 rid=718337348 len=436 body=0 frags=2 enomem=0 invalid=0 logits=4ac30dfc status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14917828	OP i=323 op=BEAT state=0 arg=0 beat=15 value=13 res=OK label=255 late=0 ctrl_us=200 head_us=535 enc_us=0 tx_us=1285 wait_us=1291 link_ms=0 rid=718337349 len=436 body=0 frags=2 enomem=0 invalid=0 logits=563c3de5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14918718	OP i=324 op=BEAT state=0 arg=2 beat=13 value=143 res=OK label=255 late=0 ctrl_us=200 head_us=37642 enc_us=0 tx_us=11710 wait_us=1349 link_ms=0 rid=718337350 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=75d692a9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14919484	OP i=325 op=BEAT state=0 arg=2 beat=37 value=122 res=OK label=255 late=0 ctrl_us=200 head_us=37611 enc_us=0 tx_us=11690 wait_us=1349 link_ms=0 rid=718337351 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bb12762e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14920265	OP i=326 op=BEAT state=0 arg=2 beat=27 value=89 res=OK label=255 late=0 ctrl_us=200 head_us=37818 enc_us=0 tx_us=11464 wait_us=1349 link_ms=0 rid=718337352 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=2fe41d68 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14920375	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+14922484	OP i=327 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=249 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=116 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14926468	OP i=328 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=294 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=8 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14926578	OP i=329 op=BEAT state=1 arg=0 beat=28 value=65 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1285 wait_us=1563 link_ms=0 rid=718337353 len=436 body=0 frags=2 enomem=0 invalid=0 logits=ecaf8e97 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14927578	OP i=330 op=BEAT state=1 arg=2 beat=16 value=443 res=OK label=255 late=0 ctrl_us=200 head_us=37454 enc_us=0 tx_us=11563 wait_us=1441 link_ms=0 rid=718337354 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=96e698da status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14928234	OP i=331 op=BEAT state=1 arg=2 beat=43 value=220 res=OK label=255 late=0 ctrl_us=200 head_us=37117 enc_us=0 tx_us=11282 wait_us=1441 link_ms=0 rid=718337355 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=65bc7cc5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14929125	OP i=332 op=BEAT state=1 arg=0 beat=37 value=835 res=OK label=255 late=0 ctrl_us=200 head_us=537 enc_us=0 tx_us=1285 wait_us=1558 link_ms=0 rid=718337356 len=436 body=0 frags=2 enomem=0 invalid=0 logits=17bfbd1c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14930015	OP i=333 op=BEAT state=1 arg=2 beat=28 value=661 res=OK label=255 late=0 ctrl_us=200 head_us=37361 enc_us=0 tx_us=11755 wait_us=1441 link_ms=0 rid=718337357 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bb8416c9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14930562	OP i=334 op=BEAT state=1 arg=2 beat=3 value=247 res=OK label=255 late=0 ctrl_us=200 head_us=37158 enc_us=0 tx_us=11281 wait_us=1441 link_ms=0 rid=718337358 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f59b2b8a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14931453	OP i=335 op=BEAT state=1 arg=0 beat=48 value=744 res=OK label=255 late=0 ctrl_us=200 head_us=520 enc_us=0 tx_us=1285 wait_us=1471 link_ms=0 rid=718337359 len=436 body=0 frags=2 enomem=0 invalid=0 logits=87b4c73c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14932234	OP i=336 op=BEAT state=1 arg=0 beat=5 value=601 res=OK label=255 late=0 ctrl_us=200 head_us=527 enc_us=0 tx_us=1285 wait_us=1472 link_ms=0 rid=718337360 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b7cb00e1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14933125	OP i=337 op=BEAT state=1 arg=2 beat=23 value=974 res=OK label=255 late=0 ctrl_us=200 head_us=37120 enc_us=0 tx_us=11117 wait_us=1437 link_ms=0 rid=718337361 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=45244451 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14933890	OP i=338 op=BEAT state=1 arg=0 beat=10 value=999 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1562 link_ms=0 rid=718337362 len=436 body=0 frags=2 enomem=0 invalid=0 logits=9d460aa0 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14934562	OP i=339 op=BEAT state=1 arg=0 beat=25 value=655 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1467 link_ms=0 rid=718337363 len=436 body=0 frags=2 enomem=0 invalid=0 logits=abd123b7 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14935453	OP i=340 op=BEAT state=1 arg=2 beat=32 value=287 res=OK label=255 late=0 ctrl_us=200 head_us=37119 enc_us=0 tx_us=11281 wait_us=1441 link_ms=0 rid=718337364 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=306b7385 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14936218	OP i=341 op=BEAT state=1 arg=0 beat=3 value=507 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1472 link_ms=0 rid=718337365 len=436 body=0 frags=2 enomem=0 invalid=0 logits=3d05203f status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14937000	OP i=342 op=BEAT state=1 arg=0 beat=46 value=713 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1285 wait_us=1472 link_ms=0 rid=718337366 len=436 body=0 frags=2 enomem=0 invalid=0 logits=972dfed2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14937890	OP i=343 op=BEAT state=1 arg=2 beat=44 value=665 res=OK label=255 late=0 ctrl_us=200 head_us=37338 enc_us=0 tx_us=11286 wait_us=1440 link_ms=0 rid=718337367 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=30f4979b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14938656	OP i=344 op=BEAT state=1 arg=2 beat=10 value=959 res=OK label=255 late=0 ctrl_us=200 head_us=37130 enc_us=0 tx_us=11157 wait_us=1441 link_ms=0 rid=718337368 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9ec773af status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+14938890	EVT TX_CCC notify=0
+14938890	EVT DISCONNECTED reason=0x16
+14938890	EVT ADV_START err=0
+14938890	OP i=345 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=256 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=198 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+14939218	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14939218	EVT CONNECTED uatt_mtu=23 interval_1250us=48 latency=0 timeout_10ms=960
+14939328	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14939437	EVT DATA_LEN tx=251 rx=251
+14940328	EVT PHY tx=2 rx=2
+14940656	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14941656	EVT CONN_PARAM interval_1250us=36 latency=0 timeout_10ms=42
+14943312	EVT DISCONNECTED reason=0x13
+14943312	EVT ADV_START err=0
+14943531	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+14943531	EVT CONNECTED uatt_mtu=23 interval_1250us=48 latency=0 timeout_10ms=960
+14943531	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+14943750	EVT DATA_LEN tx=251 rx=251
+14944515	EVT PHY tx=2 rx=2
+14944515	EVT TX_CCC notify=1
+14944968	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+14945968	EVT CONN_PARAM interval_1250us=36 latency=0 timeout_10ms=42
+14948843	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+14950843	OP i=346 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=9923 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14952828	OP i=347 op=SECURE state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=286 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14954828	OP i=348 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=243 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=1 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14958812	OP i=349 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=307 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=1 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14958921	OP i=350 op=BEAT state=0 arg=0 beat=20 value=141 res=OK label=255 late=0 ctrl_us=200 head_us=550 enc_us=0 tx_us=1288 wait_us=2638 link_ms=0 rid=718337369 len=436 body=0 frags=2 enomem=0 invalid=0 logits=beda7345 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14959687	OP i=351 op=BEAT state=0 arg=0 beat=22 value=82 res=OK label=255 late=0 ctrl_us=200 head_us=530 enc_us=0 tx_us=1289 wait_us=1344 link_ms=0 rid=718337370 len=436 body=0 frags=2 enomem=0 invalid=0 logits=3bfca3bc status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14960578	OP i=352 op=BEAT state=0 arg=2 beat=6 value=22 res=OK label=255 late=0 ctrl_us=200 head_us=37660 enc_us=0 tx_us=11956 wait_us=1404 link_ms=0 rid=718337371 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=a2011794 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14961250	OP i=353 op=BEAT state=0 arg=0 beat=2 value=105 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1289 wait_us=1346 link_ms=0 rid=718337372 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e029f423 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14962140	OP i=354 op=BEAT state=0 arg=2 beat=16 value=144 res=OK label=255 late=0 ctrl_us=200 head_us=37853 enc_us=0 tx_us=11692 wait_us=1404 link_ms=0 rid=718337373 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=96e698da status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14962906	OP i=355 op=BEAT state=0 arg=2 beat=8 value=124 res=OK label=255 late=0 ctrl_us=272 head_us=37694 enc_us=0 tx_us=11676 wait_us=1405 link_ms=0 rid=718337374 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=94f9ecfb status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14963687	OP i=356 op=BEAT state=0 arg=2 beat=22 value=66 res=OK label=255 late=0 ctrl_us=200 head_us=37857 enc_us=0 tx_us=11691 wait_us=1405 link_ms=0 rid=718337375 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=8d6e8f88 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14964453	OP i=357 op=BEAT state=0 arg=0 beat=17 value=79 res=OK label=255 late=0 ctrl_us=200 head_us=527 enc_us=0 tx_us=1289 wait_us=1568 link_ms=0 rid=718337376 len=436 body=0 frags=2 enomem=0 invalid=0 logits=0de58e90 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14965234	OP i=358 op=BEAT state=0 arg=0 beat=45 value=105 res=OK label=255 late=0 ctrl_us=200 head_us=578 enc_us=0 tx_us=1361 wait_us=1217 link_ms=0 rid=718337377 len=436 body=0 frags=2 enomem=0 invalid=0 logits=af3376d1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14966109	OP i=359 op=BEAT state=0 arg=0 beat=27 value=111 res=OK label=255 late=0 ctrl_us=200 head_us=522 enc_us=0 tx_us=1288 wait_us=1345 link_ms=0 rid=718337378 len=436 body=0 frags=2 enomem=0 invalid=0 logits=d7a0f9ab status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14966890	OP i=360 op=BEAT state=0 arg=2 beat=17 value=16 res=OK label=255 late=0 ctrl_us=200 head_us=37852 enc_us=0 tx_us=11690 wait_us=1404 link_ms=0 rid=718337379 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=ed5dd477 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14967781	OP i=361 op=BEAT state=0 arg=2 beat=31 value=67 res=OK label=255 late=0 ctrl_us=200 head_us=37939 enc_us=0 tx_us=11690 wait_us=1404 link_ms=0 rid=718337380 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e4def062 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14968546	OP i=362 op=BEAT state=0 arg=2 beat=32 value=25 res=OK label=255 late=0 ctrl_us=200 head_us=37876 enc_us=0 tx_us=11736 wait_us=1404 link_ms=0 rid=718337381 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=306b7385 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14969328	OP i=363 op=BEAT state=0 arg=2 beat=21 value=120 res=OK label=255 late=0 ctrl_us=200 head_us=37962 enc_us=0 tx_us=11692 wait_us=1404 link_ms=0 rid=718337382 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=7b656120 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14970109	OP i=364 op=BEAT state=0 arg=0 beat=21 value=32 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1288 wait_us=1345 link_ms=0 rid=718337383 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b430ffca status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14970875	OP i=365 op=BEAT state=0 arg=0 beat=14 value=77 res=OK label=255 late=0 ctrl_us=224 head_us=595 enc_us=0 tx_us=1289 wait_us=1345 link_ms=0 rid=718337384 len=436 body=0 frags=2 enomem=0 invalid=0 logits=f0ff9975 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14970984	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+14972984	OP i=366 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=256 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=117 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+14976968	OP i=367 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=280 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14977406	OP i=368 op=BEAT state=1 arg=2 beat=29 value=754 res=OK label=255 late=0 ctrl_us=200 head_us=37403 enc_us=0 tx_us=11707 wait_us=1497 link_ms=0 rid=718337385 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f7975cba status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14977968	OP i=369 op=BEAT state=1 arg=0 beat=8 value=780 res=OK label=255 late=0 ctrl_us=200 head_us=523 enc_us=0 tx_us=1285 wait_us=1520 link_ms=0 rid=718337386 len=436 body=0 frags=2 enomem=0 invalid=0 logits=4ac30dfc status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14978968	OP i=370 op=BEAT state=1 arg=2 beat=10 value=843 res=OK label=255 late=0 ctrl_us=200 head_us=37381 enc_us=0 tx_us=11449 wait_us=1493 link_ms=0 rid=718337387 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9ec773af status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14979625	OP i=371 op=BEAT state=1 arg=2 beat=0 value=431 res=OK label=255 late=0 ctrl_us=200 head_us=37154 enc_us=0 tx_us=11483 wait_us=1494 link_ms=0 rid=718337388 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9fafd5d0 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14980406	OP i=372 op=BEAT state=1 arg=0 beat=42 value=516 res=OK label=255 late=0 ctrl_us=200 head_us=549 enc_us=0 tx_us=1285 wait_us=1524 link_ms=0 rid=718337389 len=436 body=0 frags=2 enomem=0 invalid=0 logits=66adc87a status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14981187	OP i=373 op=BEAT state=1 arg=0 beat=23 value=865 res=OK label=255 late=0 ctrl_us=200 head_us=524 enc_us=0 tx_us=1285 wait_us=1523 link_ms=0 rid=718337390 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7bfa1d44 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14982062	OP i=374 op=BEAT state=1 arg=2 beat=2 value=819 res=OK label=255 late=0 ctrl_us=200 head_us=37378 enc_us=0 tx_us=11370 wait_us=1493 link_ms=0 rid=718337391 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9e92ac93 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14982843	OP i=375 op=BEAT state=1 arg=2 beat=32 value=291 res=OK label=255 late=0 ctrl_us=200 head_us=37119 enc_us=0 tx_us=11207 wait_us=1490 link_ms=0 rid=718337392 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=306b7385 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14983937	OP i=376 op=BEAT state=1 arg=2 beat=46 value=680 res=OK label=255 late=0 ctrl_us=200 head_us=37367 enc_us=0 tx_us=12088 wait_us=1494 link_ms=0 rid=718337393 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=77af346b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14984500	OP i=377 op=BEAT state=1 arg=0 beat=30 value=38 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=2021 link_ms=0 rid=718337394 len=436 body=0 frags=2 enomem=0 invalid=0 logits=462d7e3b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14985156	OP i=378 op=BEAT state=1 arg=0 beat=44 value=350 res=OK label=255 late=0 ctrl_us=200 head_us=538 enc_us=0 tx_us=1285 wait_us=1614 link_ms=0 rid=718337395 len=436 body=0 frags=2 enomem=0 invalid=0 logits=9023ab0d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14986046	OP i=379 op=BEAT state=1 arg=0 beat=6 value=26 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1284 wait_us=1614 link_ms=0 rid=718337396 len=436 body=0 frags=2 enomem=0 invalid=0 logits=738303e4 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14986812	OP i=380 op=BEAT state=1 arg=2 beat=5 value=465 res=OK label=255 late=0 ctrl_us=200 head_us=37109 enc_us=0 tx_us=11482 wait_us=1490 link_ms=0 rid=718337397 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=12986b12 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14987593	OP i=381 op=BEAT state=1 arg=2 beat=13 value=310 res=OK label=255 late=0 ctrl_us=200 head_us=37176 enc_us=0 tx_us=11247 wait_us=1490 link_ms=0 rid=718337398 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=75d692a9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14988359	OP i=382 op=BEAT state=1 arg=0 beat=10 value=826 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1284 wait_us=1525 link_ms=0 rid=718337399 len=436 body=0 frags=2 enomem=0 invalid=0 logits=9d460aa0 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14989250	OP i=383 op=BEAT state=1 arg=0 beat=32 value=850 res=OK label=255 late=0 ctrl_us=200 head_us=522 enc_us=0 tx_us=1285 wait_us=1525 link_ms=0 rid=718337400 len=436 body=0 frags=2 enomem=0 invalid=0 logits=df7180db status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+14989468	EVT TX_CCC notify=0
+14989468	EVT DISCONNECTED reason=0x16
+14989468	EVT ADV_START err=0
+14989468	OP i=384 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=243 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=198 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+15021468	OP i=385 op=RADIO state=0 arg=1 beat=0 value=0 res=REFUSED label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=30016 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+15023453	OP i=386 op=SECURE state=0 arg=1 beat=0 value=0 res=HCI label=255 late=0 ctrl_us=249 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15031968	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+15031968	EVT CONNECTED uatt_mtu=23 interval_1250us=48 latency=0 timeout_10ms=960
+15031968	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+15032187	EVT DATA_LEN tx=251 rx=251
+15032968	EVT PHY tx=2 rx=2
+15032968	EVT TX_CCC notify=1
+15033406	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+15034406	EVT CONN_PARAM interval_1250us=36 latency=0 timeout_10ms=42
+15037296	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+15039296	OP i=387 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=4336 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+15043281	OP i=388 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=274 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=2 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15043625	OP i=389 op=BEAT state=1 arg=2 beat=39 value=317 res=OK label=255 late=0 ctrl_us=200 head_us=37117 enc_us=0 tx_us=12128 wait_us=1554 link_ms=0 rid=718337401 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=51419bc1 status=1 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15044281	OP i=390 op=BEAT state=1 arg=0 beat=40 value=2 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1285 wait_us=1601 link_ms=0 rid=718337402 len=436 body=0 frags=2 enomem=0 invalid=0 logits=091694d5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15045171	OP i=391 op=BEAT state=1 arg=2 beat=26 value=996 res=OK label=255 late=0 ctrl_us=200 head_us=37268 enc_us=0 tx_us=11567 wait_us=1490 link_ms=0 rid=718337403 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=a3966691 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15045937	OP i=392 op=BEAT state=1 arg=0 beat=7 value=760 res=OK label=255 late=0 ctrl_us=200 head_us=522 enc_us=0 tx_us=1285 wait_us=1524 link_ms=0 rid=718337404 len=436 body=0 frags=2 enomem=0 invalid=0 logits=57f6add1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15046718	OP i=393 op=BEAT state=1 arg=0 beat=15 value=266 res=OK label=255 late=0 ctrl_us=200 head_us=535 enc_us=0 tx_us=1285 wait_us=1614 link_ms=0 rid=718337405 len=436 body=0 frags=2 enomem=0 invalid=0 logits=563c3de5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15047500	OP i=394 op=BEAT state=1 arg=0 beat=33 value=28 res=OK label=255 late=0 ctrl_us=200 head_us=530 enc_us=0 tx_us=1284 wait_us=1615 link_ms=0 rid=718337406 len=436 body=0 frags=2 enomem=0 invalid=0 logits=bd794390 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15048390	OP i=395 op=BEAT state=1 arg=0 beat=2 value=558 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1934 link_ms=0 rid=718337407 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e029f423 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15049156	OP i=396 op=BEAT state=1 arg=0 beat=12 value=879 res=OK label=255 late=0 ctrl_us=200 head_us=549 enc_us=0 tx_us=1285 wait_us=1524 link_ms=0 rid=718337408 len=436 body=0 frags=2 enomem=0 invalid=0 logits=ef38cdd6 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15049937	OP i=397 op=BEAT state=1 arg=0 beat=17 value=60 res=OK label=255 late=0 ctrl_us=200 head_us=527 enc_us=0 tx_us=1284 wait_us=1611 link_ms=0 rid=718337409 len=436 body=0 frags=2 enomem=0 invalid=0 logits=0de58e90 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15050718	OP i=398 op=BEAT state=1 arg=2 beat=6 value=140 res=OK label=255 late=0 ctrl_us=200 head_us=37156 enc_us=0 tx_us=11438 wait_us=1494 link_ms=0 rid=718337410 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=a2011794 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15051500	OP i=399 op=BEAT state=1 arg=0 beat=47 value=469 res=OK label=255 late=0 ctrl_us=200 head_us=516 enc_us=0 tx_us=1285 wait_us=1611 link_ms=0 rid=718337411 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7346e873 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15052375	OP i=400 op=BEAT state=1 arg=2 beat=22 value=676 res=OK label=255 late=0 ctrl_us=200 head_us=37362 enc_us=0 tx_us=11424 wait_us=1494 link_ms=0 rid=718337412 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=8d6e8f88 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15053156	OP i=401 op=BEAT state=1 arg=2 beat=15 value=245 res=OK label=255 late=0 ctrl_us=200 head_us=37108 enc_us=0 tx_us=11297 wait_us=1494 link_ms=0 rid=718337413 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=0d3e7498 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15053937	OP i=402 op=BEAT state=1 arg=2 beat=48 value=289 res=OK label=255 late=0 ctrl_us=200 head_us=37117 enc_us=0 tx_us=11208 wait_us=1493 link_ms=0 rid=718337414 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9d6e22e2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15054703	OP i=403 op=BEAT state=1 arg=2 beat=31 value=325 res=OK label=255 late=0 ctrl_us=200 head_us=37115 enc_us=0 tx_us=11285 wait_us=1493 link_ms=0 rid=718337415 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e4def062 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15055484	OP i=404 op=BEAT state=1 arg=2 beat=16 value=442 res=OK label=255 late=0 ctrl_us=200 head_us=37107 enc_us=0 tx_us=11485 wait_us=1493 link_ms=0 rid=718337416 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=96e698da status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15056265	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+15058375	OP i=405 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=220 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=797 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=1
+15062296	OP i=406 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=294 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=9 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15062406	OP i=407 op=BEAT state=0 arg=0 beat=39 value=37 res=OK label=255 late=0 ctrl_us=200 head_us=530 enc_us=0 tx_us=1285 wait_us=1338 link_ms=0 rid=718337417 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7430497d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15063187	OP i=408 op=BEAT state=0 arg=0 beat=34 value=121 res=OK label=255 late=0 ctrl_us=200 head_us=515 enc_us=0 tx_us=1285 wait_us=1343 link_ms=0 rid=718337418 len=436 body=0 frags=2 enomem=0 invalid=0 logits=fca84f9c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15063953	OP i=409 op=BEAT state=0 arg=2 beat=24 value=98 res=OK label=255 late=0 ctrl_us=200 head_us=37857 enc_us=0 tx_us=11666 wait_us=1398 link_ms=0 rid=718337419 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=1b13d91d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15064734	OP i=410 op=BEAT state=0 arg=0 beat=7 value=116 res=OK label=255 late=0 ctrl_us=200 head_us=522 enc_us=0 tx_us=1285 wait_us=1338 link_ms=0 rid=718337420 len=436 body=0 frags=2 enomem=0 invalid=0 logits=57f6add1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15065515	OP i=411 op=BEAT state=0 arg=0 beat=16 value=79 res=OK label=255 late=0 ctrl_us=200 head_us=537 enc_us=0 tx_us=1285 wait_us=1342 link_ms=0 rid=718337421 len=436 body=0 frags=2 enomem=0 invalid=0 logits=69922633 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15066390	OP i=412 op=BEAT state=0 arg=2 beat=35 value=116 res=OK label=255 late=0 ctrl_us=200 head_us=37866 enc_us=0 tx_us=11667 wait_us=1402 link_ms=0 rid=718337422 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=19f14296 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15067171	OP i=413 op=BEAT state=0 arg=2 beat=0 value=4 res=OK label=255 late=0 ctrl_us=200 head_us=37705 enc_us=0 tx_us=11917 wait_us=1402 link_ms=0 rid=718337423 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9fafd5d0 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15067953	OP i=414 op=BEAT state=0 arg=0 beat=23 value=83 res=OK label=255 late=0 ctrl_us=200 head_us=524 enc_us=0 tx_us=1285 wait_us=1341 link_ms=0 rid=718337424 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7bfa1d44 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15068718	OP i=415 op=BEAT state=0 arg=0 beat=47 value=84 res=OK label=255 late=0 ctrl_us=200 head_us=516 enc_us=0 tx_us=1285 wait_us=1341 link_ms=0 rid=718337425 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7346e873 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15069609	OP i=416 op=BEAT state=0 arg=0 beat=4 value=130 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1342 link_ms=0 rid=718337426 len=436 body=0 frags=2 enomem=0 invalid=0 logits=b65bb735 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15070390	OP i=417 op=BEAT state=0 arg=2 beat=36 value=53 res=OK label=255 late=0 ctrl_us=200 head_us=37627 enc_us=0 tx_us=11757 wait_us=1402 link_ms=0 rid=718337427 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=eac281bd status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15071156	OP i=418 op=BEAT state=0 arg=2 beat=12 value=19 res=OK label=255 late=0 ctrl_us=200 head_us=37662 enc_us=0 tx_us=11647 wait_us=1401 link_ms=0 rid=718337428 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f0c78297 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15072046	OP i=419 op=BEAT state=0 arg=2 beat=48 value=2 res=OK label=255 late=0 ctrl_us=200 head_us=37655 enc_us=0 tx_us=11919 wait_us=1401 link_ms=0 rid=718337429 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9d6e22e2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15072828	OP i=420 op=BEAT state=0 arg=2 beat=43 value=5 res=OK label=255 late=0 ctrl_us=200 head_us=37861 enc_us=0 tx_us=11667 wait_us=1401 link_ms=0 rid=718337430 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=65bc7cc5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15073609	OP i=421 op=BEAT state=0 arg=0 beat=44 value=65 res=OK label=255 late=0 ctrl_us=200 head_us=538 enc_us=0 tx_us=1285 wait_us=1342 link_ms=0 rid=718337431 len=436 body=0 frags=2 enomem=0 invalid=0 logits=9023ab0d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15074375	OP i=422 op=BEAT state=0 arg=2 beat=13 value=30 res=OK label=255 late=0 ctrl_us=200 head_us=37981 enc_us=0 tx_us=11669 wait_us=1402 link_ms=0 rid=718337432 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=75d692a9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=1
+15074484	EVT TX_CCC notify=0
+15074484	EVT DISCONNECTED reason=0x16
+15074484	EVT ADV_START err=0
+15074484	OP i=423 op=RADIO state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=237 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=28 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+15096828	EVT ATT_MTU tx=23 rx=23 uatt_mtu=23 frame_bytes_per_fragment=12
+15096828	EVT CONNECTED uatt_mtu=23 interval_1250us=12 latency=0 timeout_10ms=400
+15096828	EVT ATT_MTU tx=527 rx=247 uatt_mtu=247 frame_bytes_per_fragment=236
+15096937	EVT DATA_LEN tx=251 rx=251
+15097171	EVT PHY tx=2 rx=2
+15097171	EVT TX_CCC notify=1
+15097171	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=960
+15098718	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+15100703	OP i=424 op=RADIO state=0 arg=1 beat=0 value=0 res=OK label=255 late=0 ctrl_us=200 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=24268 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+15102031	EVT CONN_PARAM interval_1250us=80 latency=0 timeout_10ms=400
+15104031	OP i=425 op=STATE state=1 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=213 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=1313 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=80 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+15108015	OP i=426 op=IDLE state=1 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=287 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=9 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15108343	OP i=427 op=BEAT state=1 arg=2 beat=12 value=483 res=OK label=255 late=0 ctrl_us=200 head_us=37161 enc_us=0 tx_us=11687 wait_us=1441 link_ms=0 rid=718337433 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f0c78297 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15109015	OP i=428 op=BEAT state=1 arg=0 beat=43 value=322 res=OK label=255 late=0 ctrl_us=200 head_us=551 enc_us=0 tx_us=1285 wait_us=1563 link_ms=0 rid=718337434 len=436 body=0 frags=2 enomem=0 invalid=0 logits=f3e5f111 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15109906	OP i=429 op=BEAT state=1 arg=2 beat=21 value=833 res=OK label=255 late=0 ctrl_us=200 head_us=37362 enc_us=0 tx_us=11361 wait_us=1442 link_ms=0 rid=718337435 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=7b656120 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15110562	OP i=430 op=BEAT state=1 arg=2 beat=38 value=399 res=OK label=255 late=0 ctrl_us=200 head_us=37149 enc_us=0 tx_us=11281 wait_us=1442 link_ms=0 rid=718337436 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=11186bd4 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15111453	OP i=431 op=BEAT state=1 arg=0 beat=26 value=441 res=OK label=255 late=0 ctrl_us=200 head_us=548 enc_us=0 tx_us=1285 wait_us=1473 link_ms=0 rid=718337437 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e51eefb5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15112218	OP i=432 op=BEAT state=1 arg=2 beat=29 value=361 res=OK label=255 late=0 ctrl_us=200 head_us=37150 enc_us=0 tx_us=11282 wait_us=1441 link_ms=0 rid=718337438 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f7975cba status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15113000	OP i=433 op=BEAT state=1 arg=0 beat=18 value=159 res=OK label=255 late=0 ctrl_us=200 head_us=549 enc_us=0 tx_us=1284 wait_us=1563 link_ms=0 rid=718337439 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e3662860 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15113890	OP i=434 op=BEAT state=1 arg=0 beat=13 value=383 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1862 link_ms=0 rid=718337440 len=436 body=0 frags=2 enomem=0 invalid=0 logits=a44a0273 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15114671	OP i=435 op=BEAT state=1 arg=0 beat=39 value=106 res=OK label=255 late=0 ctrl_us=200 head_us=530 enc_us=0 tx_us=1285 wait_us=1563 link_ms=0 rid=718337441 len=436 body=0 frags=2 enomem=0 invalid=0 logits=7430497d status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15115437	OP i=436 op=BEAT state=1 arg=0 beat=16 value=694 res=OK label=255 late=0 ctrl_us=200 head_us=537 enc_us=0 tx_us=1284 wait_us=1472 link_ms=0 rid=718337442 len=436 body=0 frags=2 enomem=0 invalid=0 logits=69922633 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15116328	OP i=437 op=BEAT state=1 arg=2 beat=39 value=705 res=OK label=255 late=0 ctrl_us=200 head_us=37353 enc_us=0 tx_us=11129 wait_us=1441 link_ms=0 rid=718337443 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=51419bc1 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15117109	OP i=438 op=BEAT state=1 arg=2 beat=33 value=602 res=OK label=255 late=0 ctrl_us=200 head_us=37343 enc_us=0 tx_us=11163 wait_us=1442 link_ms=0 rid=718337444 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=e7d15d05 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15117984	OP i=439 op=BEAT state=1 arg=2 beat=18 value=838 res=OK label=255 late=0 ctrl_us=200 head_us=37346 enc_us=0 tx_us=11365 wait_us=1843 link_ms=0 rid=718337445 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=010ace89 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15118656	OP i=440 op=BEAT state=1 arg=0 beat=19 value=726 res=OK label=255 late=0 ctrl_us=200 head_us=546 enc_us=0 tx_us=1285 wait_us=1472 link_ms=0 rid=718337446 len=436 body=0 frags=2 enomem=0 invalid=0 logits=09a855ce status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15119546	OP i=441 op=BEAT state=1 arg=2 beat=36 value=790 res=OK label=255 late=0 ctrl_us=200 head_us=37360 enc_us=0 tx_us=11367 wait_us=1441 link_ms=0 rid=718337447 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=eac281bd status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15120203	OP i=442 op=BEAT state=1 arg=0 beat=40 value=541 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1284 wait_us=1472 link_ms=0 rid=718337448 len=436 body=0 frags=2 enomem=0 invalid=0 logits=091694d5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15120984	EVT CONN_PARAM interval_1250us=12 latency=0 timeout_10ms=400
+15122984	OP i=443 op=STATE state=0 arg=0 beat=0 value=0 res=OK label=255 late=0 ctrl_us=251 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=797 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=0 interval_1250us=12 latency=0 tx_len=251 phy_tx=2 phy_rx=2 enc=0
+15126968	OP i=444 op=IDLE state=0 arg=0 beat=0 value=4000 res=OK label=255 late=0 ctrl_us=281 head_us=0 enc_us=0 tx_us=0 wait_us=0 link_ms=0 rid=0 len=0 body=0 frags=0 enomem=0 invalid=0 logits=00000000 status=9 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15127078	OP i=445 op=BEAT state=0 arg=0 beat=27 value=5 res=OK label=255 late=0 ctrl_us=281 head_us=836 enc_us=0 tx_us=1321 wait_us=1263 link_ms=0 rid=718337449 len=436 body=0 frags=2 enomem=0 invalid=0 logits=d7a0f9ab status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15127859	OP i=446 op=BEAT state=0 arg=2 beat=7 value=86 res=OK label=255 late=0 ctrl_us=200 head_us=37832 enc_us=0 tx_us=11465 wait_us=1348 link_ms=0 rid=718337450 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=7f6f49f2 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15128750	OP i=447 op=BEAT state=0 arg=2 beat=14 value=6 res=OK label=255 late=0 ctrl_us=200 head_us=37612 enc_us=0 tx_us=11701 wait_us=1350 link_ms=0 rid=718337451 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=04360f3b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15129515	OP i=448 op=BEAT state=0 arg=2 beat=5 value=9 res=OK label=255 late=0 ctrl_us=200 head_us=37810 enc_us=0 tx_us=11463 wait_us=1568 link_ms=0 rid=718337452 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=12986b12 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15130296	OP i=449 op=BEAT state=0 arg=2 beat=46 value=28 res=OK label=255 late=0 ctrl_us=200 head_us=37587 enc_us=0 tx_us=11933 wait_us=1349 link_ms=0 rid=718337453 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=77af346b status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15131078	OP i=450 op=BEAT state=0 arg=0 beat=33 value=90 res=OK label=255 late=0 ctrl_us=224 head_us=623 enc_us=0 tx_us=1285 wait_us=1291 link_ms=0 rid=718337454 len=436 body=0 frags=2 enomem=0 invalid=0 logits=bd794390 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15131843	OP i=451 op=BEAT state=0 arg=0 beat=1 value=91 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1284 wait_us=1289 link_ms=0 rid=718337455 len=436 body=0 frags=2 enomem=0 invalid=0 logits=66667709 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15132734	OP i=452 op=BEAT state=0 arg=2 beat=28 value=76 res=OK label=255 late=0 ctrl_us=200 head_us=37826 enc_us=0 tx_us=11464 wait_us=1345 link_ms=0 rid=718337456 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=bb8416c9 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15133406	OP i=453 op=BEAT state=0 arg=0 beat=26 value=70 res=OK label=255 late=0 ctrl_us=200 head_us=575 enc_us=0 tx_us=1352 wait_us=1173 link_ms=0 rid=718337457 len=436 body=0 frags=2 enomem=0 invalid=0 logits=e51eefb5 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15134296	OP i=454 op=BEAT state=0 arg=0 beat=28 value=118 res=OK label=255 late=0 ctrl_us=200 head_us=518 enc_us=0 tx_us=1285 wait_us=1286 link_ms=0 rid=718337458 len=436 body=0 frags=2 enomem=0 invalid=0 logits=ecaf8e97 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15135078	OP i=455 op=BEAT state=0 arg=0 beat=29 value=48 res=OK label=255 late=0 ctrl_us=200 head_us=552 enc_us=0 tx_us=1285 wait_us=1291 link_ms=0 rid=718337459 len=436 body=0 frags=2 enomem=0 invalid=0 logits=5646463e status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15135953	OP i=456 op=BEAT state=0 arg=2 beat=45 value=80 res=OK label=255 late=0 ctrl_us=200 head_us=37848 enc_us=0 tx_us=11466 wait_us=1349 link_ms=0 rid=718337460 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=510d4f16 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15136734	OP i=457 op=BEAT state=0 arg=2 beat=2 value=149 res=OK label=255 late=0 ctrl_us=200 head_us=37826 enc_us=0 tx_us=11464 wait_us=1348 link_ms=0 rid=718337461 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=9e92ac93 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15137500	OP i=458 op=BEAT state=0 arg=0 beat=48 value=16 res=OK label=255 late=0 ctrl_us=200 head_us=520 enc_us=0 tx_us=1285 wait_us=1290 link_ms=0 rid=718337462 len=436 body=0 frags=2 enomem=0 invalid=0 logits=87b4c73c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15138281	OP i=459 op=BEAT state=0 arg=2 beat=34 value=83 res=OK label=255 late=0 ctrl_us=200 head_us=37800 enc_us=0 tx_us=11464 wait_us=1349 link_ms=0 rid=718337463 len=3076 body=0 frags=14 enomem=0 invalid=0 logits=f39f7b99 status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15139000	OP i=460 op=BEAT state=0 arg=0 beat=34 value=127 res=OK label=255 late=0 ctrl_us=200 head_us=515 enc_us=0 tx_us=1284 wait_us=1290 link_ms=0 rid=718337464 len=436 body=0 frags=2 enomem=0 invalid=0 logits=fca84f9c status=0 interval_1250us=0 latency=0 tx_len=0 phy_tx=0 phy_rx=0 enc=0
+15139000	STACK BT RX WQ used=1064 size=1536
+15139000	STACK i1_tx used=536 size=2048
+15139000	STACK bt_tx_processor used=400 size=768
+15139000	STACK usbd used=448 size=1024
+15139000	STACK BT LW WQ used=936 size=1920
+15139000	STACK udc_nrfx used=320 size=512
+15139109	STACK sysworkq used=640 size=2048
+15139109	STACK MPSL Work used=668 size=1024
+15139109	STACK idle used=64 size=384
+15139109	STACK main used=1320 size=8192
+15139109	SESSION END first=0 count=461 ok=459 failed=2
+15139109	
+15139109	#HOST SEND STACK
+15139218	STACK BT RX WQ used=1064 size=1536
+15139218	STACK i1_tx used=536 size=2048
+15139218	STACK bt_tx_processor used=400 size=768
+15139218	STACK usbd used=448 size=1024
+15139218	STACK BT LW WQ used=936 size=1920
+15139218	STACK udc_nrfx used=320 size=512
+15139218	STACK sysworkq used=640 size=2048
+15139218	STACK MPSL Work used=668 size=1024
+15139218	STACK idle used=64 size=384
+15139218	STACK main used=1320 size=8192
+15139218	STACK END
+15139218	
