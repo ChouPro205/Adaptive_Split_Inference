@@ -1,0 +1,59 @@
+# Plan lab C (04, 06 và 09/01/2027)
+
+Phục vụ [protocol G5 v2](../g5_sim/protocol_v2.md) §17.2. Trạng thái: **NHÁP 26/12/2026**, khóa bằng commit cuối trước buổi 04/01. Sinh và kiểm lại từng byte:
+
+```
+device\host\.venv\Scripts\python.exe -B device/scripts/week16_labc_plan.py write --output experiments/labc
+device\host\.venv\Scripts\python.exe -B device/scripts/week16_labc_plan.py check --plans experiments/labc
+```
+
+- `beats.csv`: 50 nhịp DS1 (seed 20270104, rút không lặp từ train và val), kèm độ dài thân Rice. Thân trung bình 155,7 B, cả DS1 là 157 B (val) và 162 B (train).
+- `plan_<phiên>.csv`: thứ tự từng thao tác. `manifest.json`: seed, SHA-256, kết quả tự kiểm.
+- `s12_predictions.csv`: bảng dự đoán của S12, sinh bằng [`predict_labc.py`](../g5_sim/predict_labc.py) sau khi có thời gian head INT8 và bộ mã Rice trên dongle, commit trước 04/01.
+
+## 1. Bốn phiên đo
+
+Mỗi phiên là một image và một lượt ghi PPK2, tối đa 16 phút.
+
+| Phiên | Khối của §17.2 | Nội dung | Cần KV260 | Thời gian ước |
+|---|---|---|---|---|
+| `bench` | E_enc Rice; năng lượng s10 INT8 | Radio không bật lần nào: head s0, s2, s10 FP32, s10 INT8 và bộ mã Rice, 50 nhịp mỗi loại, chia hai lượt | không | 5 phút |
+| `c1` | C1, C2b | Head với radio tắt, bật, bật, tắt (20 lần mỗi head mỗi khối); giữa hai khối bật là kết nối rảnh 4 phút ở `base` và 4 phút ở k100 | có | 14 phút |
+| `c2` | C2 | 10 vòng qua `base`, k100, L9, Coded k30; mỗi lần ở lại 5 nhịp mỗi loại s0 thô, s0 Rice, s10 FP32, s10 INT8 | có | 15 phút |
+| `c3` | C3 | s0 thô và s2 ở `base` và k100, mã hóa tắt và bật xen kẽ theo từng kết nối, 48 chu kỳ mỗi ô | có | 13 phút |
+
+- C4 (3,7 V) chạy lại image `bench` và `c2` với nguồn khác.
+- `c2` vào mỗi trạng thái radio 10 lần, nên có luôn 10 số đo E_sw, t_sw mỗi phiên (H5 chỉ có hai, lệch nhau nhiều).
+- **Pha ngẫu nhiên.** Mỗi nhịp có một ô 800 ms; chu kỳ bắt đầu trễ một khoảng so với đầu ô, trải đều trên cả connection interval hiệu dụng k·(1+L). Không có khoảng trễ này thì 800 ms gần như
+  chia hết cho mọi k, chu kỳ nào cũng rơi vào cùng vài pha (đã thấy ở H5).
+- **C2b.** KV260 tự bật và tắt `EDGE_STATUS` (500 ms) mỗi 30 s trong khối rảnh và ghi log. Firmware bật marker D1 ngắn mỗi lần nhận, nên PPK2 tự phân biệt được đoạn có và không có.
+
+## 2. Lịch
+
+| Ngày | Phiên, theo thứ tự |
+|---|---|
+| 28/12 (lab thường) | `bench` ở 5 V, hai lượt; thử cấp 3,7 V |
+| 04/01 | `c2`, `c1` |
+| 06/01 | `c1`, `c2` |
+| 09/01 | `c1`, `c2`, `c3`, rồi `bench` và `c2` ở 3,7 V |
+
+Hết 10/01 thì khóa LUT của G5-final. Phiên hỏng thì đo lại ngay trong buổi nếu còn giờ.
+
+## 3. Luật hợp lệ, khai trước khi đo
+
+**Phiên** hợp lệ khi: không mất mẫu PPK2; năm xung tự kiểm D0…D4 đúng thứ tự; plan trong image đúng SHA-256; số thao tác và thứ tự đúng plan; khối tắt radio không có hoạt động radio; tổng các
+pha lệch dưới 3 % so với cả chu kỳ; log KV260 đủ số request và đúng PHY, k, L ở từng trạng thái. Phiên hợp lệ nào cũng dùng, không chọn.
+
+**Trạng thái radio** không được cấp trong 8 s thì firmware phát 5 xung D4, giữ trạng thái cũ và bỏ qua lần ở lại đó. Tỉ lệ bị từ chối được báo.
+
+**Chu kỳ** bị loại chỉ khi: không nhận được kết quả, mất kết nối, hoặc trạng thái radio lúc đó không đúng plan. Không loại chu kỳ vì năng lượng hay thời gian lớn: gửi lại là một phần của kênh. Chu kỳ dài
+quá ô 800 ms thì nhịp sau dời sang ô kế tiếp, và được đếm.
+
+**Ô** (hành động, trạng thái) cần ít nhất 40 chu kỳ hợp lệ ở một phiên thì phiên đó mới tính cho ô. Ô có dưới hai phiên thì dùng cách 2 của §5.2.
+
+**Kiểm chéo:** s0 thô và s0 Rice của cùng một nhịp phải cho logits trùng từng bit; s10 INT8 và s10 FP32 phải trùng nhãn tham chiếu.
+
+## 4. Số lấy ra
+
+- E_dev, C, t_tx, t_air,rt, E_sw, t_sw, P_conn, E_enc theo đúng định nghĩa của §5. Báo trung bình từng phiên, trung bình gộp và cột lõi.
+- So với `s12_predictions.csv` theo từng ô, tách sai số của E_dev và của C (S12). Hai mức 10 % của S12 quyết định dải quét của các ô không đo.

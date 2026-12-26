@@ -1,0 +1,103 @@
+{
+ "schema": "week16-labc-plan/1",
+ "protocol": "ASI-G5-SIM-PROTOCOL v2, §17.2",
+ "generator": "device/scripts/week16_labc_plan.py",
+ "beats_seed": 20270104,
+ "slot_ms": 800,
+ "states": {
+  "base": {
+   "phy": "2M",
+   "interval_ms": 15.0,
+   "latency": 0,
+   "tx_octets": 251
+  },
+  "k100": {
+   "phy": "2M",
+   "interval_ms": 100.0,
+   "latency": 0,
+   "tx_octets": 251
+  },
+  "l9": {
+   "phy": "2M",
+   "interval_ms": 15.0,
+   "latency": 9,
+   "tx_octets": 251
+  },
+  "coded-k30": {
+   "phy": "CodedS8",
+   "interval_ms": 30.0,
+   "latency": 0,
+   "tx_octets": 251
+  }
+ },
+ "status_toggle_s": 30,
+ "sessions": {
+  "bench": {
+   "seed": 20270105,
+   "entries": 303,
+   "plan_sha256": "c715e92c982ecdd7fcd1b28715762765fba5d6a913afd2f83649b79099b0d4ff",
+   "expected_s": 300.0,
+   "ops": {
+    "IDLE": 3,
+    "HEAD": 200,
+    "ENC": 100
+   }
+  },
+  "c1": {
+   "seed": 20270106,
+   "entries": 337,
+   "plan_sha256": "2cd0334bc3546888fa0839152b365ed77c5913a41c4637b4034d82aaa7e2aac6",
+   "expected_s": 808.0,
+   "ops": {
+    "STATE": 3,
+    "IDLE": 12,
+    "HEAD": 320,
+    "RADIO": 2
+   }
+  },
+  "c2": {
+   "seed": 20270107,
+   "entries": 881,
+   "plan_sha256": "46da4716b2c2814aa4c5e913b715fbfe24bbf900d1d19310dd2b7b1756bd2f34",
+   "expected_s": 850.0,
+   "ops": {
+    "STATE": 40,
+    "IDLE": 40,
+    "BEAT": 800,
+    "RADIO": 1
+   }
+  },
+  "c3": {
+   "seed": 20270108,
+   "entries": 461,
+   "plan_sha256": "23c6ab0e1c3d161f98d59388d8aea4dbc5dc79971d0e92834f1f356fca3d2dda",
+   "expected_s": 747.2,
+   "ops": {
+    "STATE": 24,
+    "IDLE": 24,
+    "BEAT": 384,
+    "RADIO": 23,
+    "SECURE": 6
+   }
+  }
+ },
+ "checks": {
+  "beats_distinct_ds1": true,
+  "c2_every_beat_once_per_cell": true,
+  "c2_delays_stratified": true,
+  "c2_ten_entries_per_state": true,
+  "c3_equal_cells": true,
+  "c1_equal_cells": true,
+  "bench_equal_cells": true,
+  "sessions_fit_capture": true,
+  "values_fit": true,
+  "cycles_fit_slot": true
+ },
+ "files_sha256": {
+  "beats.csv": "c8b5515ef9097136b2b8d5b2c309904ac9e3dc6cd0021080619c37428af0b2a7",
+  "plan_bench.csv": "b3c99e7a79c8fd348a47150787c4ad7d5519bc7ec6c392e683c50b6cf1f6854f",
+  "plan_c1.csv": "1eb44044c7c40673c09bd3e02a53f8a763e7b1eb7439d781070ae3d1fab125b9",
+  "plan_c2.csv": "697d1730963bb282c3b43978f6aa9bf59de1593f8b5d10877b6520272d9a0c29",
+  "plan_c3.csv": "dd43568b6f80e0abd0ca90a04f75fbb12f961325a4707ea5831ef1aa6ac5d680"
+ }
+}
