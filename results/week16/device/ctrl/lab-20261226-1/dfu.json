@@ -1,0 +1,27 @@
+﻿{
+    "origin":  "REAL_USB_DFU",
+    "port":  "COM6",
+    "app":  "week16",
+    "variant":  "ctrl-usb",
+    "build_id":  "b4d7ed63720a-week16-ctrl-usb-lutee9ad5ee-20261226T152523Z",
+    "dirty":  false,
+    "report_dir":  "D:\\HUST\\ASI_week16\\ctrl\\build-20261226-clean",
+    "zip":  "D:\\HUST\\ASI_week16\\ctrl\\build-20261226-clean\\adaptive_split_week16_ctrl-usb.zip",
+    "zip_sha256":  "6b9cac23af6d3ed92bb91a3b98d05e68ef7d9b1985b88d916a50fbab9cbfdd78",
+    "bin_sha256":  "13d6440bbd6c8519b0b1adc3a50595c8e73ad490b3e52140e35de2d40a6b0c8a",
+    "elf_sha256":  "71bc86f4aef5dc0300b81d819baaef463094919f98255e5a3c4d968b2bfd9135",
+    "package_manifest_sha256":  null,
+    "params_header_sha256":  null,
+    "executable":  "D:\\ncs\\toolchains\\dcbdc366a1\\nrfutil\\bin\\nrfutil.exe",
+    "arguments":  [
+                      "nrf5sdk-tools",
+                      "dfu",
+                      "usb-serial",
+                      "--package",
+                      "D:\\HUST\\ASI_week16\\ctrl\\build-20261226-clean\\adaptive_split_week16_ctrl-usb.zip",
+                      "--port",
+                      "COM6"
+                  ],
+    "exit_code":  0,
+    "timestamp":  "2026-12-26T15:33:58.3673042+00:00"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "week16-ctrl-build-check/1",
+  "status": "PASS",
+  "scope": "STATIC_BUILD_ONLY",
+  "variant": "ctrl-usb",
+  "build_id": "b4d7ed63720a-week16-ctrl-usb-lutee9ad5ee-20261226T152523Z",
+  "checks": {
+    "flash_load_offset_and_size": true,
+    "image_ends_before_nonce_store": true,
+    "storage_partition_0xdc000_16k": true,
+    "no_radio_no_nvs": true,
+    "usb_pipe_without_printk": true,
+    "build_id_and_table_in_image": true,
+    "one_table_and_it_is_the_generated_one": true,
+    "controller_flags": true,
+    "table_below_4_kB": true,
+    "state_below_512_B": true
+  },
+  "elf_sha256": "71bc86f4aef5dc0300b81d819baaef463094919f98255e5a3c4d968b2bfd9135",
+  "bin_sha256": "13d6440bbd6c8519b0b1adc3a50595c8e73ad490b3e52140e35de2d40a6b0c8a",
+  "bin_bytes": 54052,
+  "image_end_hex": "0xe324",
+  "load_segments": [
+    {
+      "lma": 4096,
+      "filesz": 52508,
+      "memsz": 52508
+    },
+    {
+      "lma": 56604,
+      "filesz": 1540,
+      "memsz": 1540
+    },
+    {
+      "lma": 58144,
+      "filesz": 4,
+      "memsz": 4
+    }
+  ],
+  "ram_static_bytes": 35869,
+  "controller": {
+    "code_bytes": 3546,
+    "table_bytes": 2400,
+    "state_bytes": 104
+  }
+}

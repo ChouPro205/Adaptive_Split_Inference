@@ -1,0 +1,238 @@
+{
+  "schema": "week16-ctrl-replay/1",
+  "status": "PASS",
+  "scope": "laptop USB power: no energy numbers",
+  "started_utc": "2026-12-26T15:34:00.674294+00:00",
+  "command": [
+    "device/scripts/week16_ctrl_lab.py",
+    "--port",
+    "COM7",
+    "--report-dir",
+    "D:/HUST/ASI_week16/ctrl/build-20261226-clean",
+    "--out",
+    "D:/HUST/ASI_week16/ctrl/lab-20261226-1"
+  ],
+  "build_id": "b4d7ed63720a-week16-ctrl-usb-lutee9ad5ee-20261226T152523Z",
+  "lut_sha256": "ee9ad5eec4b41f40ce308dfdbf6d60e21fe558a7a4c4c1c9c2f94bbfd5c98cc0",
+  "table_sha256": "aa449aa51f62fc5f773fdcb0dc44836a2742ef8fad778e84b2b4dfa783c2ef85",
+  "trace_set_sha256": "9bbe29142af0ac133792fe629587e41f3a2fb3e2e1e253e78b4812a70bba4831",
+  "checks": {
+    "image_is_the_checked_build": true,
+    "every_beat_replayed": true,
+    "decisions_and_energies_equal": true,
+    "states_equal": true
+  },
+  "beats": 275276,
+  "cpu_us": {
+    "beat_mean": 43.86007178960128,
+    "beat_max": 52.890625,
+    "epoch_mean": 4962.153826310777,
+    "epoch_max": 5537.859375,
+    "mean_over_all_beats": 142.34172356789185
+  },
+  "cycles": {
+    "beat_n": 269764,
+    "beat_sum": 757239578,
+    "beat_max": 3385,
+    "epoch_n": 5512,
+    "epoch_sum": 1750489081,
+    "epoch_max": 354423
+  },
+  "replay_s": 133.56388449668884,
+  "runs": [
+    {
+      "name": "K1 seed 1 V 1000 kappa 1.0",
+      "beats": 25522,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 25011,
+        "beat_sum": 71883123,
+        "beat_max": 3035,
+        "epoch_n": 511,
+        "epoch_sum": 171170191,
+        "epoch_max": 350937
+      }
+    },
+    {
+      "name": "K1 seed 1 V 10 kappa 0.7",
+      "beats": 23774,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 23298,
+        "beat_sum": 67006656,
+        "beat_max": 3043,
+        "epoch_n": 476,
+        "epoch_sum": 159258081,
+        "epoch_max": 350969
+      }
+    },
+    {
+      "name": "K1 seed 2 V 1000 kappa 1.0",
+      "beats": 25522,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 25011,
+        "beat_sum": 72067442,
+        "beat_max": 3035,
+        "epoch_n": 511,
+        "epoch_sum": 172276739,
+        "epoch_max": 350937
+      }
+    },
+    {
+      "name": "K1 seed 2 V 10 kappa 0.7",
+      "beats": 24150,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 23667,
+        "beat_sum": 68341133,
+        "beat_max": 3043,
+        "epoch_n": 483,
+        "epoch_sum": 162908908,
+        "epoch_max": 351038
+      }
+    },
+    {
+      "name": "K2 seed 1 V 1000 kappa 1.0",
+      "beats": 25522,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 25011,
+        "beat_sum": 67654369,
+        "beat_max": 3343,
+        "epoch_n": 511,
+        "epoch_sum": 149178365,
+        "epoch_max": 354214
+      }
+    },
+    {
+      "name": "K2 seed 1 V 10 kappa 0.7",
+      "beats": 23030,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 22569,
+        "beat_sum": 61313991,
+        "beat_max": 3347,
+        "epoch_n": 461,
+        "epoch_sum": 135447147,
+        "epoch_max": 354367
+      }
+    },
+    {
+      "name": "K2 seed 2 V 1000 kappa 1.0",
+      "beats": 25522,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 25011,
+        "beat_sum": 67917797,
+        "beat_max": 3343,
+        "epoch_n": 511,
+        "epoch_sum": 149260880,
+        "epoch_max": 354410
+      }
+    },
+    {
+      "name": "K2 seed 2 V 10 kappa 0.7",
+      "beats": 22619,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 22166,
+        "beat_sum": 60096306,
+        "beat_max": 3385,
+        "epoch_n": 453,
+        "epoch_sum": 131664449,
+        "epoch_max": 354423
+      }
+    },
+    {
+      "name": "K3-phi0.35 seed 1 V 1000 kappa 1.0",
+      "beats": 23871,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 23393,
+        "beat_sum": 66172834,
+        "beat_max": 3038,
+        "epoch_n": 478,
+        "epoch_sum": 155192248,
+        "epoch_max": 350940
+      }
+    },
+    {
+      "name": "K3-phi0.35 seed 1 V 10 kappa 0.7",
+      "beats": 16220,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 15895,
+        "beat_sum": 44890609,
+        "beat_max": 3043,
+        "epoch_n": 325,
+        "epoch_sum": 105226272,
+        "epoch_max": 350289
+      }
+    },
+    {
+      "name": "K3-phi0.35 seed 2 V 1000 kappa 1.0",
+      "beats": 23270,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 22804,
+        "beat_sum": 64706546,
+        "beat_max": 3040,
+        "epoch_n": 466,
+        "epoch_sum": 152487593,
+        "epoch_max": 350966
+      }
+    },
+    {
+      "name": "K3-phi0.35 seed 2 V 10 kappa 0.7",
+      "beats": 16254,
+      "different_choices": 0,
+      "different_states": 0,
+      "first_difference": null,
+      "cycles": {
+        "beat_n": 15928,
+        "beat_sum": 45188772,
+        "beat_max": 3043,
+        "epoch_n": 326,
+        "epoch_sum": 106418208,
+        "epoch_max": 350289
+      }
+    }
+  ],
+  "input_sha256": {
+    "K1 seed 1 V 1000 kappa 1.0": "40b63528a5d48355dba114943527805407a100c7d04e6935799113c10fcae4de",
+    "K1 seed 1 V 10 kappa 0.7": "2dfff3b3c93342fa3d2b03be33cd32463631b61088c918027758afe9d227c008",
+    "K1 seed 2 V 1000 kappa 1.0": "3af373f91ac04ccb08e8380820ca050756d3bbf378a3353190f97a5b03a09a04",
+    "K1 seed 2 V 10 kappa 0.7": "2b3f6c288b6989e0a84ddbd35981d09e9599987945f4ef4532cf637eb113701d",
+    "K2 seed 1 V 1000 kappa 1.0": "b5a2c60c95f7845459c7b32270c650368d9a33ca10638bf959a55ecde41acc86",
+    "K2 seed 1 V 10 kappa 0.7": "6ad3812240180092b7b43c350bcf0c896a20fd7a725ead8be44e9db31815f2d9",
+    "K2 seed 2 V 1000 kappa 1.0": "39c4eac79606da195c20784840653f69c780019cdde8c978a6fc8e8adcc1c5dd",
+    "K2 seed 2 V 10 kappa 0.7": "68b626c66aedd03aaa7dddfa0ebbe9d518fba62e2f1502d9bf8d4755098a885c",
+    "K3-phi0.35 seed 1 V 1000 kappa 1.0": "fe6fdcbde3fc88237fad59c353415a995ec0de3ebbcca06146e09789db36bab5",
+    "K3-phi0.35 seed 1 V 10 kappa 0.7": "af91ecd4a9fcd710e74c853e3ff081463086b9d64fe820cb6368e6fbd85b73a5",
+    "K3-phi0.35 seed 2 V 1000 kappa 1.0": "e28c9e6955016266de6da96bc47f6c1c9768d8ff1dedca85799643a41219da51",
+    "K3-phi0.35 seed 2 V 10 kappa 0.7": "c2d7a69b9f944ef333f1bcdd52e0c1e4ad93e7e09197fe296cf462c40f1d003d"
+  }
+}
