@@ -1,0 +1,159 @@
+{
+  "schema": "week16-labc-dry-run/1",
+  "status": "FAIL",
+  "scope": "laptop USB power: correctness and CPU time, no energy numbers",
+  "session": "c2",
+  "build_id": "b4d7ed63720a-week16-labc-c2-usb-plan46da4716-ram-20261226T152521Z",
+  "int8_params": "RAM",
+  "stub_edge": true,
+  "radio": {
+    "states_granted": {
+      "base": 10,
+      "k100": 10,
+      "l9": 9,
+      "coded-k30": 9
+    },
+    "states_refused": {
+      "coded-k30": 1,
+      "l9": 1
+    },
+    "beats_answered": {
+      "s10-int8": 190,
+      "s0-raw": 190,
+      "s0-rice": 190,
+      "s10-fp32": 190
+    },
+    "beats_skipped": 32,
+    "edge_status_received": 163,
+    "encrypted_beats": 0
+  },
+  "entries_run": 881,
+  "entries_in_plan": 881,
+  "checks": {
+    "one_boot": true,
+    "plan_and_beats_of_the_repo": true,
+    "verify_every_beat_and_action": true,
+    "session_complete": false,
+    "every_entry_as_planned": false,
+    "no_late_slot": true,
+    "stack_has_room": true,
+    "no_error_line": true,
+    "image_is_the_checked_build": true
+  },
+  "verify_mismatch": [],
+  "entry_mismatch": [
+    "221",
+    "223",
+    "224",
+    "225",
+    "226",
+    "227",
+    "228",
+    "229",
+    "230",
+    "231",
+    "232",
+    "233",
+    "234",
+    "235",
+    "236",
+    "237",
+    "238",
+    "239",
+    "240",
+    "241",
+    "242",
+    "353",
+    "355",
+    "356",
+    "357",
+    "358",
+    "359",
+    "360",
+    "361",
+    "362",
+    "363",
+    "364",
+    "365",
+    "366",
+    "367",
+    "368",
+    "369",
+    "370",
+    "371",
+    "372",
+    "373",
+    "374"
+  ],
+  "head_us": {
+    "s0-raw": {
+      "n": 200,
+      "mean": 516.745,
+      "min": 0.0,
+      "max": 692.0
+    },
+    "s0-rice": {
+      "n": 200,
+      "mean": 515.98,
+      "min": 0.0,
+      "max": 866.0
+    },
+    "s10-fp32": {
+      "n": 200,
+      "mean": 361825.805,
+      "min": 0.0,
+      "max": 384580.0
+    },
+    "s10-int8": {
+      "n": 200,
+      "mean": 219469.92,
+      "min": 0.0,
+      "max": 233784.0
+    }
+  },
+  "encode_us_per_beat": {},
+  "ctrl_us": {
+    "n": 800,
+    "mean": 200.29875,
+    "min": 200.0,
+    "max": 279.0
+  },
+  "stack": {
+    "i1_tx": {
+      "used": "536",
+      "size": "2048"
+    },
+    "bt_tx_processor": {
+      "used": "556",
+      "size": "768"
+    },
+    "usbd": {
+      "used": "448",
+      "size": "1024"
+    },
+    "udc_nrfx": {
+      "used": "320",
+      "size": "512"
+    },
+    "sysworkq": {
+      "used": "616",
+      "size": "2048"
+    },
+    "MPSL": {
+      "used": "412",
+      "size": "1024"
+    },
+    "idle": {
+      "used": "64",
+      "size": "384"
+    },
+    "main": {
+      "used": "1520",
+      "size": "8192"
+    },
+    "BT": {
+      "used": "712",
+      "size": "1024"
+    }
+  }
+}

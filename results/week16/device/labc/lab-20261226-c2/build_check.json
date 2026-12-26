@@ -1,0 +1,101 @@
+{
+  "schema": "week16-labc-build-check/1",
+  "status": "PASS",
+  "scope": "STATIC_BUILD_ONLY",
+  "variant": "labc-c2-usb",
+  "build_id": "b4d7ed63720a-week16-labc-c2-usb-plan46da4716-ram-20261226T152521Z",
+  "session": "c2",
+  "mode": "usb",
+  "int8_params": "RAM",
+  "plan_sha256": "46da4716b2c2814aa4c5e913b715fbfe24bbf900d1d19310dd2b7b1756bd2f34",
+  "checks": {
+    "flash_load_offset_and_size": true,
+    "image_starts_at_app_start": true,
+    "image_ends_before_nonce_store": true,
+    "storage_partition_0xdc000_16k": true,
+    "ram_fits": true,
+    "build_id_plan_beats_in_image": true,
+    "console_only_in_usb_mode": true,
+    "radio_as_in_h5": true,
+    "encryption_only_in_c3": true,
+    "answer_carries_edge_state": true,
+    "int8_params_as_chosen": true,
+    "fp32_weights_of_package_a": true,
+    "int8_parameters_of_sv3": true,
+    "cmsis_nn_dsp_double_rounding": true,
+    "numerics_flags": true,
+    "codec_of_the_contract": true
+  },
+  "elf_sha256": "05439aa0fb39db6cc2947134e131fb31eb33ce963ebc618a7b242a684cac33dc",
+  "bin_sha256": "847f281ea1657411c34ec53b03d34a71c44ddf93f08b1eb9bdaa24e366a01dd8",
+  "bin_bytes": 817112,
+  "bin_limit_bytes": 897024,
+  "headroom_bytes": 79912,
+  "image_end_hex": "0xc87d8",
+  "load_segments": [
+    {
+      "lma": 4096,
+      "filesz": 814308,
+      "memsz": 814308
+    },
+    {
+      "lma": 818404,
+      "filesz": 2800,
+      "memsz": 2800
+    },
+    {
+      "lma": 821204,
+      "filesz": 4,
+      "memsz": 4
+    }
+  ],
+  "ram_static_bytes": 154793,
+  "smlad_instructions": {
+    "arm_nn_mat_mult_kernel_s8_s16": 12,
+    "arm_nn_vec_mat_mult_t_per_ch_s8": 84
+  },
+  "optimization": {
+    "head_int8.c": [
+      "-Os"
+    ],
+    "head_fast.c": [
+      "-Os"
+    ],
+    "quantization.c": [
+      "-Os"
+    ],
+    "labc_ops.c": [
+      "-Os"
+    ],
+    "rice_v1.c": [
+      "-Os",
+      "-O2"
+    ],
+    "i1v2_r1.c": [
+      "-Os"
+    ],
+    "i1v2_codec.c": [
+      "-Os"
+    ],
+    "arm_convolve_s8.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_nn_mat_mult_kernel_s8_s16.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_fully_connected_per_channel_s8.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_nn_vec_mat_mult_t_per_ch_s8.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_max_pool_s8.c": [
+      "-Os",
+      "-Ofast"
+    ]
+  }
+}

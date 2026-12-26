@@ -1,0 +1,128 @@
+{
+  "schema": "week16-labc-dry-run/1",
+  "status": "PASS",
+  "scope": "laptop USB power: correctness and CPU time, no energy numbers",
+  "session": "c2",
+  "build_id": "b4d7ed63720a-week16-labc-c2-usb-plan46da4716-ram-20261226T152521Z",
+  "int8_params": "RAM",
+  "stub_edge": true,
+  "radio": {
+    "states_granted": {
+      "base": 10,
+      "k100": 10,
+      "l9": 9,
+      "coded-k30": 9
+    },
+    "states_refused": {},
+    "states_dropped": {
+      "coded-k30": 1,
+      "l9": 1
+    },
+    "disconnect_reasons": {
+      "0x2a": 2
+    },
+    "beats_answered": {
+      "s10-int8": 190,
+      "s0-raw": 190,
+      "s0-rice": 190,
+      "s10-fp32": 190
+    },
+    "beats_skipped": 40,
+    "edge_status_received": 163,
+    "encrypted_beats": 0
+  },
+  "entries_run": 881,
+  "entries_in_plan": 881,
+  "checks": {
+    "one_boot": true,
+    "plan_and_beats_of_the_repo": true,
+    "verify_every_beat_and_action": true,
+    "session_complete": true,
+    "every_entry_as_planned": true,
+    "no_late_slot": true,
+    "stack_has_room": true,
+    "no_error_line": true,
+    "disconnections_explained": true,
+    "image_is_the_checked_build": true
+  },
+  "verify_mismatch": [],
+  "entry_mismatch": [],
+  "head_us": {
+    "s0-raw": {
+      "n": 190,
+      "mean": 543.9421052631579,
+      "min": 523.0,
+      "max": 692.0
+    },
+    "s0-rice": {
+      "n": 190,
+      "mean": 543.1368421052632,
+      "min": 523.0,
+      "max": 866.0
+    },
+    "s10-fp32": {
+      "n": 190,
+      "mean": 380869.2684210526,
+      "min": 378526.0,
+      "max": 384580.0
+    },
+    "s10-int8": {
+      "n": 190,
+      "mean": 231020.96842105262,
+      "min": 229520.0,
+      "max": 233784.0
+    }
+  },
+  "encode_us_per_beat": {
+    "beat": {
+      "n": 190,
+      "mean": 731.2473684210527,
+      "min": 716.0,
+      "max": 940.0
+    }
+  },
+  "ctrl_us": {
+    "n": 800,
+    "mean": 200.29875,
+    "min": 200.0,
+    "max": 279.0
+  },
+  "stack": {
+    "i1_tx": {
+      "used": "536",
+      "size": "2048"
+    },
+    "bt_tx_processor": {
+      "used": "556",
+      "size": "768"
+    },
+    "usbd": {
+      "used": "448",
+      "size": "1024"
+    },
+    "udc_nrfx": {
+      "used": "320",
+      "size": "512"
+    },
+    "sysworkq": {
+      "used": "616",
+      "size": "2048"
+    },
+    "MPSL": {
+      "used": "412",
+      "size": "1024"
+    },
+    "idle": {
+      "used": "64",
+      "size": "384"
+    },
+    "main": {
+      "used": "1520",
+      "size": "8192"
+    },
+    "BT": {
+      "used": "712",
+      "size": "1024"
+    }
+  }
+}

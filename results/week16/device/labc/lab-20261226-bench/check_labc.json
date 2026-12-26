@@ -1,0 +1,93 @@
+{
+  "schema": "week16-labc-dry-run/1",
+  "status": "PASS",
+  "scope": "laptop USB power: correctness and CPU time, no energy numbers",
+  "session": "bench",
+  "build_id": "b4d7ed63720a-week16-labc-bench-usb-planc715e92c-ram-20261226T152521Z",
+  "int8_params": "RAM",
+  "stub_edge": false,
+  "radio": null,
+  "entries_run": 303,
+  "entries_in_plan": 303,
+  "checks": {
+    "one_boot": true,
+    "plan_and_beats_of_the_repo": true,
+    "verify_every_beat_and_action": true,
+    "session_complete": true,
+    "every_entry_as_planned": true,
+    "no_late_slot": true,
+    "stack_has_room": true,
+    "no_error_line": true,
+    "image_is_the_checked_build": true
+  },
+  "verify_mismatch": [],
+  "entry_mismatch": [],
+  "head_us": {
+    "s0-raw": {
+      "n": 50,
+      "mean": 586.0,
+      "min": 546.0,
+      "max": 1492.0
+    },
+    "s2-int8": {
+      "n": 50,
+      "mean": 37139.92,
+      "min": 37110.0,
+      "max": 37188.0
+    },
+    "s10-fp32": {
+      "n": 50,
+      "mean": 378040.18,
+      "min": 378034.0,
+      "max": 378051.0
+    },
+    "s10-int8": {
+      "n": 50,
+      "mean": 225225.02,
+      "min": 225179.0,
+      "max": 226112.0
+    }
+  },
+  "encode_us_per_beat": {
+    "1": {
+      "n": 50,
+      "mean": 709.54,
+      "min": 700.0,
+      "max": 726.0
+    },
+    "100": {
+      "n": 50,
+      "mean": 709.5842,
+      "min": 700.13,
+      "max": 726.09
+    }
+  },
+  "ctrl_us": {
+    "n": 300,
+    "mean": 322.50666666666666,
+    "min": 200.0,
+    "max": 585.0
+  },
+  "stack": {
+    "usbd": {
+      "used": "448",
+      "size": "1024"
+    },
+    "udc_nrfx": {
+      "used": "320",
+      "size": "512"
+    },
+    "sysworkq": {
+      "used": "360",
+      "size": "1024"
+    },
+    "idle": {
+      "used": "64",
+      "size": "384"
+    },
+    "main": {
+      "used": "1392",
+      "size": "8192"
+    }
+  }
+}

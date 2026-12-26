@@ -1,0 +1,108 @@
+{
+  "schema": "week16-labc-dry-run/1",
+  "status": "FAIL",
+  "scope": "laptop USB power: correctness and CPU time, no energy numbers",
+  "session": "c3",
+  "build_id": "b4d7ed63720a-week16-labc-c3-usb-plan23c6ab0e-ram-20261226T152702Z",
+  "int8_params": "RAM",
+  "stub_edge": true,
+  "radio": {
+    "states_granted": {
+      "base": 12,
+      "k100": 12
+    },
+    "states_refused": {},
+    "states_dropped": {},
+    "disconnect_reasons": {
+      "0x16": 11,
+      "0x13": 2,
+      "0x23": 2
+    },
+    "beats_answered": {
+      "s2-int8": 192,
+      "s0-raw": 192
+    },
+    "beats_skipped": 0,
+    "edge_status_received": 72,
+    "encrypted_beats": 192
+  },
+  "entries_run": 461,
+  "entries_in_plan": 461,
+  "checks": {
+    "one_boot": true,
+    "plan_and_beats_of_the_repo": true,
+    "verify_every_beat_and_action": true,
+    "session_complete": false,
+    "every_entry_as_planned": false,
+    "no_late_slot": true,
+    "stack_has_room": true,
+    "no_error_line": true,
+    "disconnections_explained": false,
+    "image_is_the_checked_build": true
+  },
+  "verify_mismatch": [],
+  "entry_mismatch": [
+    "116",
+    "154",
+    "308"
+  ],
+  "head_us": {
+    "s0-raw": {
+      "n": 192,
+      "mean": 576.875,
+      "min": 546.0,
+      "max": 847.0
+    },
+    "s2-int8": {
+      "n": 192,
+      "mean": 37510.020833333336,
+      "min": 37110.0,
+      "max": 38086.0
+    }
+  },
+  "encode_us_per_beat": {},
+  "ctrl_us": {
+    "n": 384,
+    "mean": 200.765625,
+    "min": 200.0,
+    "max": 381.0
+  },
+  "stack": {
+    "i1_tx": {
+      "used": "552",
+      "size": "2048"
+    },
+    "bt_tx_processor": {
+      "used": "400",
+      "size": "768"
+    },
+    "usbd": {
+      "used": "448",
+      "size": "1024"
+    },
+    "BT": {
+      "used": "944",
+      "size": "1920"
+    },
+    "udc_nrfx": {
+      "used": "320",
+      "size": "512"
+    },
+    "sysworkq": {
+      "used": "640",
+      "size": "2048"
+    },
+    "MPSL": {
+      "used": "668",
+      "size": "1024"
+    },
+    "idle": {
+      "used": "64",
+      "size": "384"
+    },
+    "main": {
+      "used": "1320",
+      "size": "8192"
+    }
+  }
+}

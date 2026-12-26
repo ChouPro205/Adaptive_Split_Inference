@@ -1,0 +1,101 @@
+{
+  "schema": "week16-labc-build-check/1",
+  "status": "PASS",
+  "scope": "STATIC_BUILD_ONLY",
+  "variant": "labc-bench-usb",
+  "build_id": "b4d7ed63720a-week16-labc-bench-usb-planc715e92c-ram-20261226T152521Z",
+  "session": "bench",
+  "mode": "usb",
+  "int8_params": "RAM",
+  "plan_sha256": "c715e92c982ecdd7fcd1b28715762765fba5d6a913afd2f83649b79099b0d4ff",
+  "checks": {
+    "flash_load_offset_and_size": true,
+    "image_starts_at_app_start": true,
+    "image_ends_before_nonce_store": true,
+    "storage_partition_0xdc000_16k": true,
+    "ram_fits": true,
+    "build_id_plan_beats_in_image": true,
+    "console_only_in_usb_mode": true,
+    "radio_as_in_h5": true,
+    "encryption_only_in_c3": true,
+    "answer_carries_edge_state": true,
+    "int8_params_as_chosen": true,
+    "fp32_weights_of_package_a": true,
+    "int8_parameters_of_sv3": true,
+    "cmsis_nn_dsp_double_rounding": true,
+    "numerics_flags": true,
+    "codec_of_the_contract": true
+  },
+  "elf_sha256": "abb148d8ffa16a8efcd628c0bbfbafda2f4e8036527631e37631ee65bb9bf51c",
+  "bin_sha256": "6527ed364af2d29353c1801917e74dabf5740087c710901ea691e8ef0b46b66d",
+  "bin_bytes": 700468,
+  "bin_limit_bytes": 897024,
+  "headroom_bytes": 196556,
+  "image_end_hex": "0xac034",
+  "load_segments": [
+    {
+      "lma": 4096,
+      "filesz": 698884,
+      "memsz": 698884
+    },
+    {
+      "lma": 702980,
+      "filesz": 1580,
+      "memsz": 1580
+    },
+    {
+      "lma": 704560,
+      "filesz": 4,
+      "memsz": 4
+    }
+  ],
+  "ram_static_bytes": 122534,
+  "smlad_instructions": {
+    "arm_nn_mat_mult_kernel_s8_s16": 12,
+    "arm_nn_vec_mat_mult_t_per_ch_s8": 84
+  },
+  "optimization": {
+    "head_int8.c": [
+      "-Os"
+    ],
+    "head_fast.c": [
+      "-Os"
+    ],
+    "quantization.c": [
+      "-Os"
+    ],
+    "labc_ops.c": [
+      "-Os"
+    ],
+    "rice_v1.c": [
+      "-Os",
+      "-O2"
+    ],
+    "i1v2_r1.c": [
+      "-Os"
+    ],
+    "i1v2_codec.c": [
+      "-Os"
+    ],
+    "arm_convolve_s8.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_nn_mat_mult_kernel_s8_s16.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_fully_connected_per_channel_s8.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_nn_vec_mat_mult_t_per_ch_s8.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_max_pool_s8.c": [
+      "-Os",
+      "-Ofast"
+    ]
+  }
+}
