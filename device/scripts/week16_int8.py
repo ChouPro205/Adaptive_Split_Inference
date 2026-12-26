@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Week 16, CH7: s10 INT8 head on the dongle: inputs, lab session and checker.
+"""Week 16, CH7: s10 INT8 head and RICE-V1 codec on the dongle: inputs, lab session and checker.
 
   generate  authenticate SV3's package ml/results/s10-int8-v1 and write week16_int8_golden.h (20 golden
-            beats + 5 edge beats, SHA-256 of the 15 layers of each) for the firmware
-  lab       DEVICE STEP: STATUS, VERIFY, RANDOM, BENCH, LAYERS, STACK over USB CDC, then the checker
-  check     the checker alone, on the cdc.log of a session
+            beats + 5 edge beats, SHA-256 of the 15 layers of each) and week16_rice_golden.h for the firmware
+  lab       DEVICE STEP: the INT8 commands with the parameters in Flash, then in RAM, then the Rice
+            commands (week16_rice.py), over USB CDC, then the checker
+  check     the checker alone, on the cdc.log of a session (also a session of the first image, 25/12: INT8
+            from Flash only)
 
 The standard is s10_int8_ref.py of the package: the checker recomputes every digest from it and does not
 rely on the comparison printed by the dongle. DS1 train beats only; no DS2 file is read.
@@ -33,6 +35,7 @@ EDGE_SEED = 20261225
 RANDOM_SEED, RANDOM_COUNT = 20261225, 200
 MACS = 5258016
 BENCH_RUNS = 100
+MODES = ("FLASH", "RAM")
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -152,19 +155,23 @@ def cmd_generate(args) -> int:
         raise SystemExit(f"refusing to overwrite {header}")
     header.write_bytes(golden_header(package).encode("ascii"))
     print(f"PASS golden header: {GOLDEN} golden + {len(package.beats) - GOLDEN} edge beats, {sha256_file(header)}")
+    import week16_rice
+    header = args.out / "week16_rice_golden.h"
+    if header.exists():
+        raise SystemExit(f"refusing to overwrite {header}")
+    header.write_bytes(week16_rice.golden_header().encode("ascii"))
+    print(f"PASS Rice header: {sha256_file(header)}")
     return 0
 
 
 # ---------------------------------------------------------------------------------- check
 
-def check_log(lines: list, package: Package, build: dict | None) -> dict:
-    """lines = device lines of one session (text only); build = the image's build check, if known."""
+def check_mode(lines: list, package: Package) -> tuple[dict, dict]:
+    """INT8 lines of one parameter mode -> checks, results."""
     from week6_common import kv
     rows = {tag: [kv(t) for t in lines if t.startswith(tag + " ")] for tag in ("VL", "VB", "RB", "BR", "LC")}
-    last = {tag: next((kv(t) for t in reversed(lines) if t.startswith(tag)), {})
-            for tag in ("READY WEEK16", "VERIFY END", "RANDOM END", "BENCH END", "LAYERS END", "STACK main ")}
-    ready, end, rnd, bench, stack = (last[t] for t in ("READY WEEK16", "VERIFY END", "RANDOM END", "BENCH END",
-                                                       "STACK main "))
+    end, rnd, bench = (next((kv(t) for t in reversed(lines) if t.startswith(tag)), {})
+                       for tag in ("VERIFY END", "RANDOM END", "BENCH END"))
     beats = len(package.beats)
     want = {(str(i), n): package.digest(i, n) for i in range(beats) for n in package.layers}
     got = {(r.get("beat"), r.get("layer")): r.get("sha256") for r in rows["VL"]}
@@ -178,32 +185,60 @@ def check_log(lines: list, package: Package, build: dict | None) -> dict:
                        for i, r in enumerate(rows["RB"][:count]))
     cycles = np.array([int(r["cyc"]) for r in rows["BR"]], np.int64)
     checks = {
-        "image_uses_the_approved_package": ready.get("package_manifest_sha256") == MANIFEST_SHA256 and
-        ready.get("params_header_sha256") == package.files["head_int8_parameters.h"],
-        "image_is_the_checked_build": build is None or (build["status"] == "PASS" and
-                                                        ready.get("build") == build["build_id"]),
-        "no_error_line": not any(t.startswith(("ERROR", "BENCH ERROR")) for t in lines),
         "verify_all_layers_equal": len(rows["VL"]) == len(want) and len(equal) == len(want),
         "verify_logits_and_labels_equal": len(rows["VB"]) == beats and logits == want_logits,
         "device_comparison_agrees": end.get("beats_equal") == str(beats) and end.get("layers_equal") == str(len(want)),
         "random_beats_equal": count >= 100 and len(rows["RB"]) == count and random_equal == count,
         "bench_complete": len(cycles) == BENCH_RUNS and bench.get("runs") == str(BENCH_RUNS) and
         bench.get("cpu_hz") == "64000000",
+    }
+    out = {"layers_equal": f"{len(equal)}/{len(want)}", "random": {"seed": rnd.get("seed"), "equal": f"{random_equal}/{count}"}}
+    if len(cycles):
+        out["bench"] = {"runs": len(cycles), "cycles_mean": float(cycles.mean()), "cycles_min": int(cycles.min()),
+                        "cycles_max": int(cycles.max()), "ms_mean": float(cycles.mean() / 64000),
+                        "cycles_per_mac": float(cycles.mean() / MACS), "macs": MACS}
+        out["layer_cycles"] = {r["layer"]: int(r["cyc_mean"]) for r in rows["LC"]}
+    return checks, out
+
+
+def check_log(lines: list, package: Package, build: dict | None) -> dict:
+    """lines = device lines of one session (text only); build = the image's build check, if known."""
+    from week6_common import kv
+    ready, stack = (next((kv(t) for t in reversed(lines) if t.startswith(tag)), {})
+                    for tag in ("READY WEEK16", "STACK main "))
+    first_image = "rice_header_sha256" not in ready            # 2efaf7b, 25/12: no PARAMS command, no Rice
+    parts, mode = {"FLASH": []}, "FLASH"
+    for text in lines:
+        if text.startswith("PARAMS mode="):
+            mode = kv(text)["mode"]
+            parts.setdefault(mode, [])
+        parts[mode].append(text)
+    checks = {
+        "image_uses_the_approved_package": ready.get("package_manifest_sha256") == MANIFEST_SHA256 and
+        ready.get("params_header_sha256") == package.files["head_int8_parameters.h"],
+        "image_is_the_checked_build": build is None or (build["status"] == "PASS" and
+                                                        ready.get("build") == build["build_id"]),
+        "no_error_line": not any(t.startswith(("ERROR", "BENCH ERROR", "RICEBENCH ERROR")) for t in lines),
         "main_stack_margin_1k": bool(stack) and int(stack["size"]) - int(stack["used"]) >= 1024,
     }
+    modes = {}
+    for name in MODES[:1] if first_image else MODES:
+        mode_checks, modes[name.lower()] = check_mode(parts.get(name, []), package)
+        checks |= {f"{name.lower()}_{k}": ok for k, ok in mode_checks.items()}
     report = {
-        "schema": "week16-int8-check/1", "status": "PASS" if all(checks.values()) else "FAIL",
+        "schema": "week16-int8-check/2", "status": "",
         "scope": "dongle on laptop USB power: correctness and CPU time, never energy numbers",
         "checks": checks, "build_id": ready.get("build"), "package_manifest_sha256": MANIFEST_SHA256,
-        "golden_beats": GOLDEN, "edge_beats": beats - GOLDEN, "layers_equal": f"{len(equal)}/{len(want)}",
-        "random": {"seed": rnd.get("seed"), "equal": f"{random_equal}/{count}"},
-        "main_stack": stack,
+        "golden_beats": GOLDEN, "edge_beats": len(package.beats) - GOLDEN, "main_stack": stack,
+        "head_ram_bytes": ready.get("head_ram"), "int8_params_in": modes,
     }
-    if len(cycles):
-        report["bench"] = {"runs": len(cycles), "cycles_mean": float(cycles.mean()), "cycles_min": int(cycles.min()),
-                           "cycles_max": int(cycles.max()), "ms_mean": float(cycles.mean() / 64000),
-                           "cycles_per_mac": float(cycles.mean() / MACS), "macs": MACS}
-        report["layer_cycles"] = {r["layer"]: int(r["cyc_mean"]) for r in rows["LC"]}
+    if not first_image:
+        import week16_rice
+        report["rice"] = week16_rice.check(lines, package.beats, kv)
+        checks |= report["rice"].pop("checks")
+        checks["rice_header_is_the_generated_one"] = ready.get("rice_header_sha256") == \
+            sha256_bytes(week16_rice.golden_header().encode("ascii"))
+    report["status"] = "PASS" if all(checks.values()) else "FAIL"
     return report
 
 
@@ -214,10 +249,15 @@ def write_check(out: Path, report: dict) -> int:
     path.write_bytes((json.dumps(report, indent=2) + "\n").encode("utf-8"))
     for name, ok in report["checks"].items():
         print(f"{'PASS' if ok else 'FAIL'} {name}")
-    if "bench" in report:
-        b = report["bench"]
-        print(f"s10 INT8: {b['ms_mean']:.2f} ms, {b['cycles_per_mac']:.3f} cycles/MAC "
-              f"(min {b['cycles_min']}, max {b['cycles_max']} cycles)")
+    for name, mode in report["int8_params_in"].items():
+        if "bench" in mode:
+            b = mode["bench"]
+            print(f"s10 INT8, parameters in {name}: {b['ms_mean']:.2f} ms, {b['cycles_per_mac']:.3f} cycles/MAC "
+                  f"(min {b['cycles_min']}, max {b['cycles_max']} cycles)")
+    if "bench" in report.get("rice", {}):
+        b = report["rice"]["bench"]
+        print(f"RICE-V1 encoder: {b['us_mean']:.1f} us (min {b['cycles_min']}, max {b['cycles_max']} cycles), body "
+              f"{b['body_length_mean']:.1f} B on average over the 20 golden beats")
     print(f"RESULT: {report['status']} -> {path}")
     return 0 if report["status"] == "PASS" else 1
 
@@ -236,21 +276,25 @@ def cmd_check(args) -> int:
 
 def cmd_lab(args) -> int:
     import week6_lab as w6
+    import week16_rice
     package, build = Package(args.package), load_build(args.report_dir)     # before touching the dongle
     out = w6.new_out(args.out)
     (out / "session.json").write_bytes((json.dumps({
         "schema": "week16-int8-session/1", "command": sys.argv, "started_utc": datetime.now(timezone.utc).isoformat(),
-        "tool_sha256": {n: sha256_file(HERE / n) for n in ("week16_int8.py", "week6_lab.py", "week6_common.py")},
+        "tool_sha256": {n: sha256_file(HERE / n) for n in ("week16_int8.py", "week16_rice.py", "week6_lab.py", "week6_common.py")},
         "report_dir": str(args.report_dir), "scope": "laptop USB power: no energy numbers"}, indent=2) + "\n")
         .encode("utf-8"))
     cdc = w6.Cdc(args.port, out / "cdc.log")
     try:
         cdc.open()
         cdc.wait(r"^READY WEEK16 ", 0, 20)
-        for command, end, timeout in (("VERIFY", "VERIFY END", 180), ("BENCH", "BENCH (END|ERROR)", 180),
-                                      ("LAYERS", "LAYERS END", 60),
-                                      (f"RANDOM {args.seed} {args.count}", "RANDOM END|ERROR", 60 + args.count),
-                                      ("STACK", "STACK END", 10)):
+        int8 = (("VERIFY", "VERIFY END", 180), ("BENCH", "BENCH (END|ERROR)", 180), ("LAYERS", "LAYERS END", 60),
+                (f"RANDOM {args.seed} {args.count}", "RANDOM END|ERROR", 60 + args.count))
+        for command, end, timeout in (
+                *((c for mode in MODES for c in ((f"PARAMS {mode}", "PARAMS mode=|ERROR", 10), *int8))),
+                ("RICE", "RICE END", 60),
+                (f"RICERANDOM {week16_rice.RANDOM_SEED} {week16_rice.RANDOM_COUNT}", "RICERANDOM END|ERROR", 60),
+                ("RICEBENCH", "RICEBENCH (END|ERROR)", 60), ("STACK", "STACK END", 10)):
             print(cdc.wait(f"^({end})", cdc.send(command), timeout)[1])
     finally:
         cdc.close()

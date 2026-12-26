@@ -8,6 +8,10 @@
  *
  * Input is the float32 normalized beat that the FP32 head reads; the input quantization is part of
  * the run, so its time and energy count in t_dev and E_dev of s10 (plan of KA4).
+ *
+ * Built with HEAD_INT8_PARAMS_RAM_BUFFER, the module can also copy the parameters of each convolution
+ * to RAM before it runs (the copy is part of the run): the kernels read every weight up to 180 times and
+ * the nRF52840 has no cache on the data path to Flash. Same bytes, more RAM.
  */
 #ifndef WEEK16_HEAD_INT8_H
 #define WEEK16_HEAD_INT8_H
@@ -45,7 +49,16 @@ typedef void (*head_int8_hook)(enum head_int8_layer layer, const int8_t *data, s
 int head_int8_run(const float x[HEAD_INT8_INPUT_LENGTH], struct head_int8_result *out,
 		  head_int8_hook hook, void *user);
 
-/* Static RAM of the module: two activation buffers and the CMSIS-NN scratch buffer. */
+enum head_int8_params {
+	HEAD_INT8_PARAMS_FLASH,        /* the default after boot */
+	HEAD_INT8_PARAMS_RAM,
+};
+
+/* Where the convolutions read their parameters; -1 = this build has no RAM buffer (mode unchanged). */
+int head_int8_set_params(enum head_int8_params mode);
+
+/* Static RAM of the module: two activation buffers, the CMSIS-NN scratch buffer and, if built in, the
+ * parameter buffer. */
 size_t head_int8_ram_bytes(void);
 
 #endif

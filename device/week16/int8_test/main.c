@@ -1,14 +1,17 @@
 /*
- * Week 16, CH7: test image of the s10 INT8 head (head_int8.c) on the dongle. USB CDC, no radio, no
- * NVS, no markers: it answers one question before the head goes into the lab C firmware: does the
- * DSP path of CMSIS-NN on the Cortex-M4 give SV3's reference bytes, and how many cycles does it take?
+ * Week 16, CH7: test image of the s10 INT8 head (head_int8.c) and of the RICE-V1 codec (rice_test.c) on the
+ * dongle. USB CDC, no radio, no NVS, no markers: it answers two questions before both go into the lab C
+ * firmware: do they give the reference bytes on the Cortex-M4, and how many cycles do they take?
  *
+ * PARAMS FLASH|RAM where the convolutions read their parameters (head_int8.h); FLASH after boot. VERIFY,
+ *                  RANDOM, BENCH and LAYERS run in the current mode
  * VERIFY           20 golden beats of the package + 5 edge beats: SHA-256 of all 15 layers of each
  *                  beat, compared here with the embedded digests and again by the host with the package
  * RANDOM <s> <n>   n beats of a xorshift32 stream: one digest per beat over its 15 layers; the host
  *                  computes the same digests with s10_int8_ref.py
  * BENCH            week 7 method: 20 warm-up runs, then 5 runs of each golden beat, IRQs locked, DWT
  * LAYERS           cycles of each layer, mean over the 20 golden beats
+ * RICE, RICERANDOM, RICEBENCH: see rice_test.c
  * Laptop power: correctness and CPU-time evidence, never energy numbers.
  */
 #include <stdbool.h>
@@ -26,6 +29,7 @@
 #include <zephyr/sys/util.h>
 
 #include "head_int8.h"
+#include "rice_test.h"
 #include "sha256.h"
 #include "week16_build.h"
 #include "week16_int8_golden.h"
@@ -285,11 +289,15 @@ static void print_stack(const struct k_thread *thread, void *user_data)
 static void print_banner(void)
 {
 	printk("READY WEEK16 build=%s variant=%s package_manifest_sha256=%s params_header_sha256=%s "
-	       "golden_header_sha256=%s golden=%u beats=%u layers=%u macs=%u head_ram=%u\r\n",
+	       "golden_header_sha256=%s rice_header_sha256=%s golden=%u beats=%u layers=%u macs=%u "
+	       "head_ram=%u\r\n",
 	       WEEK16_BUILD_ID, WEEK16_VARIANT, WEEK16_PACKAGE_MANIFEST_SHA256,
-	       WEEK16_PARAMS_HEADER_SHA256, WEEK16_GOLDEN_HEADER_SHA256, WEEK16_INT8_GOLDEN,
+	       WEEK16_PARAMS_HEADER_SHA256, WEEK16_GOLDEN_HEADER_SHA256, WEEK16_RICE_HEADER_SHA256,
+	       WEEK16_INT8_GOLDEN,
 	       WEEK16_INT8_BEATS, HEAD_INT8_LAYERS, HEAD_INT8_MACS, (unsigned)head_int8_ram_bytes());
-	printk("COMMANDS STATUS | STACK | REBOOT | VERIFY | RANDOM <seed> <count> | BENCH | LAYERS\r\n");
+	printk("COMMANDS STATUS | STACK | REBOOT | PARAMS FLASH|RAM | VERIFY | RANDOM <seed> <count> | BENCH | "
+	       "LAYERS\r\n");
+	printk("COMMANDS RICE | RICERANDOM <seed> <count> | RICEBENCH\r\n");
 }
 
 static void dispatch(void)
@@ -310,6 +318,27 @@ static void dispatch(void)
 		printk("REBOOT\r\n");
 		k_msleep(100);
 		sys_reboot(SYS_REBOOT_COLD);
+	} else if (strcmp(cmd, "PARAMS") == 0) {
+		const char *mode = strtok_r(NULL, " ", &save);
+		const bool ram = mode != NULL && strcmp(mode, "RAM") == 0;
+
+		if (mode == NULL || (!ram && strcmp(mode, "FLASH") != 0) ||
+		    head_int8_set_params(ram ? HEAD_INT8_PARAMS_RAM : HEAD_INT8_PARAMS_FLASH) != 0) {
+			printk("ERROR usage PARAMS FLASH|RAM\r\n");
+		} else {
+			printk("PARAMS mode=%s\r\n", mode);
+		}
+	} else if (strcmp(cmd, "RICE") == 0) {
+		rice_verify(beat_input, WEEK16_INT8_BEATS);
+	} else if (strcmp(cmd, "RICEBENCH") == 0) {
+		rice_bench(beat_input, WEEK16_INT8_GOLDEN, BENCH_REPEATS);
+	} else if (strcmp(cmd, "RICERANDOM") == 0) {
+		if (parse_u32(strtok_r(NULL, " ", &save), &seed) && seed != 0u &&
+		    parse_u32(strtok_r(NULL, " ", &save), &count) && count >= 1u && count <= RICE_RANDOM_MAX) {
+			rice_random(seed, count);
+		} else {
+			printk("ERROR usage RICERANDOM <seed, not 0> <count 1..%u>\r\n", RICE_RANDOM_MAX);
+		}
 	} else if (strcmp(cmd, "VERIFY") == 0) {
 		cmd_verify();
 	} else if (strcmp(cmd, "RANDOM") == 0) {

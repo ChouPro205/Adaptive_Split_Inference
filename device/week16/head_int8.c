@@ -3,7 +3,9 @@
  * in SV3's check C8 of the integer reference. C8 went through the CMSIS-NN wrappers; on a core without
  * MVE they end in the two functions called here (arm_convolve_s8, arm_fully_connected_per_channel_s8),
  * so calling these directly gives the same code without linking the unused 1x1 and per-tensor kernels.
- * Parameters are in Flash and the activations in two static buffers used in turn: no allocation.
+ * Parameters are in Flash and the activations in two static buffers used in turn: no allocation. With
+ * HEAD_INT8_PARAMS_RAM, a convolution runs from a RAM copy of its parameters made just before it; the fully
+ * connected layers read each weight once, so a copy would gain nothing.
  */
 #include "head_int8.h"
 
@@ -57,9 +59,59 @@ static const struct weights convs[8] = {
 static int8_t buffers[2][MAX_ACTIVATION] __attribute__((aligned(4)));
 static int8_t scratch[SCRATCH_BYTES] __attribute__((aligned(4)));
 
+#if defined(HEAD_INT8_PARAMS_RAM_BUFFER)
+#define MAX_CHANNELS_OUT 64            /* conv5..conv8 */
+static struct {
+	int32_t bias[MAX_CHANNELS_OUT];
+	int32_t multiplier[MAX_CHANNELS_OUT];
+	int32_t shift[MAX_CHANNELS_OUT];
+	int8_t w[MAX_CHANNELS_OUT * KERNEL_SIZE * MAX_CHANNELS_IN] __attribute__((aligned(4)));
+} params_ram;
+static enum head_int8_params params_mode = HEAD_INT8_PARAMS_FLASH;
+
+int head_int8_set_params(enum head_int8_params mode)
+{
+	params_mode = mode;
+	return 0;
+}
+
+/* p itself, or its copy in RAM (valid until the next convolution). */
+static const struct weights *params_of(const struct weights *p, struct weights *copy)
+{
+	const size_t n = (size_t)p->c_out, size = n * KERNEL_SIZE * (size_t)p->c_in;
+
+	if (params_mode == HEAD_INT8_PARAMS_FLASH || n > MAX_CHANNELS_OUT || size > sizeof(params_ram.w)) {
+		return p;
+	}
+	memcpy(params_ram.w, p->w, size);
+	memcpy(params_ram.bias, p->bias, n * sizeof(int32_t));
+	memcpy(params_ram.multiplier, p->multiplier, n * sizeof(int32_t));
+	memcpy(params_ram.shift, p->shift, n * sizeof(int32_t));
+	*copy = *p;
+	copy->w = params_ram.w;
+	copy->bias = params_ram.bias;
+	copy->multiplier = params_ram.multiplier;
+	copy->shift = params_ram.shift;
+	return copy;
+}
+#define PARAMS_RAM_BYTES sizeof(params_ram)
+#else
+int head_int8_set_params(enum head_int8_params mode)
+{
+	return mode == HEAD_INT8_PARAMS_FLASH ? 0 : -1;
+}
+
+static const struct weights *params_of(const struct weights *p, struct weights *copy)
+{
+	(void)copy;
+	return p;
+}
+#define PARAMS_RAM_BYTES 0u
+#endif
+
 size_t head_int8_ram_bytes(void)
 {
-	return sizeof(buffers) + sizeof(scratch);
+	return sizeof(buffers) + sizeof(scratch) + PARAMS_RAM_BYTES;
 }
 
 /* q = clamp(roundf(x * inv_scale) + zero_point, -128, 127): one float32 multiply, half away from
@@ -85,8 +137,10 @@ static void quantize_input(const float *x, int8_t *q)
 	}
 }
 
-static int conv(const struct weights *p, const int8_t *in, int8_t *out)
+static int conv(const struct weights *flash, const int8_t *in, int8_t *out)
 {
+	struct weights copy;
+	const struct weights *p = params_of(flash, &copy);
 	const cmsis_nn_conv_params params = {
 		.input_offset = p->input_offset, .output_offset = p->output_offset, .stride = {1, 1},
 		.padding = {KERNEL_SIZE / 2, 0}, .dilation = {1, 1}, .activation = {p->act_min, p->act_max},

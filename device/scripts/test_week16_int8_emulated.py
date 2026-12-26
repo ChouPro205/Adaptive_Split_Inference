@@ -4,8 +4,8 @@ Cortex-M4 (Unicorn) and compare all 15 layers with SV3's integer reference, byte
 
   <python with unicorn and pyelftools> -B device/scripts/test_week16_int8_emulated.py --report-dir DIR
          [--random 200]
-This is the code the dongle will execute, DSP instructions (SMLAD, SXTB16...) included, which the gcc host test
-does not cover. The kernel is not booted: Flash and initialized data are loaded, the FPU is switched on and the
+Both parameter modes (Flash, RAM copy) are run. This is the code the dongle will execute, DSP instructions (SMLAD,
+SXTB16...) included, which the gcc host test does not cover. The kernel is not booted: Flash and initialized data are loaded, the FPU is switched on and the
 function is called; one weight byte is then changed to show that the comparison detects it. Unicorn has no
 cycle model. The core issues at most one instruction per cycle (IT may be folded and is not counted), so the
 instruction count bounds the time from below; the time itself comes from the dongle. Exit 0 = PASS.
@@ -55,6 +55,14 @@ class Emulator:
     def _layer(self, uc, _address, _size, _user):
         layer, data, size = (uc.reg_read(r) for r in (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2))
         self.outputs[self.layers[layer]] = bytes(uc.mem_read(data, size))
+
+    def set_params(self, mode: int) -> None:
+        """head_int8_set_params(): 0 = Flash, 1 = RAM copy."""
+        for register, value in ((UC_ARM_REG_R0, mode), (UC_ARM_REG_SP, STACK_TOP), (UC_ARM_REG_LR, STUB_RETURN | 1)):
+            self.uc.reg_write(register, value)
+        self.uc.emu_start(self.symbols["head_int8_set_params"] | 1, STUB_RETURN)
+        if self.uc.reg_read(UC_ARM_REG_R0) != 0:
+            raise SystemExit("this image has no RAM parameter buffer")
 
     def run(self, x: np.ndarray) -> tuple[dict, bytes, int]:
         uc, self.outputs = self.uc, {}
@@ -109,14 +117,20 @@ def main() -> int:
     beats = np.concatenate([package.beats, w16.random_beats(w16.RANDOM_SEED, args.random)])
     digests, labels = package.beat_digests(beats)
     emulator = Emulator(args.report_dir / "build/zephyr/zephyr.elf", package.layers)
-    for i, x in enumerate(beats):
-        outputs, logits, label = emulator.run(x)
-        for name in package.layers if i < len(package.beats) else ():
-            assert w16.sha256_bytes(outputs[name]) == package.digest(i, name), f"beat {i} layer {name}"
-        assert w16.sha256_bytes(b"".join(outputs[n] for n in package.layers)) == digests[i], f"beat {i}"
-        assert logits == outputs["fc2"] and label == labels[i], f"beat {i} label"
-    counts, stack = emulator.count_instructions(package.beats[0]), emulator.stack_bytes(package.beats[0])
-    total = sum(counts.values())
+    lines = []
+    for mode, where in enumerate(("Flash", "RAM")):
+        emulator.set_params(mode)
+        for i, x in enumerate(beats):
+            outputs, logits, label = emulator.run(x)
+            for name in package.layers if i < len(package.beats) else ():
+                assert w16.sha256_bytes(outputs[name]) == package.digest(i, name), f"{where} beat {i} layer {name}"
+            assert w16.sha256_bytes(b"".join(outputs[n] for n in package.layers)) == digests[i], f"{where} beat {i}"
+            assert logits == outputs["fc2"] and label == labels[i], f"{where} beat {i} label"
+        counts, stack = emulator.count_instructions(package.beats[0]), emulator.stack_bytes(package.beats[0])
+        total = sum(counts.values())
+        lines.append(f"parameters in {where}: head stack {stack} B; golden beat 0: {total} instructions = "
+                     f"{total / w16.MACS:.3f} per MAC, so at least {total / 64000:.0f} ms at 64 MHz: "
+                     + ", ".join(f"{k} {v}" for k, v in counts.items()))
     address = emulator.symbols["sv3_s10i8_conv5_weights"] + 1000
     emulator.uc.mem_write(address, bytes([emulator.uc.mem_read(address, 1)[0] ^ 0x40]))
     emulator.uc.ctl_flush_tb()
@@ -124,9 +138,8 @@ def main() -> int:
     wrong = [n for n in package.layers if w16.sha256_bytes(outputs[n]) != package.digest(0, n)]
     assert wrong and wrong[0] == "conv5", wrong
     print(f"PASS test_week16_int8_emulated: {len(package.beats)} beats + {args.random} random beats equal on 15 "
-          f"layers; a changed conv5 weight is detected at {wrong[0]}")
-    print(f"head stack {stack} B; golden beat 0: {total} instructions = {total / w16.MACS:.3f} per MAC, so at least "
-          f"{total / 64000:.0f} ms at 64 MHz: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+          f"layers, parameters in Flash and in RAM; a changed conv5 weight is detected at {wrong[0]}")
+    print("\n".join(lines))
     return 0
 
 
