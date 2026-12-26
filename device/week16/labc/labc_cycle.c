@@ -18,6 +18,7 @@
 
 #define CPU_HZ 64000000u
 #define REFUSED_PULSES 5u
+#define CENTRAL_SETTLE_MS 500	/* from a new connection to the first request of the dongle */
 #define MARKER_LINK MARKER_PROTECTION	/* D1: link procedure, Rice encoder or received status, told apart by the plan */
 
 BUILD_ASSERT(LABC_PLAN_RADIO == IS_ENABLED(CONFIG_BT), "this session needs the other variant (radio or not)");
@@ -113,6 +114,8 @@ static uint32_t last_request_id;
 static bool link_started;
 static int current_state = -1;		/* state in force, -1 = not connected or unknown */
 static uint32_t state_connection;	/* link_disconnections() when it was set */
+static bool secure_wanted;		/* SECURE of the plan, until the next RADIO */
+static bool link_encrypted(void);
 
 static uint32_t next_request_id(void)
 {
@@ -310,6 +313,7 @@ static void run_radio(bool on, struct labc_result *r)
 	marker_on(MARKER_LINK);
 	const uint32_t m0 = k_uptime_get_32();
 
+	secure_wanted = false;
 	if (on) {
 		const bool first = !link_started;
 
@@ -325,6 +329,9 @@ static void run_radio(bool on, struct labc_result *r)
 			r->error = LABC_E_REFUSED;
 			goto out;
 		}
+		/* The central may still be changing the parameters of the new connection. A PHY request at that
+		 * moment ended the link with 0x23 (laptop, 26/12: 3 of 3 such cases). */
+		k_msleep(CENTRAL_SETTLE_MS);
 		r->error = apply(&labc_states[0]);
 		set_state(r->error == LABC_OK ? 0 : -1);
 	} else {
@@ -401,6 +408,8 @@ static void run_secure(struct labc_result *r)
 	marker_on(MARKER_LINK);
 	const uint32_t m0 = k_uptime_get_32();
 	const int err = secure_conn == NULL ? -ENOTCONN : bt_conn_set_security(secure_conn, BT_SECURITY_L2);
+
+	secure_wanted = true;
 
 	r->error = err == 0 ? LABC_OK : LABC_E_HCI;
 	while (err == 0 && !link_encrypted()) {
@@ -524,13 +533,15 @@ static enum labc_error exchange(const struct labc_out *t, int body, struct labc_
 	return error;
 }
 
-/* The state of a visit: the connection may have dropped, or the central may have refused the change. */
+/* The state of a visit: the connection may have dropped, or the central may have refused the change. Without the
+ * encryption that the plan asked for (refused, or lost with the connection) the beats are skipped too: a PPK2 trace
+ * could not tell them from encrypted ones. */
 static enum labc_error state_error(uint8_t state)
 {
 	if (!link_started || !link_ready()) {
 		return LABC_E_NOT_READY;
 	}
-	return state_in_force() == state ? LABC_OK : LABC_E_SKIPPED;
+	return state_in_force() == state && (!secure_wanted || link_encrypted()) ? LABC_OK : LABC_E_SKIPPED;
 }
 
 static void run_idle(uint16_t ms, struct labc_result *r)

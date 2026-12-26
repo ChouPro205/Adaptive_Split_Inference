@@ -126,6 +126,14 @@ static void pace(void)
 	k_msleep(3);   /* keep the CDC TX FIFO from overflowing on long dumps (week 3/5 lesson) */
 }
 
+/* The CDC ACM driver sends no zero-length packet after a printk() output of n x 64 bytes: the host would hold it back.
+ * One more line in a packet of its own ends the transfer. */
+static void flush_line(void)
+{
+	pace();
+	printk("\r\n");
+}
+
 static bool console_line(void)
 {
 	unsigned char byte;
@@ -322,11 +330,13 @@ static void console_loop(void)
 		if (connected && !connected_before) {
 			k_msleep(100);
 			print_banner();
+			flush_line();
 			line_length = 0;
 			line_discard = false;
 		}
 		if (connected && console_line()) {
 			dispatch();
+			flush_line();
 		}
 		connected_before = connected;
 		k_msleep(10);
