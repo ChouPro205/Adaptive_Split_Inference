@@ -677,6 +677,8 @@ static void run(struct labc_result *r)
 		wait_slot(r->op == LABC_BEAT ? r->value : 0u, r);
 	} else {
 		next_slot = 0;
+		/* D4 must be seen low (10 us samples) after an entry that was only a CTRL pulse, a skipped beat. */
+		k_busy_wait(100);
 	}
 	switch (r->op) {
 	case LABC_IDLE:
