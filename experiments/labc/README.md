@@ -27,6 +27,8 @@ Mỗi phiên là một image và một lượt ghi PPK2, tối đa 16 phút.
 - **Pha ngẫu nhiên.** Mỗi nhịp có một ô 800 ms; chu kỳ bắt đầu trễ một khoảng so với đầu ô, trải đều trên cả connection interval hiệu dụng k·(1+L). Không có khoảng trễ này thì 800 ms gần như
   chia hết cho mọi k, chu kỳ nào cũng rơi vào cùng vài pha (đã thấy ở H5).
 - **C2b.** KV260 tự bật và tắt `EDGE_STATUS` (500 ms) mỗi 30 s trong khối rảnh và ghi log. Firmware bật marker D1 ngắn mỗi lần nhận, nên PPK2 tự phân biệt được đoạn có và không có.
+  Ở `c1` dongle không gửi request nào, nên KV260 theo đồng hồ: bắt đầu từ giây thứ 90 sau khi dongle bật notify, dừng hẳn khi connection interval từ 100 ms về lại 15 ms. Như vậy gói trạng
+  thái chỉ rơi vào hai khối rảnh, không rơi vào khối đo head. Ở `c2` và `c3` KV260 **không** gửi `EDGE_STATUS`; trạng thái hàng đợi chỉ đi kèm kết quả.
 
 ## 2. Lịch
 
@@ -56,6 +58,8 @@ quá ô 800 ms thì nhịp sau dời sang ô kế tiếp, và được đếm.
 ## 4. Số lấy ra
 
 - E_dev, C, t_tx, t_air,rt, E_sw, t_sw, P_conn, E_enc theo đúng định nghĩa của §5. Báo trung bình từng phiên, trung bình gộp và cột lõi.
+- P_conn lấy ở đoạn yên giữa hai thao tác, cắt đúng một số nguyên lần k·(1+L): đoạn nào cũng chứa đúng số event của nó, dù bắt đầu ngay sau một lần trao đổi. C dùng P_conn của cùng phiên, cùng
+  trạng thái, cùng chế độ mã hóa. E mỗi nhịp là cả ô, từ xung D4 này tới xung D4 sau, quy về đúng 800 ms bằng P_conn.
 - So với `s12_predictions.csv` theo từng ô, tách sai số của E_dev và của C (S12). Hai mức 10 % của S12 quyết định dải quét của các ô không đo.
 
 ## 5. Firmware
@@ -73,4 +77,5 @@ device\host\.venv\Scripts\python.exe -B device/scripts/week16_labc.py lab --port
 - Thử đường radio không cần KV260: `week16_labc_stub.py` biến laptop thành edge (câu trả lời giả, chỉ để kiểm đúng sai), rồi chạy `week16_labc.py lab --stub`.
 - Mọi request đều xin trạng thái hàng đợi (cờ `EDGE_STATE`), nên kết quả trả về dài 80 B như trong hệ thật, không phải 64 B như ở tuần 10.
 - Thứ tự xin một trạng thái radio: PHY, độ dài gói, rồi tham số kết nối. PHY là bước từng bị từ chối (2/11 lần ở H5); xin trước thì khi lỗi chưa có gì khác thay đổi.
-- Test trên máy tính: `device/scripts/test_week16_labc_host.py`.
+- Đo và phân tích PPK2: `week16_labc_ppk2.py session`; bảng của phiên có radio ở `week16_labc_radio.py`, có lệnh `s12` để so với dự đoán.
+- Test trên máy tính: `device/scripts/test_week16_labc_host.py`, `test_week16_labc_ppk2_host.py`, `test_week16_labc_radio_host.py`.
