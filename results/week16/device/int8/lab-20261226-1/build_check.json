@@ -1,0 +1,121 @@
+{
+  "schema": "week16-int8-build-check/1",
+  "status": "PASS",
+  "scope": "STATIC_BUILD_ONLY; bytes and cycles need the dongle (week16_int8.py lab)",
+  "variant": "int8-usb",
+  "build_id": "d4235eaf76ba-week16-int8-usb-p85320b92-20261226T150315Z",
+  "checks": {
+    "flash_load_offset_0x1000": true,
+    "flash_load_size_limits_to_nvs": true,
+    "image_starts_at_app_start": true,
+    "image_ends_before_nonce_store": true,
+    "storage_partition_0xdc000_16k": true,
+    "no_radio_no_nvs": true,
+    "usb_console": true,
+    "build_id_and_package_in_image": true,
+    "one_parameter_header_and_it_is_sv3s": true,
+    "cmsis_nn_compiled_for_cortex_m4": true,
+    "double_rounding": true,
+    "dsp_path_linked": true,
+    "head_no_fast_math": true,
+    "head_ram_in_symbols": true,
+    "rice_codec_of_the_contract": true,
+    "head_fits_the_ble_image": true
+  },
+  "elf_sha256": "bd63afcc1fcb040a0154abed45a96a0783e0a24e87522d064716a6dc6ad44b6a",
+  "bin_sha256": "13225127dc681b5f4bcb42cc5b2cdf9f124cdf162d77fb5b1ec842ec41a9fa16",
+  "bin_bytes": 250916,
+  "bin_limit_bytes": 897024,
+  "headroom_bytes": 646108,
+  "image_end_hex": "0x3e424",
+  "load_segments": [
+    {
+      "lma": 4096,
+      "filesz": 249388,
+      "memsz": 249388
+    },
+    {
+      "lma": 253484,
+      "filesz": 1524,
+      "memsz": 1524
+    },
+    {
+      "lma": 255008,
+      "filesz": 4,
+      "memsz": 4
+    }
+  ],
+  "ram_static_bytes": 63492,
+  "head_flash_bytes": 124142,
+  "head_ram_bytes": 34049,
+  "head_params_ram_bytes": 21248,
+  "rice_flash_bytes": 1748,
+  "head_flash_parts": {
+    "parameters": 113580,
+    "code_and_tables": 10562
+  },
+  "ble_image_estimate": {
+    "bin_bytes": 838466,
+    "headroom_bytes": 58558,
+    "ram_static_bytes": 139069
+  },
+  "smlad_instructions": {
+    "arm_nn_mat_mult_kernel_s8_s16": 12,
+    "arm_nn_vec_mat_mult_t_per_ch_s8": 84
+  },
+  "optimization": {
+    "arm_convolve_s8.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_nn_mat_mult_kernel_s8_s16.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_fully_connected_per_channel_s8.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_nn_vec_mat_mult_t_per_ch_s8.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "arm_max_pool_s8.c": [
+      "-Os",
+      "-Ofast"
+    ],
+    "head_int8.c": [
+      "-Os"
+    ],
+    "rice_v1.c": [
+      "-Os",
+      "-O2"
+    ],
+    "i1v2_r1.c": [
+      "-Os"
+    ],
+    "i1v2_codec.c": [
+      "-Os"
+    ]
+  },
+  "head_symbols": {
+    "arm_convolve_s8": 1636,
+    "arm_convolve_s8_get_buffer_size": 40,
+    "arm_fully_connected_per_channel_s8": 118,
+    "arm_max_pool_s8": 964,
+    "arm_nn_mat_mult_kernel_row_offset_s8_s16": 1286,
+    "arm_nn_mat_mult_kernel_s8_s16": 1276,
+    "arm_nn_vec_mat_mult_t_per_ch_s8": 3748,
+    "arm_s8_to_s16_unordered_with_offset": 124,
+    "buffers": 11520,
+    "convs": 256,
+    "fcs.0": 64,
+    "head_int8_layer_names": 60,
+    "head_int8_ram_bytes": 6,
+    "head_int8_run": 972,
+    "head_int8_set_params": 12,
+    "params_mode": 1,
+    "params_ram": 21248,
+    "scratch": 1280
+  }
+}

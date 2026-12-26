@@ -1,0 +1,55 @@
+{
+  "schema": "week16-int8-check/1",
+  "status": "PASS",
+  "scope": "dongle on laptop USB power: correctness and CPU time, never energy numbers",
+  "checks": {
+    "image_uses_the_approved_package": true,
+    "image_is_the_checked_build": true,
+    "no_error_line": true,
+    "verify_all_layers_equal": true,
+    "verify_logits_and_labels_equal": true,
+    "device_comparison_agrees": true,
+    "random_beats_equal": true,
+    "bench_complete": true,
+    "main_stack_margin_1k": true
+  },
+  "build_id": "2efaf7bffcdb-week16-int8-usb-p85320b92-20261225T144254Z",
+  "package_manifest_sha256": "85320b92d09ff6511b7ee4649a036e0c3813a69bd1306e0bc85db968ae52913c",
+  "golden_beats": 20,
+  "edge_beats": 5,
+  "layers_equal": "375/375",
+  "random": {
+    "seed": "20261225",
+    "equal": "200/200"
+  },
+  "main_stack": {
+    "used": "1272",
+    "size": "8192"
+  },
+  "bench": {
+    "runs": 100,
+    "cycles_mean": 18859310.7,
+    "cycles_min": 18858542,
+    "cycles_max": 18859877,
+    "ms_mean": 294.67672968749997,
+    "cycles_per_mac": 3.5867731669131473,
+    "macs": 5258016
+  },
+  "layer_cycles": {
+    "q_in": 20780,
+    "conv1": 602860,
+    "conv2": 2063222,
+    "pool1": 94587,
+    "conv3": 1817955,
+    "conv4": 3217639,
+    "pool2": 84597,
+    "conv5": 2307725,
+    "conv6": 3313209,
+    "pool3": 61062,
+    "conv7": 2195541,
+    "conv8": 2862751,
+    "pool4": 39145,
+    "fc1": 177415,
+    "fc2": 1444
+  }
+}

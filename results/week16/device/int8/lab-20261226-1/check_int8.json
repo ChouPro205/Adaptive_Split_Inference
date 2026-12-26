@@ -1,0 +1,144 @@
+{
+  "schema": "week16-int8-check/2",
+  "status": "PASS",
+  "scope": "dongle on laptop USB power: correctness and CPU time, never energy numbers",
+  "checks": {
+    "image_uses_the_approved_package": true,
+    "image_is_the_checked_build": true,
+    "no_error_line": true,
+    "main_stack_margin_1k": true,
+    "flash_verify_all_layers_equal": true,
+    "flash_verify_logits_and_labels_equal": true,
+    "flash_device_comparison_agrees": true,
+    "flash_random_beats_equal": true,
+    "flash_bench_complete": true,
+    "ram_verify_all_layers_equal": true,
+    "ram_verify_logits_and_labels_equal": true,
+    "ram_device_comparison_agrees": true,
+    "ram_random_beats_equal": true,
+    "ram_bench_complete": true,
+    "rice_vectors_equal": true,
+    "rice_path_equal": true,
+    "rice_frames_equal": true,
+    "rice_random_equal": true,
+    "rice_random_covers_all_outcomes": true,
+    "rice_bench_complete": true,
+    "rice_header_is_the_generated_one": true
+  },
+  "build_id": "d4235eaf76ba-week16-int8-usb-p85320b92-20261226T150315Z",
+  "package_manifest_sha256": "85320b92d09ff6511b7ee4649a036e0c3813a69bd1306e0bc85db968ae52913c",
+  "golden_beats": 20,
+  "edge_beats": 5,
+  "main_stack": {
+    "used": "1680",
+    "size": "8192"
+  },
+  "head_ram_bytes": "34048",
+  "int8_params_in": {
+    "flash": {
+      "layers_equal": "375/375",
+      "random": {
+        "seed": "20261225",
+        "equal": "200/200"
+      },
+      "bench": {
+        "runs": 100,
+        "cycles_mean": 18513601.2,
+        "cycles_min": 18512558,
+        "cycles_max": 18514369,
+        "ms_mean": 289.27501875,
+        "cycles_per_mac": 3.521024127731829,
+        "macs": 5258016
+      },
+      "layer_cycles": {
+        "q_in": 21648,
+        "conv1": 605991,
+        "conv2": 1995645,
+        "pool1": 85419,
+        "conv3": 1783973,
+        "conv4": 3147041,
+        "pool2": 75704,
+        "conv5": 2272840,
+        "conv6": 3260338,
+        "pool3": 54472,
+        "conv7": 2169475,
+        "conv8": 2827883,
+        "pool4": 34888,
+        "fc1": 177444,
+        "fc2": 1469
+      }
+    },
+    "ram": {
+      "layers_equal": "375/375",
+      "random": {
+        "seed": "20261225",
+        "equal": "200/200"
+      },
+      "bench": {
+        "runs": 100,
+        "cycles_mean": 14642706.2,
+        "cycles_min": 14641663,
+        "cycles_max": 14643474,
+        "ms_mean": 228.79228437499998,
+        "cycles_per_mac": 2.7848348502553053,
+        "macs": 5258016
+      },
+      "layer_cycles": {
+        "q_in": 21648,
+        "conv1": 548332,
+        "conv2": 1602300,
+        "pool1": 85419,
+        "conv3": 1400904,
+        "conv4": 2422408,
+        "pool2": 75707,
+        "conv5": 1758976,
+        "conv6": 2504110,
+        "pool3": 54475,
+        "conv7": 1720425,
+        "conv8": 2234835,
+        "pool4": 34891,
+        "fc1": 177444,
+        "fc2": 1469
+      }
+    }
+  },
+  "rice": {
+    "vectors": 28,
+    "path_beats": 25,
+    "frames": 7,
+    "random": {
+      "seed": "20261226",
+      "equal": "400/400"
+    },
+    "bench": {
+      "runs": 100,
+      "cycles_mean": 46478.97,
+      "cycles_min": 45388,
+      "cycles_max": 47168,
+      "us_mean": 726.23390625,
+      "body_length_mean": 160.05,
+      "cycles_by_beat": {
+        "0": 46314,
+        "1": 46273,
+        "2": 46388,
+        "3": 46328,
+        "4": 46433,
+        "5": 46387,
+        "6": 46107,
+        "7": 46183,
+        "8": 46159,
+        "9": 46735,
+        "10": 46661,
+        "11": 46654,
+        "12": 46501,
+        "13": 46638,
+        "14": 47168,
+        "15": 46447,
+        "16": 47040,
+        "17": 46444,
+        "18": 46457,
+        "19": 46262
+      }
+    }
+  }
+}
