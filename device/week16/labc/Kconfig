@@ -1,0 +1,50 @@
+mainmenu "Adaptive Split Inference week 16, lab C firmware"
+
+choice LABC_VARIANT
+	prompt "Variant"
+	default LABC_USB
+
+config LABC_USB
+	bool "USB CDC console: VERIFY, single ops, dry run of the plan (laptop power, no energy numbers)"
+
+config LABC_AUTO
+	bool "PPK2 session: runs the plan of the build by itself, no USB, console, log or LED"
+
+endchoice
+
+config LABC_INT8_PARAMS_RAM
+	bool "s10 INT8 head: copy the convolution parameters to RAM before use"
+
+config LABC_WANT_STATE
+	bool "Requests ask for the edge queue state in the answer (I1 v2 r1, 4), as in the G5 runs"
+	default y
+
+config LABC_BOOT_IDLE_S
+	int "Idle window after the boot self-test, radio off (s)"
+	default 15
+
+config LABC_SELFTEST_MS
+	int "Width of each marker pulse in the boot self-test D0..D4"
+	default 200
+
+config LABC_CTRL_MIN_US
+	int "Minimum CTRL pulse width so 100 kS/s sampling sees it"
+	default 200
+
+config LABC_STATE_TIMEOUT_MS
+	int "Time allowed for the central to grant a radio state"
+	default 8000
+
+config LABC_STATE_SETTLE_MS
+	int "Connected idle after STATE, RADIO on and SECURE"
+	default 2000
+
+config LABC_RECONNECT_TIMEOUT_MS
+	int "Reconnection, disconnection and pairing give up after this long"
+	default 30000
+
+config LABC_RESPONSE_TIMEOUT_MS
+	int "WAIT gives up after this long without the answer (no retry)"
+	default 5000
+
+source "Kconfig.zephyr"

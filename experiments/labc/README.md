@@ -57,3 +57,20 @@ quá ô 800 ms thì nhịp sau dời sang ô kế tiếp, và được đếm.
 
 - E_dev, C, t_tx, t_air,rt, E_sw, t_sw, P_conn, E_enc theo đúng định nghĩa của §5. Báo trung bình từng phiên, trung bình gộp và cột lõi.
 - So với `s12_predictions.csv` theo từng ô, tách sai số của E_dev và của C (S12). Hai mức 10 % của S12 quyết định dải quét của các ô không đo.
+
+## 5. Firmware
+
+Mã ở `device/week16/labc`, mỗi phiên một image. Plan và nhịp được sinh thẳng từ thư mục này lúc build; firmware tự tính lại SHA-256 của plan trong Flash, sai thì phát 10 xung D4 rồi dừng.
+
+```
+device\scripts\build_week16_labc.ps1 -Session bench -Mode usb -Int8Params RAM -ReportDir <thư mục mới>
+device\scripts\flash_week16.ps1 -Port COM6 -ReportDir <thư mục build> -ReceiptDir <thư mục biên nhận>
+device\host\.venv\Scripts\python.exe -B device/scripts/week16_labc.py lab --port COM7 --report-dir <thư mục build> --out <thư mục mới>
+```
+
+- `-Mode auto` là image đo PPK2: không USB, không console, tự chạy plan sau khi cấp điện (năm xung tự kiểm 200 ms, nghỉ 15 s, rồi đến plan). `-Mode usb` để chạy thử trên laptop, kiểm từng nhịp và cả plan, không cho số năng lượng.
+- `-Int8Params`: tham số head INT8 đọc từ Flash hay từ bản chép trong RAM. **Chốt 26/12/2026: RAM** cho mọi phiên đo năng lượng (228,8 ms so với 289,3 ms, chọn theo thời gian CPU, trước khi có số năng lượng nào; `results/week16/device/int8`). Bài báo thời gian của cả hai.
+- Thử đường radio không cần KV260: `week16_labc_stub.py` biến laptop thành edge (câu trả lời giả, chỉ để kiểm đúng sai), rồi chạy `week16_labc.py lab --stub`.
+- Mọi request đều xin trạng thái hàng đợi (cờ `EDGE_STATE`), nên kết quả trả về dài 80 B như trong hệ thật, không phải 64 B như ở tuần 10.
+- Thứ tự xin một trạng thái radio: PHY, độ dài gói, rồi tham số kết nối. PHY là bước từng bị từ chối (2/11 lần ở H5); xin trước thì khi lỗi chưa có gì khác thay đổi.
+- Test trên máy tính: `device/scripts/test_week16_labc_host.py`.
