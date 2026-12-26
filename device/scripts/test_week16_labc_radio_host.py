@@ -30,9 +30,10 @@ SWITCH = {0: (50.0, 900.0), 1: (400.0, 700.0), 2: (300.0, 800.0), 3: (500.0, 100
 STATUS_UA, STATUS_MS = 3000.0, 0.2
 
 
-def make(entries: list, refuse: int | None = None, status=(), boot_s: float = 1.0, post_s: float = 1.0) -> tuple[ep.Trace, int]:
+def make(entries: list, refuse=(), status=(), boot_s: float = 1.0, post_s: float = 1.0, lose: int | None = None) -> tuple[ep.Trace, int]:
     """Currents above the connection per phase, on top of a connection of the state in force. status = (first s, last s) after
-    the start of an IDLE row with a value of 60 s: one packet every 500 ms. The connection ends 0.5 s after the last entry."""
+    the start of an IDLE row with a value of 60 s: one packet every 500 ms. The connection ends 0.5 s after the last entry.
+    refuse: indexes of STATE or SECURE entries; lose: the connection (and its encryption) ends right after this BEAT."""
     pieces, t = [], 0.0                                            # (start ms, ms, marker, uA)
     spans = [(0.0, plan.BASE, False, False)]                       # (from ms, state, connected, encrypted)
 
@@ -47,6 +48,7 @@ def make(entries: list, refuse: int | None = None, status=(), boot_s: float = 1.
     selftest_end = t
     add(None, 1000.0 * boot_s, 0.0)
     slot, visit, connected, secure, state = None, False, False, False, plan.BASE
+    wanted = False                                                 # encryption asked for by the plan
     for e in entries:
         if e.op in (plan.BEAT, plan.HEAD):
             slot = t if slot is None else slot
@@ -64,8 +66,9 @@ def make(entries: list, refuse: int | None = None, status=(), boot_s: float = 1.
                     pieces.append((t + 1000 * lo + 500 * i, STATUS_MS, "link", STATUS_UA))
             t += e.value
         elif e.op in (plan.STATE, plan.RADIO, plan.SECURE):
-            refused = e.op == plan.STATE and e.state == refuse
+            refused = e.index in refuse
             visit = refused if e.op != plan.SECURE else visit
+            wanted = e.op == plan.SECURE or (wanted and e.op == plan.STATE)
             add("link", *SWITCH[e.state])
             if refused:
                 for _ in range(5):
@@ -77,13 +80,16 @@ def make(entries: list, refuse: int | None = None, status=(), boot_s: float = 1.
                 state = e.state
             spans.append((t, state, connected, secure))
             t += 2000.0 if e.op != plan.RADIO or e.arg else 0.0
-        elif not (visit and e.op == plan.BEAT):
+        elif not (e.op == plan.BEAT and (visit or (wanted and not secure))):
             add("dev", *HEAD[e.arg])
             if e.op == plan.BEAT and e.arg < plan.S10_FP32:
                 if e.arg == plan.S0_RICE:
                     add("link", *ENC)
                 add("tx", *TX)
                 add("wait", *WAIT)
+            if e.index == lose:
+                visit, secure = True, False
+                spans.append((t, state, True, False))
     spans.append((t + 500.0, plan.BASE, False, False))
     t += 1000.0 * post_s
     n = round(100 * t)
@@ -160,7 +166,8 @@ def main() -> int:
         assert sw["granted"] == 3 and sw["refused"] == 0 and abs(sw["t_ms"]["mean"] - SWITCH[s][0]) < 0.02, sw
     assert out["procedures"]["RADIO on"]["granted"] == 1 and out["procedures"]["STATE base"]["each"][0]["from"] == "base"
 
-    refused, rows = run(c2[:cut], refuse=plan.CODED)
+    coded = [e.index for e in c2[:cut] if e.op == plan.STATE and e.state == plan.CODED]
+    refused, rows = run(c2[:cut], refuse=coded)
     assert refused["procedures"]["STATE coded-k30"]["refused"] == 3 and not any(k.startswith("coded") for k in refused["cells"])
     assert "coded-k30" not in refused["P_conn"] and refused["cells"]["base/s0-raw"]["n"] == 15
 
@@ -184,6 +191,19 @@ def main() -> int:
         assert d["n"] == [8, 8] and abs(d["mean"]) < 4 * V, d
     assert set(out["cells"]) == {f"{s}{e}/{a}" for s in ("base", "k100") for e in ("", "+enc") for a in ("s0-raw", "s2-int8")}
 
+    # Encryption refused, then lost in the middle of the second visit of another connection: no beat of an unencrypted link may
+    # enter a "+enc" cell, nor its quiet time a "+enc" P_conn.
+    secure = [e.index for e in c3 if e.op == plan.SECURE][:2]
+    refused, rows = run(c3[:76], refuse=secure[:1])
+    assert not any("+enc" in k for k in (*refused["cells"], *refused["P_conn"])) and refused["procedures"]["SECURE"]["refused"] == 1
+    assert sum(r["result"] == "SKIPPED" for r in rows) == 32 and refused["cells"]["base/s0-raw"]["n"] == 8
+    beats = [e.index for e in c3[secure[0]:76] if e.op == plan.BEAT]
+    lost, rows = run(c3[:76], lose=beats[5])
+    assert [r["index"] for r in rows if r["result"] == "LOST"] == [beats[5]] and sum(r["result"] == "SKIPPED" for r in rows) == 26
+    assert sum(c["n"] for k, c in lost["cells"].items() if "+enc" in k) == 5
+    near(lost["P_conn"]["base+enc"]["P_conn_gross_mW"], p_conn(plan.BASE, ENC_EVENT_UA), 0.005, "P_conn while encrypted")
+    assert "k100+enc" not in lost["P_conn"]
+
     # S12: a table that is 5 % low everywhere, and one cell without a prediction error to report.
     session = {"cells": {"base/s0-raw": {"enough": True, "E_active_uJ": {"mean": 100.0}, "t_active_ms": {"mean": 80.0}, "E_dev_uJ": {"mean": 8.0}, "C_uJ": {"mean": 150.0}}}}
     guess = {"radio_id": "base", "action": "s0-raw", "E_cycle_uJ": "95", "T_ms": "80", "E_beat_uJ": "1400", "E_dev_uJ": "7", "C_uJ": "150"}
@@ -193,7 +213,7 @@ def main() -> int:
         whole = whole_session(session)
         assert whole["status"] == "PASS" and len(whole["cells"]) == cells and all(c["enough"] for c in whole["cells"].values()), (
             session, [k for k, ok in whole["checks"].items() if not ok], whole["cells"].keys())
-    print("PASS test_week16_labc_radio_host: c2 (three rounds, one refused state), c1 status packets, c3 encryption, S12 comparison, three whole sessions")
+    print("PASS test_week16_labc_radio_host: c2 (three rounds, one refused state), c1 status packets, c3 encryption (also refused and lost), S12 comparison, three whole sessions")
     return 0
 
 

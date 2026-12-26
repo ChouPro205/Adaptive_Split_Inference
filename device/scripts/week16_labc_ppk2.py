@@ -65,7 +65,7 @@ def segment(trace: ep.Trace, after: int, entries: list) -> tuple[list, int]:
     runs = {n: ep.channel_runs(trace.bits, c) for n, c in CH.items()}
     starts, ends = (x[runs["ctrl"][0] > after] for x in runs["ctrl"])
     volt, off = trace.v_supply_mv / 1000.0, int(trace.info.get("dut_power_off_sample", trace.n))
-    rows, j, refused_visit = [], 0, False
+    rows, j, explained = [], 0, False
     for e in entries:
         row = {"index": e.index, "block": e.block, "op": plan.OPS[e.op], "radio_id": plan.STATE_IDS[e.state],
                "arg": plan.ACTIONS[e.arg] if e.op in (plan.BEAT, plan.HEAD, plan.ENC) else e.arg, "beat": e.sample, "value": e.value,
@@ -86,12 +86,17 @@ def segment(trace: ep.Trace, after: int, entries: list) -> tuple[list, int]:
                 j += 1
             if pulses:
                 row["result"] = "REFUSED" if len(pulses) == REFUSED_PULSES else "BAD_SIGNATURE"
-            refused_visit = bool(pulses) and e.op == plan.STATE
+            explained = bool(pulses)
         stop = int(starts[j]) if j < starts.size else (min(off, ctrl_end + round(e.value / MS)) if e.op == plan.IDLE else off)
         inside = {n: list(zip(*(x[np.searchsorted(s, start):np.searchsorted(s, stop)].tolist() for x in (s, f)))) for n, (s, f) in runs.items()}
         need = expected_phases(e)
-        if e.op == plan.BEAT and refused_visit and not any(inside[n] for n in ("dev", "link", "tx", "wait")):
+        if e.op == plan.BEAT and not any(inside[n] for n in ("dev", "link", "tx", "wait")):
+            # The firmware skips a beat only without the link, the state or the encryption that the plan asked for. With no
+            # refusal before it, the connection was lost during or after the last beat that ran: that one does not count.
             row["result"], need = "SKIPPED", ("ctrl",)
+            before = rows[-2] if len(rows) > 1 else {}
+            if not explained and before.get("op") == "BEAT" and before["result"] == "OK":
+                before["result"] = "LOST"
         for n in CH:
             count = len(inside[n])
             if n == "ctrl" or (n == "link" and e.op == plan.IDLE):
@@ -193,7 +198,7 @@ def analyze(out: Path, record: dict, suffix: str = "") -> int:
     last = max((r["stop_sample"] if r["op"] == "IDLE" else r["active_end_sample"] for r in rows if "stop_sample" in r), default=0)
     post = w9p.post_session_events(trace, [{"end_sample": last}], i_idle) if rows else {"found": False}
     five_volts = abs(trace.v_supply_mv - 5000.0) < 1
-    results = {k: sum(r["result"] == k for r in rows) for k in ("OK", "REFUSED", "SKIPPED", "MISSING", "BAD_SIGNATURE")}
+    results = {k: sum(r["result"] == k for r in rows) for k in ("OK", "REFUSED", "SKIPPED", "LOST", "MISSING", "BAD_SIGNATURE")}
     refused_ok = session != "bench"
     link = radio.tables(trace, rows) if refused_ok and rows else {}
     quiet = off_blocks_quiet(trace, rows) if session == "c1" and rows else {}

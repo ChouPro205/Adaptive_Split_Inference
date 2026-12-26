@@ -8,7 +8,9 @@ the check of its log. No energy numbers here (USB power); the PPK2 captures are 
   check --session <dir> --report-dir <build> [--stub]     the same check again on a saved log
 
 --stub: the edge is week16_labc_stub.py on this laptop. Its answers are known, so they are compared too; a radio state that
-Windows refuses is counted and its beats must be skipped, instead of failing the check.
+Windows refuses, or a connection that ends while the state changes, is counted and its beats must be skipped, instead of
+failing the check. Reasons accepted: 0x16 (RADIO off of the plan) and 0x2a (the central started a link procedure of its own
+while the dongle asked for one); any other one fails the check.
 
 Run with device/host/.venv; gcc on PATH or CC.
 """
@@ -156,13 +158,17 @@ def check_log(lines: list, want: list, build_check: dict | None, stub: bool = Fa
     first = int(begin[0]["first"]) if begin else 0
     planned = rows[first:first + int(begin[0]["count"])] if begin else []
 
-    # With the stub: the entries that Windows refused, and the beats of those visits.
+    # With the stub: the entries that Windows refused or dropped, and the beats of those visits.
     refused, visit = set(), False
     for g, r in zip(ops, planned):
         if r.op in (plan.STATE, plan.RADIO):
-            visit = stub and r.op == plan.STATE and g["res"] == "REFUSED"
-        if visit and (r.op == plan.STATE or (r.op == plan.BEAT and g["res"] == "SKIPPED")):
+            visit = stub and r.op == plan.STATE and g["res"] in ("REFUSED", "DISCONNECT")
+        if visit and (r.op == plan.STATE or (r.op == plan.BEAT and g["res"] in ("SKIPPED", "NOT_READY"))):
             refused.add(r.index)
+    secure, encrypted = False, {}                             # by the plan: from SECURE to the end of the connection
+    for r in planned:
+        secure = r.op == plan.SECURE or (secure and r.op != plan.RADIO)
+        encrypted[r.index] = "1" if secure else "0"
     if stub:
         from week16_labc_stub import fake_sha32
         answers = {k: fake_sha32(258 if k[0] == "s2-int8" else 256, r["q"], r["scales"].astype("<u4").view("<f4"))
@@ -183,6 +189,8 @@ def check_log(lines: list, want: list, build_check: dict | None, stub: bool = Fa
             w = by[plan.ACTIONS[r.arg if r.op != plan.ENC else plan.S0_RICE], r.sample]
             if r.op != plan.ENC and int(got["label"]) != w["label"]:
                 return False
+            if r.op == plan.BEAT and got["enc"] != encrypted[r.index]:
+                return False
             if r.op == plan.BEAT and w["len"] and (int(got["len"]) != w["len"] or got["invalid"] != "0"
                                                    or (stub and got["logits"] != answers[w["action"], r.sample])):
                 return False
@@ -191,7 +199,7 @@ def check_log(lines: list, want: list, build_check: dict | None, stub: bool = Fa
         return True
 
     slotted = [g for g, r in zip(ops, planned) if r.op in (plan.BEAT, plan.HEAD, plan.ENC)]
-    heads = {a: [int(g["head_us"]) for g, r in zip(ops, planned) if r.op in (plan.BEAT, plan.HEAD) and r.arg == i]
+    heads = {a: [int(g["head_us"]) for g, r in zip(ops, planned) if r.op in (plan.BEAT, plan.HEAD) and r.arg == i and g["res"] == "OK"]
              for i, a in enumerate(plan.ACTIONS)}
     checks = {
         "one_boot": len(ready) >= 1 and len({r["build"] for r in ready}) == 1,
@@ -205,15 +213,19 @@ def check_log(lines: list, want: list, build_check: dict | None, stub: bool = Fa
         "no_late_slot": all(g["late"] == "0" for g in slotted),
         "stack_has_room": "main" in stack and all(int(s["used"]) < 0.8 * int(s["size"]) for s in stack.values()),
         "no_error_line": not any(t.startswith("ERROR") for t in lines),
+        "disconnections_explained": set(kv(t)["reason"] for t in lines if t.startswith("EVT DISCONNECTED")) <= {"0x16", "0x2a"},
     }
     if build_check is not None:
         checks["image_is_the_checked_build"] = build_check["status"] == "PASS" and ready[0]["build"] == build_check["build_id"]
     enc = {k: [int(g["enc_us"]) / k for g, r in zip(ops, planned) if r.op == plan.ENC and r.value == k] for k in plan.ENC_REPEATS}
+    enc["beat"] = [int(g["enc_us"]) for g, r in zip(ops, planned) if r.op == plan.BEAT and r.arg == plan.S0_RICE and g["res"] == "OK"]
     states = [(plan.STATE_IDS[r.state], g) for g, r in zip(ops, planned) if r.op == plan.STATE]
     radio = {"states_granted": dict(Counter(s for s, g in states if g["res"] == "OK")),
-             "states_refused": dict(Counter(s for s, g in states if g["res"] != "OK")),
+             "states_refused": dict(Counter(s for s, g in states if g["res"] == "REFUSED")),
+             "states_dropped": dict(Counter(s for s, g in states if g["res"] not in ("OK", "REFUSED"))),
+             "disconnect_reasons": dict(Counter(kv(t)["reason"] for t in lines if t.startswith("EVT DISCONNECTED"))),
              "beats_answered": dict(Counter(plan.ACTIONS[r.arg] for g, r in zip(ops, planned) if r.op == plan.BEAT and g["res"] == "OK")),
-             "beats_skipped": sum(r.op == plan.BEAT and g["res"] == "SKIPPED" for g, r in zip(ops, planned)),
+             "beats_skipped": sum(r.op == plan.BEAT and g["res"] in ("SKIPPED", "NOT_READY") for g, r in zip(ops, planned)),
              "edge_status_received": sum(int(g.get("status", 0)) for g in ops),
              "encrypted_beats": sum(r.op == plan.BEAT and g["enc"] == "1" for g, r in zip(ops, planned))} if ready[0]["radio"] == "1" else None
     return {"schema": "week16-labc-dry-run/1", "status": "PASS" if all(checks.values()) else "FAIL",
@@ -235,7 +247,7 @@ def write_check(out: Path, report: dict) -> int:
     for name, s in report["head_us"].items():
         print(f"head {name}: {s['mean'] / 1000:.3f} ms (n={s['n']}, {s['min'] / 1000:.3f} to {s['max'] / 1000:.3f})")
     for k, s in report["encode_us_per_beat"].items():
-        print(f"RICE-V1, {k} encodings per entry: {s['mean']:.1f} us per beat ({s['min']:.1f} to {s['max']:.1f})")
+        print(f"RICE-V1, {k if k != 'beat' else 'in a beat, 1'} encodings per entry: {s['mean']:.1f} us per beat ({s['min']:.1f} to {s['max']:.1f})")
     if report["radio"]:
         print("radio: " + ", ".join(f"{k} {v}" for k, v in report["radio"].items()))
     print(f"RESULT: {report['status']} ({report['entries_run']}/{report['entries_in_plan']} entries) -> {path}")
@@ -261,6 +273,7 @@ def cmd_lab(args) -> int:
     cdc = w6.Cdc(args.port, out / "cdc.log")
     try:
         cdc.open()
+        cdc.send("STACK")       # a banner of n x 64 bytes stays in the USB driver until a shorter packet follows (c2: 576 B)
         cdc.wait(r"^READY LABC ", 0, 20)
         for command, end, timeout in (("VERIFY", "VERIFY END", 180), (f"SESSION 0 {count}", "SESSION END|ERROR", 120 + 1.2 * plan.duration_s(entries)),
                                       ("STACK", "STACK END", 10)):

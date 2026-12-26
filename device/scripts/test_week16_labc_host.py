@@ -160,11 +160,29 @@ def check_checker(want: list) -> int:
         assert failed(good_log(want, session), stub_edge=True) == [], session
     c2 = good_log(want, "c2", refuse=plan.CODED)
     assert failed(c2, stub_edge=True) == [] and failed(c2) == ["session_complete", "every_entry_as_planned"]
+    # A connection that ends while the state changes: the first beats of the visit find no link, the others no state.
+    dropped, count = [t.replace("res=REFUSED", "res=DISCONNECT") for t in c2], 0
+    for i, t in enumerate(dropped):
+        count = 3 if "res=DISCONNECT" in t else count
+        if "res=SKIPPED" in t and count:
+            dropped[i], count = t.replace("res=SKIPPED", "res=NOT_READY"), count - 1
+    for reason, bad in (("0x2a", []), ("0x08", ["disconnections_explained"])):
+        assert failed(dropped + [f"EVT DISCONNECTED reason={reason}"], stub_edge=True) == bad, reason
+    assert failed(dropped) == ["session_complete", "every_entry_as_planned"]
+    rejected += 2
     sent = next(r for r in plan.session("c2") if r.op == plan.BEAT and r.arg == plan.S0_RAW and r.state != plan.CODED)
     state = next(r for r in plan.session("c2") if r.op == plan.STATE and r.state != plan.CODED)
     for index, old, new in ((sent.index, " logits=", " logits=0"), (sent.index, " len=", " len=1"), (sent.index, " res=OK", " res=TIMEOUT"),
                             (state.index, " latency=", " latency=7")):
         assert "every_entry_as_planned" in failed(edit(c2, f"OP i={index} ", old, new), stub_edge=True), (index, old)
+        rejected += 1
+    c3, secure, beats = good_log(want, "c3"), False, {}
+    for r in plan.session("c3"):
+        secure = r.op == plan.SECURE or (secure and r.op != plan.RADIO)
+        if r.op == plan.BEAT:
+            beats[secure] = r.index
+    for secure, index in beats.items():                       # a beat in clear in an encrypted visit, and the opposite
+        assert failed(edit(c3, f"OP i={index} ", f" enc={int(secure)}", f" enc={int(not secure)}"), stub_edge=True) == ["every_entry_as_planned"]
         rejected += 1
     return rejected + 2
 

@@ -35,17 +35,21 @@ OFF = "off"
 
 
 def annotate(rows: list) -> None:
-    """in_state: radio state in force during the entry (`off`, a state, or None when a refusal leaves it unsure); secure; visit."""
-    state, secure, visit = OFF, 0, 0
+    """in_state: radio state in force during the entry (`off`, a state, or None when a refusal or a lost link leaves it unsure);
+    secure; visit; unsure: the encryption may be gone since a refusal or a lost link (the firmware checks it for the beats)."""
+    state, secure, visit, unsure = OFF, 0, 0, False
     for r in rows:
         ok = r["result"] == "OK"
         if r["op"] == "RADIO":
-            state, secure, visit = ("base" if r["arg"] else OFF) if ok else None, 0, visit + 1
+            state, secure, visit, unsure = ("base" if r["arg"] else OFF) if ok else None, 0, visit + 1, False
         elif r["op"] == "SECURE":
-            state, secure, visit = state if ok else None, 1, visit + 1
+            state, secure, visit, unsure = state if ok else None, 1, visit + 1, not ok
         elif r["op"] == "STATE":
             state, visit = r["radio_id"] if ok else None, visit + 1
-        r.update(in_state=state, secure=secure, visit=visit)
+        elif r["result"] in ("LOST", "SKIPPED"):
+            state = None
+        unsure = unsure or (bool(secure) and not ok)
+        r.update(in_state=state, secure=secure, visit=visit, unsure=unsure)
 
 
 def power(trace: ep.Trace, lo: int, hi: int) -> float:
@@ -57,7 +61,7 @@ def quiet_windows(rows: list) -> list:
     A visit with EDGE_STATUS packets is left to status_blocks(); after the last entry the firmware disconnects."""
     out, status = [], {r["visit"] for r in rows if r["op"] == "IDLE" and r["status_pulses"]}
     for r in rows[:-1]:
-        if r["in_state"] in (None, OFF) or r["op"] not in ("IDLE", "BEAT", "HEAD") or r["visit"] in status or "stop_sample" not in r:
+        if r["in_state"] in (None, OFF) or r["unsure"] or r["op"] not in ("IDLE", "BEAT", "HEAD") or r["visit"] in status or "stop_sample" not in r:
             continue
         lo, hi = r["active_end_sample"] + GUARD, r["stop_sample"] - GUARD
         step = plan.k_eff(plan.STATE_IDS.index(r["in_state"])) * FS // 10_000
