@@ -23,6 +23,12 @@ def _load_checker():
     return mod
 
 
+def air_ms_per_B(phy: str, data_len_B: int) -> float:
+    """Thời gian phát tối thiểu trên không cho mỗi byte dữ liệu (ms/B, v2.6 U1): gói dữ liệu đầy, IFS, gói rỗng của central, IFS. Gói 251 B chở 244 B ATT."""
+    t = {"2M": lambda n: 4 * (11 + n), "1M": lambda n: 8 * (10 + n), "coded_s8": lambda n: 80 + 256 + 16 + 24 + 64 * (5 + n) + 24}[phy]
+    return (t(data_len_B) + 150 + t(0) + 150) / 1000 / (data_len_B * 244 / 251)
+
+
 class LutGap(KeyError):
     """Thiếu số đo bắt buộc."""
 
@@ -104,6 +110,9 @@ class Model:
         i = bisect.bisect_left(xs, B)
         i = min(max(i, 1), len(pts) - 1)            # ngoài dải: kéo dài đoạn cuối (§5.2)
         (x0, y0), (x1, y1) = pts[i - 1], pts[i]
+        if B > x1 and metric == "t_tx_echo_ms":     # nhưng không nhanh hơn thời gian phát của PHY (v2.6 U1)
+            rad = self.radios[radio]
+            return y1 + max((y1 - y0) / (x1 - x0), air_ms_per_B(rad.phy, rad.data_len_B)) * (B - x1)
         return y0 + (y1 - y0) * (B - x0) / (x1 - x0)
 
     def M(self, B: float, radio: str) -> float:
@@ -126,6 +135,7 @@ class Model:
     def E_dev(self, a: str, radio: str) -> float:
         """E_dev(s, c) của cả cửa sổ head (đã gồm giữ kết nối). Trạng thái chưa đo: nội suy giữa `off` và `base`
         theo P_conn(c) − P_off (§5.2)."""
+        a = self._same_split(a)
         if self.has("E_dev_uJ", a, radio):
             return self.get("E_dev_uJ", a, radio)
         e_off, e_on = self.get("E_dev_uJ", a, "off"), self.get("E_dev_uJ", a, "base")
@@ -134,7 +144,11 @@ class Model:
 
     def t_dev(self, a: str) -> float:
         """t_dev coi như không đổi theo c (§5.2): lấy số đo lúc radio bật."""
-        return self._any_radio("t_dev_ms", a)
+        return self._any_radio("t_dev_ms", self._same_split(a))
+
+    def _same_split(self, a: str) -> str:
+        """E_dev, t_dev chỉ theo điểm cắt s (§5.1, §5.2): `rice`, `s0c` không có dòng riêng thì dùng của s0 raw, như bộ chu kỳ của v2.4."""
+        return "s0-raw" if self.actions[a].payload in ("rice", "s0c") and not self.has("t_dev_ms", a, "base") else a
 
     def E_enc(self, a: str) -> float:
         return self.get("E_enc_uJ", a, "base", default=0.0) if self.actions[a].payload in ("rice", "s0c") else 0.0
@@ -196,7 +210,7 @@ class Model:
         return self._any_radio("t_svc_ms", None)
 
     def delta_w(self) -> float:
-        return self.get("dP_wait_mW", None, "base")
+        return self.get("dP_wait_mW", None, "base", ("mean", "estimate"))      # độ dốc fit trừ P_conn: contract ghi `estimate`
 
     def E_link(self) -> float:
         return self.get("E_link_uJ", None, "off")
@@ -212,10 +226,10 @@ class Model:
 
     def macro_f1(self, a: str, path: str) -> float | None:
         src = "s0-raw" if self.actions[a].payload == "rice" else a
-        for r in self.rows:
-            if (r["metric"] == "macro_F1" and r["action_id"] == src and r["dataset"] == self.dataset
-                    and r["path"] == path and r["stat"] in ("mean", "point")):
-                return float(r["value"])
+        for stat in ("mean", "point", "estimate"):                 # `estimate`: số điểm có CI95 bootstrap (dòng của SV3)
+            for r in self.rows:
+                if (r["metric"], r["action_id"], r["dataset"], r["path"], r["stat"]) == ("macro_F1", src, self.dataset, path, stat):
+                    return float(r["value"])
         return None
 
     # ------------------------------------------------------------------ tập dùng được

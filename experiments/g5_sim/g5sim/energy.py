@@ -61,7 +61,9 @@ class Cycles:
 
     def __init__(self, doc: dict, sha256: str = "", path: Path | None = None):
         need(doc.get("schema") == SCHEMA, "sai schema của bộ chu kỳ")
-        self.doc, self.sha256, self.path = doc, sha256, path
+        low = lambda d, key=str.lower: {key(k): v for k, v in d.items()}      # noqa: E731
+        doc = {**doc, "P": low(doc["P"]), "E_sw": low(doc["E_sw"]), "cells": low(doc["cells"], lambda k: "|".join((k.split("|")[0], k.split("|")[1].lower())))}
+        self.doc, self.sha256, self.path = doc, sha256, path                  # tên trạng thái radio viết thường như `radio_id` của I3 (`L9` của H5 → `l9`)
         self.name, self.cells = doc["name"], doc["cells"]
         for key, cell in self.cells.items():
             need(bool(cell) and all(len(v["E_dev"]) > 0 and len(v.get("C", v["E_dev"])) == len(v["E_dev"]) for v in cell.values()), f"ô {key}: phiên rỗng hoặc lệch số chu kỳ")

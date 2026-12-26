@@ -236,7 +236,7 @@ class TestMeasured(unittest.TestCase):
         cls.cy = energy.Cycles.load(REAL)
 
     def test_file_is_reproducible(self):
-        self.assertEqual(mk.build(), self.cy.doc)
+        self.assertEqual(mk.build(), json.loads(REAL.read_text(encoding="utf-8")))
         self.assertEqual(self.cy.name, "early-r0")
 
     def test_all_valid_sessions_and_cycles(self):

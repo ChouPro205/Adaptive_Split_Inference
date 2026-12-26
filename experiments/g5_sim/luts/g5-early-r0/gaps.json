@@ -1,0 +1,31 @@
+{
+ "lut_id": "g5-early-r0",
+ "missing": {
+  "s0-rice": "Không có trong LUT: chưa đo E_enc, t_enc trên dongle và thời gian giải trên KV260. Hạn golden + E_enc: hết 03/01/2027 (§3.1).",
+  "s10-int8": "Có dòng macro-F1; chưa đo E_dev (PPK2) nên không dùng được. t_dev trên dongle 294,68 ms, đo 25/12, chưa đưa vào bảng.",
+  "E_comm ngoài base": "Không có dòng: mô phỏng tính theo cách 2 của §5.2 với ε_c = 0. Lab C đo k100, L9, coded-k30.",
+  "t_air_rt ngoài base": "Cận trên từ ECHO (stat estimate).",
+  "dP_status_mW, dP_sec_mW": "Chưa đo, mô phỏng lấy 0 (§5.2).",
+  "E_ctrl, t_ctrl của controller": "Tạm 0; dòng trong LUT chỉ là phần đóng khung của firmware tuần 10 (§5.2)."
+ },
+ "tx-8": "Trạng thái −8 dBm chỉ báo (§3.2), không đưa vào LUT.",
+ "sv3": {
+  "lut_id": "sv3-ds1-rows-r1",
+  "pi_by_construction": {
+   "s10-fp32": "Π = 1 theo cấu tạo, không gửi dữ liệu",
+   "s10-int8": "Π = 1 theo cấu tạo, không gửi dữ liệu"
+  },
+  "pi_not_measured_by_attack_v3_r5": [
+   "s1-int8",
+   "s3-int8",
+   "s6-int8",
+   "s7-int8"
+  ],
+  "notes": [
+   "Attack v3 r5 đo Π trên DS1 cho s0, s0c, s2, s4, s5, s8, s9; I3 v1 mục 5 cho phép dòng DS1 thiếu bốn hành động còn lại. Phụ lục b17 (17 cặp B_composite) chưa chạy, chờ SV1 ký file cho phép.",
+   "Π của logits s10 (r5) là trường hợp giả định, chỉ ở bảng riêng tư của bài.",
+   "s0-rice: SV1 cấp hành động và payload_B; macro_F1, Pi, Pi_k10 tra dòng của s0-raw (I3 v1 mục 7), nên file này không có dòng.",
+   "Đường DPU trên DS1_val không có dòng; G5-early dùng INT8_ref (s1–s9) hoặc FP32 (s0-raw)."
+  ]
+ }
+}
