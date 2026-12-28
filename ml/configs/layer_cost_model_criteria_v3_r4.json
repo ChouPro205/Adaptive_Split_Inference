@@ -1,0 +1,105 @@
+{
+ "schema_version": 1,
+ "id": "layer-cost-model-criteria-v3-r4",
+ "status": "POST HOC. Written on 2026-12-29, after the version 3 table and after the wins under this rule were seen (seen_before_writing). Revision r3 stays the main rule and its result stays the main result; every number under r4 is printed next to r3 and labelled post hoc.",
+ "prepared_by": "SV3",
+ "date": "2026-12-29",
+ "revision_of": {
+  "path": "ml/configs/layer_cost_model_criteria_v3_r3.json",
+  "sha256": "0a59cddcf6693b233825a3d0c555421638f15cf35de7fbdbce4484ce419ac361",
+  "kept_unchanged": true
+ },
+ "why": [
+  "The win rule of r3 compares every split with running the whole network on the device, whether or not the whole network fits the dongle. MobileNetV2-0.35-96 needs 1.67 MB of INT8 weights and cannot run there.",
+  "Asked by SV1 on 2026-12-25: write the feasibility condition as a rule for every model and every state, not as a remark about one favourable model.",
+  "Changed on 2026-12-28 after a check by SV3: judging FP32 and INT8 apart gives false wins. The FP32 autoencoder is 1.4 % above 1 MB, lost its device-only comparator and won in all 14 states, while its INT8 form fits and costs less than sending the input."
+ ],
+ "seen_before_writing": [
+  "Every output of version 3 (ml/results/layer-cost-v3), including section 5 of its report: without the device-only condition MobileNetV2 beats JPEG 75 at coded-k30 and coded-k30-len27 by 25 % at 2 and 14 % at 3 cycles per MAC.",
+  "The splits that win on the headline baseline under three forms of the rule: FP32 and INT8 judged apart (autoencoder FP32 in 14 states and MobileNetV2 INT8 in 2); device-only dropped only when both forms do not fit, and the cheapest fitting form (this rule): MobileNetV2 INT8 in 2 states only, in both.",
+  "SV1's scan of 2 to 4 cycles per MAC at coded-k30: 25 % at 2, 16 % at 2.785, 7 % at 3.59; repeated by SV3 with the same result.",
+  "The measured cycles per MAC of the s10 INT8 head (int8_cost).",
+  "The first output of ml/scripts/layer_cost_r4.py, before int8_cost.flash_reading was written: at 3.5210 cycles per MAC MobileNetV2 is 7.8 % cheaper than JPEG 75 at coded-k30-len27, where the interpolation error is 7.1 %; at 3.5868 it is 7.0 % cheaper. The reading for the flash rows follows SV1's instruction of 2026-12-28 not to conclude a win there."
+ ],
+ "unchanged_from_r3": "Models, shapes, MAC counts, frame lengths, the 14 radio states, link energy, cycle time, cycle energy, input baselines, t_edge values, headline baselines, JPEG encoding cost 0 in the win rule, flash and RAM limits (1 MB and 256 KB), peak activation RAM and weight bytes of version 2. Device-only is always the form with the radio off.",
+ "rule": {
+  "limits": {
+   "flash_bytes": 1048576,
+   "ram_bytes": 262144
+  },
+  "form": "A form is a number type with its cost per MAC: FP32, or INT8 with one entry of int8_cost.settings. It fits when its weights fit the flash and its RAM fits the RAM limit. RAM is the peak activation RAM of version 2 plus, for INT8 with the parameters copied to RAM, one buffer that holds the parameters of the largest convolution of that head: weight bytes + 12 bytes per output channel (bias, multiplier and shift, int32 each). Fully connected layers run from the flash and need no buffer.",
+  "device_only": "The comparator is the cheapest form, FP32 or INT8, of the whole network that fits. It is the same for the FP32 and the INT8 heads. Only when no form fits is there no device-only comparator.",
+  "head": "A split can win only when its own head fits. The INT8 head uses the cheapest INT8 form of the setting that fits.",
+  "win": "E(split) < E(input baseline) and, when there is a comparator, E(split) < E(comparator), with a margin on both that is larger than the largest leave-one-out interpolation error of the radio state (interpolation_check of version 3, in per cent).",
+  "within_error": "Cheaper on both, but by no more than that error: labelled within_interpolation_error, listed, and not counted as a win.",
+  "about_the_error": "The per cent error is taken on the sending energy at the worst frame length, and compared with a margin on the whole energy of the period; in the two Coded states the largest error in energy is 99 and 131 uJ, about 1 % of the baseline. The condition is therefore strict.",
+  "applies_to": "Every model, radio state, t_edge value and input baseline, with FP32 heads and INT8 heads."
+ },
+ "int8_cost": {
+  "settings": [
+   {
+    "id": "measured",
+    "role": "main",
+    "forms": [
+     {"kappa": 2.7848, "parameters": "ram_copy"},
+     {"kappa": 3.5210, "parameters": "flash"}
+    ]
+   },
+   {
+    "id": "flash-low",
+    "role": "sensitivity",
+    "forms": [
+     {"kappa": 3.5210, "parameters": "flash"}
+    ]
+   },
+   {
+    "id": "flash-high",
+    "role": "sensitivity",
+    "forms": [
+     {"kappa": 3.5868, "parameters": "flash"}
+    ]
+   },
+   {
+    "id": "k=2",
+    "role": "band of r3",
+    "forms": [
+     {"kappa": 2, "parameters": "flash"}
+    ]
+   },
+   {
+    "id": "k=3",
+    "role": "band of r3",
+    "forms": [
+     {"kappa": 3, "parameters": "flash"}
+    ]
+   }
+  ],
+  "why_ram_copy_is_main": "Lab C measures the energy of the INT8 head with the parameters copied to RAM (SV1, 2026-12-26 and 28).",
+  "flash_reading": "The two flash values are the same head in two images. A win with the parameters in flash is stated only when it holds at both.",
+  "band_note": "The two rows of the r3 band keep the RAM rule of r3, without the buffer.",
+  "source": {
+   "path": "results/week16/device/int8/summary.csv",
+   "commit": "b4d7ed6",
+   "branch": "dev/device-sv1",
+   "sha256": "2c678dd2e0cf3241dba25b3cbb66cdbd34e597d2339b0ef067a7ac3143e5a794",
+   "content": "Mean cycles of 100 runs over the 5,258,016 MACs of the C5 network: 2.7848 with the parameters in RAM, 3.5210 and 3.5868 (two images) with the parameters in flash. CPU time on USB power, no energy."
+  },
+  "energy": "Energy per cycle of the FP32 head, as r3: not measured for INT8."
+ },
+ "also_reported": {
+  "r3_next_to_r4": "The number of wins under r3 with the same energies: device-only of the same number type whether or not it fits, no condition on the head, no interpolation margin.",
+  "jpeg_threshold": "X_cpp of r3 (D4) over the splits whose head fits and that cost less than the comparator, when there is one.",
+  "kappa_limit": "For a model without a comparator: the cycles per MAC up to which its best INT8 split still costs less than the headline baseline, and up to which it wins by more than the interpolation error, exact from the linear energy. It shows how much dearer depthwise layers may be than the convolution that was measured."
+ },
+ "not_measured": [
+  "Cycles per MAC are measured on the 1 x 5 convolutions of C5 only. MobileNetV2 is mostly 1 x 1 and depthwise convolutions, which may cost a different amount per MAC.",
+  "The energy per cycle of an INT8 head.",
+  "Accuracy on decoded JPEG images, and accuracy of an INT8 head of MobileNetV2."
+ ],
+ "limitations": [
+  "The flash limit is the whole 1 MB and the RAM limit the whole 256 KB: the radio stack and the application are not subtracted. Subtracting them can only remove forms that fit.",
+  "MobileNetV2 does not fit because of its 1,000-class layer (1.28 MB of 1.67 MB); a version with few classes could fit.",
+  "Device-only forms that need more time than the period stay comparators, as in r3, and are flagged."
+ ],
+ "final_run": "On 2027-01-20 the table is computed once more with the pooled G5-final numbers and the INT8 cycles and energy of lab C, r3 as the main result and r4 next to it. The rule above does not change; only the measured inputs do."
+}

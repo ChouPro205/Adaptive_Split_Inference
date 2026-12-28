@@ -1,0 +1,1680 @@
+{
+ "type": "LAYER_COST_R4",
+ "prepared_by": "SV3",
+ "status": "POST_HOC_PROJECTION: r3 is the main rule; not a measurement",
+ "criteria": {
+  "path": "ml/configs/layer_cost_model_criteria_v3_r4.json",
+  "sha256": "d36839e779e4e45ef71664cf9a58a706fc5fe75c48da49e618b89f68a8014b75",
+  "id": "layer-cost-model-criteria-v3-r4"
+ },
+ "energies_from": {
+  "path": "ml/scripts/layer_cost_table_v3.py",
+  "sha256": "c7b7a000413604dbf98252a0bf05bbe9892bedfdfcc3ea9c7012d2bab4769448"
+ },
+ "inputs": {
+  "results/week12/device/summary/summary-h5-20261203/etx_fits.csv": "6e7bfa496bd13f02e7b12197b3e0ab158eb1f7e4bb6fb36506d022a2e6d788ed",
+  "results/week12/device/summary/summary-h5-20261203/echo_cells.csv": "82e6de28faac0a1c86b9d68cf40cb12f24c5cca953fc81505cbc84c88298e0e8",
+  "results/week12/device/summary/summary-h5-20261203/p_conn.csv": "705d2e21004349b063e28eb798caf13ae142557f0f910ed1bceca295036a960d",
+  "results/week12/device/summary/summary-h5-20261203/air_rt.csv": "55ad7e57548b5b3c163c4dc26dd09d996e527d7279df2827c11122a71d51efc1",
+  "results/week12/device/summary/summary-h5-20261203/summary.json": "16eb695cfda6e86cbee276d942608f4dd0e151fe226773a8126a1f04eb133d48",
+  "results/week12/device/manifest.json": "beaed8dfe992a0ec768d128f5eb2978062a77f249d288bdb1972293ec5546be3",
+  "results/week11/device/tc5_etx-20261127/summary.json": "4953e5694d416ae6215164d6fe15029b9dff9037aaaf116c89e6f671044ddbec",
+  "results/week10/device/analysis/table_iii_week10.csv": "b43f94bc7002a59fea9758d385602d8150c97697645f4e125d7862be9a128384",
+  "results/week10/device/analysis/week10_analysis.json": "b992114d0f024da6f2a4b61a0fb15a24a34c3b3645dc4cb3cbe702c681497728",
+  "ml/results/layer-cost-v2/image-codecs/image_codecs.json": "3181d62a46870b359d954bc91283e1567eb9f467edb7ef0dfdc2d987f51c5290",
+  "results/week11/device/analysis/compression-20261120/codec_results.json": "65185afe4be3b0db73eee5b16510dba478fccbd9cfbc2e80bb48390729c0ea7b"
+ },
+ "limits": {
+  "flash_bytes": 1048576,
+  "ram_bytes": 262144
+ },
+ "int8_settings": [
+  {
+   "id": "measured",
+   "role": "main",
+   "forms": [
+    {
+     "kappa": 2.7848,
+     "parameters": "ram_copy"
+    },
+    {
+     "kappa": 3.521,
+     "parameters": "flash"
+    }
+   ]
+  },
+  {
+   "id": "flash-low",
+   "role": "sensitivity",
+   "forms": [
+    {
+     "kappa": 3.521,
+     "parameters": "flash"
+    }
+   ]
+  },
+  {
+   "id": "flash-high",
+   "role": "sensitivity",
+   "forms": [
+    {
+     "kappa": 3.5868,
+     "parameters": "flash"
+    }
+   ]
+  },
+  {
+   "id": "k=2",
+   "role": "band of r3",
+   "forms": [
+    {
+     "kappa": 2,
+     "parameters": "flash"
+    }
+   ]
+  },
+  {
+   "id": "k=3",
+   "role": "band of r3",
+   "forms": [
+    {
+     "kappa": 3,
+     "parameters": "flash"
+    }
+   ]
+  }
+ ],
+ "interpolation_error_pct": {
+  "base": 19.03265867255539,
+  "k7.5": 15.477230046170261,
+  "k30": 8.340915130502115,
+  "k50": 26.210803079100703,
+  "k100": 14.95421529655513,
+  "L2": 23.29691796771349,
+  "L4": 12.271923437820702,
+  "L9": 5.9867901917114885,
+  "1M": 10.385930652191904,
+  "len27": 11.212185799226987,
+  "tx-8": 19.6174727029525,
+  "coded-k30": 8.052214002987883,
+  "coded-k30-len27": 7.065224720895187,
+  "1M-k30": 15.942853794500312
+ },
+ "models": {
+  "C5": {
+   "headline_baseline": "s0c_mean",
+   "weight_bytes_int8": 109653,
+   "whole_network_fits_fp32": true,
+   "whole_network_fits_int8_ram_copy": true,
+   "whole_network_fits_int8_flash": true,
+   "splits": 9,
+   "heads_that_fit": {
+    "FP32": 9,
+    "INT8 2.7848 cycles per MAC, ram_copy": 9,
+    "INT8 3.521 cycles per MAC, flash": 9
+   }
+  },
+  "MLPerfTiny-KWS-DSCNN": {
+   "headline_baseline": "raw",
+   "weight_bytes_int8": 22604,
+   "whole_network_fits_fp32": true,
+   "whole_network_fits_int8_ram_copy": true,
+   "whole_network_fits_int8_flash": true,
+   "splits": 10,
+   "heads_that_fit": {
+    "FP32": 10,
+    "INT8 2.7848 cycles per MAC, ram_copy": 10,
+    "INT8 3.521 cycles per MAC, flash": 10
+   }
+  },
+  "MLPerfTiny-VWW-MobileNetV1-0.25": {
+   "headline_baseline": "jpeg75_mean",
+   "weight_bytes_int8": 210850,
+   "whole_network_fits_fp32": true,
+   "whole_network_fits_int8_ram_copy": true,
+   "whole_network_fits_int8_flash": true,
+   "splits": 28,
+   "heads_that_fit": {
+    "FP32": 28,
+    "INT8 2.7848 cycles per MAC, ram_copy": 28,
+    "INT8 3.521 cycles per MAC, flash": 28
+   }
+  },
+  "MLPerfTiny-IC-ResNet8": {
+   "headline_baseline": "raw",
+   "weight_bytes_int8": 203746,
+   "whole_network_fits_fp32": false,
+   "whole_network_fits_int8_ram_copy": true,
+   "whole_network_fits_int8_flash": true,
+   "splits": 5,
+   "heads_that_fit": {
+    "FP32": 1,
+    "INT8 2.7848 cycles per MAC, ram_copy": 5,
+    "INT8 3.521 cycles per MAC, flash": 5
+   }
+  },
+  "MLPerfTiny-AD-FC-AE": {
+   "headline_baseline": "raw",
+   "weight_bytes_int8": 265864,
+   "whole_network_fits_fp32": false,
+   "whole_network_fits_int8_ram_copy": true,
+   "whole_network_fits_int8_flash": true,
+   "splits": 9,
+   "heads_that_fit": {
+    "FP32": 9,
+    "INT8 2.7848 cycles per MAC, ram_copy": 9,
+    "INT8 3.521 cycles per MAC, flash": 9
+   }
+  },
+  "MobileNetV2-0.35-96": {
+   "headline_baseline": "jpeg75_mean",
+   "weight_bytes_int8": 1670088,
+   "whole_network_fits_fp32": false,
+   "whole_network_fits_int8_ram_copy": false,
+   "whole_network_fits_int8_flash": false,
+   "splits": 20,
+   "heads_that_fit": {
+    "FP32": 0,
+    "INT8 2.7848 cycles per MAC, ram_copy": 18,
+    "INT8 3.521 cycles per MAC, flash": 20
+   }
+  },
+  "Hannun2019-ECG-ResNet34": {
+   "headline_baseline": "raw",
+   "weight_bytes_int8": 10464300,
+   "whole_network_fits_fp32": false,
+   "whole_network_fits_int8_ram_copy": false,
+   "whole_network_fits_int8_flash": false,
+   "splits": 17,
+   "heads_that_fit": {
+    "FP32": 0,
+    "INT8 2.7848 cycles per MAC, ram_copy": 0,
+    "INT8 3.521 cycles per MAC, flash": 0
+   }
+  }
+ },
+ "headline": {
+  "measured": {
+   "C5": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-KWS-DSCNN": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-VWW-MobileNetV1-0.25": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-IC-ResNet8": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-AD-FC-AE": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MobileNetV2-0.35-96": {
+    "r3_wins": 0,
+    "r4_wins": 16,
+    "r4_within_interpolation_error": 12
+   },
+   "Hannun2019-ECG-ResNet34": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   }
+  },
+  "flash-low": {
+   "C5": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-KWS-DSCNN": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-VWW-MobileNetV1-0.25": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-IC-ResNet8": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-AD-FC-AE": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MobileNetV2-0.35-96": {
+    "r3_wins": 0,
+    "r4_wins": 2,
+    "r4_within_interpolation_error": 14
+   },
+   "Hannun2019-ECG-ResNet34": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   }
+  },
+  "flash-high": {
+   "C5": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-KWS-DSCNN": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-VWW-MobileNetV1-0.25": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-IC-ResNet8": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-AD-FC-AE": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MobileNetV2-0.35-96": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 16
+   },
+   "Hannun2019-ECG-ResNet34": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   }
+  },
+  "k=2": {
+   "C5": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-KWS-DSCNN": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-VWW-MobileNetV1-0.25": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-IC-ResNet8": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-AD-FC-AE": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MobileNetV2-0.35-96": {
+    "r3_wins": 0,
+    "r4_wins": 32,
+    "r4_within_interpolation_error": 8
+   },
+   "Hannun2019-ECG-ResNet34": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   }
+  },
+  "k=3": {
+   "C5": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-KWS-DSCNN": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-VWW-MobileNetV1-0.25": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-IC-ResNet8": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MLPerfTiny-AD-FC-AE": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   },
+   "MobileNetV2-0.35-96": {
+    "r3_wins": 0,
+    "r4_wins": 16,
+    "r4_within_interpolation_error": 4
+   },
+   "Hannun2019-ECG-ResNet34": {
+    "r3_wins": 0,
+    "r4_wins": 0,
+    "r4_within_interpolation_error": 0
+   }
+  }
+ },
+ "headline_wins_at_both_flash_values": 0,
+ "headline_by_state": [
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30",
+   "label": "within_interpolation_error",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30-len27",
+   "label": "within_interpolation_error",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30",
+   "label": "within_interpolation_error",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30-len27",
+   "label": "win",
+   "combinations": 2
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30-len27",
+   "label": "within_interpolation_error",
+   "combinations": 6
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30",
+   "label": "win",
+   "combinations": 16
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30",
+   "label": "within_interpolation_error",
+   "combinations": 4
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30-len27",
+   "label": "win",
+   "combinations": 16
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30-len27",
+   "label": "within_interpolation_error",
+   "combinations": 4
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30",
+   "label": "win",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30",
+   "label": "within_interpolation_error",
+   "combinations": 2
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30-len27",
+   "label": "win",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30-len27",
+   "label": "within_interpolation_error",
+   "combinations": 2
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30",
+   "label": "win",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30",
+   "label": "within_interpolation_error",
+   "combinations": 6
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30-len27",
+   "label": "win",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "state": "coded-k30-len27",
+   "label": "within_interpolation_error",
+   "combinations": 6
+  }
+ ],
+ "headline_best": [
+  {
+   "model": "MobileNetV2-0.35-96",
+   "int8_setting": "flash-high",
+   "state": "coded-k30",
+   "head": "INT8",
+   "t_edge_ms": "7.4",
+   "split": 8,
+   "boundary": "block7",
+   "baseline": "jpeg75_mean",
+   "label": "within_interpolation_error",
+   "form": "INT8 3.5868 cycles per MAC, flash",
+   "E_split_uJ": 11023.965486978019,
+   "E_baseline_uJ": 11845.349933167197,
+   "E_device_only_uJ": "",
+   "cheaper_than_baseline_pct": 6.934235382015075,
+   "cheaper_than_device_only_pct": "",
+   "interpolation_error_pct": 8.052214002987883,
+   "exceeds_period": false,
+   "extrapolated": false
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "int8_setting": "flash-high",
+   "state": "coded-k30-len27",
+   "head": "INT8",
+   "t_edge_ms": "7.4",
+   "split": 8,
+   "boundary": "block7",
+   "baseline": "jpeg75_mean",
+   "label": "within_interpolation_error",
+   "form": "INT8 3.5868 cycles per MAC, flash",
+   "E_split_uJ": 11226.305706212303,
+   "E_baseline_uJ": 12077.181764013403,
+   "E_device_only_uJ": "",
+   "cheaper_than_baseline_pct": 7.045319631906766,
+   "cheaper_than_device_only_pct": "",
+   "interpolation_error_pct": 7.065224720895187,
+   "exceeds_period": false,
+   "extrapolated": false
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "int8_setting": "flash-low",
+   "state": "coded-k30",
+   "head": "INT8",
+   "t_edge_ms": "7.4",
+   "split": 8,
+   "boundary": "block7",
+   "baseline": "jpeg75_mean",
+   "label": "within_interpolation_error",
+   "form": "INT8 3.521 cycles per MAC, flash",
+   "E_split_uJ": 10934.425216459991,
+   "E_baseline_uJ": 11845.349933167197,
+   "E_device_only_uJ": "",
+   "cheaper_than_baseline_pct": 7.6901461066726355,
+   "cheaper_than_device_only_pct": "",
+   "interpolation_error_pct": 8.052214002987883,
+   "exceeds_period": false,
+   "extrapolated": false
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "int8_setting": "flash-low",
+   "state": "coded-k30-len27",
+   "head": "INT8",
+   "t_edge_ms": "7.4",
+   "split": 8,
+   "boundary": "block7",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "form": "INT8 3.521 cycles per MAC, flash",
+   "E_split_uJ": 11136.760244059462,
+   "E_baseline_uJ": 12077.181764013403,
+   "E_device_only_uJ": "",
+   "cheaper_than_baseline_pct": 7.786762990982976,
+   "cheaper_than_device_only_pct": "",
+   "interpolation_error_pct": 7.065224720895187,
+   "exceeds_period": false,
+   "extrapolated": false
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "int8_setting": "k=2",
+   "state": "coded-k30",
+   "head": "INT8",
+   "t_edge_ms": "7.4",
+   "split": 8,
+   "boundary": "block7",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "form": "INT8 2 cycles per MAC, flash",
+   "E_split_uJ": 8864.656957221101,
+   "E_baseline_uJ": 11845.349933167197,
+   "E_device_only_uJ": "",
+   "cheaper_than_baseline_pct": 25.163401611294756,
+   "cheaper_than_device_only_pct": "",
+   "interpolation_error_pct": 8.052214002987883,
+   "exceeds_period": false,
+   "extrapolated": false
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "int8_setting": "k=2",
+   "state": "coded-k30-len27",
+   "head": "INT8",
+   "t_edge_ms": "7.4",
+   "split": 8,
+   "boundary": "block7",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "form": "INT8 2 cycles per MAC, flash",
+   "E_split_uJ": 9066.87197757818,
+   "E_baseline_uJ": 12077.181764013403,
+   "E_device_only_uJ": "",
+   "cheaper_than_baseline_pct": 24.925598084522484,
+   "cheaper_than_device_only_pct": "",
+   "interpolation_error_pct": 7.065224720895187,
+   "exceeds_period": false,
+   "extrapolated": false
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "int8_setting": "k=3",
+   "state": "coded-k30",
+   "head": "INT8",
+   "t_edge_ms": "7.4",
+   "split": 8,
+   "boundary": "block7",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "form": "INT8 3 cycles per MAC, flash",
+   "E_split_uJ": 10225.451341993548,
+   "E_baseline_uJ": 11845.349933167197,
+   "E_device_only_uJ": "",
+   "cheaper_than_baseline_pct": 13.675396677289397,
+   "cheaper_than_device_only_pct": "",
+   "interpolation_error_pct": 8.052214002987883,
+   "exceeds_period": false,
+   "extrapolated": false
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "int8_setting": "k=3",
+   "state": "coded-k30-len27",
+   "head": "INT8",
+   "t_edge_ms": "7.4",
+   "split": 8,
+   "boundary": "block7",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "form": "INT8 3 cycles per MAC, flash",
+   "E_split_uJ": 10427.745262575736,
+   "E_baseline_uJ": 12077.181764013403,
+   "E_device_only_uJ": "",
+   "cheaper_than_baseline_pct": 13.657461928349235,
+   "cheaper_than_device_only_pct": "",
+   "interpolation_error_pct": 7.065224720895187,
+   "exceeds_period": false,
+   "extrapolated": false
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "int8_setting": "measured",
+   "state": "coded-k30",
+   "head": "INT8",
+   "t_edge_ms": "7.4",
+   "split": 8,
+   "boundary": "block7",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "form": "INT8 2.7848 cycles per MAC, ram_copy",
+   "E_split_uJ": 9932.608390390516,
+   "E_baseline_uJ": 11845.349933167197,
+   "E_device_only_uJ": "",
+   "cheaper_than_baseline_pct": 16.147615339087363,
+   "cheaper_than_device_only_pct": "",
+   "interpolation_error_pct": 8.052214002987883,
+   "exceeds_period": false,
+   "extrapolated": false
+  },
+  {
+   "model": "MobileNetV2-0.35-96",
+   "int8_setting": "measured",
+   "state": "coded-k30-len27",
+   "head": "INT8",
+   "t_edge_ms": "7.4",
+   "split": 8,
+   "boundary": "block7",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "form": "INT8 2.7848 cycles per MAC, ram_copy",
+   "E_split_uJ": 10134.885331644262,
+   "E_baseline_uJ": 12077.181764013403,
+   "E_device_only_uJ": "",
+   "cheaper_than_baseline_pct": 16.082364829157715,
+   "cheaper_than_device_only_pct": "",
+   "interpolation_error_pct": 7.065224720895187,
+   "exceeds_period": false,
+   "extrapolated": false
+  }
+ ],
+ "all_baselines": [
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 18
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 32
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 36
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 62
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 36
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 64
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 36
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 54
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 81
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 97
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 83
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 95
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_mean",
+   "label": "within_interpolation_error",
+   "combinations": 16
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_p95",
+   "label": "win",
+   "combinations": 36
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_p95",
+   "label": "within_interpolation_error",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_mean",
+   "label": "win",
+   "combinations": 49
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_mean",
+   "label": "within_interpolation_error",
+   "combinations": 7
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_p95",
+   "label": "win",
+   "combinations": 60
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 142
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 58
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 214
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 92
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 340
+  },
+  {
+   "int8_setting": "flash-high",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 92
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 18
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 30
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 32
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 62
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 32
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 64
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 40
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 50
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 80
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 87
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 80
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 87
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "combinations": 2
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_mean",
+   "label": "within_interpolation_error",
+   "combinations": 14
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_p95",
+   "label": "win",
+   "combinations": 36
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_p95",
+   "label": "within_interpolation_error",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_mean",
+   "label": "win",
+   "combinations": 50
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_mean",
+   "label": "within_interpolation_error",
+   "combinations": 6
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_p95",
+   "label": "win",
+   "combinations": 60
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 150
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 52
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 221
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 91
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 346
+  },
+  {
+   "int8_setting": "flash-low",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 94
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 15
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 11
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 15
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 11
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 15
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 11
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "combinations": 32
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_mean",
+   "label": "within_interpolation_error",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_p95",
+   "label": "win",
+   "combinations": 60
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_mean",
+   "label": "win",
+   "combinations": 60
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_p95",
+   "label": "win",
+   "combinations": 60
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_p95",
+   "label": "within_interpolation_error",
+   "combinations": 8
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 323
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 95
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 413
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 71
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 488
+  },
+  {
+   "int8_setting": "k=2",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 20
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 18
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 20
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 18
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 20
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 18
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 20
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 42
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 74
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 48
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 71
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 48
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 71
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "combinations": 16
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_mean",
+   "label": "within_interpolation_error",
+   "combinations": 4
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_p95",
+   "label": "win",
+   "combinations": 40
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_p95",
+   "label": "within_interpolation_error",
+   "combinations": 12
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_mean",
+   "label": "win",
+   "combinations": 56
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_mean",
+   "label": "within_interpolation_error",
+   "combinations": 4
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_p95",
+   "label": "win",
+   "combinations": 60
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 182
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 90
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 276
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 98
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 410
+  },
+  {
+   "int8_setting": "k=3",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 70
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 10
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 22
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 10
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 22
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 10
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "FP32",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 22
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 36
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 66
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 36
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 66
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 36
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MLPerfTiny-VWW-MobileNetV1-0.25",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 66
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_mean",
+   "label": "win",
+   "combinations": 16
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_mean",
+   "label": "within_interpolation_error",
+   "combinations": 12
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_p95",
+   "label": "win",
+   "combinations": 40
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg75_p95",
+   "label": "within_interpolation_error",
+   "combinations": 12
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_mean",
+   "label": "win",
+   "combinations": 55
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_mean",
+   "label": "within_interpolation_error",
+   "combinations": 5
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_p95",
+   "label": "win",
+   "combinations": 60
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "jpeg90_p95",
+   "label": "within_interpolation_error",
+   "combinations": 4
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "win",
+   "combinations": 200
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_mean",
+   "label": "within_interpolation_error",
+   "combinations": 100
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "win",
+   "combinations": 306
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "png_p95",
+   "label": "within_interpolation_error",
+   "combinations": 92
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "win",
+   "combinations": 420
+  },
+  {
+   "int8_setting": "measured",
+   "model": "MobileNetV2-0.35-96",
+   "head": "INT8",
+   "baseline": "raw",
+   "label": "within_interpolation_error",
+   "combinations": 64
+  }
+ ],
+ "not_measured": [
+  "Cycles per MAC are measured on the 1 x 5 convolutions of C5 only. MobileNetV2 is mostly 1 x 1 and depthwise convolutions, which may cost a different amount per MAC.",
+  "The energy per cycle of an INT8 head.",
+  "Accuracy on decoded JPEG images, and accuracy of an INT8 head of MobileNetV2."
+ ],
+ "limitations": [
+  "The flash limit is the whole 1 MB and the RAM limit the whole 256 KB: the radio stack and the application are not subtracted. Subtracting them can only remove forms that fit.",
+  "MobileNetV2 does not fit because of its 1,000-class layer (1.28 MB of 1.67 MB); a version with few classes could fit.",
+  "Device-only forms that need more time than the period stay comparators, as in r3, and are flagged."
+ ]
+}
