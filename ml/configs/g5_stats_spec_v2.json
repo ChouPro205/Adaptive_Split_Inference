@@ -1,0 +1,69 @@
+{
+  "type": "G5_STATS_SPEC",
+  "version": 2,
+  "status": "CANDIDATE 2026-12-28 by SV3 (KA7), to be locked with SV1 on 2027-01-03, before any evaluation on the measured LUT",
+  "replaces": {
+    "path": "ml/configs/g5_stats_spec_v1.json",
+    "sha256": "211b9458781da9b34f8c54505b3773a4ed2e5477e10b921cfed9e2bed1aa028e"
+  },
+  "protocol_sha256": {
+    "protocol_v2.md": "e3a3295331f4ab6ca2fa6e948f42a529afbed745c3f9baa1c59b41479012ae64",
+    "protocol_v2_1.md": "0f36e770820fde43b94455888b3ddd0458c6ba44d9ca52f836c348c5e7884983",
+    "protocol_v2_2.md": "54d4fb8319b54d7c9abb89858524b249123b8fc5424acb2034fe2129545f2779",
+    "protocol_v2_3.md": "96b58120e1946e28afd1a761bdb762aceebf518ec39ab603ebdfbe5bef0ce54d",
+    "protocol_v2_4.md": "e82c95c92c468d2a3d340f2edf642408f1d0b18b98ecf8e31049ef5c39da003d",
+    "protocol_v2_5.md": "7c8e2ca1b3abddcba1fbc613908b1ea1509754a42c7afada56f82d3c5942c2e8",
+    "protocol_v2_6.md": "30a69fb1ea2c0502248429ac57954342fc9a6de7b0155bd0965d977fac4121ac"
+  },
+  "main_p": "0.25",
+  "s10_configs": ["s10-fp32", "s10-int8"],
+  "s10_main_rule": "Not written here: given on the command line (--s10-main) from the manifest SV1 commits before the run (v2 3.1), so this file stays the same for G5-early and G5-final",
+  "norice_suffix": "-norice",
+  "eval_seeds": [101, 130],
+  "endless_scenario_prefix": "K5",
+  "no_family_scenarios": ["S9-phi0.00"],
+  "methods": ["DPP", "static-best", "no-radio", "oracle", "edge-only", "device-only", "neurosurgeon", "neurosurgeon-e", "heuristic", "greedy-count",
+              "fixed-budget", "two-cuts", "no-Z", "no-q", "no-channel"],
+  "roles": {
+    "dpp": "DPP",
+    "static_best": "static-best",
+    "no_radio": "no-radio",
+    "oracle": "oracle",
+    "greedy_count": "greedy-count",
+    "non_hindsight": ["edge-only", "neurosurgeon", "neurosurgeon-e", "heuristic", "greedy-count"],
+    "reference_only": ["oracle"]
+  },
+  "y_tolerance": "0.005",
+  "alpha": 0.05,
+  "n1": {
+    "scenario": "K1",
+    "threshold": "0.10",
+    "max_late_rate": "0.05"
+  },
+  "r1": {
+    "scenarios": ["K1", "K5"],
+    "threshold": "0.05"
+  },
+  "greedy_count_line": {
+    "scenario": "K1",
+    "threshold": "0.01"
+  },
+  "rules": {
+    "wilcoxon": "Two-sided exact signed-rank on d decides; one-sided reported. Pairs with d = 0 are dropped and counted; every d = 0 gives p = 1 (v2 15)",
+    "d_undefined": "N_ok of the other method is 0 on some seed: the absolute difference is reported, the comparison cannot pass (v2 14.3), and it enters its Holm family with p = 1",
+    "holm_K1": "DPP against every other label of `methods` except the oracle, at K1, main configuration, main p: always 13 comparisons. A comparison without rows enters with p = 1 and a warning",
+    "holm_R1": "DPP against no-radio at K1 and K5, main configuration, main p: always 2 comparisons. K5 without rows enters with p = 1 and a warning (SV1, 2026-12-25)",
+    "holm_other_cells": "Every other (scenario, p) cell of the main configuration is its own family, reported only (v2 15)",
+    "holm_secondary": "Every comparison of the other s10 configuration, all scenarios and all p, is one family, reported only (v2 15)",
+    "holm_norice": "Every comparison of <main>-norice, all scenarios and all p, is one family, reported only (v2.1 3.8). A no-Rice copy of the other configuration is refused",
+    "no_family": "S9-phi0.00 enters no family and gets no test, in every configuration; mean and CI95 of d are reported (v2.3 3.6)",
+    "oracle": "Mean and CI95 only: no test, no family, not in the Friedman ranks (v2 15)",
+    "Y_of_the_reference": "static-best (N1) or no-radio (R1) below p - 0.005 on any seed: numbers are reported, the comparison cannot pass, and the seeds are printed (v2.1 3.6)",
+    "Y_of_DPP": "N1 needs Y and a late rate of at most 5 % on every seed (v2 14.3). R1 needs Y on every seed because every method must meet Y (v2 4); a late rate above 5 % is a warning there",
+    "seeds": "N1 and R1 can pass only on exactly the 30 evaluation seeds 101-130",
+    "greedy_count_line": "At K1, mean d against greedy-count below 1 % or a CI95 that contains 0 triggers the sentence of v2.1 3.4",
+    "no_radio_as_dpp": "--dpp no-radio repeats the N1 computation for the version without radio actions (v2.1 3.7): report only, never N1, and R1 is not printed",
+    "K5": "Methods see different numbers of arrivals, so methods are compared by N_ok only (v2.2 3.9). In every other scenario N_arr must be equal across methods for a seed",
+    "purpose": "--purpose main: the conclusions of the paper. law-v2: runs_law_v2.csv, appendix only (v2.1 3.9). sensitivity: report only"
+  }
+}
