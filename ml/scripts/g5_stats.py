@@ -21,8 +21,9 @@ Statistics (protocol G5 v2 14.3 and 15 with the changes of v2.1-v2.6; the rules 
 - proportions (late, local): Wilson score on the beats pooled over seeds, plus the per-seed range;
 - Cliff's delta: paired (within-seed dominance) as the main effect size, and the unpaired value for reference;
 - Friedman test with average ranks and the Nemenyi critical difference per cell (reported, never decisive);
-- N1 and R1 with every condition listed, the seeds that miss Y (also of the method compared with), the greedy-count
-  line, the p sweep table and the numbers of the abstract sentence.
+- N1 and R1 with every condition listed, the seeds that miss Y (also of the method compared with), the K3 rule for
+  branch 1 of 14.3 (DPP against the strongest non-hindsight baseline under load shift), the greedy-count line, the
+  p sweep table and the numbers of the abstract sentence.
 Only the standard library, numpy and scipy (t, chi-square and studentized-range quantiles) are used. Output is
 deterministic: two runs on the same input give the same bytes.
 """
@@ -40,7 +41,7 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-VERSION = 'G5-STATS-V2'
+VERSION = 'G5-STATS-V2-R1'
 KEY = ('scenario', 's10_config', 'p', 'method', 'seed')
 COUNTS = ('n_arr', 'n_srv', 'n_ok', 'n_late', 'n_local')
 Z95 = 1.959963984540054
@@ -297,7 +298,7 @@ def name_of(scenario, config, p, dpp, other):
 # ---------- the whole analysis ----------
 
 def check_spec(spec, s10_main, purpose, dpp):
-    need(spec.get('type') == 'G5_STATS_SPEC' and spec.get('version') == 2, 'g5_stats.py V2 needs spec version 2')
+    need(spec.get('type') == 'G5_STATS_SPEC' and (spec.get('version'), spec.get('revision')) == (2, 1), 'g5_stats.py V2-R1 needs spec version 2, revision 1')
     roles, methods = spec['roles'], spec['methods']
     named = [roles[k] for k in ('dpp', 'static_best', 'no_radio', 'oracle', 'greedy_count')] + roles['non_hindsight'] + roles['reference_only']
     need(len(set(methods)) == len(methods) and set(named) <= set(methods), 'A role names a method that is not in `methods`')
@@ -406,12 +407,15 @@ def analyse(rows, extra, spec, s10_main, purpose='main', dpp=None):
     return result
 
 
-def criterion(result, table, cells, spec, cell, other, family, threshold, late_counts):
-    """Every condition of N1 or R1 for one comparison: {condition: {ok, ...}}; `pass` needs all of them."""
+def criterion(result, table, cells, spec, cell, other, family=None, threshold=None, late_warning=None):
+    """Every condition of N1, R1 or K3 for one comparison: {condition: {ok, ...}}; `pass` needs all of them.
+
+    Without `threshold` or `family` there is no condition on mean d or on the Holm p (K3). With `late_warning` a late rate
+    above the cap is only a warning that ends with this text; without it, it is a condition (N1)."""
     dpp, p = result['dpp'], cell[2]
     name = comparison_name({'cell': list(cell), 'dpp': dpp, 'other': other})
     c = result['comparisons'].get(name)
-    out = {'comparison': name, 'threshold': str(threshold)}
+    out = {'comparison': name} if threshold is None else {'comparison': name, 'threshold': str(threshold)}
     if c is None:
         return {**out, 'pass': False, 'conditions': {'has_rows': {'ok': False}}, 'not_met': ['has_rows']}
     seeds = cells[cell][1]
@@ -419,21 +423,23 @@ def criterion(result, table, cells, spec, cell, other, family, threshold, late_c
     tolerance, cap = Fraction(spec['y_tolerance']), Fraction(spec['n1']['max_late_rate'])
     first, last = spec['eval_seeds']
     low = c['d']['ci95'][0] if c['d_defined'] else None
-    holm_p = c['holm_p'][family]
     late = too_late(mine, cap)
     conditions = {
         'seeds_are_the_evaluation_seeds': {'ok': seeds == list(range(first, last + 1)), 'seeds': len(seeds)},
-        'd_defined': {'ok': c['d_defined'], 'seeds_with_zero_n_ok': c.get('seeds_with_zero_n_ok', [])},
-        'mean_d_reaches_threshold': {'ok': c['d_defined'] and mean_d(table, cell, seeds, dpp, other) >= threshold,
-                                     'mean_d': c['d']['mean'] if c['d_defined'] else None},
-        'ci95_low_above_0': {'ok': low is not None and low > 0, 'ci95': c['d']['ci95'] if c['d_defined'] else None},
-        'holm_p_below_alpha': {'ok': holm_p < spec['alpha'], 'holm_p': holm_p, 'family': family},
-        'reference_meets_Y': {'ok': not misses_y(theirs, p, tolerance), 'seeds_missing_Y': misses_y(theirs, p, tolerance)},
-        'dpp_meets_Y': {'ok': not misses_y(mine, p, tolerance), 'seeds_missing_Y': misses_y(mine, p, tolerance)}}
-    if late_counts:
+        'd_defined': {'ok': c['d_defined'], 'seeds_with_zero_n_ok': c.get('seeds_with_zero_n_ok', [])}}
+    if threshold is not None:
+        conditions['mean_d_reaches_threshold'] = {'ok': c['d_defined'] and mean_d(table, cell, seeds, dpp, other) >= threshold,
+                                                  'mean_d': c['d']['mean'] if c['d_defined'] else None}
+    conditions['ci95_low_above_0'] = {'ok': low is not None and low > 0, 'ci95': c['d']['ci95'] if c['d_defined'] else None}
+    if family is not None:
+        holm_p = c['holm_p'][family]
+        conditions['holm_p_below_alpha'] = {'ok': holm_p < spec['alpha'], 'holm_p': holm_p, 'family': family}
+    conditions['reference_meets_Y'] = {'ok': not misses_y(theirs, p, tolerance), 'seeds_missing_Y': misses_y(theirs, p, tolerance)}
+    conditions['dpp_meets_Y'] = {'ok': not misses_y(mine, p, tolerance), 'seeds_missing_Y': misses_y(mine, p, tolerance)}
+    if late_warning is None:
         conditions['dpp_late_rate_within_cap'] = {'ok': not late, 'seeds_above_cap': late}
     elif late:
-        result['warnings'].append(f'{name}: {dpp} trễ hạn trên {float(cap):.0%} ở seed {late}; protocol không đặt điều kiện này cho R1')
+        result['warnings'].append(f'{name}: {dpp} trễ hạn trên {float(cap):.0%} ở seed {late}; {late_warning}')
     not_met = [k for k, v in conditions.items() if not v['ok']]
     return {**out, 'pass': not not_met, 'conditions': conditions, 'not_met': not_met}
 
@@ -442,13 +448,33 @@ def decide(result, table, cells, spec):
     roles, p, s10 = spec['roles'], canonical_p(spec['main_p']), result['s10_main']
     n1, r1 = spec['n1'], spec['r1']
     k1 = criterion(result, table, cells, spec, (n1['scenario'], s10, p), roles['static_best'], f"K1-family:{n1['scenario']}",
-                   Fraction(n1['threshold']), late_counts=True)
+                   Fraction(n1['threshold']))
     if result['dpp'] != roles['dpp']:
         return {'N1_form_of_no_radio': {**k1, 'status': 'REPORT_ONLY: does not replace N1 (v2.1 3.7)'}}
-    per = {sc: criterion(result, table, cells, spec, (sc, s10, p), roles['no_radio'], 'R1-family', Fraction(r1['threshold']), late_counts=False)
-           for sc in r1['scenarios']}
+    per = {sc: criterion(result, table, cells, spec, (sc, s10, p), roles['no_radio'], 'R1-family', Fraction(r1['threshold']),
+                         late_warning='protocol không đặt điều kiện này cho R1') for sc in r1['scenarios']}
     status = {'main': 'CONCLUSION_OF_THE_PROTOCOL', 'law-v2': 'APPENDIX_ONLY: law v2 (v2.1 3.9)', 'sensitivity': 'REPORT_ONLY: not the main parameters'}
-    return {'status': status[result['purpose']], 'N1': k1, 'R1': {'pass': any(v['pass'] for v in per.values()), 'by_scenario': per}}
+    return {'status': status[result['purpose']], 'N1': k1, 'R1': {'pass': any(v['pass'] for v in per.values()), 'by_scenario': per},
+            'K3': load_shift(result, table, cells, spec)}
+
+
+def load_shift(result, table, cells, spec):
+    """K3 for branch 1 of 14.3: DPP against the strongest non-hindsight baseline at both load levels (rule K3 of the spec)."""
+    per, missing = {}, {}
+    for sc in spec['k3']['scenarios']:
+        cell = (sc, result['s10_main'], canonical_p(spec['main_p']))
+        absent = [m for m in spec['roles']['non_hindsight'] if cell not in cells or m not in cells[cell][0]]
+        if absent:
+            missing[sc] = absent
+            continue
+        other = strongest_non_hindsight(result, cell, spec)
+        c = criterion(result, table, cells, spec, cell, other, late_warning='ở K3 chỉ cảnh báo')
+        d = d_against(result, cell, other)
+        small = d is not None and mean_d(table, cell, cells[cell][1], result['dpp'], other) < Fraction(spec['k3']['small_gain'])
+        per[sc] = {**c, 'strongest_non_hindsight': other, 'mean_d': d['mean'] if d else None, 'mean_d_below_small_gain': small}
+    ok = not missing and all(v['pass'] for v in per.values())
+    return {'evaluated': not missing, 'baselines_without_rows': missing, 'pass': ok, 'by_scenario': per,
+            'small_gain_sentence_required': ok and any(v['mean_d_below_small_gain'] for v in per.values())}
 
 
 def d_against(result, cell, other):
@@ -558,6 +584,23 @@ def criterion_lines(label, c, concludes):
     return lines + explain(c)
 
 
+def load_shift_lines(k3, concludes):
+    """The K3 rule in words: the verdict, one line per load level, and what the paper must or must not write."""
+    if not k3['evaluated']:
+        absent = '; '.join(f"{sc} ({', '.join(m)})" for sc, m in k3['baselines_without_rows'].items())
+        return [f'  K3 (lệch tải): chưa kết luận được, thiếu dòng của {absent}']
+    lines = [f"  K3 (lệch tải), DPP hơn baseline không hindsight mạnh nhất ở cả hai mức tải: {verdict(k3['pass'], concludes)}"]
+    for sc, c in k3['by_scenario'].items():
+        ci = c['conditions']['ci95_low_above_0']['ci95'] or [None, None]
+        lines.append(f"      {sc}, so với {c['strongest_non_hindsight']}: mean d {number(c['mean_d'])}, CI95 [{number(ci[0])}; {number(ci[1])}]")
+        lines += explain(c)
+    if concludes and not k3['pass']:
+        lines.append('      Bài KHÔNG viết DPP hơn baseline khi tải lệch. N1 và R1 không phụ thuộc K3: cả hai đạt thì vẫn giữ cấu trúc bài.')
+    elif concludes and k3['small_gain_sentence_required']:
+        lines.append('      Bài PHẢI ghi: phần hơn khi tải lệch rất nhỏ (mean d dưới 1 % ở ít nhất một mức tải).')
+    return lines
+
+
 def summary_text(result):
     d = result['decisions']
     lines = [f"{VERSION}; mục đích: {result['purpose']}; cấu hình s10 chính: {result['s10_main']}; phương pháp được xét: {result['dpp']}"]
@@ -569,6 +612,7 @@ def summary_text(result):
         lines += [f'Tiêu chí{note}:', *criterion_lines('N1', d['N1'], concludes), f"  R1: {verdict(d['R1']['pass'], concludes)}"]
         for sc, c in d['R1']['by_scenario'].items():
             lines += criterion_lines(f'R1 ở {sc}', c, concludes)
+        lines += load_shift_lines(d['K3'], concludes)
     else:
         lines += ['Bản không hành động radio, tính theo cách của N1 (chỉ báo, không thay N1; không in R1):', *criterion_lines('so với static-best', d['N1_form_of_no_radio'], False)]
     g = result.get('greedy_count_line')

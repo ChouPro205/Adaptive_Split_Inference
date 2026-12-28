@@ -1,10 +1,16 @@
 {
   "type": "G5_STATS_SPEC",
   "version": 2,
-  "status": "CANDIDATE 2026-12-28 by SV3 (KA7), to be locked with SV1 on 2027-01-03, before any evaluation on the measured LUT",
+  "revision": 1,
+  "status": "CANDIDATE 2026-12-29 by SV3 (KA7), to be locked with SV1 on 2027-01-03, before any evaluation on the measured LUT",
   "replaces": {
     "path": "ml/configs/g5_stats_spec_v1.json",
     "sha256": "211b9458781da9b34f8c54505b3773a4ed2e5477e10b921cfed9e2bed1aa028e"
+  },
+  "previous_candidate": {
+    "date": "2026-12-28",
+    "sha256": "e29d85a128712774bc9d750c910451b40e08a8eac39aa87a27da9360ecec43b6",
+    "change": "Revision 1 adds the K3 rule (block k3, three K3 entries of rules, data_seen_before_the_K3_rule); every other rule is unchanged"
   },
   "protocol_sha256": {
     "protocol_v2.md": "e3a3295331f4ab6ca2fa6e948f42a529afbed745c3f9baa1c59b41479012ae64",
@@ -44,6 +50,10 @@
     "scenarios": ["K1", "K5"],
     "threshold": "0.05"
   },
+  "k3": {
+    "scenarios": ["K3-phi0.10", "K3-phi0.35"],
+    "small_gain": "0.01"
+  },
   "greedy_count_line": {
     "scenario": "K1",
     "threshold": "0.01"
@@ -60,10 +70,20 @@
     "oracle": "Mean and CI95 only: no test, no family, not in the Friedman ranks (v2 15)",
     "Y_of_the_reference": "static-best (N1) or no-radio (R1) below p - 0.005 on any seed: numbers are reported, the comparison cannot pass, and the seeds are printed (v2.1 3.6)",
     "Y_of_DPP": "N1 needs Y and a late rate of at most 5 % on every seed (v2 14.3). R1 needs Y on every seed because every method must meet Y (v2 4); a late rate above 5 % is a warning there",
-    "seeds": "N1 and R1 can pass only on exactly the 30 evaluation seeds 101-130",
+    "seeds": "N1, R1 and K3 can pass only on exactly the 30 evaluation seeds 101-130",
+    "K3": "Meaning of 'better than the strongest non-hindsight baseline at K3' in branch 1 of v2 14.3 (SV1, 2026-12-28): the lower end of the CI95 of d is above 0 at BOTH scenarios of k3, main configuration, main p. The baseline is the one of roles.non_hindsight with the largest mean N_ok over the seeds of that scenario (equal means: the last label in alphabetical order); all of them must have rows. DPP meets Y on every seed; if that baseline misses Y on any seed, 'better' is not concluded. A late rate of DPP above 5 % is a warning. No Holm correction and no threshold on mean d. N1 and R1 do not depend on K3",
+    "K3_small_gain": "When K3 holds and mean d is below 1 % at either scenario, the paper must state that the gain under load shift is very small (level taken from v2.1 3.4)",
+    "K3_not_met": "N1 and R1 pass but K3 does not (case missing in v2 14.3): the paper keeps its structure and does not write that DPP is better than the baselines under load shift",
     "greedy_count_line": "At K1, mean d against greedy-count below 1 % or a CI95 that contains 0 triggers the sentence of v2.1 3.4",
     "no_radio_as_dpp": "--dpp no-radio repeats the N1 computation for the version without radio actions (v2.1 3.7): report only, never N1, and R1 is not printed",
     "K5": "Methods see different numbers of arrivals, so methods are compared by N_ok only (v2.2 3.9). In every other scenario N_arr must be equal across methods for a seed",
     "purpose": "--purpose main: the conclusions of the paper. law-v2: runs_law_v2.csv, appendix only (v2.1 3.9). sensitivity: report only"
-  }
+  },
+  "data_seen_before_the_K3_rule": [
+    "The measured LUT g5-early-r0 exists (lut.json SHA-256 ee9ad5eec4b41f40ce308dfdbf6d60e21fe558a7a4c4c1c9c2f94bbfd5c98cc0). SV1 has run a few development-seed runs on it (v2.6 section 2)",
+    "Evaluation seeds 101-130 have not been run on the measured LUT, in any scenario",
+    "Evaluation seeds 101-130 on the FAKE LUT: SV1 at K1 and K3, 2026-12-24 and 25 (v2.1 section 2); SV3 at K1, K3, K5 and S9, 2026-12-28, 1200 beats, to try g5_stats.py",
+    "SV3 wrote the CI95 criterion for both load levels before its run of 2026-12-28, saw the K1 and K5 lines of that run, and did not read its K3 values of d",
+    "On 2026-12-29 SV3 read from that same fake-LUT run whether the baselines meet Y at K3 (before writing the code) and, once the rule and its tests were written, learned from a regression check that the K3 conditions hold there. The rule was not changed afterwards"
+  ]
 }

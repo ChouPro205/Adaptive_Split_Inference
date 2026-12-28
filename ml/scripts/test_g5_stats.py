@@ -150,10 +150,13 @@ class SpecTests(unittest.TestCase):
         self.assertEqual(sorted(SPEC['protocol_sha256']), ['protocol_v2.md'] + [f'protocol_v2_{i}.md' for i in range(1, 7)])
         self.assertTrue(all(len(h) == 64 for h in SPEC['protocol_sha256'].values()))
         self.assertEqual(set(LEVEL) | {'DPP'}, set(LABELS))
+        self.assertEqual(SPEC['k3'], {'scenarios': ['K3-phi0.10', 'K3-phi0.35'], 'small_gain': '0.01'})
+        seen = ' '.join(SPEC['data_seen_before_the_K3_rule'])
+        self.assertTrue(all(w in seen for w in ('g5-early-r0', 'FAKE LUT', '2026-12-24 and 25', 'K1, K3, K5 and S9, 2026-12-28')))
 
     def test_refuses_other_specs_and_roles(self):
         rows = main_rows()
-        for change in ({'version': 1}, {'methods': LABELS[:-1] + ['DPP']}, {'methods': [m for m in LABELS if m != 'greedy-count']}):
+        for change in ({'version': 1}, {'revision': None}, {'methods': LABELS[:-1] + ['DPP']}, {'methods': [m for m in LABELS if m != 'greedy-count']}):
             with self.assertRaises(g.StatsError):
                 analyse(rows, spec={**SPEC, **change})
         for kw in ({'s10': 'SET_ON_2027-01-10'}, {'s10': MAIN + '-norice'}, {'purpose': 'final'}, {'dpp': 'static-best'}, {'s10': OTHER}):
@@ -324,6 +327,150 @@ class Decisions(unittest.TestCase):
             d = analyse(main_rows(seeds=seeds))['decisions']
             self.assertEqual(d['N1']['not_met'], ['seeds_are_the_evaluation_seeds'])
             self.assertFalse(d['R1']['pass'])
+
+
+K3 = ('K3-phi0.10', 'K3-phi0.35')
+
+
+def k3_rows(low=1.25, high=1.25, **kw):
+    """Both load levels; DPP over greedy-count, the strongest baseline here, is about gain/1.2 - 1."""
+    return cell_rows(K3[0], gain=low, rng_seed=9, **kw) + cell_rows(K3[1], gain=high, rng_seed=10, **kw)
+
+
+def set_ratio(rows, scenario, method, ratio, wobble=2):
+    """N_ok of DPP = 1000*ratio +- wobble against 1000 of `method`, so mean d is ratio - 1 exactly."""
+    for s in SEEDS:
+        pick(rows, method, s, scenario=scenario)[0].update(n_ok=1000, n_srv=1010, n_late=10, n_local=300)
+        n = round(1000*ratio) + (wobble if s % 2 else -wobble)
+        pick(rows, 'DPP', s, scenario=scenario)[0].update(n_ok=n, n_srv=n, n_late=0, n_local=400)
+
+
+class LoadShift(unittest.TestCase):
+    """Rule K3 of the spec: branch 1 of 14.3, defined by SV1 on 2026-12-28."""
+    def k3(self, rows, **kw):
+        r = analyse(main_rows() + rows, **kw)
+        return r['decisions']['K3'], r
+
+    def test_better_at_both_load_levels(self):
+        rows = k3_rows()
+        k, r = self.k3(rows)
+        self.assertEqual((k['evaluated'], k['pass'], k['small_gain_sentence_required']), (True, True, False))
+        self.assertEqual(sorted(k['by_scenario']), list(K3))
+        for sc, c in k['by_scenario'].items():
+            d = [x['n_ok']/y['n_ok'] - 1 for x, y in zip(pick(rows, 'DPP', scenario=sc), pick(rows, 'greedy-count', scenario=sc))]
+            low, high = stats.t.interval(0.95, 29, loc=np.mean(d), scale=stats.sem(d))
+            self.assertEqual(c['strongest_non_hindsight'], 'greedy-count')
+            self.assertAlmostEqual(c['mean_d'], np.mean(d), places=12)
+            self.assertAlmostEqual(c['conditions']['ci95_low_above_0']['ci95'][0], low, places=12)
+            self.assertAlmostEqual(c['conditions']['ci95_low_above_0']['ci95'][1], high, places=12)
+        text = g.summary_text(r)
+        self.assertIn('ở cả hai mức tải: ĐẠT', text)
+        self.assertNotIn('KHÔNG viết', text)
+
+    def test_one_load_level_is_not_enough(self):
+        for gains, failed in (((1.25, 1.1), K3[1]), ((1.1, 1.25), K3[0])):
+            k, r = self.k3(k3_rows(*gains))
+            self.assertFalse(k['pass'])
+            self.assertEqual({sc: c['not_met'] for sc, c in k['by_scenario'].items() if not c['pass']}, {failed: ['ci95_low_above_0']})
+            self.assertTrue('ở cả hai mức tải: không đạt' in g.summary_text(r) and 'Bài KHÔNG viết DPP hơn baseline khi tải lệch' in g.summary_text(r))
+
+    def test_n1_and_r1_do_not_depend_on_k3(self):
+        without = analyse(main_rows())['decisions']
+        for rows in (k3_rows(), k3_rows(1.1, 1.1)):
+            d = self.k3(rows)[1]['decisions']
+            self.assertEqual((d['N1'], d['R1']), (without['N1'], without['R1']))
+
+    def test_positive_mean_with_a_ci95_that_contains_0_fails(self):
+        rows = k3_rows()
+        set_ratio(rows, K3[1], 'greedy-count', 1.3, wobble=0)
+        for m in ('edge-only', 'neurosurgeon', 'neurosurgeon-e', 'heuristic'):
+            for r in pick(rows, m, scenario=K3[1]):
+                r.update(n_ok=500, n_srv=510, n_late=10, n_local=200)
+        for r in pick(rows, 'DPP', scenario=K3[1]):
+            r['n_ok'] = r['n_srv'] = 1505 if r['seed'] % 2 else 515
+        k, _ = self.k3(rows)
+        c = k['by_scenario'][K3[1]]
+        self.assertGreater(c['mean_d'], 0)
+        self.assertEqual((k['pass'], c['not_met']), (False, ['ci95_low_above_0']))
+
+    def test_small_gain_sentence(self):
+        """Below 1 % at either level: still better, and the paper must say that the gain is very small. 1 % exactly is not below."""
+        for ratio, below in ((1.005, True), (1.009, True), (1.01, False), (1.03, False)):
+            for sc in K3:
+                rows = k3_rows()
+                for m in ('edge-only', 'neurosurgeon', 'neurosurgeon-e', 'heuristic'):
+                    for r in pick(rows, m, scenario=sc):
+                        r.update(n_ok=900, n_srv=910, n_late=10, n_local=300)
+                set_ratio(rows, sc, 'greedy-count', ratio)
+                k, r = self.k3(rows)
+                self.assertEqual((k['pass'], k['small_gain_sentence_required']), (True, below), (ratio, sc))
+                self.assertEqual('phần hơn khi tải lệch rất nhỏ' in g.summary_text(r), below)
+        self.assertFalse(self.k3(k3_rows(1.1, 1.1))[0]['small_gain_sentence_required'])     # Not better: no sentence about a gain.
+
+    def test_baseline_or_dpp_that_misses_y_blocks_the_conclusion(self):
+        for method, condition in (('greedy-count', 'reference_meets_Y'), ('DPP', 'dpp_meets_Y')):
+            rows = k3_rows()
+            r = pick(rows, method, 112, scenario=K3[0])[0]
+            r['n_local'] = math.ceil(0.245*r['n_srv']) - 1
+            c = self.k3(rows)[0]
+            self.assertFalse(c['pass'])
+            self.assertEqual((c['by_scenario'][K3[0]]['not_met'], c['by_scenario'][K3[0]]['conditions'][condition]['seeds_missing_Y']), ([condition], [112]))
+            self.assertTrue(c['by_scenario'][K3[1]]['pass'])
+        rows = k3_rows()
+        pick(rows, 'heuristic', 112, scenario=K3[0])[0]['n_local'] = 0      # Not the strongest baseline: no effect.
+        self.assertTrue(self.k3(rows)[0]['pass'])
+
+    def test_late_dpp_is_a_warning(self):
+        rows = k3_rows()
+        r = pick(rows, 'DPP', 117, scenario=K3[1])[0]
+        r.update(n_late=int(0.08*r['n_srv']))
+        r.update(n_srv=r['n_ok'] + r['n_late'], n_local=r['n_srv'])
+        k, r = self.k3(rows)
+        self.assertTrue(k['pass'])
+        self.assertEqual([w for w in r['warnings'] if 'K3' in w], [f'{K3[1]}|{MAIN}|0.25|DPP>greedy-count: DPP trễ hạn trên 5% ở seed [117]; ở K3 chỉ cảnh báo'])
+
+    def test_the_strongest_baseline_is_chosen_per_load_level(self):
+        rows = k3_rows()
+        for r in pick(rows, 'heuristic', scenario=K3[1]):
+            r['n_ok'] = pick(rows, 'greedy-count', r['seed'], scenario=K3[1])[0]['n_ok'] + 100
+            r.update(n_srv=r['n_ok'], n_late=0, n_local=r['n_ok'])
+        k, _ = self.k3(rows)
+        self.assertEqual({sc: c['strongest_non_hindsight'] for sc, c in k['by_scenario'].items()}, {K3[0]: 'greedy-count', K3[1]: 'heuristic'})
+        self.assertEqual((k['pass'], k['by_scenario'][K3[1]]['not_met']), (False, ['ci95_low_above_0']))
+
+    def test_missing_rows_give_no_conclusion(self):
+        """Without one of the five baselines the strongest one may be the missing one, so K3 is not concluded."""
+        five = SPEC['roles']['non_hindsight']
+        for rows, absent in (([], {K3[0]: five, K3[1]: five}), (k3_rows()[:30*15], {K3[1]: five}),
+                             ([r for r in k3_rows() if (r['method'], r['scenario']) != ('greedy-count', K3[0])], {K3[0]: ['greedy-count']}),
+                             (k3_rows(config=OTHER) + k3_rows(p='0.5'), {K3[0]: five, K3[1]: five})):
+            k, r = self.k3(rows)
+            self.assertEqual((k['evaluated'], k['pass'], k['baselines_without_rows']), (False, False, absent))
+            self.assertIn('K3 (lệch tải): chưa kết luận được', g.summary_text(r))
+            self.assertNotIn('KHÔNG viết', g.summary_text(r))
+
+    def test_undefined_d_and_other_seeds_fail(self):
+        rows = k3_rows()
+        r = pick(rows, 'greedy-count', 101, scenario=K3[0])[0]
+        r.update(n_ok=0, n_late=r['n_srv'])
+        c = self.k3(rows)[0]['by_scenario'][K3[0]]
+        self.assertEqual((c['strongest_non_hindsight'], c['not_met'], c['mean_d']), ('greedy-count', ['d_defined', 'ci95_low_above_0'], None))
+        k = self.k3(k3_rows(seeds=range(1, 31)))[0]
+        self.assertEqual({tuple(c['not_met']) for c in k['by_scenario'].values()}, {('seeds_are_the_evaluation_seeds',)})
+
+    def test_no_threshold_and_no_holm_condition(self):
+        c = self.k3(k3_rows())[0]['by_scenario'][K3[0]]
+        self.assertEqual(sorted(c['conditions']), ['ci95_low_above_0', 'd_defined', 'dpp_meets_Y', 'reference_meets_Y', 'seeds_are_the_evaluation_seeds'])
+        self.assertNotIn('threshold', c)
+
+    def test_other_runs_only_report(self):
+        for purpose in ('law-v2', 'sensitivity'):
+            for rows in (k3_rows(), k3_rows(1.1, 1.1)):
+                text = g.summary_text(self.k3(rows, purpose=purpose)[1])
+                self.assertTrue('đủ điều kiện, chỉ báo' in text and 'ĐẠT' not in text and 'Bài KHÔNG' not in text, purpose)
+        r = analyse(main_rows() + k3_rows(), dpp='no-radio')
+        self.assertNotIn('K3', r['decisions'])
+        self.assertNotIn('K3 (lệch tải)', g.summary_text(r))
 
 
 class ReportedLines(unittest.TestCase):
