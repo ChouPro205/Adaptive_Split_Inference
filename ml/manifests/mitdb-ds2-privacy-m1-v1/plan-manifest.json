@@ -1,0 +1,32 @@
+{
+  "schema": "m1-ds2-privacy-plan/1",
+  "status": "CANDIDATE_NOT_AUTHORIZED",
+  "plan": {
+    "path": "ml/configs/mitdb_m1_ds2_privacy_plan_v1.json",
+    "sha256": "86111f14cbbb1e8737855200cc5d74ce1b57b6f9f8f63b28364dfeabb81b52c1"
+  },
+  "rho0": {
+    "path": "ml/data/runs/mitdb-baseline-v4-20261103/C5-seed20261101/attempt-1/checkpoint-epoch-004.pt",
+    "sha256": "fcf3f8469f0671871aa1a9bafe0aea5053d10ccd2b7f8b60f015738454171e2c"
+  },
+  "sources_sha256": {
+    "ml/scripts/attack_m1_v3_ds2.py": "c237a387086fc6843786b55671069601514289af658ce9f53b2fd4fbf2482628",
+    "ml/scripts/score_s10_int8_ds2.py": "7bd6af708a79f9ab0b6646cfb208aaca9a7670828765773501b6af28824de474",
+    "ml/scripts/attack_m1_v3_b17.py": "25a0f76726fb786cf2d06fcf00e46372771d3659bd3fe81c4fd0502b52cb6c5c",
+    "ml/scripts/attack_m1_v3.py": "edb73a0669e040aff75f4dce574d311f88c6f5d0e45e6ba8b7b6f253dd153186",
+    "ml/scripts/noise_m1_v3.py": "243aacb9ff748371154cbbf03a113c276322c9598e8e34f069d1bbe4a1e1aeb6",
+    "ml/scripts/nopeek_m1_v2.py": "393b22292fba8a33cc5a594d960801697ce892b8a62275f2a01ac8ee86ef69ac",
+    "ml/scripts/baseline_sampler_v4.py": "1ccc99035ebe96d455a4e92cef45782814e55f644acf649f6959191c4bcfa566",
+    "ml/scripts/m1_metrics_v4.py": "bbd4747f3f88a7f7b31b5ae2eb754bf437d4163f3ab45898e0f7ec91f716d860",
+    "ml/scripts/attack_m1_v2.py": "5064e09da9210da7a262818a1eab3647cbd0ef040929debc453f3040ea2f24b8",
+    "ml/scripts/package_m1_v4_a.py": "2c9662858cb0d504252adfc5cbb58895687f7737420384ed1e53a028cdb37cb6",
+    "ml/scripts/week3_common.py": "0c8edc254ea816cd4dd4ec29afe487942d038c68aab4197a76969947c1b64086",
+    "ml/scripts/week3_sv2_common.py": "3cec182cb615cd9bb912d091b39220c7db6bc1b6c09b553520092611b1da25e0",
+    "ml/scripts/week4_common.py": "c5509a4f2977caf090e2d76be0bb7e52c99e55e0f8dcb41c0315bc6849187190",
+    "ml/src/quantization.py": "cb2c6260784fddf43a6fa620d0b258efae643cf98d9399f9625c21d8f14faa3f",
+    "ml/src/mitdb_baseline_model.py": "520b615aa342b0a328b70de8ccffa141dbe13ad9b973bc4d2caf449a9d0afa14",
+    "ml/scripts/evaluate_ds2_quality_v2.py": "013b86eb4278cd6e68409cd879b5fb6b7538b8af4137d065002fa92830ffc124",
+    "ml/scripts/evaluate_m1_v4_ds2.py": "d393646aa84bd4e2eb326cbbb158afc2d67a885344c7448ce8cfb422a0a020e0",
+    "ml/scripts/s10_int8_ref.py": "663e848926ec3f4d2d7b813effebb6b2d877bc9e55cb39ff5e8f15b196ce41f2"
+  }
+}

@@ -1,0 +1,318 @@
+{
+ "schema_version": 1,
+ "plan_id": "mitdb-m1-ds2-privacy",
+ "version": 1,
+ "status": "CANDIDATE_NOT_LOCKED_NOT_AUTHORIZED",
+ "title": "DS2 privacy round (KA6): re-identification and reconstruction attacks on 21 DS2 patients under checkpoint A, and the DS2 labels of the s10 INT8 network",
+ "prepared_by": "SV3",
+ "prepared_on": "2026-12-28",
+ "decision_authority": "SV1, delegated by GVHD",
+ "schedule": {
+  "lock": "2027-01-03",
+  "run": "2027-01-05",
+  "latest": "2027-01-10",
+  "per_beat_s10_int8_file_to_SV1": "2027-01-09",
+  "after": "DS2 is closed for good"
+ },
+ "known_when_written": {
+  "seen": [
+   "DS2 quality of checkpoint A: CPU paths and DPU path (protocol G5 v2 section 0)",
+   "Every DS1 privacy number of attack v2, v3 parts a, b, c, d and appendix b17",
+   "DS1 validation macro-F1 of s10 INT8 (0.5641, threshold 0.5398)",
+   "Beat counts of the DS2 time split, from metadata only (data.counts)"
+  ],
+  "not_existing": [
+   "Any attacker trained or evaluated on DS2",
+   "Any Pi, Adv, k-beat or reconstruction number on DS2",
+   "Any DS2 label or macro-F1 of s10 INT8"
+  ]
+ },
+ "bindings": {
+  "attack_protocol_v2": {
+   "path": "ml/configs/mitdb_m1_attack_protocol_v2.json",
+   "sha256": "7a174dd9a8ea43003090c32db63db1ed3eae25e9abba8de07d9ec4f6bba019b0"
+  },
+  "attack_protocol_v3_r5": {
+   "path": "ml/configs/mitdb_m1_attack_protocol_v3_r5.json",
+   "sha256": "9235b795ec53b9d4c79e90cad4f1114c260e05b8070c67a62fc23be656ca82fb"
+  },
+  "attack_protocol_v3_r5_lock": {
+   "path": "ml/provenance/m1-attack-v3-r5-lock-20261126/m1_attack_v3_r5_protocol_lock.json",
+   "sha256": "b3a89cbb07c23ca05671c3d8e95435a2de86d810775e80ec0d077c94d0eafff3"
+  },
+  "appendix_b17": {
+   "path": "ml/configs/mitdb_m1_attack_v3_r5_appendix_b17_v1.json",
+   "sha256": "13f0c15ae1d763f45bf837ce857e5e2c9b246bf9bcebe8c6b1db612887ca5a27"
+  },
+  "checkpoint_lock": {
+   "path": "ml/provenance/m1-v4-checkpoint-lock-20261105/m1_baseline_v4_checkpoint_lock.json",
+   "sha256": "6848b08dc1f4f55d7d66a4e36b719d55c92eabf37b0c6edbbfdd6b921047d0bc"
+  },
+  "processed_manifest": {
+   "path": "ml/manifests/mitdb-ds1ds2-m1-v3-r2/processed-manifest.json",
+   "sha256": "7de30a1ca230286545c3637430c83141f8f0913b9abc3476858df0d87423cc0f"
+  },
+  "s10_int8_plan": {
+   "path": "ml/configs/s10_int8_ptq_plan_v1.json",
+   "sha256": "fe4a33f94357a160bd26b9e1ba715c0c9908e2ea75b0705c22270b4946d44480"
+  },
+  "s10_int8_manifest": {
+   "path": "ml/results/s10-int8-v1/manifest.json",
+   "sha256": "85320b92d09ff6511b7ee4649a036e0c3813a69bd1306e0bc85db968ae52913c"
+  },
+  "ds2_quality_summary": {
+   "path": "ml/provenance/ds2-quality-round-20261210/summary.json",
+   "sha256": "5b13a5d364134c87163cd0eccde80bf90cc89f1d4b2f0745589104024dc1fc78"
+  },
+  "ds1_part_b": {
+   "path": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-b-result.json",
+   "sha256": "c3ffb3986c4c4aeb793bf8cee654c8b08416b62653f2cbf6a6820fe65e22c159"
+  },
+  "ds1_part_d": {
+   "path": "ml/provenance/m1-attack-v3-abd-run-20261127/results/part-d-result.json",
+   "sha256": "eb9465568d73bedf0ac67fa6bfd161e831afc23ee0f038006c9ccd024ec3c375"
+  },
+  "ds1_logits": {
+   "path": "ml/provenance/m1-attack-v3-abd-run-20261127/results/s10-rho0.json",
+   "sha256": "c94de04f150db3ceead8ed86b4388e8f1e476660055040327d89b7b12225de03"
+  },
+  "ds1_b17": {
+   "path": "ml/provenance/m1-attack-v3-b17-run-20261226/results/b17-result.json",
+   "sha256": "5120f8b7171fd3b5ffd8a42adab30348675a8664b07fe73f474d691a95d52e3e"
+  },
+  "ds1_k17": {
+   "path": "ml/provenance/m1-attack-v3-b17-run-20261226/results/k17-result.json",
+   "sha256": "3d68ca6f94e35aec15a90b50343a70e747f4b744667933677df048bc65447647"
+  }
+ },
+ "protocol_G5_texts_sha256": {
+  "v2": "e3a3295331f4ab6ca2fa6e948f42a529afbed745c3f9baa1c59b41479012ae64",
+  "v2.1": "0f36e770820fde43b94455888b3ddd0458c6ba44d9ca52f836c348c5e7884983",
+  "v2.2": "54d4fb8319b54d7c9abb89858524b249123b8fc5424acb2034fe2129545f2779",
+  "v2.3": "96b58120e1946e28afd1a761bdb762aceebf518ec39ab603ebdfbe5bef0ce54d",
+  "v2.4": "e82c95c92c468d2a3d340f2edf642408f1d0b18b98ecf8e31049ef5c39da003d",
+  "v2.5": "7c8e2ca1b3abddcba1fbc613908b1ea1509754a42c7afada56f82d3c5942c2e8",
+  "v2.6": "30a69fb1ea2c0502248429ac57954342fc9a6de7b0155bd0965d977fac4121ac",
+  "use": "Reference only (sections 3.1 and 14.1 for s10-int8). The files are on other branches and are not read by the runner"
+ },
+ "data": {
+  "arrays": "ml/data/processed/mitdb-ds1ds2-m1-v3-r2",
+  "excluded_record": "202",
+  "files": {
+   "test_aux22_X.npy": "0068168834593bc58dd8fd18385e9557c2ebdafee673e9c9814a4460281483fb",
+   "test_aux22_metadata.csv": "6bf4963acb6a37df83d6a7da92fa1b6560456bc74c72a3e21c3e845b597801ca",
+   "test_aux22_y.npy": "2a8d930149d533815ee52f2621d2b919532416be0dabb8983a68f6ee4447f9b3",
+   "train_X.npy": "de7be152afcd01ae453ddc1e42655c21bd05bc6e46c633893095cd9a342393b9",
+   "train_metadata.csv": "da94f4bb273305c957798049e0f9a09799ae4c03f4bd467a8262fc0f9147737b"
+  },
+  "use": {
+   "test_aux22_X.npy, test_aux22_metadata.csv": "Items a, b17, k17 without record 202 (same person as 201 in DS1 train), N = 21; item s10 with every record",
+   "test_aux22_y.npy": "Item s10 only (class labels)",
+   "train_X.npy, train_metadata.csv": "A1 decoders only"
+  },
+  "time_split": "v2 trial rule: attacker side r_peak_sample < 314200, test r_peak_sample > 335800, beats in between dropped; attacker validation = last ceil(0.2 n) attacker-side beats of each record",
+  "decoder_data": "v2 data.official: DS1 train beats, all 18 records, no beat dropped. Early stop on the last ceil(0.2 n) beats by time of each record. Standardization fitted on the other beats of DS1 train",
+  "counts": {
+   "ds2": {
+    "beats": 47552,
+    "dropped": 1562,
+    "attacker_side": 23071,
+    "test": 22919,
+    "attacker_side_per_record": [
+     731,
+     1592
+    ],
+    "test_per_record": [
+     736,
+     1549
+    ],
+    "largest_patient_share_of_all_beats": 0.0683,
+    "attacker_train": 18448,
+    "attacker_validation": 4623,
+    "n_identities": 21
+   },
+   "ds1_train": {
+    "records": 18,
+    "beats": 41472,
+    "decoder_train": 33170,
+    "decoder_validation": 8302
+   }
+  },
+  "counts_source": "Computed on 2026-12-28 from the two metadata files only, no array opened, no model run (v2 data.official.counts)"
+ },
+ "items": {
+  "a": {
+   "what": "Protocol v3 r5 official_DS2_privacy_round: parts a, b and d under rho0 (checkpoint A)",
+   "naive_sources": [
+    "s0",
+    "s2",
+    "s4",
+    "s5",
+    "s8",
+    "s9",
+    "s10",
+    "s0c"
+   ],
+   "training": "Three B_naive attackers per source, trained on the attacker side of the DS2 patients with the v2 rules: 24 attackers. Architecture base (decided on DS1, not repeated)",
+   "A1": "One decoder per source (s0: identity), trained on DS1 train, evaluated on the DS2 test part. Reported, not part of Pi",
+   "composites": [
+    "s0-to-s2",
+    "s0-to-s4",
+    "s0-to-s5",
+    "s0-to-s8",
+    "s0-to-s9",
+    "s0-to-s10",
+    "s0c-to-s2",
+    "s0c-to-s4",
+    "s0c-to-s5",
+    "s0c-to-s8",
+    "s0c-to-s9",
+    "s0c-to-s10",
+    "s2-to-s4",
+    "s2-to-s5",
+    "s2-to-s8",
+    "s2-to-s9",
+    "s2-to-s10",
+    "s4-to-s5",
+    "s4-to-s8",
+    "s4-to-s9",
+    "s4-to-s10",
+    "s5-to-s8",
+    "s5-to-s9",
+    "s5-to-s10",
+    "s8-to-s9",
+    "s8-to-s10",
+    "s9-to-s10"
+   ],
+   "k_values": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    50,
+    100
+   ],
+   "pair_keys": {
+    "s0c": 0,
+    "s0": 1,
+    "s2": 2,
+    "s4": 3,
+    "s5": 4,
+    "s8": 5,
+    "s9": 6,
+    "s10": 7
+   },
+   "soft_vote": "Log-probabilities are saved for all 24 attackers, so the soft vote also exists for B_naive at s0, s2, s4, s5, s8, unlike DS1. Pi_k10 on DS2 uses every variant; the DS1-DS2 difference uses the variants both sides have"
+  },
+  "b17": {
+   "what": "Appendix b17 item b on DS2: 17 composites from s1, s3, s6, s7 with the attackers of item a. No training. Upper bound only",
+   "pairs": [
+    "s1-to-s2",
+    "s1-to-s4",
+    "s1-to-s5",
+    "s1-to-s8",
+    "s1-to-s9",
+    "s1-to-s10",
+    "s3-to-s4",
+    "s3-to-s5",
+    "s3-to-s8",
+    "s3-to-s9",
+    "s3-to-s10",
+    "s6-to-s8",
+    "s6-to-s9",
+    "s6-to-s10",
+    "s7-to-s8",
+    "s7-to-s9",
+    "s7-to-s10"
+   ],
+   "needs": "a"
+  },
+  "k17": {
+   "what": "Appendix b17 item k on DS2: k-beat vote of the same 17 composites. No training. Upper bound only, reported",
+   "pair_keys": {
+    "s1": 101,
+    "s3": 103,
+    "s6": 106,
+    "s7": 107
+   },
+   "needs": "b17"
+  },
+  "s10": {
+   "what": "Labels and macro-F1 of the s10 INT8 network on all 49,687 beats of test_aux22, by the integer reference of the package, two passes with equal bytes",
+   "condition": "The dongle gives the same bytes as the reference on the golden set, confirmed by SV1 no later than the evening of 2027-01-05",
+   "gate": "19/20 x macro-F1_DS2(A, FP32) on test_main, exact fraction 4785141311126511/13040530639568560 (0.366944)",
+   "report": "Both rows with patient bootstrap CI95, gate, label agreement with fp32_A",
+   "use": "Condition (2) of protocol G5 v2 section 3.1 and the prediction path of s10-int8 in G5-final. The package is not changed and not quantized again, whatever the result",
+   "golden_fails": "Firmware fault: SV1 fixes the firmware. Package fault: item s10 is dropped, G5 uses s10 FP32 and DS2 closes"
+  }
+ },
+ "metrics": {
+  "Pi": "v2 privacy_metric, unchanged: Pi = 1 - Adv, Adv = (bacc - 1/N)/(1 - 1/N) in [0, 1], mean over the 3 seeds; Pi_v3 = 1 - max(B_naive, every B_composite)",
+  "CI95": "v2 bootstrap over blocks of 10 beats",
+  "Pi_k": "r5 k_beat_vote, unchanged",
+  "Pi_min": "0.5, for comparison only; no action is filtered",
+  "s10": "Pi = 1 by construction for s10 FP32 and s10 INT8 (nothing is sent). No LUT row; the paper table prints 1 with a note. Pi of the logits is reported separately"
+ },
+ "seeds": {
+  "attackers": [
+   20261030,
+   20261031,
+   20261101
+  ],
+  "A1": [
+   20261030
+  ],
+  "bootstrap": 20261105,
+  "bootstrap_resamples": 2000,
+  "bootstrap_block_beats": 10,
+  "scattered_draws": "SeedSequence([20261120, 4, pair_key, k]), 200 draws per patient",
+  "new_random_streams": "None"
+ },
+ "machine": "Intel Core i5-12400F, RTX 5060 8 GB, Windows 11, Python 3.11.9, torch 2.14.0+cu130; attackers trained on the GPU, composites on the CPU with one thread, item s10 on the CPU",
+ "runtime_measured_on_synthetic_beats": {
+  "date": "2026-12-28",
+  "items_a_b17_k17": "38 minutes (2,291 s) at 47,544 beats of 21 made-up patients, 41,472 decoder beats, 50 epochs at most, full k-beat vote; peak RAM 8.4 GB, peak GPU memory 1.0 GB",
+  "item_s10": "About 9 minutes, extrapolated from 2,000 beats",
+  "not_included": "File hashing and the S0c reference check of every DS2 beat"
+ },
+ "reading_declared_before_run": {
+  "DS2_is_final": "DS2 numbers are the main numbers of the paper; DS1 numbers are development numbers",
+  "difference_table": "Delta = Pi_DS2 - Pi_DS1 for the 12 rows s0, s0c, s1 ... s9, logits, with both CI95 and no threshold",
+  "expected": "On DS1 every s0 ... s8 has Pi near 0.07, so low values and no split that reaches 0.5 are expected",
+  "Pi_logits": "Below 0.5 is recorded as a property of the problem; Pi_min is not lowered",
+  "Pi_s9": "Reported only, also when it is at or above 0.5. The r5 sentence that reopens the bottleneck question belongs to the DS1 part a, was read there (Pi_v3(s9) = 0.102) and r5 forbids choices on DS2 (SV1, 2026-12-25)",
+  "no_decision": "No parameter, configuration, threshold or action is chosen from these numbers"
+ },
+ "checks_before_any_number": [
+  "Authorization, plan, scripts, tests and every bound file equal their SHA-256 and are committed",
+  "Counts recomputed from metadata equal data.counts; no DS2 patient is in the decoder data",
+  "z_s of the 20 package A golden beats at s0 ... s10 and the S0c golden files are reproduced bit for bit; every DS2 beat passes the S0c reference check",
+  "Before composites: the saved attackers reproduce their own test predictions element for element (r5 reproduction gate); six composites are recomputed by the b17 path and must be equal",
+  "Item s10: 20 golden beats equal in all 15 layers; the DS1 validation result of the package is reproduced exactly; the beats equal the fp32_A rows of the quality round"
+ ],
+ "authorization": {
+  "type": "M1_DS2_PRIVACY_AUTHORIZATION",
+  "signed_by": "SV1",
+  "fields": "status (ISSUED ...), approved_by, date, allow_DS2 true, allow_items, attempt, bindings; s10_golden_evidence when s10 is listed; rerun_reason when attempt > 1",
+  "files": "One file with a, b17, k17, s10 when the golden result is confirmed at the lock. Otherwise a second file lists s10 only, binds the same plan and changes nothing (2027-01-06, 08 or 09)"
+ },
+ "fault_rule": "A stop for a technical fault (crash, power, memory, input SHA-256) keeps its directory and logs. SV1 hears the cause before a rerun, which needs a new authorization with the next attempt number and uses the same seeds. A completed run is final. A code error found after the numbers are seen is reported to SV1, fixed in a new version, and both results are reported",
+ "outputs": {
+  "directory": "ml/data/ds2-m1-privacy/attempt-<n>/{attack, s10-int8} (ignored by Git)",
+  "committed": "Aggregated JSON files, receipt, logs, SHA-256 of every file",
+  "per_beat_files": "Kept by SV1 and SV3 only, never on GitHub. The s10-int8 prediction file (49,687 rows, columns of the quality round) goes to SV1 by 2027-01-09"
+ },
+ "not_covered": [
+  "rho1, rho2, part c (R2, C0c), p3 and the defence-seed range 3(c) of protocol v2",
+  "Any attacker trained at s1, s3, s6 or s7",
+  "The KV260 INT8 tails",
+  "Any choice of a parameter"
+ ],
+ "limitations": [
+  "r5 limitations apply (closed set, attacker and test beats from one recording)",
+  "Pi at s1, s3, s6, s7 is an upper bound",
+  "Frame length under Rice coding leaks part of the beat type; this measurement does not count it"
+ ],
+ "change_control": "Never edited after SV1 signs; a change is a new version with its reason and SHA-256"
+}
