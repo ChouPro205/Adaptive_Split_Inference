@@ -1,0 +1,14 @@
+purpose: description of clipped logits and ties of the DPU tail, asked by SV1 on 2026-12-21 (deadline 2027-01-10), method agreed on 2026-12-24. Descriptive only, written after the DS2 numbers were seen; it changes no gate or action set and tries no remedy
+script: ml/scripts/describe_dpu_tail.py sha256 123d3d2c34571ae32eaadd914feb1316df805e4f8122984e6a37f32c1557912a, committed and pushed at e7e5a5f before the first run on real files; the script refuses to run when it differs from HEAD
+inputs, bound by SHA-256 through the committed checker reports (not committed themselves):
+  DS2: the 11 CSV of SV2 (ml/provenance/ds2-dpu-check-20261221/check_dpu_ds2.json, b41de04b...) and predictions.csv of the CPU round of 2026-12-10 (dc691039...)
+  DS1 validation: the 11 CSV of the dry run of 2026-12-09 (ml/provenance/dpu-dryrun-ds1val-check-20261209/check_dpu_val.json, 796efc58...) and predictions.csv of the CPU dry run of 2026-12-03 (d662cca5...)
+command (repository root, Python 3.11.9, Windows 11), 2026-12-29T00:50:19+0700 to 2026-12-29T00:50:36+0700:
+  python -B ml/scripts/describe_dpu_tail.py --mode val --output ml/provenance/dpu-tail-description-20261229/ds1-validation -> exit 0
+  python -B ml/scripts/describe_dpu_tail.py --mode ds2 --output ml/provenance/dpu-tail-description-20261229/ds2 -> exit 0
+  the same two commands with -O into other directories -> exit 0, files byte-identical
+second computation: a separate script outside the repository read the CSV files directly (no import from this repository): 2,970 numbers on DS2 and 1,584 on DS1 validation, all equal
+tests: ml/scripts/test_describe_dpu_tail.py, 10 tests on synthetic files, pass in normal and -O mode
+replaces: the scratch numbers on clipped beats and ties in ml/provenance/dpu-dryrun-ds1val-check-20261209/run.txt (99 to 273 clipped beats per path, record 118 included; the committed script gives the same range)
+not covered: why the other differing beats differ; which layers run on the DPU; no inference was run and no DS2 input array was opened
+no per-beat file is committed
