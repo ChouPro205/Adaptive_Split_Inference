@@ -1,0 +1,16 @@
+The single b17 run on DS1 (17 B_composite pairs from s1, s3, s6, s7 and their k-beat vote), 2026-12-26 local time (SV3).
+
+Environment: Python 3.11.9 (ml/.venv), torch 2.14.0+cu130, Windows 11, RTX 5060. Source head 54172c2 (the commit of the authorization, pushed
+before the run); no tracked file differed. All commands from the repository root, always with -B.
+
+1. python -B ml/scripts/attack_m1_v3_b17.py run --items bk --output ml/data/runs/attack-m1-v3-b17-20261226
+     --authorization ml/provenance/m1-attack-v3-b17-auth-20261226/m1_attack_v3_b17_run_authorization.json
+   -> exit 0, stderr empty, 2026-12-25T17:16:06Z to 17:35:41Z. Golden check (20 beats, s1, s3, s6, s7), r5 reproduction gate (6 targets)
+   and path check (6 r5 composites, log-probability difference 0) passed before any new number. DS2 not opened, no attacker trained.
+2. python -B recompute_from_predictions.py, plain and -O -> exit 0, identical output (recompute-normal.json, recompute-optimized.json):
+   72 Adv and Pi values, 8 CI95 ends and 1,428 hard and soft votes equal the run within 1e-12. Not recomputed: the 238 rows of the mean
+   aggregator (they need the model) and the CI95 of item k.
+3. python -B make_receipt.py -> receipt.json
+
+Per-beat files (17 composite-*.npz) stay local under ml/data/runs; their SHA-256 are in the receipt.
+Report: docs/sv3_archive/sv3_m1_attack_v3_b17_results_20261226.md

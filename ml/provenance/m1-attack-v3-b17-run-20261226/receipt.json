@@ -1,0 +1,177 @@
+{
+  "type": "M1_ATTACK_V3_R5_B17_DS1_RECEIPT_REPORT_ONLY",
+  "prepared_by": "SV3",
+  "authorization": {
+    "path": "ml/provenance/m1-attack-v3-b17-auth-20261226/m1_attack_v3_b17_run_authorization.json",
+    "sha256": "a1fe2f309e072045b460dcd286a2ab24f5efaf0145a28fe9afd6bbd2e8de4e39",
+    "commit": "54172c2be158666891af3f268305542f721f221e"
+  },
+  "run": {
+    "command": "python -B ml/scripts/attack_m1_v3_b17.py run --items bk --output ml/data/runs/attack-m1-v3-b17-20261226 --authorization ml/provenance/m1-attack-v3-b17-auth-20261226/m1_attack_v3_b17_run_authorization.json",
+    "source_head": "54172c2be158666891af3f268305542f721f221e",
+    "tracked_files_clean": true,
+    "untracked_at_start": [
+      "docs/sv3_archive/sv3_ds2_privacy_plan_draft_20261219.md",
+      "docs/sv3_archive/sv3_ds2_privacy_plan_draft_v2_20261225.md",
+      "ml/provenance/m1-attack-v3-b17-run-20261226/"
+    ],
+    "start_utc": "2026-12-25T17:16:06Z",
+    "end_utc": "2026-12-25T17:35:41Z",
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "device_name": "NVIDIA GeForce RTX 5060",
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0",
+    "cudnn_allow_tf32": false,
+    "matmul_allow_tf32": false,
+    "deterministic_algorithms": true
+  },
+  "bindings": {
+    "appendix_sha256": "13f0c15ae1d763f45bf837ce857e5e2c9b246bf9bcebe8c6b1db612887ca5a27",
+    "plan_manifest_sha256": "424fa4e11aa02856b7ad7ad7bee9a67e662d4df974d377820ba81cabc8ffc43a",
+    "runner_sha256": "25a0f76726fb786cf2d06fcf00e46372771d3659bd3fe81c4fd0502b52cb6c5c",
+    "tests_sha256": "3f2e8a62e95df8025411417746cb52638f9a583a4de75d7bfce27404f94b02f7",
+    "protocol_sha256": "9235b795ec53b9d4c79e90cad4f1114c260e05b8070c67a62fc23be656ca82fb",
+    "protocol_lock_sha256": "b3a89cbb07c23ca05671c3d8e95435a2de86d810775e80ec0d077c94d0eafff3",
+    "checkpoint_lock_sha256": "6848b08dc1f4f55d7d66a4e36b719d55c92eabf37b0c6edbbfdd6b921047d0bc"
+  },
+  "checks": {
+    "golden_check": {
+      "beats": 20,
+      "splits": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "bitwise_equal": true
+    },
+    "reproduction_gate": {
+      "targets": [
+        2,
+        4,
+        5,
+        8,
+        9,
+        10
+      ],
+      "element_equal": true
+    },
+    "path_check": {
+      "s0-to-s2": {
+        "predictions_equal": true,
+        "beats": 24475,
+        "max_abs_logprob_diff": 0.0
+      },
+      "s2-to-s4": {
+        "predictions_equal": true,
+        "beats": 24475,
+        "max_abs_logprob_diff": 0.0
+      },
+      "s4-to-s5": {
+        "predictions_equal": true,
+        "beats": 24475,
+        "max_abs_logprob_diff": 0.0
+      },
+      "s5-to-s8": {
+        "predictions_equal": true,
+        "beats": 24475,
+        "max_abs_logprob_diff": 0.0
+      },
+      "s8-to-s9": {
+        "predictions_equal": true,
+        "beats": 24475,
+        "max_abs_logprob_diff": 0.0
+      },
+      "s9-to-s10": {
+        "predictions_equal": true,
+        "beats": 24475,
+        "max_abs_logprob_diff": 0.0
+      }
+    },
+    "counts": {
+      "beats": 50995,
+      "dropped": 1681,
+      "attacker_side": 24839,
+      "test": 24475,
+      "attacker_side_per_record": [
+        767,
+        1637
+      ],
+      "test_per_record": [
+        799,
+        1613
+      ],
+      "largest_patient_share_of_all_beats": 0.0659
+    }
+  },
+  "result": {
+    "b": {
+      "s1": 0.06793066292218308,
+      "s3": 0.06782004559731103,
+      "s6": 0.06797352723601702,
+      "s7": 0.06793893337671619
+    },
+    "k": {
+      "s1": 0.006111111111111067,
+      "s3": 0.005238095238095153,
+      "s6": 0.005079365079365239,
+      "s7": 0.006111111111111178
+    }
+  },
+  "result_meaning": {
+    "b": "Pi_upper per source = 1 - max Adv over its B_composite pairs, k = 1",
+    "k": "Pi_k10 per source, worst over pairs, aggregators and draw modes",
+    "bound": "upper bound, no attacker trained at this split"
+  },
+  "outputs_sha256": {
+    "ml/data/runs/attack-m1-v3-b17-20261226/b17-result.json": "5120f8b7171fd3b5ffd8a42adab30348675a8664b07fe73f474d691a95d52e3e",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s1-to-s10.npz": "d40f9c010f4c76cf1c96a41d8e3e9f6ed794733f9dfc2abb24dfa9289a2f5191",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s1-to-s2.npz": "562add7f7a01b1abe117998a71087ef0d1e0652d5f2c3be01621ce9e496b079a",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s1-to-s4.npz": "282f261405495a03aa23d2ef0970fc881b5ac23a332ccd3c93e68e250f6f5069",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s1-to-s5.npz": "bece71684966e8bffbd908326113b743990f26404b547667bfcb76ab543c0b88",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s1-to-s8.npz": "7db2461ffdd8fb8a076e8497118414808040a21d6eba617eae45a179a23543d7",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s1-to-s9.npz": "82358d32a42136e60385fe6bcc02fe31781f270ffa6749a044eb399708699bdc",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s3-to-s10.npz": "a58bc83d8e1286d787a5f2d75a2abf1576c8537f3c93ab898bf36ba037914917",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s3-to-s4.npz": "b72684f657b4b769bda2cb6f619b24af40d134819d059e74bf82e174495b6b55",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s3-to-s5.npz": "1296abcaebff3e8a3ba04559127ec4369e335716a7414dd8429b09e8727a74ee",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s3-to-s8.npz": "d2aafabbc16d68c69d0ba76e86b3c829cb4ccc0eb1206d6fee3e3e70f6bfe561",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s3-to-s9.npz": "dbb9b3a310b0ccea3f8f8b68c2822612e11d5eb98998a4210927e9e613339736",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s6-to-s10.npz": "a35e8782de578c87fd24e2bbc807c594459b1f7c99ce975b3f90d4d26d331586",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s6-to-s8.npz": "38d9312290309b503d921197ed53cdd12176fe84fbd6fc63c235dc661bd34c14",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s6-to-s9.npz": "607d6c16eb3c94ce229cc4fdb9698a05374e547fe47963c4faa26b1ce8864934",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s7-to-s10.npz": "6cc4f07152fa6f3434a9299de0dc9c0fec5c58e9669ace06855e187b033a351e",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s7-to-s8.npz": "4461a3c9dec382c577521b48e3556a73ef956ee1fa05014f7eb1bb2f291b84c6",
+    "ml/data/runs/attack-m1-v3-b17-20261226/composite-s7-to-s9.npz": "6b4dd595c375afcf7cbf49ef1f71f60c92b2cf5c19d4807e9beae2a3e4e27890",
+    "ml/data/runs/attack-m1-v3-b17-20261226/k17-result.json": "3d68ca6f94e35aec15a90b50343a70e747f4b744667933677df048bc65447647",
+    "ml/data/runs/attack-m1-v3-b17-20261226/run-identity.json": "0a108ff810903bb770c549e61c97bfb031c3a5c0d87fe3f83bfbb7f60b6635a8",
+    "ml/data/runs/attack-m1-v3-b17-20261226/run-result.json": "8ecb4d01d5aa5888d2dcd74d441a44e5326f685b42e0915ca667ea6a5fe1887b"
+  },
+  "tracked_copies": {
+    "ml/provenance/m1-attack-v3-b17-run-20261226/results/b17-result.json": "5120f8b7171fd3b5ffd8a42adab30348675a8664b07fe73f474d691a95d52e3e",
+    "ml/provenance/m1-attack-v3-b17-run-20261226/results/k17-result.json": "3d68ca6f94e35aec15a90b50343a70e747f4b744667933677df048bc65447647",
+    "ml/provenance/m1-attack-v3-b17-run-20261226/results/run-identity.json": "0a108ff810903bb770c549e61c97bfb031c3a5c0d87fe3f83bfbb7f60b6635a8",
+    "ml/provenance/m1-attack-v3-b17-run-20261226/results/run-result.json": "8ecb4d01d5aa5888d2dcd74d441a44e5326f685b42e0915ca667ea6a5fe1887b"
+  },
+  "logs_sha256": {
+    "ml/provenance/m1-attack-v3-b17-run-20261226/logs/gpu-before.csv": "55d9e434a12d496186e99aaed09b996cc5c0d0f7d1814e95d475f5220a7c4cf3",
+    "ml/provenance/m1-attack-v3-b17-run-20261226/logs/run-end-utc.txt": "e34d6090b2c8a49a45c959f55c19ae94b4a260863b7db0d0f8f1188fb95dd3bb",
+    "ml/provenance/m1-attack-v3-b17-run-20261226/logs/run-exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "ml/provenance/m1-attack-v3-b17-run-20261226/logs/run-start-utc.txt": "f13cf0a42448eaf0748e42bba6dc1153a69b33fc5634030d15904cf01c5362c2",
+    "ml/provenance/m1-attack-v3-b17-run-20261226/logs/run.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ml/provenance/m1-attack-v3-b17-run-20261226/logs/run.stdout.txt": "7184cf33518a319c63bd73ae495572345ef00e31eab736b832a60b617a7e1cf9",
+    "ml/provenance/m1-attack-v3-b17-run-20261226/logs/source-head.txt": "bc66978af115323901b5d1a1c5c3c09584c4a1452483bc296ff02e6b563238db",
+    "ml/provenance/m1-attack-v3-b17-run-20261226/logs/source-status.txt": "240bf96615b729c93b52edc602bdd5f71a8211f31e7a3e497e67107ee49d195f"
+  },
+  "scope": {
+    "data": "DS1 (N = 22) only",
+    "DS2_opened": false,
+    "items": [
+      "b",
+      "k"
+    ],
+    "attackers_trained": 0,
+    "use": "Report only (appendix b17, reading_declared_before_run); no threshold, action, parameter or configuration is chosen from these numbers"
+  },
+  "status": "B17_DS1_RECEIPT_REPORT_ONLY"
+}
