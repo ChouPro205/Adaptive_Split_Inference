@@ -1,0 +1,21 @@
+{
+ "lut_id": "sv3-ds1-rows-r2",
+ "pi_by_construction": {
+  "s10-fp32": "Π = 1 theo cấu tạo, không gửi dữ liệu",
+  "s10-int8": "Π = 1 theo cấu tạo, không gửi dữ liệu"
+ },
+ "pi_not_measured": [],
+ "pi_upper_bound_only": {
+  "s1-int8": "upper bound, no attacker trained at this split",
+  "s3-int8": "upper bound, no attacker trained at this split",
+  "s6-int8": "upper bound, no attacker trained at this split",
+  "s7-int8": "upper bound, no attacker trained at this split"
+ },
+ "notes": [
+  "Mọi hành động có gửi dữ liệu đều có dòng Π và Π_k10 trên DS1. Ở s1, s3, s6, s7 đó chỉ là cận trên: phụ lục b17 chỉ đo B_composite, không huấn luyện kẻ tấn công tại các điểm này.",
+  "Mọi giá trị dưới Π_min = 0,5 thì cận trên đủ để nói điểm đó không đạt; không dùng cận trên để nói một điểm đạt.",
+  "Π của logits s10 (r5) là trường hợp giả định, chỉ ở bảng riêng tư của bài.",
+  "s0-rice: SV1 cấp hành động và payload_B; macro_F1, Pi, Pi_k10 tra dòng của s0-raw (I3 v1 mục 7), nên file này không có dòng.",
+  "Đường DPU trên DS1_val không có dòng; G5-early dùng INT8_ref (s1–s9) hoặc FP32 (s0-raw)."
+ ]
+}

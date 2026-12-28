@@ -1,0 +1,15 @@
+basis: contract I3 v1 (contracts/i3_lut_v1.md sha256 cb25667c29e7212a76859192cd5f04300e72b19485497d10b09f64b0ff55a1d6, unchanged on origin/main 3d387f9); appendix b17 (use_of_results.LUT): Pi and Pi_k10 of s1, s3, s6, s7 on DS1 in a new revision of the DS1 rows
+script: ml/scripts/make_i3_ds1_rows_r2.py sha256 d829cbd491d3592f3494fcefe6c2b16bb9d72e5fcfccb8e71ab0caf3f322bac7; calls the unchanged r1 script (17a459c0...) and adds the eight rows; reads only committed files, each pinned by SHA-256 of its content in Git; no MITDB, no DS2, no model run
+tests: ml/scripts/test_make_i3_ds1_rows_r2.py sha256 019226b9eb34427d2079827263ab30a8bfcbeae592ea01fbb38420edf9181a29: 8 tests pass on Python 3.11.9 (normal and -O) and 3.12.3; the 10 tests of r1 still pass
+generate: python -I -B ml/scripts/make_i3_ds1_rows_r2.py --output ml/results/i3-ds1-rows-r2, exit 0, 39 rows, 13 actions, 7 sources
+validate: python -X utf8 -B ml/provenance/i3-ds1-rows-r1-20261224/i3_lut_v1_sv1_71346f8.py check ml/results/i3-ds1-rows-r2/sv3_ds1_rows_r2.json: PASS, 39 rows, status DRAFT. The validator is the byte copy kept with r1, equal to contracts/i3_ref/i3_lut_v1.py on origin/main (5ca40aec...)
+check: --check exit 0 on Python 3.11.9 (normal and -O) and 3.12.3 (normal and -O)
+merge trial (not stored): the actions, sources and rows of r2 put into the locked example contracts/i3_ref/lut_example_week10.json (its own ML rows removed) give 118 rows and no error of the locked validator; the four shared actions are identical
+output ml/results/i3-ds1-rows-r2/:
+  7efd068719231159b82f0f0dc904b4deb57b959e609476c8fd238b7103d924ed *sv3_ds1_rows_r2.json
+  2e0d4e7f0ba11e3e3ad3a60cbe1edd67d88e8140ae67a1f29d6e1f5a83b13c33 *gaps.json
+  d648b3174abbab5f6ef19cf012a4e2f77eb42094a2a7c340e0c3c358bc10d4a3 *SHA256SUMS.txt
+against r1 (kept unchanged; diff_rows_r1_to_r2.diff): the 31 rows, 13 actions and 5 sources of r1 are identical; added 4 Pi, 4 Pi_k10 and 2 sources (b17 run, commit 4b5c908)
+the eight new values are upper bounds (no attacker trained at s1, s3, s6, s7); every note starts with that statement and gaps.json lists the four actions
+not done: SV1 has not merged or confirmed the rows
+HEAD at run: 4b5c908 (dev/ml-sv3); new files not yet committed
